@@ -1,0 +1,64 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "13803b43b688c16b5a4f6101f0495036ea087208850fe22e9fc3bd8e24751f00",
+  "data": "2026-11-28T16:52:33+00:00",
+  "entrada": {
+    "id": "BO-0101",
+    "texto": "Relata a vitima q recebeu mensagem de alguem se passando pelo filho Eduardo: \"oi mãe, troquei de número, salva esse\". Lá pelas 7 e meia da noite mandou R$ 710 pro pix EDUARDO.OFERTAS60@CAIXAPOSTAL.EXAMPLE, bco aurora. O falso filho disse \"amanhã cedo eu te devolvo\". Ligou no 0800 721 0000. Tel 83 9 8537 6345.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Eduardo",
+        "papel": "golpista",
+        "trecho": "se passando pelo filho Eduardo",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "EDUARDO.OFERTAS60@CAIXAPOSTAL.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "pix EDUARDO.OFERTAS60@CAIXAPOSTAL.EXAMPLE",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 710",
+        "papel": "vitima",
+        "trecho": "mandou R$ 710 pro pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "7 e meia da noite",
+        "papel": "vitima",
+        "trecho": "Lá pelas 7 e meia da noite",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco aurora",
+        "papel": "golpista",
+        "trecho": "bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "amanhã cedo eu te devolvo",
+        "papel": "golpista",
+        "trecho": "amanhã cedo eu te devolvo",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83 9 8537 6345",
+        "papel": "golpista",
+        "trecho": "Tel 83 9 8537 6345",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

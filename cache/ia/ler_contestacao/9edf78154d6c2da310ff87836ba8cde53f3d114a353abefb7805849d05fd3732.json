@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "9edf78154d6c2da310ff87836ba8cde53f3d114a353abefb7805849d05fd3732",
+  "data": "2026-11-28T17:00:03+00:00",
+  "entrada": {
+    "id": "MED-0141",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "comprei dois ingressos de show de marcos ferreira lima, paguei R$ 630 no pix marcos.ingressos@mail.example e ele nunca mandou. nao responde mais"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "marcos ferreira lima",
+        "papel": "golpista",
+        "trecho": "comprei dois ingressos de show de marcos ferreira lima",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 630",
+        "papel": "vitima",
+        "trecho": "paguei R$ 630 no pix marcos.ingressos@mail.example",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "marcos.ingressos@mail.example",
+        "papel": "golpista",
+        "trecho": "no pix marcos.ingressos@mail.example",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

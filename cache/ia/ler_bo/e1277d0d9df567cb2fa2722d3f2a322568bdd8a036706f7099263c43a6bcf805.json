@@ -1,0 +1,125 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "e1277d0d9df567cb2fa2722d3f2a322568bdd8a036706f7099263c43a6bcf805",
+  "data": "2026-11-28T16:52:11+00:00",
+  "entrada": {
+    "id": "BO-0025",
+    "texto": "Bom dia. Vi uma moto 160 num anúncio e o vendedor, mateus pereira rodrigues, falou \"só consigo mostrar depois do sinal, to viajando\". Mandei 950 reais na chave f1476fde-3c2a-7aeb-a84b-18d24c6099ac, Banco Serra, e ele ainda disse \"faz o pix que amanhã cedo eu te entrego\". Fiquei a ver navios. Liguei no 0800 701 1100 do meu banco, que mandou registrar aqui. Meu contato é 84 98942-4347.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 950,00\nData: 22/09/2026 11:21\nRecebedor: MATEUS PEREIRA RODRIGUES\nCPF/CNPJ: ***.293.115-**\nInstituição: Banco Serra\nChave: f1476fde-3c2a-7aeb-a84b-18d24c6099ac\nE2E: E990000012026092211211N29Z93N66A"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "mateus pereira rodrigues",
+        "papel": "golpista",
+        "trecho": "o vendedor, mateus pereira rodrigues, falou",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "só consigo mostrar depois do sinal, to viajando",
+        "papel": "golpista",
+        "trecho": "só consigo mostrar depois do sinal, to viajando",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "950 reais",
+        "papel": "vitima",
+        "trecho": "Mandei 950 reais na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "f1476fde-3c2a-7aeb-a84b-18d24c6099ac",
+        "papel": "golpista",
+        "trecho": "na chave f1476fde-3c2a-7aeb-a84b-18d24c6099ac",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Serra",
+        "papel": "golpista",
+        "trecho": "Banco Serra, e ele",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "faz o pix que amanhã cedo eu te entrego",
+        "papel": "golpista",
+        "trecho": "faz o pix que amanhã cedo eu te entrego",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 701 1100",
+        "papel": "instituicao",
+        "trecho": "Liguei no 0800 701 1100 do meu banco",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "84 98942-4347",
+        "papel": "vitima",
+        "trecho": "Meu contato é 84 98942-4347.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 950,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 950,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "22/09/2026 11:21",
+        "papel": "vitima",
+        "trecho": "Data: 22/09/2026 11:21",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "MATEUS PEREIRA RODRIGUES",
+        "papel": "golpista",
+        "trecho": "Recebedor: MATEUS PEREIRA RODRIGUES",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.293.115-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.293.115-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Serra",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Serra",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "f1476fde-3c2a-7aeb-a84b-18d24c6099ac",
+        "papel": "golpista",
+        "trecho": "Chave: f1476fde-3c2a-7aeb-a84b-18d24c6099ac",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E990000012026092211211N29Z93N66A",
+        "papel": "vitima",
+        "trecho": "E2E: E990000012026092211211N29Z93N66A",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

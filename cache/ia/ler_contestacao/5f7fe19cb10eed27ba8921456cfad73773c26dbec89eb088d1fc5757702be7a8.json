@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5f7fe19cb10eed27ba8921456cfad73773c26dbec89eb088d1fc5757702be7a8",
+  "data": "2026-11-28T16:59:51+00:00",
+  "entrada": {
+    "id": "MED-0083",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a contestação de um Pix de 940 reais realizado em 24 de setembro como sinal de uma bicicleta elétrica que não foi entregue."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "940 reais",
+        "papel": "vitima",
+        "trecho": "contestação de um Pix de 940 reais realizado em 24 de setembro",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "24 de setembro",
+        "papel": "vitima",
+        "trecho": "realizado em 24 de setembro",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

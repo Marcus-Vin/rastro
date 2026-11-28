@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "7f65c014c87ac87c26fcb4f571e382507447519b11b6179c4a2844235fdc8332",
+  "data": "2026-11-28T17:00:02+00:00",
+  "entrada": {
+    "id": "MED-0133",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa noite. Há poucos minutos fiz um Pix de R$ 1.230 para Marcio Rocha Monteiro, chave 8adb239a-2026-0a82-7a29-7e3f35147ccf. Recebi mensagem de alguém que dizia ser minha filha, com número novo, pedindo para pagar um boleto. Logo depois liguei para minha filha no número antigo e ela não sabia de nada. Peço o bloqueio imediato e a devolução do valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.230",
+        "papel": "vitima",
+        "trecho": "fiz um Pix de R$ 1.230 para Marcio Rocha Monteiro",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Marcio Rocha Monteiro",
+        "papel": "golpista",
+        "trecho": "fiz um Pix de R$ 1.230 para Marcio Rocha Monteiro",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "8adb239a-2026-0a82-7a29-7e3f35147ccf",
+        "papel": "golpista",
+        "trecho": "chave 8adb239a-2026-0a82-7a29-7e3f35147ccf",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "Recebi mensagem de alguém que dizia ser minha filha, com número novo, pedindo para pagar um boleto",
+        "papel": "golpista",
+        "trecho": "Recebi mensagem de alguém que dizia ser minha filha, com número novo, pedindo para pagar um boleto",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "Há poucos minutos",
+        "papel": "vitima",
+        "trecho": "Há poucos minutos fiz um Pix",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

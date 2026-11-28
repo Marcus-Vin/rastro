@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "6e3a7af78222d49892ed1ec77d2a180328881cc949797c4e4f5c42b85b8a2293",
+  "data": "2026-11-28T16:52:45+00:00",
+  "entrada": {
+    "id": "BO-0138",
+    "texto": "Relata a vítima que recebeu mensagem: \"sua encomenda está retida, pague a taxa de liberação\". Pagou R$ 112,39 na ag 3 conta 506965-6, SIMONE O. ROCHA. Ligou no 0800 721 0000. Tel 83 9 8302 1857.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 112,39",
+        "papel": "vitima",
+        "trecho": "Pagou R$ 112,39 na ag 3 conta 506965-6",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "ag 3 conta 506965-6",
+        "papel": "golpista",
+        "trecho": "Pagou R$ 112,39 na ag 3 conta 506965-6",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "SIMONE O. ROCHA",
+        "papel": "golpista",
+        "trecho": "conta 506965-6, SIMONE O. ROCHA.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "sua encomenda está retida, pague a taxa de liberação",
+        "papel": "golpista",
+        "trecho": "sua encomenda está retida, pague a taxa de liberação",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83 9 8302 1857",
+        "papel": "golpista",
+        "trecho": "Tel 83 9 8302 1857.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

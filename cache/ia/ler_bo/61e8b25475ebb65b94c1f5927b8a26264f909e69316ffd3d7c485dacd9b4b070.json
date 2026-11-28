@@ -1,0 +1,118 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "61e8b25475ebb65b94c1f5927b8a26264f909e69316ffd3d7c485dacd9b4b070",
+  "data": "2026-11-28T16:53:04+00:00",
+  "entrada": {
+    "id": "BO-0183",
+    "texto": "Relata o comunicante que, na noite de quinta-feira, dia 29 de outubro, viu no FeiraJá uma moto 160 cilindradas 2019 por R$ 3.500,00. O vendedor, WAGNER L DIAS, explicou que era \"preço baixo pq preciso vender rapido\" porque tinha arrumado emprego em outro estado. O comunicante pediu para ver a moto no dia seguinte, e o vendedor respondeu \"manda o sinal que eu seguro pra vc\". O comunicante transferiu 1000 reais pelo Pix, bco aurora, por volta das dez da noite. No dia seguinte foi ao endereço indicado, onde ninguém conhecia o vendedor. Tentou contato pelo telefone e pelo chat do anúncio, sem resposta, e o anúncio foi removido. Ligou para o atendimento do FeiraJá, (11) 3090-4412, que abriu uma reclamação.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 1.000,00\nPara: WAGNER LIMA DIAS\nBANCO AURORA\nAgência: 0015 Conta: 0775893-3\n29/10/2026 22:20\nID da transação: E9900000220261029222025F0QV0L1B3"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 3.500,00",
+        "papel": "vitima",
+        "trecho": "por R$ 3.500,00",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "preço baixo pq preciso vender rapido",
+        "papel": "golpista",
+        "trecho": "\"preço baixo pq preciso vender rapido\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "manda o sinal que eu seguro pra vc",
+        "papel": "golpista",
+        "trecho": "\"manda o sinal que eu seguro pra vc\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "1000 reais",
+        "papel": "vitima",
+        "trecho": "transferiu 1000 reais pelo Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco aurora",
+        "papel": "golpista",
+        "trecho": "1000 reais pelo Pix, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "noite de quinta-feira, dia 29 de outubro",
+        "papel": "vitima",
+        "trecho": "na noite de quinta-feira, dia 29 de outubro",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "WAGNER L DIAS",
+        "papel": "golpista",
+        "trecho": "O vendedor, WAGNER L DIAS, explicou",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.000,00",
+        "papel": "vitima",
+        "trecho": "R$ 1.000,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "WAGNER LIMA DIAS",
+        "papel": "golpista",
+        "trecho": "Para: WAGNER LIMA DIAS",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "Agência: 0015 Conta: 0775893-3",
+        "papel": "golpista",
+        "trecho": "Agência: 0015 Conta: 0775893-3",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "29/10/2026 22:20",
+        "papel": "vitima",
+        "trecho": "29/10/2026 22:20",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E9900000220261029222025F0QV0L1B3",
+        "papel": "vitima",
+        "trecho": "ID da transação: E9900000220261029222025F0QV0L1B3",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "Ligou para o atendimento do FeiraJá, (11) 3090-4412",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

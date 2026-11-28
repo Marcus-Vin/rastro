@@ -1,0 +1,111 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "3bc12badcb2b9b3a7164ac717850ce48803d320144ff4f3d970b8c5e09791bf5",
+  "data": "2026-11-28T16:52:53+00:00",
+  "entrada": {
+    "id": "BO-0155",
+    "texto": "na tarde de 11 de setembro paguei 700 reais de reserva numa casa de praia, na chave tatiane.oficial9 @ caixapostal.example, banco litoral. a anfitriã dizia \"a casa tem vista pro mar, só mais uma data livre\". o imóvel não existia. contatei o 0800 733 2200. telefone: +55 83 99800-8050.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 11/09/2026 15:48\nValor: R$ 700,00\nDestino: TATIANE CAVALCANTI SILVA\nCPF: ***.354.729-**\nInstituição: BANCO LITORAL\nChave Pix: tatiane.oficial9@caixapostal.example\nID: E990000032026091115487MQ3AG2CT53"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "data_hora",
+        "valor_original": "11 de setembro",
+        "papel": "vitima",
+        "trecho": "na tarde de 11 de setembro paguei 700 reais",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "700 reais",
+        "papel": "vitima",
+        "trecho": "paguei 700 reais de reserva",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "tatiane.oficial9 @ caixapostal.example",
+        "papel": "golpista",
+        "trecho": "na chave tatiane.oficial9 @ caixapostal.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco litoral",
+        "papel": "golpista",
+        "trecho": "banco litoral. a anfitriã",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "a casa tem vista pro mar, só mais uma data livre",
+        "papel": "golpista",
+        "trecho": "a anfitriã dizia \"a casa tem vista pro mar, só mais uma data livre\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "+55 83 99800-8050",
+        "papel": "golpista",
+        "trecho": "telefone: +55 83 99800-8050.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 700,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 700,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "11/09/2026 15:48",
+        "papel": "vitima",
+        "trecho": "Data: 11/09/2026 15:48",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "TATIANE CAVALCANTI SILVA",
+        "papel": "golpista",
+        "trecho": "Destino: TATIANE CAVALCANTI SILVA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.354.729-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.354.729-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO LITORAL",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO LITORAL",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "tatiane.oficial9@caixapostal.example",
+        "papel": "golpista",
+        "trecho": "Chave Pix: tatiane.oficial9@caixapostal.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E990000032026091115487MQ3AG2CT53",
+        "papel": "vitima",
+        "trecho": "ID: E990000032026091115487MQ3AG2CT53",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

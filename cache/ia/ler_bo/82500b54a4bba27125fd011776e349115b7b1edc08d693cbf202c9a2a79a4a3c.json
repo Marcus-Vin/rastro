@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "82500b54a4bba27125fd011776e349115b7b1edc08d693cbf202c9a2a79a4a3c",
+  "data": "2026-11-28T16:53:08+00:00",
+  "entrada": {
+    "id": "BO-0200",
+    "texto": "comprei ingressos de OTAVIO CARVALHO FARIAS, que dizia \"tem outro rapaz querendo, preciso confirmar agora\". paguei 270 reais na chave 663f437fd1ad515846d21c7ea29277fa, serra. o anúncio era do feiraja e o (11) 3090-4412 não ajudou.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "OTAVIO CARVALHO FARIAS",
+        "papel": "golpista",
+        "trecho": "comprei ingressos de OTAVIO CARVALHO FARIAS, que dizia",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "tem outro rapaz querendo, preciso confirmar agora",
+        "papel": "golpista",
+        "trecho": "\"tem outro rapaz querendo, preciso confirmar agora\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "270 reais",
+        "papel": "vitima",
+        "trecho": "paguei 270 reais na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "663f437fd1ad515846d21c7ea29277fa",
+        "papel": "golpista",
+        "trecho": "paguei 270 reais na chave 663f437fd1ad515846d21c7ea29277fa",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "golpista",
+        "trecho": "o (11) 3090-4412 não ajudou",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

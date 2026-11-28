@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "70e50a7e6a8d6d8df88835ee113089006528f3ec38b58041137683a585d57c7c",
+  "data": "2026-11-28T16:59:58+00:00",
+  "entrada": {
+    "id": "MED-0119",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a devolução de R$ 720 pagos hoje por um videogame que não foi entregue."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 720",
+        "papel": "vitima",
+        "trecho": "Solicito a devolução de R$ 720 pagos hoje",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje",
+        "papel": "vitima",
+        "trecho": "pagos hoje por um videogame",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

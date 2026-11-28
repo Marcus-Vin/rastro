@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "e000409dc67be7693211ed6011eb901a8f9c187e01560cfddd95191cde1c79f2",
+  "data": "2026-11-28T16:59:47+00:00",
+  "entrada": {
+    "id": "MED-0064",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a contestação de um Pix de 1.080 reais feito no sábado para Roberto Monteiro, como reserva de casa de temporada que não existe."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "1.080 reais",
+        "papel": "vitima",
+        "trecho": "Pix de 1.080 reais feito no sábado",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "sábado",
+        "papel": "vitima",
+        "trecho": "Pix de 1.080 reais feito no sábado",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Roberto Monteiro",
+        "papel": "golpista",
+        "trecho": "para Roberto Monteiro, como reserva",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

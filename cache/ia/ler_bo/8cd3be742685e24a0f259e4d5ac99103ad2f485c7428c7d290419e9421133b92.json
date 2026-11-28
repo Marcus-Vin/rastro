@@ -1,0 +1,64 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "8cd3be742685e24a0f259e4d5ac99103ad2f485c7428c7d290419e9421133b92",
+  "data": "2026-11-28T16:53:07+00:00",
+  "entrada": {
+    "id": "BO-0198",
+    "texto": "Relata o comunicante que comprou dois ingresos de show anunciados no FeiraJá, depois de confirmar no (11) 3090-4412 que o site tinha vendedores cadastrados. O vendedor se identificou como MARCOS LIMA, CPF ***.987.654-**, e disse que \"os ingressos são originais, comprei e não vou poder ir\". O comunicante pagou R$ 630 via Pix para a chave marcos.ingressos@mail.example, Banco Serra. Os ingresos nunca foram enviados e o vendedor nao respondeu mais.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "golpista",
+        "trecho": "confirmar no (11) 3090-4412 que o site",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "MARCOS LIMA",
+        "papel": "golpista",
+        "trecho": "O vendedor se identificou como MARCOS LIMA, CPF",
+        "fonte": "texto"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.987.654-**",
+        "papel": "golpista",
+        "trecho": "CPF ***.987.654-**, e disse",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "os ingressos são originais, comprei e não vou poder ir",
+        "papel": "golpista",
+        "trecho": "\"os ingressos são originais, comprei e não vou poder ir\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 630",
+        "papel": "vitima",
+        "trecho": "pagou R$ 630 via Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "marcos.ingressos@mail.example",
+        "papel": "golpista",
+        "trecho": "para a chave marcos.ingressos@mail.example, Banco Serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Serra",
+        "papel": "golpista",
+        "trecho": "marcos.ingressos@mail.example, Banco Serra.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

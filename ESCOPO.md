@@ -346,6 +346,7 @@ Tudo na `main`. `pytest` passa (103 testes) e `python -m placar.auditoria` passa
 | `gabarito.json` | 6 redes, 160 soltos (89 BOs e 71 contestações), 9 armadilhas e o mapa de 250 vítimas |
 | `lote_novo.json` | 14 BOs que "chegaram hoje", com o `BO-0001` (Ana) |
 | `coaf_comunicacoes.jsonl` | 25 comunicações do histórico do COAF (Bloco 5), cada uma com as `chaves_pix` da conta |
+| `rifs.jsonl` | 25 RIFs prontos, um por conta comunicada, gerados só de `coaf_comunicacoes.jsonl` (`python -m gerador.rifs`) |
 | `exemplo/` | o corpus pequeno das 9h35, com uma armadilha de cada tipo |
 | `ataques/` | 10 BOs de ataque (`ATQ-0001` a `ATQ-0010`) e o resultado esperado em `esperado.json` |
 
@@ -381,7 +382,7 @@ Cada rede tem a sua conta central, que só aparece nos extratos. Os soltos são 
 
 **O que ainda falta (depende de outros blocos ou de decisão do time):**
 - **Prompt único:** `cache/ia/prompt_unico/` está vazio. Sem uma rodada no modo ao vivo, com o ok do time, essa linha não aparece no placar.
-- **Projeção:** a fração conta o BO que caiu num grupo junto de outro item da mesma rede, e **não desconta as fusões erradas**. Com a busca exata, dá "926.600 BOs/ano", que não pode ir para a tela. Ela muda sozinha quando houver um sistema melhor, porque usa o melhor disponível (`projecao.sistema_base`).
+- **Projeção:** resolvido (issue #46). A fração conta só os BOs de grupos limpos: BO num grupo com item de outra rede, item solto ou par de armadilha "não pode juntar" fica de fora. Com a busca exata, caiu de 41% (926.600 BOs/ano) para 28% (632.800 BOs/ano), com 25 BOs descontados. O `placar.json` ganhou `bos_certos`, `bos_descontados`, `fusoes_erradas_base` e `aviso` em `projecao`; os campos antigos não mudaram de nome. Ela muda sozinha quando houver um sistema melhor, porque usa o melhor disponível (`projecao.sistema_base`).
 - **Ataques:** os 10 BOs e o `esperado.json` estão prontos, mas nada compara a saída do motor com eles. Falta o P2 rodar o motor em `dados/ataques/` e um script que confira o resultado.
 
 ## Bloco 2 (P2): Rastro Polícia
@@ -524,7 +525,7 @@ Na tela, o hub mostra só os valores cifrados (o hex cortado), acendendo onde ba
 | `banco_extracao.json` | P3 | igual a `policia_extracao.json`, com ids `MED-...` |
 | `banco_suspeitas.json` | P3 | `{"contas": [{"conta_id", "banco", "titular_nome", "nota", "corte", "suspeita", "contestacoes", "sinais": [{"sinal", "texto", "ativo", "peso"}]}]}` |
 | `banco_ids.json` | P3 | `{"conta:AUR-...": 12, "chave:...": 12}`: identificador → número de contestações |
-| `placar.json` | P1 | `{"sistemas": [{"sistema", "acerto", "alcance", "fusoes_erradas", "precisao_contas", "r1_achadas", "r1_total"}], "projecao": {"bos_ano", "fracao_em_redes", "bos_em_redes", "sistema_base"}, "rif": {"fonte": "rifs.json" \| "simulado", "rifs"}}`. `rif` só aparece quando há saída da polícia; `sistema` pode ser também `prompt_unico` |
+| `placar.json` | P1 | `{"sistemas": [{"sistema", "acerto", "alcance", "fusoes_erradas", "precisao_contas", "r1_achadas", "r1_total"}], "projecao": {"bos_ano", "fracao_em_redes", "bos_em_redes", "sistema_base", "bos_certos", "bos_descontados", "fusoes_erradas_base", "aviso"}, "rif": {"fonte": "rifs.json" \| "simulado", "rifs"}}`. `rif` só aparece quando há saída da polícia; `sistema` pode ser também `prompt_unico`. A projeção conta só os BOs de grupos limpos (sem item de outra rede, solto ou par de armadilha); `bos_descontados` são os que caíram em grupo misturado e `aviso` é `null` quando o sistema-base não tem fusão errada |
 | `log.jsonl` | P3 | `{seq, em, ator, acao, detalhe, hash_anterior, hash}`; `hash` = sha256 de `json.dumps(evento_sem_hash, sort_keys=True, ensure_ascii=False, separators=(",", ":"))` |
 
 **`dados/lote_novo.json` (P1):** a lista de ids dos ~12 BOs que "chegaram hoje", com o `BO-0001` (Ana) dentro. O resto do corpus é o histórico da delegacia.
@@ -608,6 +609,8 @@ Rastro Polícia: rede montada ──pedido pelo SEI-C──┘
 **A base do COAF tem duas origens:**
 - o **histórico** (P1): `dados/coaf_comunicacoes.jsonl`, com o que os bancos já tinham comunicado antes, inclusive de bancos e contas que o Rastro Banco não vê. É o que torna o mock não circular;
 - as **comunicações novas** do Rastro Banco (P3), das contas que ele marcou como suspeitas.
+
+> **RIFs pré-calculados (P1, issue #43):** na demo, as respostas do COAF são pré-calculadas em `dados/rifs.jsonl` (P1), um RIF por conta comunicada, gerado só do histórico de comunicações. O `pedir_rif` (P5) mantém as recusas e passa a buscar nesse arquivo os RIFs cuja conta ou chave bate com os alvos, preenchendo `pedido_id` e `destinatario`. O pitch não muda.
 
 **O placar já simula o COAF.** Enquanto não existe `saidas/rifs.json`, o `placar/placar.py` monta os RIFs sozinho (`rifs_simulados`), com as mesmas regras deste bloco. **O `rastro.coaf.pedir_rif` tem que dar o mesmo resultado**: os mesmos alvos casados (conta pelo `conta_id`, chave pelas `chaves_pix`, issue #28) e as mesmas contas no RIF (alvos mais contrapartes diretas). Senão o placar mede uma coisa e a tela mostra outra. Mudou a regra num lado? Mude no outro, e avise o P1. Quando o `rastro/coaf/` existir, o placar passa a ler o `saidas/rifs.json`.
 

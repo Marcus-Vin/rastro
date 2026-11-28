@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "d73fc80a0fc228d4ed202758bf341e64b3f82ccda22ba95744170452aaa390d3",
+  "data": "2026-11-28T16:59:56+00:00",
+  "entrada": {
+    "id": "MED-0107",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Na quarta entraram na minha conta e saiu R$ 2.090 pra antonio moura rodrigues."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.090",
+        "papel": "vitima",
+        "trecho": "saiu R$ 2.090 pra antonio moura rodrigues",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "antonio moura rodrigues",
+        "papel": "golpista",
+        "trecho": "saiu R$ 2.090 pra antonio moura rodrigues",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "Na quarta",
+        "papel": "vitima",
+        "trecho": "Na quarta entraram na minha conta",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

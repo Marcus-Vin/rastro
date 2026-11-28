@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "c184e1c7f213a6ddfe3d70f2a856ad35c3ea08b0a507d672e709e4e29f9b7663",
+  "data": "2026-11-28T16:59:42+00:00",
+  "entrada": {
+    "id": "MED-0043",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a contestação de um Pix de R$ 670,00 efetuado há pouco, após receber mensagem de pessoa que se passou por meu sobrinho."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 670,00",
+        "papel": "vitima",
+        "trecho": "Pix de R$ 670,00 efetuado há pouco",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "há pouco",
+        "papel": "vitima",
+        "trecho": "Pix de R$ 670,00 efetuado há pouco",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

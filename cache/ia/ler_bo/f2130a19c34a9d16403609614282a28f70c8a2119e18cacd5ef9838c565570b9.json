@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "f2130a19c34a9d16403609614282a28f70c8a2119e18cacd5ef9838c565570b9",
+  "data": "2026-11-28T16:52:09+00:00",
+  "entrada": {
+    "id": "BO-0032",
+    "texto": "Relata o comunicante q a Juliana do RH da Conecta Talentos falou \"pra liberar o saque precisa pagar a taxa de ativação da conta\". Pagou R$ 90,00 na agência 0006 conta 0866602-4. Nao recebeu.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Juliana RH: parabens, vc completou as tarefas de hoje\nJuliana RH: falta só a última tarefa premium pra liberar tudo\nDiego: e como faço?"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pra liberar o saque precisa pagar a taxa de ativação da conta",
+        "papel": "golpista",
+        "trecho": "falou \"pra liberar o saque precisa pagar a taxa de ativação da conta\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 90,00",
+        "papel": "vitima",
+        "trecho": "Pagou R$ 90,00 na agência",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "agência 0006 conta 0866602-4",
+        "papel": "golpista",
+        "trecho": "Pagou R$ 90,00 na agência 0006 conta 0866602-4.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "Juliana do RH da Conecta Talentos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta só a última tarefa premium pra liberar tudo",
+        "papel": "golpista",
+        "trecho": "Juliana RH: falta só a última tarefa premium pra liberar tudo",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "772ac37f009a606bc2cd41e1da6b6eb26f41cdd2d21f6383c1c4dbe01aecb841",
+  "data": "2026-11-28T16:52:27+00:00",
+  "entrada": {
+    "id": "BO-0076",
+    "texto": "Relata a vítima que, lá pelas 4 da tarde, pagou R$ 180 de taxa à Juliana, do RH da Conecta Talentos, que dizia que \"todo mundo do grupo já sacou hoje\". O Pix foi para a chave Daniela.negocios33@correio.example, aurora.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 180",
+        "papel": "vitima",
+        "trecho": "pagou R$ 180 de taxa",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "4 da tarde",
+        "papel": "vitima",
+        "trecho": "lá pelas 4 da tarde",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "à Juliana",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "todo mundo do grupo já sacou hoje",
+        "papel": "golpista",
+        "trecho": "todo mundo do grupo já sacou hoje",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "Daniela.negocios33@correio.example",
+        "papel": "golpista",
+        "trecho": "chave Daniela.negocios33@correio.example",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "c70556df4b821362058ab01b666e458a9d5b19db4668593417269826d1b08b50",
+  "data": "2026-11-28T16:59:39+00:00",
+  "entrada": {
+    "id": "MED-0023",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Ontem à tarde efetuei Pix de R$ 1.000,00 para a chave 83994536202, como sinal de uma motocicleta. A vendedora não respondeu mais. Solicito a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.000,00",
+        "papel": "vitima",
+        "trecho": "efetuei Pix de R$ 1.000,00 para a chave 83994536202",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83994536202",
+        "papel": "golpista",
+        "trecho": "para a chave 83994536202, como sinal",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "Ontem à tarde",
+        "papel": "vitima",
+        "trecho": "Ontem à tarde efetuei Pix",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

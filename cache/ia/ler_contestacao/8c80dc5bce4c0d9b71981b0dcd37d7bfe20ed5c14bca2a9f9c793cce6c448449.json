@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "8c80dc5bce4c0d9b71981b0dcd37d7bfe20ed5c14bca2a9f9c793cce6c448449",
+  "data": "2026-11-28T16:59:42+00:00",
+  "entrada": {
+    "id": "MED-0041",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa noite. Hoje à tarde paguei R$ 220 para F. R. NASCIMENTO, como taxa de ativação de um trabalho online de avaliar produtos. A recrutadora prometeu liberar meu saque logo depois, mas em vez disso pediu mais dinheiro. Quando eu disse que não ia pagar, fui removida do grupo. Conversei com uma amiga que caiu na mesma história com outra pessoa. Peço a análise e a devolução do valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 220",
+        "papel": "vitima",
+        "trecho": "paguei R$ 220 para F. R. NASCIMENTO",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "F. R. NASCIMENTO",
+        "papel": "golpista",
+        "trecho": "paguei R$ 220 para F. R. NASCIMENTO",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "Hoje à tarde",
+        "papel": "vitima",
+        "trecho": "Hoje à tarde paguei R$ 220",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "A recrutadora prometeu liberar meu saque logo depois",
+        "papel": "golpista",
+        "trecho": "A recrutadora prometeu liberar meu saque logo depois",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}
