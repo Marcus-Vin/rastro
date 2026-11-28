@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "417bea4a11245778f21cfb80b4852a5c8d948c01fe5e7e493ce4a1db981280b1",
+  "data": "2026-11-28T17:32:30+00:00",
+  "entrada": {
+    "id": "MED-0089",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a contestação de um Pix de R$ 1690 realizado na quinta-feira a Gabriela Monteiro Lima, referente a investimento fraudulento."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1690",
+        "papel": "vitima",
+        "trecho": "Pix de R$ 1690 realizado na quinta-feira",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "quinta-feira",
+        "papel": "vitima",
+        "trecho": "realizado na quinta-feira a Gabriela",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Gabriela Monteiro Lima",
+        "papel": "golpista",
+        "trecho": "realizado na quinta-feira a Gabriela Monteiro Lima",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

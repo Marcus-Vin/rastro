@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "7c06a213b3854dec10bce1a2d344173c1213fc039cf03252be6d5c990d3760f0",
+  "data": "2026-11-28T17:33:57+00:00",
+  "entrada": {
+    "id": "BO-0122",
+    "texto": "A vítima pagou R$ 290 à Juliana, do RH da Conecta Talentos, que dizia \"falta só a última tarefa premium pra liberar tudo\". Chave 83 98427-1611, roberto ribeiro barbosa, aurora.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 290",
+        "papel": "vitima",
+        "trecho": "A vítima pagou R$ 290 à Juliana",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "pagou R$ 290 à Juliana, do RH",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta só a última tarefa premium pra liberar tudo",
+        "papel": "golpista",
+        "trecho": "falta só a última tarefa premium pra liberar tudo",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83 98427-1611",
+        "papel": "golpista",
+        "trecho": "Chave 83 98427-1611, roberto ribeiro barbosa, aurora.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "roberto ribeiro barbosa",
+        "papel": "golpista",
+        "trecho": "Chave 83 98427-1611, roberto ribeiro barbosa, aurora.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

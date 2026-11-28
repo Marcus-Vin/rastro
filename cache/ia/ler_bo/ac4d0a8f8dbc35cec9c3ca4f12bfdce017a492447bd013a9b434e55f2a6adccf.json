@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "ac4d0a8f8dbc35cec9c3ca4f12bfdce017a492447bd013a9b434e55f2a6adccf",
+  "data": "2026-11-28T17:34:22+00:00",
+  "entrada": {
+    "id": "BO-0196",
+    "texto": "Relata a comunicante que, em 13 de outubro, recebeu mensagem de texto com o aviso \"sua encomenda está retida, pague a taxa de liberação\", acompanhada de um código de rastreio e de uma chave Pix. A comunicante, que de fato aguardava uma encomenda de roupas, efetuou o pagamento de 40,99 para a chave (83)988163268, Banco Litoral, por volta do meio-dia. No dia seguinte, ao consultar a loja onde fez a compra, foi informada de que não existe taxa de liberação e de que a encomenda já estava a caminho. A comunicante registra a ocorrência para evitar que outras pessoas sejam enganadas pela mesma mensagem. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "sua encomenda está retida, pague a taxa de liberação",
+        "papel": "golpista",
+        "trecho": "\"sua encomenda está retida, pague a taxa de liberação\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "40,99",
+        "papel": "vitima",
+        "trecho": "efetuou o pagamento de 40,99 para a chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83)988163268",
+        "papel": "golpista",
+        "trecho": "para a chave (83)988163268, Banco Litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Litoral",
+        "papel": "golpista",
+        "trecho": "chave (83)988163268, Banco Litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "13 de outubro",
+        "papel": "vitima",
+        "trecho": "Relata a comunicante que, em 13 de outubro, recebeu",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

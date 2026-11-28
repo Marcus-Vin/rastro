@@ -1,0 +1,36 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "6f65077cea1b656deb515c2dca17bb359ebcf8cbf88fce21cd900ebf1d38c3e9",
+  "data": "2026-11-28T17:33:52+00:00",
+  "entrada": {
+    "id": "BO-0111",
+    "texto": "Liguei pra mim um falso atendente do banco, disse \"é um procedimento padrão de segurança\". Fiz pix de R$ 1.940,00 pra 08f0ec3b611ce71da18246f850271622, aurora.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é um procedimento padrão de segurança",
+        "papel": "golpista",
+        "trecho": "disse \"é um procedimento padrão de segurança\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.940,00",
+        "papel": "vitima",
+        "trecho": "Fiz pix de R$ 1.940,00 pra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "08f0ec3b611ce71da18246f850271622",
+        "papel": "golpista",
+        "trecho": "pra 08f0ec3b611ce71da18246f850271622, aurora.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

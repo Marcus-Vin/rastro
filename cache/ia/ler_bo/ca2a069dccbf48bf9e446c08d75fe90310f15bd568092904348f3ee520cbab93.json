@@ -1,0 +1,57 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "ca2a069dccbf48bf9e446c08d75fe90310f15bd568092904348f3ee520cbab93",
+  "data": "2026-11-28T17:33:48+00:00",
+  "entrada": {
+    "id": "BO-0088",
+    "texto": "Relata a vitima q o Rafael da Vértice Invest prometeu \"rendimento garantido de 5% ao dia\". Ela pagou R$ 870 pra chave +55 83 98707-3792, de fernanda lima dias, bco aurora, e nao recebeu nehum rendimento.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Rafael",
+        "papel": "golpista",
+        "trecho": "o Rafael da Vértice Invest",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "rendimento garantido de 5% ao dia",
+        "papel": "golpista",
+        "trecho": "\"rendimento garantido de 5% ao dia\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 870",
+        "papel": "vitima",
+        "trecho": "pagou R$ 870 pra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "+55 83 98707-3792",
+        "papel": "golpista",
+        "trecho": "pra chave +55 83 98707-3792",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "fernanda lima dias",
+        "papel": "golpista",
+        "trecho": "fernanda lima dias",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco aurora",
+        "papel": "golpista",
+        "trecho": "bco aurora",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

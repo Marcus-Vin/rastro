@@ -1,11 +1,11 @@
-"""Páginas do perfil Polícia: caixa de entrada, redes, dossiê e pedidos."""
+"""Páginas da polícia: BOs do dia, redes, dossiê e pedidos (para consultar; o processo fica na Investigação)."""
 
 import html
 
 import streamlit as st
 
-from tela import dados, estado, guia, motor, nav
-from tela.visual import chip, chips, destacar, fontes_do_bo, grafo_dinheiro, grafo_rede, mostrar_leitura, reais, topo
+from tela import dados, estado, grafo_vivo, guia, motor, nav
+from tela.visual import chip, chips, destacar, fontes_do_bo, grafo_dinheiro, grafo_rede, mostrar_leitura, reais, selo, topo
 
 
 def _preencher_exemplo():
@@ -21,11 +21,10 @@ def _abrir_rede(gid: str):
 # ---------------- Caixa de entrada ----------------
 
 def caixa_entrada():
+    """Consulta: os BOs do dia, o que a IA leu em cada um e o BO escrito na hora."""
     ss = st.session_state
-    topo("Caixa de entrada", "Delegacia de Repressão a Estelionato (fictícia). BOs de golpe que chegaram hoje.")
-    registrado = ss.pop("aviso_registro", None)
-    if registrado:
-        st.success(registrado)
+    topo("BOs do dia", "BOs de golpe que chegaram hoje.")
+    aviso_de_registro()
 
     pend = estado.pendentes()
     c1, c2, c3, c4 = st.columns(4)
@@ -34,68 +33,109 @@ def caixa_entrada():
     c3.metric("Aguardando leitura", len(pend))
     c4.metric("Redes abertas", len(ss.redes))
 
+    tit, chave = st.columns([4, 1], vertical_alignment="bottom")
+    tit.markdown("#### Lote de hoje")
+    interruptor_ia(chave)
+    botao_rodar()
+    lote_lista()
+    botoes_das_redes()
+    if any(b in ss.lidos for b in ss.lote):
+        with st.expander("Ver o que a IA leu e o código conferiu em cada BO"):
+            leitura_dos_bos()
+    with st.expander("Testar com um BO seu"):
+        testar_bo_seu()
+
+
+def aviso_de_registro():
+    registrado = st.session_state.pop("aviso_registro", None)
+    if registrado:
+        st.success(registrado)
+
+
+def interruptor_ia(onde):
     tem_chave = motor.tem_chave()
-    cols = st.columns([3, 2, 3], vertical_alignment="center")
-    ao_vivo = cols[1].toggle("IA ao vivo", key="ao_vivo", disabled=not tem_chave,
-                             help="Lê os BOs novos chamando a API agora." if tem_chave
-                             else "Sem chave da API no .env: usa as leituras gravadas.")
+    onde.toggle("IA ao vivo", key="ao_vivo", disabled=not tem_chave,
+                help="Lê os BOs novos chamando a API agora." if tem_chave
+                else "Sem chave da API no .env: usa as leituras gravadas.")
+
+
+def botao_rodar():
+    """Lê os BOs que entraram depois do lote de hoje (o lote em si, quem lê é o guia)."""
+    pend = estado.pendentes()
     if pend and guia.atual() > 0:
-        if cols[0].button(f"Rodar o Rastro nos {len(pend)} BOs novos", type="primary", width="stretch"):
-            with st.status("O Rastro está lendo os BOs novos...", expanded=True) as status:
-                estado.processar_lote(ao_vivo, st.write)
+        if st.button(f"Rodar o Rastro nos {len(pend)} BOs novos", type="primary", key="rodar_novos"):
+            with st.status("O Rastro está lendo os BOs novos...", expanded=False) as status:
+                estado.processar_lote(bool(st.session_state.get("ao_vivo")), st.write)
                 status.update(label="Lote lido.", state="complete", expanded=False)
+            estado.avisar(estado.resumo_do_lote())
             st.rerun()
 
-    st.markdown("#### Lote de hoje")
+
+def lote_lista():
+    ss = st.session_state
+    linhas = []
     for bid in ss.lote:
         bo = ss.bos[bid]
         texto_destino, tipo = estado.destino(bid)
-        with st.container(border=True):
-            cab, lado = st.columns([5, 2], vertical_alignment="top")
-            marca = chip("BO da Ana", "alerta") if bid == estado.ANA else ""
-            cab.markdown(f"**{html.escape(bid)}** &nbsp; {marca}<br><span style='color:#5c5a52;font-size:.88rem'>"
-                         f"{html.escape(bo['delegacia'])}, {html.escape(bo['registrado_em'])}</span>",
-                         unsafe_allow_html=True)
-            resumo_bo = bo["texto"][:220] + ("..." if len(bo["texto"]) > 220 else "")
-            cab.markdown(f'<div style="font-family:\'Source Serif 4\',Georgia,serif;font-size:1rem;line-height:1.55">'
-                         f'{html.escape(resumo_bo)}</div>', unsafe_allow_html=True)
-            lado.markdown(chip(texto_destino, tipo), unsafe_allow_html=True)
-            g = estado.rede_de(bid)
-            if g:
-                lado.button("Abrir a rede", key=f"abrir_{bid}", on_click=_abrir_rede, args=(g["grupo_id"],),
-                            width="stretch")
-            if bid in ss.lidos:
-                with st.expander("Ver o que a IA leu e o código conferiu"):
-                    mostrar_leitura(fontes_do_bo(bo), ss.lidos[bid])
+        data = "/".join(reversed(bo["registrado_em"][:10].split("-")))
+        marca = chip("BO da Ana", "alerta") if bid == estado.ANA else ""
+        linhas.append(
+            f'<div class="rs-lote-l{" ana" if bid == estado.ANA else ""}"><div class="rs-lote-t">'
+            f'<div class="rs-lote-cab"><b>{html.escape(bid)}</b><span>{html.escape(bo["delegacia"])} · {data}</span>'
+            f'{marca}</div><p>{html.escape(bo["texto"])}</p></div>{chip(texto_destino, tipo)}</div>')
+    st.markdown(f'<div class="rs-lote">{"".join(linhas)}</div>', unsafe_allow_html=True)
 
-    st.markdown("#### Teste com um BO seu")
-    with st.container(border=True):
-        st.caption("Escreva um relato como uma vítima escreveria. Se ele citar uma chave ou conta da rede, "
-                   "o Rastro liga o caso a ela.")
-        st.text_area("Relato da vítima", key="novo_texto", height=120, label_visibility="collapsed",
-                     placeholder="Ex.: comprei uma moto pela internet e mandei o Pix para a chave ...")
-        cols = st.columns([2, 2, 3], vertical_alignment="bottom")
-        delegacia = cols[2].text_input("Delegacia", value="Plantão", key="nova_delegacia")
-        if dados.modo() == "exemplo":
-            cols[1].button("Usar um relato de exemplo", on_click=_preencher_exemplo, width="stretch")
-        if cols[0].button("Registrar o BO", type="primary", width="stretch"):
-            texto = ss.get("novo_texto", "").strip()
-            if len(texto) < 20:
-                st.warning("Escreva o relato com pelo menos uma frase.")
-            else:
-                bid = estado.novo_bo(texto, delegacia)
-                motor.registrar("policia", "bo_registrado", f"{bid} entrou no lote de hoje")
-                ss.aviso_registro = f"{bid} entrou no lote de hoje. Rode o Rastro para ler."
-                st.rerun()
+
+def botoes_das_redes():
+    ss = st.session_state
+    redes_do_lote = []
+    for bid in ss.lote:
+        g = estado.rede_de(bid)
+        if g and g["grupo_id"] not in redes_do_lote:
+            redes_do_lote.append(g["grupo_id"])
+    if redes_do_lote:
+        cols = st.columns(4)
+        for k, gid in enumerate(redes_do_lote[:4]):
+            cols[k].button(f"Abrir a rede {gid}", key=f"abrir_{gid}", on_click=_abrir_rede, args=(gid,),
+                           width="stretch")
+
+
+def leitura_dos_bos():
+    ss = st.session_state
+    lidos = [b for b in ss.lote if b in ss.lidos]
+    if lidos:
+        escolhido = st.selectbox("BO", lidos, label_visibility="collapsed", key="ver_leitura")
+        mostrar_leitura(fontes_do_bo(ss.bos[escolhido]), ss.lidos[escolhido])
+
+
+def testar_bo_seu():
+    ss = st.session_state
+    st.text_area("Relato da vítima", key="novo_texto", height=120, label_visibility="collapsed",
+                 placeholder="Ex.: comprei uma moto pela internet e mandei o Pix para a chave ...")
+    cols = st.columns([2, 2, 3], vertical_alignment="bottom")
+    delegacia = cols[2].text_input("Delegacia", value="Plantão", key="nova_delegacia")
+    if dados.modo() == "exemplo":
+        cols[1].button("Usar um relato de exemplo", on_click=_preencher_exemplo, width="stretch")
+    if not motor.tem_chave():
+        st.caption("Sem chave da API, só o relato de exemplo é lido. Para ler o seu, coloque a ANTHROPIC_API_KEY no .env.")
+    if cols[0].button("Registrar o BO", type="primary", width="stretch", key="registrar_bo"):
+        texto = ss.get("novo_texto", "").strip()
+        if len(texto) < 20:
+            st.warning("Escreva o relato com pelo menos uma frase.")
+        else:
+            bid = estado.novo_bo(texto, delegacia)
+            motor.registrar("policia", "bo_registrado", f"{bid} entrou no lote de hoje")
+            ss.aviso_registro = f"{bid} entrou no lote de hoje. Rode o Rastro para ler."
+            st.rerun()
 
 
 # ---------------- Redes ----------------
 
 def redes():
     ss = st.session_state
-    topo("Redes", "Casos que pareciam separados, ligados pelas mesmas contas e chaves. Em ordem de tamanho.")
+    topo("Redes", "Casos ligados pelas mesmas contas e chaves.")
     if not ss.redes:
-        st.info("Nenhuma rede ainda. Rode o Rastro no lote da caixa de entrada.")
+        st.info("Nenhuma rede ainda. Rode o Rastro no lote, na página Investigação.")
         return
     for g in estado.redes_ordenadas():
         r = estado.resumo(g)
@@ -107,25 +147,28 @@ def redes():
                 partes.append(chip("inclui o BO da Ana", "alerta"))
             if r["hoje"]:
                 partes.append(chip(f"+{len(r['hoje'])} BOs de hoje", "ok"))
-            if g["grupo_id"] in ss.hub:
-                partes.append(chip("banco consultado", "azul"))
+            status_rif = ss.rifs.get(g["grupo_id"], {}).get("status")
+            if status_rif == "rif":
+                partes.append(chip("RIF recebido", "azul"))
+            elif status_rif == "nada_encontrado":
+                partes.append(chip("COAF: nada encontrado"))
             cols[0].markdown(" ".join(partes), unsafe_allow_html=True)
             cols[1].button("Abrir dossiê", key=f"dossie_{g['grupo_id']}", type="primary", width="stretch",
                            on_click=_abrir_rede, args=(g["grupo_id"],))
     soltos = [i for i in ss.lidos if i.startswith("BO-") and not estado.rede_de(i)]
-    st.caption(f"{len(soltos)} BOs sem ligação com outro caso ficam como casos soltos.")
+    st.caption(f"{len(soltos)} BOs fora de rede.")
 
 
 # ---------------- Dossiê ----------------
 
-ABAS = ["Mapa", "Ligações e travas", "Vítimas (BOs)", guia.ABA_BANCO, guia.ABA_PEDIDO]
+ABAS = ["Mapa", "Ligações e travas", "Vítimas (BOs)", guia.ABA_RIF, guia.ABA_PEDIDO]
 
 
 def dossie():
     ss = st.session_state
     if not ss.redes:
         topo("Dossiê da rede")
-        st.info("Nenhuma rede ainda. Rode o Rastro no lote da caixa de entrada.")
+        st.info("Nenhuma rede ainda. Rode o Rastro no lote, na página Investigação.")
         return
     ordem = [g["grupo_id"] for g in estado.redes_ordenadas()]
     padrao = estado.rede_de(estado.ANA)
@@ -134,8 +177,7 @@ def dossie():
     r = estado.resumo(g)
     cab, escolha = st.columns([4, 1], vertical_alignment="bottom")
     with cab:
-        topo(f"Dossiê da rede {atual}", "Cada afirmação aponta para o trecho de onde saiu. "
-                                        "Linha cheia é dado igual; tracejada é hipótese.")
+        topo(f"Dossiê da rede {atual}", "Cada ligação aponta o trecho de onde saiu.")
     if len(ordem) > 1:
         gid = escolha.selectbox("Rede", ordem, index=ordem.index(atual))
         if gid != atual:
@@ -152,10 +194,9 @@ def dossie():
         ss.aba_dossie = "Mapa"
     abas = st.tabs(ABAS, key="aba_dossie", on_change="rerun")
     with abas[0]:
-        st.graphviz_chart(grafo_rede(g, ss.lidos, ss.bos, ss.travas), width="content")
-        st.caption("Caixa branca: BO (amarela: o da Ana). Caixa preta: conta. Cinza: chave Pix. "
-                   "Tracejado escuro: provável, 1 dígito de diferença. Tracejado vermelho: o código barrou a ligação. "
-                   "Pontilhado: mesmo roteiro, só uma sugestão ao investigador.")
+        grafo_vivo.mostrar(foco=atual, altura=520)
+        with st.expander("Ver como diagrama"):
+            st.graphviz_chart(grafo_rede(g, ss.lidos, ss.bos, ss.travas), width="content")
     with abas[1]:
         _ligacoes(g)
     with abas[2]:
@@ -164,7 +205,7 @@ def dossie():
                                  index=bos_da_rede.index(estado.ANA) if estado.ANA in bos_da_rede else 0)
         mostrar_leitura(fontes_do_bo(ss.bos[escolhido]), ss.lidos.get(escolhido))
     with abas[3]:
-        _hub(g)
+        _rif(g)
     with abas[4]:
         _pedido(g)
 
@@ -201,51 +242,118 @@ def _ids_da_rede(g: dict) -> list[str]:
     return sorted({x for i in g["itens"] if i in ss.lidos for x in motor.identificadores(ss.lidos[i])})
 
 
-def _hub(g: dict):
+def _pedido_sei(g: dict, procedimento: str, motivo: str) -> dict:
+    ss = st.session_state
+    return {"id": f"SEIC-{len(ss.pedidos_rif) + 1:04d}", "delegacia": "Delegacia de Repressão a Estelionato (fictícia)",
+            "procedimento": {"tipo": "IP", "numero": procedimento}, "motivo": motivo, "alvos": _ids_da_rede(g),
+            "medidas_anteriores": [i for i in g["itens"] if i.startswith("BO-") and i in ss.lidos]}
+
+
+def pistas_do_rif(g: dict, rif: dict) -> list[dict]:
+    """Contas que o RIF aponta e que nenhum BO da rede cita: viram pistas novas."""
+    titulares = {c: e for e in rif["envolvidos"] for c in e["contas"]}
+    return [{"conta": cp["conta_id"], "recebido": cp["recebido"], "titular": titulares.get(cp["conta_id"])}
+            for cp in rif["contrapartes_principais"] if cp["conta_id"] not in g.get("contas", [])]
+
+
+def _rif(g: dict):
     ss = st.session_state
     gid = g["grupo_id"]
-    ids = _ids_da_rede(g)
-    st.markdown(f"A polícia não vê os dados do banco e o banco não vê os BOs. Cada lado manda ao hub só os "
-                f"identificadores **cifrados**; o hub compara e cada lado descobre apenas o que tem em comum. "
-                f"Esta rede tem **{len(ids)} identificadores** entre chaves e contas.")
-    if st.button("Consultar o banco pelo hub", type="primary", key=f"hub_{gid}"):
-        resultado = motor.cruzar(ids, dados.banco_ids())
-        ss.hub[gid] = resultado
-        motor.registrar("policia", "lista_enviada", f"{len(ids)} identificadores cifrados da rede {gid}")
-        motor.registrar("banco", "lista_enviada", f"{len(resultado['banco'])} identificadores cifrados")
-        motor.registrar("hub", "cruzamento_feito", f"{len(resultado['batidas'])} em comum")
-        ss.consultas_banco.append({"em": motor.agora(), "quantos": resultado["banco_ve"]["quantos_bateram"],
-                                   "enviados": len(resultado["banco"])})
-        st.rerun()
-    resultado = ss.hub.get(gid)
-    if not resultado:
+    r = estado.resumo(g)
+    selo()
+    resp = ss.rifs.get(gid)
+    if not resp or resp["status"] == "recusado":
+        st.markdown("Os bancos já comunicaram as contas suspeitas ao COAF, e lá elas ficam paradas. Com a rede montada, "
+                    "o pedido pelo SEI-C sai pronto: procedimento, motivo, os alvos e os BOs analisados antes. "
+                    "O RIF não é a primeira medida da investigação: a rede vem antes.")
+        esq, dir_ = st.columns([1, 3])
+        proc_padrao, motivo_padrao = _padrao_rif(g)
+        proc = esq.text_input("Procedimento", value=proc_padrao, key=f"proc_{gid}")
+        motivo = dir_.text_input("Motivo", key=f"mot_{gid}", value=motivo_padrao)
+        pedido = _pedido_sei(g, proc.strip(), motivo.strip())
+        chips(*[chip(a) for a in pedido["alvos"]])
+        st.caption(f"{len(pedido['alvos'])} alvos, todos da rede.")
+        if resp:
+            st.error(f"O COAF recusou o pedido: {resp['motivo']}.")
+        st.button("Pedir o RIF ao COAF pelo SEI-C", type="primary", key=f"rif_{gid}", on_click=pedir_rif, args=(g,))
         return
-    contas = [p for p in resultado["policia_ve"] if p["identificador"].startswith("conta:")]
-    total = sum(p["contestacoes"] for p in (contas or resultado["policia_ve"]))
+    if resp["status"] == "nada_encontrado":
+        st.info("O COAF não achou nada. O pedido ao juiz segue com as contas da rede.")
+        return
+    rif = resp["rif"]
+    pistas = pistas_do_rif(g, rif)
     c1, c2, c3 = st.columns(3)
-    c1.metric("Identificadores em comum", len(resultado["batidas"]))
-    c2.metric("Contas que o banco também marcou", len(contas))
-    c3.metric("Contestações que a polícia não tinha", f"+{total}")
-    batidas = set(resultado["batidas"])
-    cols = st.columns(2)
-    for col, titulo, lista in ((cols[0], "O que a polícia mandou", resultado["policia"]),
-                               (cols[1], "O que o banco mandou", resultado["banco"])):
-        col.markdown(f"**{titulo}** <span style='color:#5c5a52'>(cifrado; grifado = bateu)</span>",
-                     unsafe_allow_html=True)
-        col.markdown("".join(f'<div class="rs-hex{" bate" if c in batidas else ""}">{html.escape(c[:40])}…</div>'
-                             for c in lista), unsafe_allow_html=True)
-    st.markdown("**O que a polícia fica sabendo**")
-    st.dataframe([{"identificador": p["identificador"], "contestações no banco": p["contestacoes"]}
-                  for p in resultado["policia_ve"]], hide_index=True, width="stretch")
-    st.markdown(f"**O que o banco fica sabendo:** que {resultado['banco_ve']['quantos_bateram']} bateram. "
-                "Não sabe quais, nem de qual investigação.")
-    st.caption(f"Cruzamento: {motor.origem('rastro.hub.psi', 'cruzar')}, protocolo Diffie-Hellman sobre X25519.")
+    c1.metric("Comunicações que estavam paradas", len(rif["comunicacoes"]))
+    c2.metric("Pagadores distintos nas contas", rif["movimentacao"]["pagadores_distintos"])
+    c3.metric("Pistas novas", len(pistas), help="Contas que o RIF aponta e que nenhum BO cita.")
+    for pista in pistas:
+        quem = pista["titular"]
+        titular = f", titular {html.escape(quem['nome'])}" if quem else ""
+        st.markdown(f'<div class="rs-pista"><span class="rs-tag rs-alerta">pista nova: veio do RIF</span>'
+                    f'<b>{html.escape(pista["conta"])}</b><span>recebeu {reais(pista["recebido"])} das contas da rede'
+                    f'{titular}. Nenhum BO cita esta conta.</span></div>', unsafe_allow_html=True)
+    if gid not in ss.rif_aberto:
+        st.button(f"Abrir o {rif['id']} (o acesso fica registrado)", key=f"abrir_rif_{gid}", on_click=_abrir_rif,
+                  args=(gid, rif["id"]))
+    else:
+        _mostrar_rif(rif)
+        st.button("Fechar o RIF", key=f"fechar_rif_{gid}", on_click=ss.rif_aberto.discard, args=(gid,))
+    st.caption("Sigiloso: sem exportação, cada acesso vai para a auditoria.")
+
+
+def _padrao_rif(g: dict) -> tuple[str, str]:
+    r = estado.resumo(g)
+    return (f"IP {g['grupo_id']}/2026", f"rede de golpe com {r['vitimas']} BOs ligados pelas mesmas contas e chaves "
+                                         f"Pix, prejuízo somado de {reais(r['prejuizo'])}")
+
+
+def pedir_rif(g: dict):
+    """Manda o pedido de RIF pelo SEI-C (simulado), com o que está na tela ou com o texto padrão."""
+    ss = st.session_state
+    gid = g["grupo_id"]
+    proc_padrao, motivo_padrao = _padrao_rif(g)
+    proc = (ss.get(f"proc_{gid}") or proc_padrao).strip()
+    motivo = (ss.get(f"mot_{gid}") or motivo_padrao).strip()
+    pedido = _pedido_sei(g, proc, motivo)
+    resposta = motor.pedir_rif(pedido)
+    resposta["pedido"] = pedido
+    ss.rifs[gid] = resposta
+    rif_id = (resposta.get("rif") or {}).get("id")
+    ss.pedidos_rif.append({"em": motor.agora(), "rede": gid, "pedido": pedido, "status": resposta["status"],
+                           "rif_id": rif_id, "motivo": resposta.get("motivo", "")})
+    motor.registrar("policia", "pedido_rif", f"{pedido['id']}: {len(pedido['alvos'])} alvos da rede {gid}")
+    detalhe = {"rif": f"{rif_id} entregue", "nada_encontrado": "nada encontrado",
+               "recusado": f"recusado: {resposta.get('motivo', '')}"}[resposta["status"]]
+    motor.registrar("coaf", "resposta_rif", f"{pedido['id']}: {detalhe}")
+    estado.avisar({"rif": f"{rif_id} recebido.",
+                   "nada_encontrado": "O COAF não achou nada.",
+                   "recusado": "O COAF recusou o pedido."}[resposta["status"]])
+
+
+def _abrir_rif(gid: str, rif_id: str):
+    st.session_state.rif_aberto.add(gid)
+    motor.registrar("policia", "rif_aberto", f"{rif_id} aberto pelo(a) investigador(a) da rede {gid}")
+    estado.avisar("Acesso ao RIF registrado.")
+
+
+def _mostrar_rif(rif: dict):
+    mov = rif["movimentacao"]
+    with st.container(border=True, key="rif_doc"):
+        st.markdown(f'<div class="rs-rif-aviso">{html.escape(rif["aviso"])}</div>', unsafe_allow_html=True)
+        chips(chip(rif["id"], "azul"), chip(f"pedido {rif['pedido_id']}"), chip(f"produzido em {rif['produzido_em']}"),
+              chip(rif["modalidade"]))
+        st.markdown(f'<div class="rs-texto">{html.escape(rif["narrativa"])}</div>', unsafe_allow_html=True)
+        st.markdown(f"**{mov['periodo'][0]} a {mov['periodo'][1]}:** entrou {reais(mov['creditos'])}, "
+                    f"saiu {reais(mov['debitos'])}.")
+        st.table([{"envolvido": e["nome"], "CPF": e["cpf_mascarado"], "contas": ", ".join(e["contas"]),
+                   "papel": e["papel"]} for e in rif["envolvidos"]])
 
 
 def _fatos_por_conta(g: dict, contas: list[str]) -> list[dict]:
     ss = st.session_state
-    resultado = ss.hub[g["grupo_id"]]
-    contest = {p["identificador"]: p["contestacoes"] for p in resultado["policia_ve"]}
+    rif = (ss.rifs.get(g["grupo_id"]) or {}).get("rif") or {}
+    titulares = {c: e for e in rif.get("envolvidos", []) for c in e["contas"]}
+    recebido = {cp["conta_id"]: cp["recebido"] for cp in rif.get("contrapartes_principais", [])}
     fatos = []
     for conta in contas:
         citacoes = []
@@ -256,7 +364,13 @@ def _fatos_por_conta(g: dict, contas: list[str]) -> list[dict]:
             for d in item["dados"]:
                 if d["campo"] == "conta" and d.get("aceito", True) and d.get("padronizado") == conta:
                     citacoes.append({"bo": bid, "trecho": d["trecho"]})
-        fatos.append({"conta": conta, "contestacoes": contest.get(f"conta:{conta}", 0), "citacoes": citacoes})
+        do_rif = []
+        if conta in titulares:
+            e = titulares[conta]
+            do_rif.append(f"titular {e['nome']} ({e['cpf_mascarado']}), com comunicação ao COAF")
+        if conta in recebido:
+            do_rif.append(f"recebeu {reais(recebido[conta])} das contas da rede")
+        fatos.append({"conta": conta, "citacoes": citacoes, "do_rif": do_rif, "rif_id": rif.get("id")})
     return fatos
 
 
@@ -266,7 +380,7 @@ def _minuta(g: dict, inquerito: str, fatos: list[dict]) -> str:
         "EXCELENTÍSSIMO(A) SENHOR(A) JUIZ(A) DE DIREITO",
         "",
         f"Inquérito {inquerito}. A autoridade policial representa pelo afastamento do sigilo bancário "
-        f"(LC 105/2001, art. 1º, § 4º), restrito às {len(fatos)} contas abaixo, que recebem valores de uma mesma rede "
+        f"(LC 105/2001, art. 1º, § 4º), restrito às {len(fatos)} contas abaixo, ligadas a uma mesma rede "
         f"de golpes com {r['vitimas']} vítimas e prejuízo somado de {reais(r['prejuizo'])}.",
         "",
     ]
@@ -274,14 +388,15 @@ def _minuta(g: dict, inquerito: str, fatos: list[dict]) -> str:
         linhas.append(f"{n}. Conta {f['conta']}")
         for c in f["citacoes"]:
             linhas.append(f'   - citada no {c["bo"]}: "{c["trecho"]}"')
+        for fato in f["do_rif"]:
+            linhas.append(f"   - segundo o {f['rif_id']}: {fato}")
         if not f["citacoes"]:
-            linhas.append("   - ligada à rede por chave Pix citada nos BOs (ver dossiê)")
-        linhas.append(f"   - a instituição registra {f['contestacoes']} contestações de golpe para esta conta "
-                      "(informação obtida por cruzamento cego, sem acesso aos dados do banco)")
+            linhas.append("   - não aparece em nenhum BO: é pista nova, apontada pelo RIF" if f["do_rif"]
+                          else "   - ligada à rede por chave Pix citada nos BOs (ver dossiê)")
         linhas.append("")
     linhas += [
-        "Pede-se o extrato do período apenas destas contas, para seguir o caminho do dinheiro. Contas sem vínculo "
-        "direto com os BOs não foram incluídas.",
+        "O RIF foi usado como inteligência, não como prova, e foi pedido depois da análise dos BOs. Pede-se o "
+        "extrato do período apenas destas contas, para seguir o caminho do dinheiro.",
         "",
         "Rascunho preparado pelo Rastro para revisão e assinatura do delegado.",
     ]
@@ -291,85 +406,116 @@ def _minuta(g: dict, inquerito: str, fatos: list[dict]) -> str:
 def _pedido(g: dict):
     ss = st.session_state
     gid = g["grupo_id"]
-    resultado = ss.hub.get(gid)
-    if not resultado:
-        st.info("Primeiro consulte o banco pelo hub: só entra no pedido conta que bateu nos dois lados.")
+    resp = ss.rifs.get(gid)
+    if not resp or resp["status"] == "recusado":
+        st.info("Peça o RIF ao COAF primeiro.")
         return
-    contas_batidas = [p["identificador"].split(":", 1)[1] for p in resultado["policia_ve"]
-                      if p["identificador"].startswith("conta:")]
-    if not contas_batidas:
-        st.info("Nenhuma conta desta rede bateu no hub. Sem conta em comum, não há pedido fundamentado.")
+    _, possiveis = _contas_possiveis(g)
+    if not possiveis:
+        st.info("Sem conta na rede nem no RIF, não há pedido.")
         return
     esq, dir_ = st.columns([2, 1])
-    contas = esq.multiselect("Contas do pedido (só as que bateram no hub)", contas_batidas, default=contas_batidas,
+    contas = esq.multiselect("Contas do pedido", possiveis, default=possiveis,
                              key=f"contas_{gid}")
-    inquerito = dir_.text_input("Inquérito", value=f"IP-2026/{gid}", key=f"inq_{gid}")
+    inquerito = dir_.text_input("Inquérito", value=f"IP {gid}/2026", key=f"inq_{gid}")
     if not contas:
         return
     texto = _minuta(g, inquerito, _fatos_por_conta(g, contas))
-    st.caption("Fundamentação conta por conta, montada a partir dos BOs e do hub. "
-               "Todo BO citado existe e todo trecho está no texto original.")
-    st.markdown(f'<div class="rs-minuta">{html.escape(texto)}</div>', unsafe_allow_html=True)
-    enviado = next((p for p in ss.pedidos if p["rede"] == gid and p["status"] != "negado"), None)
+    st.markdown(f'<div class="rs-minuta">{html.escape(texto).replace(chr(10), "&#10;")}</div>', unsafe_allow_html=True)
+    enviado = next((x for x in ss.pedidos if x["rede"] == gid and x["status"] != "negado"), None)
     if enviado:
         st.success(f"{enviado['id']} já foi enviado ao juiz ({enviado['status']}).")
         return
-    if st.button("Enviar ao juiz", type="primary", key=f"enviar_{gid}"):
-        pedido = motor.criar_pedido(inquerito, contas, f"rede {gid}: {len(contas)} contas que bateram no hub")
-        pid = f"PED-{len(ss.pedidos) + 1:03d}"
-        ss.pedidos.append({"id": pid, "rede": gid, "pedido": pedido, "minuta": texto, "status": "pendente",
-                           "batidas": contas_batidas})
-        motor.registrar("policia", "pedido_criado", f"{pid}: {len(contas)} contas da rede {gid}")
-        st.rerun()
+    st.button("Enviar ao juiz", type="primary", key=f"enviar_{gid}", on_click=enviar_ao_juiz, args=(g,))
+
+
+def _contas_possiveis(g: dict) -> tuple[list[str], list[str]]:
+    """As contas da rede e, se veio RIF, as pistas novas dele: só essas podem ir ao juiz."""
+    resp = st.session_state.rifs.get(g["grupo_id"]) or {}
+    contas_rede = list(g.get("contas", []))
+    pistas = [x["conta"] for x in pistas_do_rif(g, resp["rif"])] if resp.get("status") == "rif" else []
+    return contas_rede, contas_rede + pistas
+
+
+def enviar_ao_juiz(g: dict):
+    """Cria o pedido ao juiz com as contas escolhidas na tela (sem escolha, todas as da rede e do RIF)."""
+    ss = st.session_state
+    gid = g["grupo_id"]
+    if any(x["rede"] == gid and x["status"] != "negado" for x in ss.pedidos):
+        return
+    contas_rede, possiveis = _contas_possiveis(g)
+    escolhidas = ss.get(f"contas_{gid}")
+    contas = [c for c in (possiveis if escolhidas is None else escolhidas) if c in possiveis]
+    inquerito = (ss.get(f"inq_{gid}") or f"IP {gid}/2026").strip()
+    if not contas:
+        return
+    texto = _minuta(g, inquerito, _fatos_por_conta(g, contas))
+    pedido = motor.criar_pedido(inquerito, contas, f"rede {gid}: {len(contas)} contas da rede e do RIF")
+    pid = f"PED-{len(ss.pedidos) + 1:03d}"
+    ss.pedidos.append({"id": pid, "rede": gid, "pedido": pedido, "minuta": texto, "status": "pendente",
+                       "permitidas": possiveis, "rede_contas": contas_rede})
+    motor.registrar("policia", "pedido_criado", f"{pid}: {len(contas)} contas da rede {gid}")
+    estado.avisar(f"{pid} enviado ao juiz.")
 
 
 # ---------------- Pedidos e cofre ----------------
 
 def pedidos():
     ss = st.session_state
-    topo("Pedidos e cofre", "O extrato fica trancado e só sai com a assinatura do juiz, e só das contas autorizadas.")
+    topo("Pedidos e cofre", "O extrato só sai com a assinatura do juiz.")
     if not ss.pedidos:
-        st.info("Nenhum pedido ainda. Abra o dossiê de uma rede, consulte o banco pelo hub e prepare o pedido.")
+        st.info("Nenhum pedido ainda.")
         return
     for p in reversed(ss.pedidos):
         with st.container(border=True):
-            tipo = {"pendente": "alerta", "assinado": "ok", "negado": "perigo"}[p["status"]]
-            chips(chip(p["id"]), chip(f"rede {p['rede']}"), chip(p["status"], tipo),
-                  chip(f"{len(p['pedido']['contas'])} contas"))
-            if p["status"] == "pendente":
-                st.markdown("**Cofre trancado.** Aguardando a assinatura do juiz.")
-                continue
-            if p["status"] == "negado":
-                st.markdown("O juiz negou este pedido.")
-                continue
-            st.caption(f"Assinatura do juiz: {p['pedido_assinado'].get('assinatura', '')[:40]}… "
-                       f"(cofre: {motor.origem('rastro.hub.cofre', 'abrir')})")
-            cols = st.columns(2)
-            if cols[0].button("Abrir o cofre", key=f"abrir_{p['id']}", type="primary", width="stretch"):
-                try:
-                    p["extratos"] = motor.abrir(p["pedido_assinado"], p["batidas"])
-                    motor.registrar("cofre", "cofre_aberto", f"{p['id']}: {len(p['pedido']['contas'])} contas")
-                    st.rerun()
-                except (motor.CofreRecusado, motor.Indisponivel) as e:
-                    motor.registrar("cofre", "recusa", f"{p['id']}: {e}")
-                    st.error(f"Cofre recusou: {e}")
-            if cols[1].button("Tentar abrir com o pedido alterado", key=f"alterar_{p['id']}", width="stretch",
-                              help="Acrescenta uma conta depois da assinatura, para mostrar que o cofre recusa."):
-                alterado = dict(p["pedido_assinado"])
-                alterado["contas"] = list(alterado["contas"]) + ["AUR-0001-0067890-3"]
-                try:
-                    motor.abrir(alterado, p["batidas"] + ["AUR-0001-0067890-3"])
-                    st.warning("O cofre abriu um pedido alterado. Isso não deveria acontecer.")
-                except (motor.CofreRecusado, motor.Indisponivel) as e:
-                    motor.registrar("cofre", "recusa", f"{p['id']} alterado: {e}")
-                    st.error(f"Cofre recusou: {e}")
-            if p.get("extratos"):
-                _caminho_do_dinheiro(p)
+            cartao_pedido(p)
+
+
+def abrir_cofre(p: dict):
+    """Abre o cofre com o pedido assinado. Se recusar, guarda o motivo para o cartão mostrar."""
+    try:
+        p["extratos"] = motor.abrir(p["pedido_assinado"], p["permitidas"])
+    except (motor.CofreRecusado, motor.Indisponivel) as e:
+        motor.registrar("cofre", "recusa", f"{p['id']}: {e}")
+        st.session_state._erro_cofre = str(e)
+        return
+    motor.registrar("cofre", "cofre_aberto", f"{p['id']}: {len(p['pedido']['contas'])} contas")
+    estado.avisar("Cofre aberto.")
+
+
+def cartao_pedido(p: dict):
+    tipo = {"pendente": "alerta", "assinado": "ok", "negado": "perigo"}[p["status"]]
+    chips(chip(p["id"]), chip(f"rede {p['rede']}"), chip(p["status"], tipo),
+          chip(f"{len(p['pedido']['contas'])} contas"))
+    if p["status"] == "pendente":
+        st.markdown("**Cofre trancado.** Aguardando a assinatura do juiz.")
+        return
+    if p["status"] == "negado":
+        st.markdown("O juiz negou este pedido.")
+        return
+    erro = st.session_state.pop("_erro_cofre", None)
+    if erro:
+        st.error(f"Cofre recusou: {erro}")
+    cols = st.columns(2)
+    cols[0].button("Abrir o cofre", key=f"abrir_{p['id']}", type="primary", width="stretch",
+                   on_click=abrir_cofre, args=(p,))
+    if cols[1].button("Tentar abrir com o pedido alterado", key=f"alterar_{p['id']}", width="stretch",
+                      help="Acrescenta uma conta depois da assinatura, para mostrar que o cofre recusa."):
+        alterado = dict(p["pedido_assinado"])
+        alterado["contas"] = list(alterado["contas"]) + ["AUR-0001-0067890-3"]
+        try:
+            motor.abrir(alterado, p["permitidas"])
+            st.warning("O cofre abriu um pedido alterado. Isso não deveria acontecer.")
+        except (motor.CofreRecusado, motor.Indisponivel) as e:
+            motor.registrar("cofre", "recusa", f"{p['id']} alterado: {e}")
+            st.error(f"Cofre recusou: {e}")
+    if p.get("extratos"):
+        _caminho_do_dinheiro(p)
 
 
 def _caminho_do_dinheiro(p: dict):
     extratos = p["extratos"]
-    pedidas = p["pedido"]["contas"]
+    pedidas = [c for c in p["pedido"]["contas"] if c in p.get("rede_contas", p["pedido"]["contas"])]
     centrais = [e for e in extratos if e["conta_id"] not in pedidas]
     chegou = sum(l["valor"] for e in extratos if e["conta_id"] in pedidas for l in e["lancamentos"]
                  if l["tipo"] == "saida" and l["contraparte"] in {c["conta_id"] for c in centrais})
@@ -378,7 +524,6 @@ def _caminho_do_dinheiro(p: dict):
     c1, c2, c3 = st.columns(3)
     c1.metric("Contas laranja", len(pedidas))
     c2.metric("Repassado à conta central", reais(chegou))
-    c3.metric("Saiu da central (saque, cripto)", reais(saiu))
+    c3.metric("Saiu da central", reais(saiu))
     st.graphviz_chart(grafo_dinheiro(extratos, pedidas), width="stretch")
-    st.caption("A conta central não aparece em nenhum BO: só o extrato mostra. Titular não é controlador; "
-               "é o ponto de partida da investigação.")
+    st.caption("Nenhum BO citava a conta central. O RIF apontou, o extrato confirmou.")

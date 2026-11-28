@@ -1,4 +1,4 @@
-"""Estado da sessão: o que já foi lido, as redes, as consultas ao hub e os pedidos."""
+"""Estado da sessão: o que já foi lido, as redes, os pedidos de RIF e os pedidos ao juiz."""
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -22,8 +22,9 @@ def iniciar():
     ss.lidos_hoje = []
     ss.erros = {}
     ss.redes, ss.travas = motor.montar_redes(ss.lidos)
-    ss.hub = {}
-    ss.consultas_banco = []
+    ss.rifs = {}
+    ss.pedidos_rif = []
+    ss.rif_aberto = set()
     ss.pedidos = []
     ss.rede_aberta = None
     ss.iniciado = True
@@ -66,11 +67,11 @@ def destino(bid: str) -> tuple[str, str]:
         return "aguardando leitura", "neutro"
     g = rede_de(bid)
     if not g:
-        return "caso solto: nenhuma ligação com outro caso", "neutro"
+        return "fora de rede", "neutro"
     r = resumo(g)
     if all(i in ss.lidos_hoje for i in g["itens"]):
-        return f"rede nova {g['grupo_id']} ({r['vitimas']} vítimas)", "alerta"
-    return f"entrou na rede {g['grupo_id']}: {r['vitimas']} vítimas, {_reais(r['prejuizo'])}", "ok"
+        return f"rede nova {g['grupo_id']}", "alerta"
+    return f"rede {g['grupo_id']}", "ok"
 
 
 def _reais(v: float) -> str:
@@ -114,3 +115,15 @@ def novo_bo(texto: str, delegacia: str) -> str:
                    "texto": texto, "anexos": []}
     ss.lote.append(bid)
     return bid
+
+
+def avisar(texto: str):
+    """Guarda um aviso curto do que acabou de acontecer; o app.py mostra no próximo desenho da tela."""
+    st.session_state._aviso = texto
+
+
+def resumo_do_lote() -> str:
+    ss = st.session_state
+    na_rede = [b for b in ss.lote if b in ss.lidos and rede_de(b)]
+    fora = [b for b in ss.lote if b in ss.lidos and not rede_de(b)]
+    return f"{len(na_rede) + len(fora)} BOs lidos: {len(na_rede)} na rede, {len(fora)} fora."

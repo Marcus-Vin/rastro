@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "1d7b7613e5fb7d95c6035308e7cbef5a80f2acb86a8261011e140140820158a0",
+  "data": "2026-11-28T17:34:04+00:00",
+  "entrada": {
+    "id": "BO-0145",
+    "texto": "Relata o comunicante que, no domingo, 20 de setembro, recebeu ligação de pessoa que se identificou como gerente de relacionamento de seu banco. O interlocutor informou que havia uma tentativa de acesso indevido à conta e que \"precisamos transferir seu saldo para uma conta segura\" até a conclusão da análise. O comunicante relata que o interlocutor conhecia dados pessoais seus, inclusive o nome de sua agência, e que a ligação parecia vir de um número oficial. Seguindo as orientações, efetuou transferência de R$ 2.850,00 para EDUARDO GOMES ALMEIDA, banco serra, apresentado como responsável pela conta de proteção. Após a transferência, o contato foi encerrado. Na manhã seguinte, o comunicante dirigiu-se à agência e foi informado de que não houve qualquer contato do banco. O comunicante só registra a ocorrência agora porque aguardava o retorno prometido pelo interlocutor.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "EDUARDO GOMES ALMEIDA",
+        "papel": "golpista",
+        "trecho": "transferência de R$ 2.850,00 para EDUARDO GOMES ALMEIDA, banco serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco serra",
+        "papel": "golpista",
+        "trecho": "transferência de R$ 2.850,00 para EDUARDO GOMES ALMEIDA, banco serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.850,00",
+        "papel": "vitima",
+        "trecho": "efetuou transferência de R$ 2.850,00 para EDUARDO GOMES ALMEIDA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "domingo, 20 de setembro",
+        "papel": "vitima",
+        "trecho": "no domingo, 20 de setembro, recebeu ligação",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "precisamos transferir seu saldo para uma conta segura",
+        "papel": "golpista",
+        "trecho": "\"precisamos transferir seu saldo para uma conta segura\" até a conclusão da análise",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

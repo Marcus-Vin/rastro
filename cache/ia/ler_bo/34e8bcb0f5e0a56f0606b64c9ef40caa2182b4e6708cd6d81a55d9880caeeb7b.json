@@ -1,0 +1,104 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "34e8bcb0f5e0a56f0606b64c9ef40caa2182b4e6708cd6d81a55d9880caeeb7b",
+  "data": "2026-11-28T17:33:53+00:00",
+  "entrada": {
+    "id": "BO-0106",
+    "texto": "a juliana do rh disse que \"falta só a última tarefa premium pra liberar tudo\". paguei R$ 190 pra Daniela Souza Lima, chave DANIELA.NEGOCIOS33@CORREIO.EXAMPLE, banco aurora. não recebi nada.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 190,00\nData: 09/11/2026 18:14\nRecebedor: DANIELA SOUZA LIMA\nCPF/CNPJ: ***.267.381-**\nInstituição: Banco Aurora\nChave: daniela.negocios33@correio.example\nE2E: E99000001202611091814WE7ZH7LJ07D"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta só a última tarefa premium pra liberar tudo",
+        "papel": "golpista",
+        "trecho": "a juliana do rh disse que \"falta só a última tarefa premium pra liberar tudo\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 190",
+        "papel": "vitima",
+        "trecho": "paguei R$ 190 pra Daniela Souza Lima",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Daniela Souza Lima",
+        "papel": "golpista",
+        "trecho": "paguei R$ 190 pra Daniela Souza Lima",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "DANIELA.NEGOCIOS33@CORREIO.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "chave DANIELA.NEGOCIOS33@CORREIO.EXAMPLE",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco aurora",
+        "papel": "golpista",
+        "trecho": "banco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 190,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 190,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "09/11/2026 18:14",
+        "papel": "vitima",
+        "trecho": "Data: 09/11/2026 18:14",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "DANIELA SOUZA LIMA",
+        "papel": "golpista",
+        "trecho": "Recebedor: DANIELA SOUZA LIMA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.267.381-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.267.381-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Aurora",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "daniela.negocios33@correio.example",
+        "papel": "golpista",
+        "trecho": "Chave: daniela.negocios33@correio.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202611091814WE7ZH7LJ07D",
+        "papel": "golpista",
+        "trecho": "E2E: E99000001202611091814WE7ZH7LJ07D",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

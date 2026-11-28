@@ -1,0 +1,64 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "7716b338b9b9b3606a0a7e99734098ea8fa35561e43a15b16ded65b8bff8998a",
+  "data": "2026-11-28T17:33:30+00:00",
+  "entrada": {
+    "id": "BO-0036",
+    "texto": "Relata o comunicante que, em meados de outubro, foi adicionado a um grupo de mensagens sobre investimentos, onde conheceu Rafael, que se apresentava como assessor da Vértice Invest. Rafael mostrava prints de clientes com lucros altos e oferecia uma vaga num robô que operava sozinho. No dia 23, uma sexta-feira, Rafael avisou que \"é o último lote do robô de investimento\" e que a vaga acabaria naquele dia. O comunicante transferiu 1.230 reais via Pix para a chave GABRIELA.LOJA53@MAIL.EXAMPLE, bc aurora, e recebeu acesso a um painel que mostrava o saldo crescendo. Alguns dias depois, ao tentar retirar o valor, o painel saiu do ar e Rafael deixou o grupo. O comunicante percebeu que outros participantes relatavam a mesma situação.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Rafael",
+        "papel": "golpista",
+        "trecho": "onde conheceu Rafael, que se apresentava",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é o último lote do robô de investimento",
+        "papel": "golpista",
+        "trecho": "é o último lote do robô de investimento",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "GABRIELA.LOJA53@MAIL.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "para a chave GABRIELA.LOJA53@MAIL.EXAMPLE",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc aurora",
+        "papel": "golpista",
+        "trecho": "bc aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "1.230 reais",
+        "papel": "vitima",
+        "trecho": "transferiu 1.230 reais via Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "No dia 23",
+        "papel": "vitima",
+        "trecho": "No dia 23, uma sexta-feira",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Vértice Invest",
+        "papel": "instituicao",
+        "trecho": "assessor da Vértice Invest",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

@@ -101,6 +101,8 @@ class _BO:
         self.id = bo_id
         self.valores: dict[str, dict[str, dict]] = {}
         self._comprovados: set[tuple[str, str]] = set()
+        # Todo telefone e e-mail lido no BO, de qualquer papel: só para a regra dos 15%.
+        self.citados: dict[str, set[str]] = {}
 
     def acrescentar(self, dado: dict) -> None:
         do_campo = self.valores.setdefault(dado["campo"], {})
@@ -134,9 +136,11 @@ def _ler_itens(itens: list[dict]) -> dict[str, _BO]:
     for item in itens:
         bo = bos.setdefault(item["id"], _BO(item["id"]))
         for dado in item.get("dados") or []:
-            if not dado.get("aceito") or dado.get("papel") != "golpista":
-                continue
             if not isinstance(dado.get("padronizado"), str) or not dado["padronizado"]:
+                continue
+            if dado.get("campo") in CAMPOS_COM_GENERICO:
+                bo.citados.setdefault(dado["campo"], set()).add(dado["padronizado"])
+            if not dado.get("aceito") or dado.get("papel") != "golpista":
                 continue
             bo.acrescentar(dado)
     return dict(sorted(bos.items()))
@@ -214,9 +218,9 @@ def _genericos(bos: dict[str, _BO]) -> dict[tuple[str, str], str]:
     for campo in sorted(CAMPOS_COM_GENERICO):
         quantos: dict[str, int] = {}
         for bo in bos.values():
-            for valor in bo.de(campo):
+            for valor in bo.citados.get(campo, ()):
                 quantos[valor] = quantos.get(valor, 0) + 1
-        for valor, n in quantos.items():
+        for valor, n in sorted(quantos.items()):
             rotulo = "telefone" if campo == "telefone" else "e-mail"
             if eh_generico(campo, valor):
                 achados[(campo, valor)] = f"{rotulo} {valor} está na lista fixa de dado genérico: não liga"

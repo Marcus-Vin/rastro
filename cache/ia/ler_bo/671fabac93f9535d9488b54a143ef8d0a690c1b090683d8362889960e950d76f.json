@@ -1,0 +1,57 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "671fabac93f9535d9488b54a143ef8d0a690c1b090683d8362889960e950d76f",
+  "data": "2026-11-28T17:34:07+00:00",
+  "entrada": {
+    "id": "BO-0153",
+    "texto": "lá pelas 6 da tarde a juliana do rh da conecta talentos disse \"é só curtir e avaliar produtos, você ganha de 50 a 300 por dia\". depois pediu taxa e eu paguei R$ 250,00 na chave 83984271611, ROBERTO R BARBOSA. liguei no 0800 701 1100 do meu banco. meu telefone é 84 98719-6439.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia",
+        "papel": "golpista",
+        "trecho": "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 250,00",
+        "papel": "vitima",
+        "trecho": "eu paguei R$ 250,00 na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83984271611",
+        "papel": "golpista",
+        "trecho": "na chave 83984271611, ROBERTO R BARBOSA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ROBERTO R BARBOSA",
+        "papel": "golpista",
+        "trecho": "na chave 83984271611, ROBERTO R BARBOSA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "0800 701 1100",
+        "papel": "instituicao",
+        "trecho": "liguei no 0800 701 1100 do meu banco",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "84 98719-6439",
+        "papel": "vitima",
+        "trecho": "meu telefone é 84 98719-6439",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

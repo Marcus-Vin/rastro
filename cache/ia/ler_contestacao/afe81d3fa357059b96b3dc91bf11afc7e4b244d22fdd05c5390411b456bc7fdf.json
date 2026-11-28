@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "afe81d3fa357059b96b3dc91bf11afc7e4b244d22fdd05c5390411b456bc7fdf",
+  "data": "2026-11-28T17:32:40+00:00",
+  "entrada": {
+    "id": "MED-0142",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei 970 reais de sinal duma moto hoje de tarde pra F. R. ALMEIDA e ela sumiu"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "970 reais",
+        "papel": "vitima",
+        "trecho": "paguei 970 reais de sinal",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje de tarde",
+        "papel": "vitima",
+        "trecho": "hoje de tarde pra F. R. ALMEIDA",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "F. R. ALMEIDA",
+        "papel": "golpista",
+        "trecho": "pra F. R. ALMEIDA e ela sumiu",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

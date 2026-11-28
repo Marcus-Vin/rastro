@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "2ff6979072daab4ff2793511e848227fcab93f150327e7f80d6e471f6f9087a2",
+  "data": "2026-11-28T17:32:30+00:00",
+  "entrada": {
+    "id": "MED-0088",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a devolução de R$ 240 pagos no domingo a Daniela Souza Lima, como taxa de trabalho online."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 240",
+        "papel": "vitima",
+        "trecho": "devolução de R$ 240 pagos no domingo",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "domingo",
+        "papel": "vitima",
+        "trecho": "R$ 240 pagos no domingo a Daniela",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Daniela Souza Lima",
+        "papel": "golpista",
+        "trecho": "pagos no domingo a Daniela Souza Lima, como taxa",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "taxa de trabalho online",
+        "papel": "golpista",
+        "trecho": "como taxa de trabalho online.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "15574091d86ed4e9a03008406f6d6daba087248213d704cac7ebfc7072b5f646",
+  "data": "2026-11-28T17:34:00+00:00",
+  "entrada": {
+    "id": "BO-0124",
+    "texto": "Aluguei casa de temporada de Ricardo Costa Lima, que disse \"faz a reserva hoje que eu bloqueio a data\". Paguei R$ 750 na chave ricardo.loja21 @ correio.example, aurora. O anúncio estava no FeiraJá e o número (11) 3090-4412 da plataforma não resolveu. A casa não existia.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Ricardo Costa Lima",
+        "papel": "golpista",
+        "trecho": "Aluguei casa de temporada de Ricardo Costa Lima",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "faz a reserva hoje que eu bloqueio a data",
+        "papel": "golpista",
+        "trecho": "disse \"faz a reserva hoje que eu bloqueio a data\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 750",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 750 na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "ricardo.loja21 @ correio.example",
+        "papel": "golpista",
+        "trecho": "na chave ricardo.loja21 @ correio.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "o número (11) 3090-4412 da plataforma não resolveu",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

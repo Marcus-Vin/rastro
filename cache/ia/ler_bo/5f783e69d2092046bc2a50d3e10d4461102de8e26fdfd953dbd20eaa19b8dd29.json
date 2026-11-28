@@ -1,0 +1,57 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5f783e69d2092046bc2a50d3e10d4461102de8e26fdfd953dbd20eaa19b8dd29",
+  "data": "2026-11-28T17:33:56+00:00",
+  "entrada": {
+    "id": "BO-0123",
+    "texto": "comprei ingressos de show e o vendedor disse \"mando o ingresso por email assim que cair o pix\". paguei R$ 690,00 na chave +55 81 98362-0218, aurora. não recebi. liguei no 0800 733 2200 do meu banco. meu telefone: 83989862519. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "mando o ingresso por email assim que cair o pix",
+        "papel": "golpista",
+        "trecho": "mando o ingresso por email assim que cair o pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 690,00",
+        "papel": "vitima",
+        "trecho": "paguei R$ 690,00 na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "+55 81 98362-0218",
+        "papel": "golpista",
+        "trecho": "na chave +55 81 98362-0218, aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "aurora",
+        "papel": "golpista",
+        "trecho": "98362-0218, aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 733 2200",
+        "papel": "instituicao",
+        "trecho": "liguei no 0800 733 2200 do meu banco",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83989862519",
+        "papel": "vitima",
+        "trecho": "meu telefone: 83989862519.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

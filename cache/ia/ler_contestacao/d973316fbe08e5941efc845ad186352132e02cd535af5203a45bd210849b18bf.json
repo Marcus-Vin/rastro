@@ -1,0 +1,27 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "d973316fbe08e5941efc845ad186352132e02cd535af5203a45bd210849b18bf",
+  "data": "2026-11-28T17:32:32+00:00",
+  "entrada": {
+    "id": "MED-0105",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "acabei de mandar R$ 2900 num investimento e o assessor sumiu. quero bloquear"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2900",
+        "papel": "vitima",
+        "trecho": "acabei de mandar R$ 2900 num investimento",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

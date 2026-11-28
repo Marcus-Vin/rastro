@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "7aa43746536ebe1926174093043c090c8d953614259e5516f01e53281e8a5641",
+  "data": "2026-11-28T17:33:21+00:00",
+  "entrada": {
+    "id": "BO-0018",
+    "texto": "Venho comunicar que, no fim da tarde de 28 de outubro, a Juliana, do RH da Conecta Talentos, me informou que \"pra liberar o saque precisa pagar a taxa de ativação da conta\". Efetuei o pagamento de R$ 190 por Pix para a agência 5, conta 496881-9. Após o pagamento, fui removida do grupo de tarefas.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "a Juliana, do RH da Conecta Talentos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pra liberar o saque precisa pagar a taxa de ativação da conta",
+        "papel": "golpista",
+        "trecho": "\"pra liberar o saque precisa pagar a taxa de ativação da conta\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 190",
+        "papel": "vitima",
+        "trecho": "Efetuei o pagamento de R$ 190 por Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "agência 5, conta 496881-9",
+        "papel": "golpista",
+        "trecho": "para a agência 5, conta 496881-9",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "28 de outubro",
+        "papel": "vitima",
+        "trecho": "no fim da tarde de 28 de outubro",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "390c07edb86e20742f04d0d1c0469de6cccfcafad11263cc709e50f7d214cd45",
+  "data": "2026-11-28T17:32:31+00:00",
+  "entrada": {
+    "id": "MED-0093",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei R$ 660 numa bicicleta hoje cedo e o vendedor sumiu"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 660",
+        "papel": "vitima",
+        "trecho": "paguei R$ 660 numa bicicleta hoje cedo",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje cedo",
+        "papel": "vitima",
+        "trecho": "numa bicicleta hoje cedo",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}
