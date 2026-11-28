@@ -44,6 +44,7 @@ AVISO_RECUSA = "a IA recusou esta consulta; tratado como não sei"
 AVISO_CORTADA = "a resposta da IA foi cortada (max_tokens); nada foi concluído"
 AVISO_LIMITE = f"limite de {MAX_TURNOS} turnos atingido sem conclusão"
 AVISO_SEM_CONCLUIR = "a IA não concluiu, mesmo depois de pedido"
+AVISO_NEO4J_DIFERENTE = "o Neo4j está com outro grafo; a consulta usou o grafo de saidas/"
 AVISO_ID_REPETIDO = "o BO novo veio com id de um BO do corpus ({}); tratado como " + ID_BO_NOVO
 PEDIDO_DE_CONCLUSAO = "Chame agora a ferramenta `concluir` com os achados que as consultas sustentam."
 
@@ -599,6 +600,13 @@ def _concluir(entrada: dict, conclusao: dict, resultados: list[dict], fatos: dic
     return achados, conferido["sugestoes"]
 
 
+def _mesmo_grafo(neo4j, memoria: GrafoMemoria) -> bool:
+    """O Neo4j tem BOs e dá a cada um a mesma rede que o grafo em memória (BO que ele esconde não conta)."""
+    no_banco = neo4j.rede_dos_bos(sorted(memoria.bos))
+    na_memoria = memoria.rede_dos_bos(sorted(no_banco))
+    return bool(no_banco) and no_banco == na_memoria
+
+
 def analisar(entrada: dict, forcar_ao_vivo: bool = False, memoria: GrafoMemoria | None = None,
              textos: dict[str, str] | None = None) -> dict:
     """O que o grafo já sabe sobre a entrada, com cada achado conferido pelo código.
@@ -612,10 +620,14 @@ def analisar(entrada: dict, forcar_ao_vivo: bool = False, memoria: GrafoMemoria 
     memoria = memoria if memoria is not None else GrafoMemoria.abrir()
     textos = textos if textos is not None else ler_textos()
     # No replay as ferramentas leem sempre o grafo em memória: o resultado entra no hash do cache.
-    ferramentas = Ferramentas(memoria, textos, grafo=abrir_neo4j() if ao_vivo else None, calcular_vetor=ao_vivo)
+    neo4j, aviso_neo4j = (abrir_neo4j(), "") if ao_vivo else (None, "")
+    if neo4j is not None and not _mesmo_grafo(neo4j, memoria):
+        # A conferência usa o grafo em memória: com outro grafo no banco, um mesmo G-n nomearia redes diferentes.
+        neo4j, aviso_neo4j = None, AVISO_NEO4J_DIFERENTE
+    ferramentas = Ferramentas(memoria, textos, grafo=neo4j, calcular_vetor=ao_vivo)
     fatos = memoria.fatos()
     saida_entrada, partida, aviso = preparar_entrada(entrada, ferramentas, fatos, forcar_ao_vivo)
-    avisos = [aviso]
+    avisos = [aviso, aviso_neo4j]
     sistema = ia.ler_prompt(TAREFA)
     mensagens = [{"role": "user", "content": "Ponto de partida da consulta:\n" + _em_json(partida)}]
     resultados: list[dict] = []
