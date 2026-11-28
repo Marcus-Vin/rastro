@@ -21,7 +21,7 @@ _AGENCIA = re.compile(r"\bag(?:encia)?\b[\s.:]*(?:n[ro]?\b[\s.:]*)?(\d{1,4})(?:\
 _MARCA_CONTA = r"\b(?:c\s*/\s*c|cc|ct|conta(?:\s+corrente)?|corrente)\b[\s.:]*(?:n[ro]?\b[\s.:]*)?"
 _CONTA_MARCADA = re.compile(
     _MARCA_CONTA + r"(\d[\d.]*)(?:\s*[-/]\s*([\dx])(?![\w-]|/\d)|\s+([\dx])(?![\w/-]|[.,]\d)"
-    r"|[\s,]*\b(?:digito|dig|dv)\b[\s.:]*([\dx])(?![\w/-]|[.,]\d))?(?![\d-])"
+    r"|[\s,)\]]*\b(?:digito|dig|dv)\b[\s.:]*([\dx])(?![\w/-]|[.,]\d))?(?![\d-])"
 )
 _CONTA_COM_DIGITO = re.compile(r"(?<![\d-])(\d[\d.]*)\s*-\s*([\dx])(?![\w-]|/\d)")
 _AGENCIA_SOLTA = re.compile(r"(?<![\d.-])(?<!r\$)(?<!r\$ )(\d{1,4})(?![\d.-])(?!\s*(?:reais|mil)\b)")
@@ -139,16 +139,24 @@ def banco(texto: str) -> str | None:
     return None
 
 
-def _banco_no_texto(texto: str, so_composto: bool = False) -> tuple[str, str] | None:
-    """Acha o banco dentro de um texto maior; devolve (código, texto sem o banco).
+def _padrao_apelido(apelido: str) -> str:
+    return r"\b" + r"[\s.]+".join(map(re.escape, apelido.split())) + r"\b\.?"
 
-    `so_composto` ignora apelido de uma palavra só (`ser`, `litoral`), que também é palavra comum.
-    """
+
+def _bancos_citados(texto: str) -> set[str]:
+    """Códigos dos bancos citados. O código solto só vale em maiúsculas (`SER`, não o verbo `ser`)."""
+    minusculo = texto.lower()
+    citados = {codigo for codigo in BANCOS if re.search(rf"\b{codigo}\b", texto)}
     for apelido, codigo in _apelidos():
-        if so_composto and " " not in apelido:
-            continue
-        padrao = r"\b" + r"[\s.]+".join(map(re.escape, apelido.split())) + r"\b\.?"
-        achado = re.search(padrao, texto)
+        if apelido != codigo.lower() and re.search(_padrao_apelido(apelido), minusculo):
+            citados.add(codigo)
+    return citados
+
+
+def _banco_no_texto(texto: str) -> tuple[str, str] | None:
+    """Acha o banco dentro de um texto maior; devolve (código, texto sem o banco)."""
+    for apelido, codigo in _apelidos():
+        achado = re.search(_padrao_apelido(apelido), texto)
         if achado:
             return codigo, texto[: achado.start()] + " " + texto[achado.end() :]
     return None
@@ -168,13 +176,13 @@ def conta(texto: str) -> str | None:
             return None
         return _conta_id(codigo, pronto.group(2), pronto.group(3), pronto.group(4))
 
-    achado = _banco_no_texto(_sem_acento(texto).lower())
+    texto = _sem_acento(texto)
+    if len(_bancos_citados(texto)) > 1:
+        return None
+    achado = _banco_no_texto(texto.lower())
     if not achado:
         return None
     codigo, resto = achado
-    outro = _banco_no_texto(resto, so_composto=True)
-    if outro and outro[0] != codigo:
-        return None
 
     agencia = _AGENCIA.search(resto)
     if agencia:
