@@ -1,0 +1,30 @@
+{
+  "tarefa": "analisar_grafo",
+  "modelo": "claude-sonnet-5-5",
+  "hash": "0eb3f4e1077ee6153a84878aea8b77c64198f945430fef2d7238b9bfb16f4e85",
+  "data": "2026-11-28T17:58:03+00:00",
+  "turno": 1,
+  "mensagens": [
+    {
+      "role": "user",
+      "content": "Ponto de partida da consulta:\n{\"cpf\": \"123.456\", \"identificador\": \"cpf:123456\", \"tipo\": \"cpf\"}"
+    }
+  ],
+  "saida": {
+    "content": [
+      {
+        "id": "toolu_0197zECRzLeBJrsixcrwdwwy",
+        "caller": {
+          "type": "direct"
+        },
+        "input": {
+          "cpf": "123456"
+        },
+        "name": "buscar_cpf",
+        "type": "tool_use"
+      }
+    ],
+    "stop_reason": "tool_use",
+    "modelo": "claude-sonnet-5-5"
+  }
+}
