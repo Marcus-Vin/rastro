@@ -172,55 +172,87 @@ def test_limite_roda_so_os_primeiros(ambiente):
     assert [i["id"] for i in _saida(ambiente, "policia_extracao.json")["itens"]] == ["BO-0001", "BO-0002", "BO-0003"]
 
 
-def test_cache_ausente_nao_sobrescreve_a_rodada_anterior(ambiente, monkeypatch, capsys):
+def test_cache_ausente_grava_os_outros_bo_com_falha(ambiente, monkeypatch, capsys):
     bos = [_bo(n) for n in range(1, 7)]
     assert _rodar(ambiente, bos) == 0
-    antes = {nome: (ambiente / "saidas" / nome).read_bytes() for nome in ARQUIVOS}
 
     def ler_bo_sem_cache(bo, forcar_ao_vivo=False):
-        if bo["id"] in ("BO-0002", "BO-0005"):
+        if bo["id"] == "BO-0002":
             raise CacheAusente(f"Replay sem cache: falta a entrada '{bo['id']}'.")
         return ler_bo_falso(bo)
 
     monkeypatch.setattr(rastro.policia, "ler_bo", ler_bo_sem_cache)
     capsys.readouterr()
-    assert _rodar(ambiente, bos) != 0
+    assert _rodar(ambiente, bos) == esteira.COM_FALHA
 
-    assert {nome: (ambiente / "saidas" / nome).read_bytes() for nome in ARQUIVOS} == antes
+    assert [item["id"] for item in _saida(ambiente, "policia_extracao.json")["itens"]] == [
+        "BO-0001", "BO-0003", "BO-0004", "BO-0005", "BO-0006",
+    ]
     erro = capsys.readouterr().err
-    assert "BO-0002" in erro and "BO-0005" in erro
-    assert "BO-0001" not in erro
+    assert "BO-0002" in erro and "sem resposta gravada" in erro
+    dica = "Para gravar a resposta desses BOs, rode com RASTRO_MODO=ao_vivo (peça ao dono do P2)."
+    assert dica in erro and erro.index("sem resposta gravada") < erro.index(dica)
+    assert "BO-0003" not in erro
     assert "Traceback" not in erro
 
 
-def test_cache_ausente_sem_rodada_anterior_nao_grava_nada(ambiente, monkeypatch):
+def test_cache_ausente_sem_rodada_anterior_nao_grava_nada(ambiente, monkeypatch, capsys):
     def sem_cache(bo, forcar_ao_vivo=False):
         raise CacheAusente("Replay sem cache.")
 
     monkeypatch.setattr(rastro.policia, "ler_bo", sem_cache)
-    assert _rodar(ambiente, [_bo(1), _bo(2)]) != 0
+    assert _rodar(ambiente, [_bo(1), _bo(2)]) == esteira.NAO_GRAVOU
     assert not (ambiente / "saidas").exists()
+    erro = capsys.readouterr().err
+    assert "sem resposta gravada" in erro
+    assert "Para gravar a resposta desses BOs" in erro
 
 
-def test_cache_invalido_nao_sobrescreve_saidas(ambiente, monkeypatch, capsys):
+def test_todos_sem_cache_preservam_saidas_anteriores(ambiente, monkeypatch):
     bos = [_bo(n) for n in range(1, 5)]
     assert _rodar(ambiente, bos) == 0
-    saidas_anteriores = {nome: (ambiente / "saidas" / nome).read_bytes() for nome in ARQUIVOS}
+    antes = {nome: (ambiente / "saidas" / nome).read_bytes() for nome in ARQUIVOS}
+
+    def sem_cache(bo, forcar_ao_vivo=False):
+        raise CacheAusente(f"Replay sem cache: falta a entrada '{bo['id']}'.")
+
+    monkeypatch.setattr(rastro.policia, "ler_bo", sem_cache)
+    assert _rodar(ambiente, bos) == esteira.NAO_GRAVOU
+    assert {nome: (ambiente / "saidas" / nome).read_bytes() for nome in ARQUIVOS} == antes
+
+
+def test_cache_invalido_grava_os_outros_bo_com_falha(ambiente, monkeypatch, capsys):
+    bos = [_bo(n) for n in range(1, 5)]
+    assert _rodar(ambiente, bos) == 0
     monkeypatch.setattr(ia, "PASTA_CACHE", ambiente / "cache" / "ia")
 
     for bo in bos:
         entrada = {"id": bo["id"], "texto": bo["texto"], "anexos": []}
         arquivo = ia.caminho_cache("ler_bo", ia.calcular_hash("ler_bo", entrada, Leitura))
         arquivo.parent.mkdir(parents=True, exist_ok=True)
-        conteudo = '{"saida": {"dados": [' if bo["id"] == "BO-0003" else '{"saida": {"dados": []}}'
+        if bo["id"] == "BO-0003":
+            conteudo = '{"saida": {"dados": ['
+        else:
+            chave = re.search(r"\S+@exemplo\.com", bo["texto"]).group()
+            item = {
+                "campo": "chave_pix",
+                "valor_original": chave,
+                "papel": "golpista",
+                "trecho": f"no pix {chave}",
+                "fonte": "texto",
+            }
+            conteudo = json.dumps({"saida": {"dados": [item]}}, ensure_ascii=False)
         arquivo.write_text(conteudo, encoding="utf-8")
 
     monkeypatch.setattr(rastro.policia, "ler_bo", ler_bo_real)
     capsys.readouterr()
-    assert _rodar(ambiente, bos) == esteira.NAO_GRAVOU
-    assert {nome: (ambiente / "saidas" / nome).read_bytes() for nome in ARQUIVOS} == saidas_anteriores
+    assert _rodar(ambiente, bos) == esteira.COM_FALHA
+    assert [item["id"] for item in _saida(ambiente, "policia_extracao.json")["itens"]] == [
+        "BO-0001", "BO-0002", "BO-0004",
+    ]
     erro = capsys.readouterr().err
-    assert "BO-0003" in erro and "sem cache" in erro
+    assert "BO-0003" in erro and "sem resposta gravada: Cache inválido" in erro
+    assert "Para gravar a resposta desses BOs, rode com RASTRO_MODO=ao_vivo (peça ao dono do P2)." in erro
     assert "Traceback" not in erro
 
 
