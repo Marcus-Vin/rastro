@@ -55,8 +55,8 @@ class Conta(BaseModel):
     repasse_mediano_min: float
     saldo_atual: float
     # Opcionais: estatísticas que o DICT entrega aos bancos (Guia MED v4.4, 4.3.2)
-    notificacoes_recebidas: int = 0
-    marcacoes_fraude: int = 0
+    notificacoes_recebidas: int = Field(default=0, ge=0)
+    marcacoes_fraude: int = Field(default=0, ge=0)
 
 
 # ---------- Zona vermelha: dados/extratos.jsonl (só o cofre lê) ----------
