@@ -6,21 +6,31 @@ O placar mede cada sistema contra um **gabarito** que nasce em código, antes de
 
 ```
 python -m placar              # busca exata + placar
+python -m placar.prompt_unico # concorrente "prompt único" (replay; ao vivo só com o ok do time)
 python -m placar.auditoria    # confere se o corpus não está fácil demais nem vazando a resposta
 ```
 
-Os dados vêm de `RASTRO_DADOS`, ou de `dados/` se o corpus existir, ou de `dados/exemplo/`. O placar lê os `saidas/grupos_*.json` que existirem e grava `saidas/placar.json`.
+Os dados vêm de `RASTRO_DADOS`, ou de `dados/` se o corpus existir, ou de `dados/exemplo/`. O placar lê os `saidas/grupos_*.json` que existirem (e `saidas/rifs.json`, se houver) e grava `saidas/placar.json`.
 
 ## Os sistemas comparados
 
 | Sistema | O que é |
 |---|---|
 | `busca_exata` | regex no texto cru, sem IA e sem padronizar: o que já dá para fazer hoje |
+| `prompt_unico` | todos os BOs num prompt só, no modelo mais forte: responde "é só um prompt?" |
 | `policia` | o Rastro Polícia sozinho, lendo os BOs |
 | `banco` | o Rastro Banco sozinho, lendo as contestações e os sinais das contas |
-| `cruzado` | polícia + banco unidos pelas contas que bateram no hub cego. **É o número que prova a tese** |
+| `cruzado` | **polícia + RIF**: as redes da polícia unidas pelo que o RIF do COAF devolve. **É o número que prova a tese** (o nome `cruzado` ficou no JSON para não quebrar código) |
 
-O `cruzado` é montado pelo próprio placar. Só o placar enxerga os dois lados, e só para medir. No produto, ninguém enxerga.
+O `cruzado` é montado pelo próprio placar:
+- cada rede da polícia vira um pedido de RIF com as contas dela;
+- o RIF traz as contas comunicadas ao COAF e as contrapartes delas (ex.: a conta central que recebe de várias laranjas);
+- redes da polícia que caem no mesmo RIF, ou em RIFs com uma conta em comum, viram uma rede só;
+- os grupos do banco cujas contas o RIF traz entram junto, porque foi pela comunicação do banco que o dado chegou ao COAF.
+
+Se o consumidor do RIF já gravou `saidas/rifs.json`, o placar usa esses RIFs. Se não, simula o COAF com `dados/coaf_comunicacoes.jsonl` (o histórico) mais as contas que o banco marcou como suspeitas. O `placar.json` diz qual foi usado em `rif.fonte`.
+
+Só o placar enxerga os dois lados, e só para medir. No produto, ninguém enxerga.
 
 ## O que cada métrica mede
 
@@ -51,5 +61,5 @@ Nunca "golpes resolvidos": o que o Rastro entrega é a rede pronta para investig
 
 ## Perguntas do júri
 
-- **"É só um prompt?"** O placar compara o pipeline com a busca exata e, se der tempo, com um prompt único no modelo mais forte. A diferença está nas fusões erradas: o pipeline confere cada trecho e aplica as travas.
+- **"É só um prompt?"** O placar compara o pipeline com a busca exata e com um prompt único no modelo mais forte. A diferença está nas fusões erradas: o pipeline confere cada trecho e aplica as travas.
 - **"Vocês inventaram os dados?"** Dado real é sigiloso. Montamos um teste difícil, com gabarito e armadilhas, e a auditoria mostra que ele não entrega a resposta: nenhum sinal sozinho separa as contas laranja das honestas.
