@@ -1,0 +1,136 @@
+{
+ "redes": [
+  {
+   "rede_id": "R-1",
+   "itens": [
+    "BO-0001",
+    "BO-0002",
+    "BO-0003",
+    "BO-0004",
+    "MED-0001",
+    "MED-0002",
+    "MED-0003",
+    "MED-0004",
+    "MED-0005"
+   ],
+   "contas": [
+    "AUR-0001-0045123-9",
+    "LIT-0002-0099881-1"
+   ],
+   "conta_central": "SER-0003-0077001-4"
+  },
+  {
+   "rede_id": "R-2",
+   "itens": [
+    "BO-0005",
+    "BO-0010",
+    "MED-0006"
+   ],
+   "contas": [
+    "SER-0005-0031207-2"
+   ],
+   "conta_central": "LIT-0009-0040021-8"
+  },
+  {
+   "rede_id": "R-3",
+   "itens": [
+    "BO-0006",
+    "MED-0007"
+   ],
+   "contas": [
+    "LIT-0008-0062214-7"
+   ],
+   "conta_central": "AUR-0006-0020933-1"
+  }
+ ],
+ "soltos": [
+  "BO-0007",
+  "BO-0008",
+  "BO-0009",
+  "MED-0008",
+  "MED-0009",
+  "MED-0010"
+ ],
+ "armadilhas": [
+  {
+   "tipo": "homonimo",
+   "itens": [
+    "BO-0001",
+    "BO-0007"
+   ],
+   "nao_pode_juntar": true,
+   "nota": "MARCOS LIMA do BO-0007 é outra pessoa (Banco Serra, CPF ***.987.654-**); o da R-1 é ***.123.456-**."
+  },
+  {
+   "tipo": "chave_digitada_errada",
+   "itens": [
+    "BO-0001",
+    "BO-0003"
+   ],
+   "nao_pode_juntar": false,
+   "nota": "BO-0003 escreve 83991234576 (dois dígitos vizinhos trocados), com nome e banco compatíveis: ligação provável."
+  },
+  {
+   "tipo": "vizinho_1_digito",
+   "itens": [
+    "BO-0001",
+    "BO-0008"
+   ],
+   "nao_pode_juntar": true,
+   "nota": "83991234568 está a 1 dígito de 83991234567, mas é de FERNANDA C RAMOS, no Banco Litoral."
+  },
+  {
+   "tipo": "mesmo_roteiro",
+   "itens": [
+    "BO-0005",
+    "BO-0006"
+   ],
+   "nao_pode_juntar": true,
+   "nota": "R-2 e R-3 usam o mesmo kit (Juliana, Conecta Talentos, mesmas frases), com contas diferentes."
+  },
+  {
+   "tipo": "texto_escrivao",
+   "itens": [
+    "BO-0004",
+    "BO-0005",
+    "BO-0009"
+   ],
+   "nao_pode_juntar": true,
+   "nota": "Mesmo parágrafo padrão de delegacia em BOs de redes diferentes."
+  },
+  {
+   "tipo": "dado_da_vitima",
+   "itens": [
+    "BO-0001",
+    "BO-0009"
+   ],
+   "nao_pode_juntar": true,
+   "nota": "0800 721 0000 é do banco das vítimas; 83 98877-6655 e (83) 98111-2040 são das vítimas."
+  },
+  {
+   "tipo": "dado_generico",
+   "itens": [
+    "BO-0004",
+    "BO-0007",
+    "BO-0008"
+   ],
+   "nao_pode_juntar": true,
+   "nota": "(11) 3090-4412 é a central do FeiraJá, em golpes de tipos diferentes."
+  },
+  {
+   "tipo": "comerciante_honesto",
+   "itens": [
+    "AUR-0004-0010455-3",
+    "MED-0008"
+   ],
+   "nao_pode_juntar": true,
+   "nota": "Conta antiga, muitos pagadores, repasse lento e 1 contestação de desacordo comercial: não é suspeita."
+  }
+ ],
+ "contas_honestas": [
+  "SER-0002-0054410-6",
+  "LIT-0006-0071839-0",
+  "AUR-0004-0010455-3",
+  "SER-0007-0088123-5"
+ ]
+}
