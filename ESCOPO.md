@@ -235,6 +235,7 @@ Campos inspirados no MED 2.0 real (Guia MED v4.4 do BCB, seções 4.2.4 e 6):
 
 - `notificacoes_recebidas` e `marcacoes_fraude` imitam as estatísticas que o DICT já entrega aos bancos (`GetPersonStatistics` e `GetEntryStatistics`). O próprio BC recomenda usá-las como critério de suspeita (Guia MED v4.4, seção 4.3.2). É o sinal mais defensável da nota da conta.
 - O comerciante honesto pode ter 1 notificação recusada e 0 marcações.
+- Nos dois campos, o padrão `0` quer dizer tanto "zero" quanto "não veio". O corpus sempre traz os dois; se um registro vier sem eles, o P3 não deve tratar a conta como limpa só por isso.
 
 **`extratos.jsonl`** (zona vermelha: só o cofre abre)
 ```json
@@ -365,7 +366,7 @@ Campos inspirados no MED 2.0 real (Guia MED v4.4 do BCB, seções 4.2.4 e 6):
 - **Sai:** `saidas/banco_suspeitas.json`, `saidas/grupos_banco.json` e `saidas/banco_ids.json`.
 
 1. **Ler (IA, o mesmo leitor do P2).** A contestação já traz conta e E2E estruturados. A IA lê o `texto` do relato e extrai os mesmos campos (chave citada, nome, telefone, frases), com trecho e a mesma conferência.
-2. **Sinais da conta (código):** conta nova (menos de 30 dias), muitos pagadores distintos, repasse rápido (menos de 10 min), saldo zerado, número de contestações e marcações de fraude no DICT (`marcacoes_fraude`). A nota é a soma dos sinais, com os pesos à vista na tela, sem caixa-preta. Na tela, dizer que marcações e notificações são o critério que o próprio BC recomenda; os outros sinais são escolha nossa, inspirada no estudo de contas laranja da Serasa Experian (mar/2026).
+2. **Sinais da conta (código):** conta nova (menos de 30 dias), muitos pagadores distintos, repasse rápido (menos de 10 min), saldo zerado e contestações contra a conta. As marcações de fraude no DICT (`marcacoes_fraude`) saem das mesmas contestações, por isso contam como **um sinal só** com o número de contestações, nunca somadas a ele, para não dar peso 2 ao mesmo indício. A nota é a soma dos sinais, com os pesos à vista na tela, sem caixa-preta. Na tela, dizer que marcações e notificações são o critério que o próprio BC recomenda; os outros sinais são escolha nossa, inspirada no estudo de contas laranja da Serasa Experian (mar/2026).
 3. **Suspeitas:** as contas acima do corte (sugestão: nota 3 ou mais, de 5). O comerciante honesto tem que ficar de fora.
 4. **Grupos do banco:** contestações ligadas pela mesma conta ou chave, com as mesmas regras do P2, importadas de `rastro/comum`.
 5. **Lista para o hub:** os identificadores das contas suspeitas, cada um com o número de contestações.
@@ -469,7 +470,7 @@ O roteiro usa a plataforma, ao vivo, na ordem: caixa de entrada → rodar o lote
 - **Respostas prontas:**
   - "é só um prompt?" → o placar;
   - "isso não é o Tentáculos?" → "o Tentáculos só enxerga o que o banco comunica; a outra metade está no BO, em texto livre, e o Rastro lê";
-  - "o MED 2.0 já não rastreia o dinheiro?" → "rastreia, para frente, a partir de uma vítima. O que ninguém faz é ligar a Ana às outras 29 vítimas: isso está no BO, e o Rastro lê";
+  - "o MED 2.0 já não rastreia o dinheiro?" → "rastreia, para frente, a partir de uma vítima. O que ninguém faz é ligar a Ana às outras vítimas da mesma rede: isso está no BO, e o Rastro lê";
   - "vocês inventaram os dados?" → "dado real é sigiloso; montamos um teste difícil, com gabarito, e você pode testar agora: escreva um BO".
 
 **Pronto quando:**
