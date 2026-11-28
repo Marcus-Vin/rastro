@@ -1,8 +1,8 @@
 # Rastro
 
-Lê BOs de golpe em texto livre e cruza com as contestações do banco **sem que um lado veja o dado do outro**. O cofre com os dados sigilosos só abre com a assinatura do juiz.
+Lê os BOs de golpe em texto livre e liga as vítimas que pagaram para os mesmos destinos. Com a rede montada, a polícia pede o RIF ao COAF (simulado), que devolve o que os bancos já tinham comunicado e aponta a conta central que nenhum BO cita. O extrato só sai do cofre com a assinatura do juiz.
 
-> Hack IA Brasil 2026, track Segurança. Dados 100% sintéticos; Sisbajud, SIMBA, DICT e MED 2.0 são simulados.
+> Hack IA Brasil 2026, track Segurança. Dados 100% sintéticos; COAF, SEI-C, Sisbajud e MED 2.0 são simulados.
 
 ## Como rodar (sem chave de API)
 
@@ -26,17 +26,27 @@ Copie `.env.example` para `.env`, preencha `ANTHROPIC_API_KEY` e troque `RASTRO_
 
 Ver `ESCOPO.md`.
 
+## O que abre
+
+`python rodar.py` sobe duas páginas, sem login:
+
+- **Abertura**, em http://localhost:8000: o problema, a ponte entre o BO e o COAF e o botão **Entrar na plataforma**.
+- **Plataforma do investigador**, em http://localhost:8501: é a ferramenta da polícia. Não há troca de perfil. O banco, o COAF e o juiz aparecem simulados dentro do fluxo.
+
 ## A plataforma do investigador
 
-A plataforma acompanha o trabalho desde a caixa de entrada de BOs até as redes, seus dossiês e os pedidos ao juiz. Cada ligação mostra o motivo e os trechos de origem, e a consulta pelo hub mantém a visão própria de cada perfil. O cofre só libera os extratos das contas autorizadas após conferir a assinatura do pedido.
+O processo inteiro acontece numa página só, a **Investigação**. Em cima fica o grafo, que mostra cada passo com os dados reais: os BOs entrando e as redes que o motor montou, a conta que o RIF aponta, as contas do pedido ao juiz e, depois do cofre, o caminho do dinheiro tirado dos extratos. Embaixo ficam as etapas: a atual aberta, as feitas resumidas numa linha. No topo, um guia mostra o passo atual e o botão que faz o passo:
 
-| Perfil | O que vê e faz |
-|---|---|
-| **Polícia** | Lê o lote de BOs, consulta redes e dossiês e prepara pedidos. No hub, vê quais identificadores seus bateram e quantas contestações têm; abre o cofre das contas autorizadas após a assinatura. |
-| **Banco** | Vê suas contestações e contas suspeitas, com sinais e pesos. No resultado do hub, vê somente quantos identificadores bateram. |
-| **Juiz** | Vê os pedidos pendentes, as contas e a fundamentação; pode assinar ou negar. |
+1. **Ler o lote de hoje:** a IA lê cada BO, e o código confere os trechos.
+2. **A rede da Ana:** o BO da Ana, de R$ 800, entra numa rede de 7 vítimas (exemplo). Cada ligação tem o motivo e os trechos, e as travas ficam à mostra (homônimo e CPF diferente barrados; chave genérica não liga).
+3. **Pedir o RIF ao COAF:** o pedido sai pronto da rede, pelo SEI-C simulado. O RIF aponta a conta central que nenhum BO cita. Cada abertura do RIF fica na auditoria.
+4. **Pedir o extrato ao juiz:** a fundamentação vem conta por conta, só com as contas da rede ou do RIF.
+5. **O juiz decide:** a assinatura é simulada, mas a Ed25519 é de verdade.
+6. **Abrir o cofre:** só as contas autorizadas saem, e o grafo desenha o caminho do dinheiro até a conta central. Se o pedido for alterado depois da assinatura, o cofre recusa.
 
-Todos os perfis têm acesso à **Auditoria** da sessão e a **Como medimos**, com o placar e a projeção.
+As outras páginas servem para consultar: **BOs do dia**, **Redes**, **Dossiê da rede**, **Pedidos e cofre**, **Auditoria** (a cadeia de registros por hash) e **Como medimos** (o placar contra o gabarito).
+
+**Testar com um BO seu:** na Investigação, depois de ler o lote (ou em BOs do dia), escreva um relato e rode o Rastro. Com a `ANTHROPIC_API_KEY` no `.env`, a IA lê esse BO na hora (uma chamada à API) e a tela mostra se ele entra numa rede. Sem a chave, só o relato de exemplo é lido.
 
 ## Iniciar a plataforma
 
@@ -46,28 +56,22 @@ Com o ambiente acima instalado, execute na raiz do repositório:
 python rodar.py
 ```
 
-O comando força `RASTRO_MODO=replay`, mesmo que o ambiente ou o `.env` indiquem outro modo. Executa, em ordem, `rastro.policia`, `rastro.banco`, `rastro.hub` e `placar`, quando seus pontos de entrada existem. Etapas ausentes são puladas; erros são mostrados e a execução segue até abrir a tela com `python -m streamlit run app.py`.
+O comando força `RASTRO_MODO=replay`, mesmo que o `.env` indique outro modo. Executa as etapas do motor que já existem (`rastro.policia`, `rastro.banco`, `rastro.coaf`, `rastro.hub` e `placar`), pula as ausentes e abre as duas páginas.
 
-Para usar diretamente as saídas locais e abrir só a tela:
+Para abrir só as páginas, com as saídas locais:
 
 ```bash
 python rodar.py --so-tela
 ```
 
-Sem as saídas reais, a tela abre no **modo exemplo**, indicado na própria plataforma. Os arquivos ficam em `saidas/exemplo/` e podem ser regenerados com:
+Sem as saídas reais, a plataforma abre no **modo exemplo**, indicado na própria tela. Os arquivos ficam em `saidas/exemplo/` e podem ser regenerados com `python -m tela.gerar_exemplo`. Os números do modo exemplo são ilustrativos; para avaliar o resultado, use o placar calculado sobre o corpus sintético.
 
-```bash
-python -m tela.gerar_exemplo
-```
-
-Indicadores do modo exemplo são ilustrativos. Para avaliar o resultado, use o placar calculado sobre as saídas reais do corpus sintético. Em replay, as leituras já gravadas vêm de `cache/ia/`; se faltar uma resposta, a etapa informa o erro e a tela ainda pode usar as saídas locais disponíveis.
-
-Para executar as etapas ao vivo com a chave configurada no `.env`, a opção explícita é `python rodar.py --ao-vivo`. Ela define `RASTRO_MODO=ao_vivo` nos processos e mostra um aviso: **chama a API e custa dinheiro**. Apenas alterar o `.env` não ativa esse modo ao iniciar por `rodar.py`.
+`python rodar.py --ao-vivo` roda as etapas com a chave do `.env`: **chama a API e custa dinheiro**.
 
 ## O que é real e o que é simulado
 
-- **Reais:** a leitura da IA (reutilizada do cache no replay), a conferência dos trechos, as ligações e travas, o PSI com X25519, a assinatura Ed25519 e o log encadeado por hash.
-- **Simulados:** Sisbajud, SIMBA, DICT e MED 2.0; a demonstração não se conecta a esses sistemas oficiais.
-- **Dados:** todos são sintéticos, inclusive BOs, contestações, contas e extratos. “Saídas reais” significa resultados dos módulos sobre esse corpus sintético, em contraste com as saídas ilustrativas do modo exemplo.
+- **Real:** a leitura da IA (do cache, no replay), a conferência dos trechos, as ligações e as travas, o pedido de RIF montado da rede, a assinatura Ed25519 e o log encadeado por hash.
+- **Simulado:** o COAF e o SEI-C, a decisão do juiz, Sisbajud e MED 2.0. A demonstração não se conecta a sistemas oficiais.
+- **Dados:** todos sintéticos, inclusive BOs, contestações, comunicações ao COAF, contas e extratos. Bancos fictícios.
 
-O PSI é uma demonstração do protocolo; em produção, biblioteca auditada e enclave. A troca de perfis serve à demonstração dos acessos, e a assinatura representa o papel do juiz na demo. O hub segue o recorte de `ESCOPO.md`; a divergência jurídica registrada em `docs/IDEIA.md` ainda precisa ser resolvida antes de uma implantação com dados reais.
+O RIF é inteligência, não prova: orienta o pedido ao juiz. Titular da conta não é quem comanda a rede. Uma implantação com dados reais exige validação jurídica, acesso por caso e auditoria.

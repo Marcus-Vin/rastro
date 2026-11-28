@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+:root {--tinta:#1b1c1f; --papel:#f6f5f0; --folha:#fffdf8; --cinza:#8a877c; --linha:#e2dfd3; --grifo:#ffe14d;
+  --grifo-borda:#e0b100; --vermelho:#b42318; --provavel:#a07800; --chave:#ecebe4;}
+* {box-sizing:border-box;}
+html, body {margin:0; height:100%; background:transparent; color:var(--tinta);
+  font:14px/1.4 Geist, Inter, "Segoe UI", system-ui, -apple-system, sans-serif;}
+.quadro {display:grid; grid-template-columns:minmax(0,1fr) 290px; grid-template-rows:auto minmax(0,1fr);
+  height:100%; border:1px solid var(--linha); border-radius:12px; overflow:hidden; background:var(--folha);}
+.barra {grid-column:1 / -1; display:flex; align-items:center; gap:8px 22px; flex-wrap:wrap; padding:10px 16px;
+  border-bottom:1px solid var(--linha); background:#fff;}
+.num {display:flex; align-items:baseline; gap:6px; white-space:nowrap;}
+.num b {font-size:1.25rem; letter-spacing:-.02em; font-variant-numeric:tabular-nums;}
+.num span {color:#5c5a52; font-size:.82rem;}
+.barra button {margin-left:auto; font:inherit; font-size:.88rem; font-weight:600; color:var(--tinta); cursor:pointer;
+  background:var(--grifo); border:1px solid var(--grifo-borda); border-radius:8px; padding:6px 14px; min-height:34px;}
+.barra button:hover {background:#fff1a8;}
+.barra button:focus-visible {outline:2px solid var(--tinta); outline-offset:2px;}
+.palco {position:relative; min-width:0; min-height:0;
+  background-image:radial-gradient(#e7e4d8 1px, transparent 1px); background-size:18px 18px;}
+svg {display:block; width:100%; height:100%;}
+.diario {border-left:1px solid var(--linha); background:#fff; overflow-y:auto; padding:12px 14px; min-height:0;}
+.diario h4 {margin:0 0 8px; font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--cinza);}
+.ent {border-left:3px solid var(--linha); padding:4px 0 6px 10px; margin:0 0 10px; animation:sobe .35s ease both;}
+.ent.rede {border-left-color:var(--grifo-borda);}
+.ent.fora {border-left-color:var(--linha);}
+.ent.seu {background:#fffbe6;}
+.ent b {font-size:.92rem;}
+.ent small {display:block; color:#5c5a52; font-size:.8rem;}
+.ent p {margin:3px 0 0; font-size:.84rem; color:#3d3b33; overflow-wrap:anywhere;}
+.ent p.res {color:var(--tinta); font-weight:600;}
+.ent p.trava {color:var(--vermelho); font-weight:500;}
+.ent p.sugestao {color:#5c5a52;}
+.vazio {color:#5c5a52; font-size:.86rem;}
+.legenda {position:absolute; left:10px; bottom:8px; display:flex; gap:4px 12px; flex-wrap:wrap; font-size:.74rem;
+  color:#5c5a52; background:rgba(255,253,248,.85); padding:4px 8px; border-radius:6px; pointer-events:none;}
+.legenda i {display:inline-block; width:10px; height:10px; margin-right:4px; vertical-align:-1px; border:1px solid var(--tinta);}
+@keyframes sobe {from {opacity:0; transform:translateY(6px);} to {opacity:1; transform:none;}}
+/* svg */
+.aresta {stroke:var(--cinza); stroke-width:1.2; fill:none;}
+.aresta.forte {stroke:var(--tinta); stroke-width:1.9;}
+.aresta.provavel {stroke:var(--provavel); stroke-dasharray:5 4; stroke-width:1.6;}
+.aresta.lig {stroke:var(--tinta); stroke-width:1.6;}
+.aresta.trava {stroke:var(--vermelho); stroke-dasharray:6 5; stroke-width:1.4;}
+.aresta.oculta {display:none;}
+.aresta.sugestao {stroke:var(--cinza); stroke-dasharray:2 4; stroke-width:1.4;}
+.aresta.entra {stroke-dasharray:500; stroke-dashoffset:500; animation:traca .7s ease-out forwards;}
+@keyframes traca {to {stroke-dashoffset:0;}}
+.rot {font-size:11px; fill:var(--tinta); paint-order:stroke; stroke:var(--folha); stroke-width:4px; stroke-linejoin:round;}
+.rot.id {font-family:"Geist Mono", ui-monospace, Consolas, monospace; font-size:10px; fill:#5c5a52;}
+.rot.lig {font-size:10px; fill:var(--provavel);}
+.rot.trava {font-size:10px; fill:var(--vermelho);}
+.rot.sugestao {font-size:10px; fill:var(--cinza);}
+.rot.selo {font-size:10px; font-weight:700;}
+.casco {stroke-width:1.2;}
+.casco.ana {fill:rgba(255,225,77,.26); stroke:var(--grifo-borda);}
+.casco.outra {fill:rgba(236,235,228,.65); stroke:#d3d0c4;}
+.nome-rede {font-size:12.5px; font-weight:700; fill:var(--tinta); paint-order:stroke; stroke:var(--folha); stroke-width:5px;}
+.no {transition:opacity .3s;}
+.no .forma {transform-box:fill-box; transform-origin:center;}
+.no.chega .forma {animation:nasce .5s cubic-bezier(.2,.9,.3,1.4) both;}
+@keyframes nasce {from {transform:scale(0);} to {transform:scale(1);}}
+.onda {fill:none; stroke:var(--grifo-borda); stroke-width:3; transform-box:fill-box; transform-origin:center; opacity:0;}
+.no.bate .onda {animation:onda 1.1s ease-out 2;}
+.no.chega .onda {stroke:var(--tinta); animation:onda .9s ease-out 1;}
+@keyframes onda {0% {transform:scale(.6); opacity:.9;} 100% {transform:scale(2.6); opacity:0;}}
+.no.espera {opacity:.55;}
+.aresta.rif {stroke:var(--tinta); stroke-dasharray:2 4; stroke-width:1.4;}
+.aresta.dinheiro {stroke:var(--grifo-borda); stroke-width:3.2; marker-end:url(#seta);}
+.rot.dinheiro {font-size:11px; font-weight:700; fill:#6b5000;}
+.halo {fill:none; stroke:var(--grifo-borda); stroke-width:2.4;}
+.anel {fill:none; stroke:var(--tinta); stroke-width:1.5; stroke-dasharray:3 3; opacity:0; transition:opacity .4s;}
+.no.pedida .anel {opacity:1;}
+.no.autorizada .anel {opacity:1; stroke-dasharray:none; stroke-width:2;}
+.ent.rif {border-left-color:var(--tinta);}
+.ent.cofre {border-left-color:var(--grifo-borda); background:#fffbe6;}
+@media (max-width:720px) {
+  .quadro {grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) 150px;}
+  .diario {border-left:0; border-top:1px solid var(--linha);}
+}
+@media (prefers-reduced-motion: reduce) {*, *::before, *::after {animation:none !important; transition:none !important;}}
+</style>
+</head>
+<body>
+<div class="quadro">
+  <div class="barra">
+    <div class="num"><b id="n-lidos">0</b><span>BOs no grafo</span></div>
+    <div class="num"><b id="n-redes">0</b><span>redes</span></div>
+    <div class="num"><b id="n-maior">—</b><span id="n-maior-r">na maior rede</span></div>
+    <button id="tocar" type="button">Rever a montagem</button>
+  </div>
+  <div class="palco">
+    <svg id="svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Grafo das redes">
+      <defs><marker id="seta" viewBox="0 0 10 10" refX="19" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e0b100"/></marker></defs>
+      <g id="c-cascos"></g><g id="c-arestas"></g><g id="c-rotulos"></g><g id="c-nos"></g><g id="c-redes"></g>
+    </svg>
+    <div class="legenda">
+      <span><i style="border-radius:50%;background:#fff"></i>BO</span>
+      <span><i style="border-radius:50%;background:#ffe14d"></i>Ana / seu BO</span>
+      <span><i style="background:#1b1c1f"></i>conta</span>
+      <span><i style="border-radius:3px;background:#ecebe4;border-color:#8a877c"></i>chave Pix</span>
+      <span style="color:#b42318">- - barrado</span>
+      <span class="leg-rif" hidden>· · · o RIF aponta</span>
+      <span class="leg-dinheiro" hidden style="color:#6b5000">➝ dinheiro (extrato)</span>
+    </div>
+  </div>
+  <div class="diario" id="diario"><h4>O que o Rastro fez</h4><div id="linhas"></div></div>
+</div>
+<script>
+"use strict";
+const D = /*DADOS*/null;
+const NS = "http://www.w3.org/2000/svg";
+const BO = new Map(D.bos.map(b => [b.id, b]));
+const IDS = new Map(D.ids.map(i => [i.id, i]));
+const svg = document.getElementById("svg");
+const C = {cascos: el("c-cascos"), arestas: el("c-arestas"), rotulos: el("c-rotulos"), nos: el("c-nos"), redes: el("c-redes")};
+const linhas = el("linhas"), botao = el("tocar");
+const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const brl = new Intl.NumberFormat("pt-BR", {style: "currency", currency: "BRL"});
+function el(id) { return document.getElementById(id); }
+function s(tag, attrs, pai) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (pai) pai.appendChild(e);
+  return e;
+}
+function h(tag, cls, texto) { const e = document.createElement(tag); if (cls) e.className = cls; if (texto != null) e.textContent = texto; return e; }
+let semente = 7;
+function rnd() { semente = semente * 16807 % 2147483647; return (semente - 1) / 2147483646; }
+
+const muitos = D.bos.length > 45;
+let N, presentes, arestas, alpha, vb, alvo, timers, tocando;
+
+function zerar() {
+  (timers || []).forEach(clearTimeout); timers = [];
+  for (const k in C) C[k].replaceChildren();
+  document.querySelectorAll(".leg-rif, .leg-dinheiro").forEach(x => { x.hidden = true; });
+  N = new Map(); presentes = new Set(); arestas = new Map(); alpha = 1; semente = 7;
+}
+
+// ---------- nós ----------
+function novoNo(id, kind, x, y) {
+  const n = {id, kind, x, y, vx: 0, vy: 0, fila: false};
+  const g = s("g", {class: "no"}, C.nos);
+  const t = s("title", {}, g);
+  if (kind === "bo") {
+    const b = BO.get(id);
+    const destaque = b.ana || b.seu;
+    n.r = destaque ? 13 : 9.5;
+    s("circle", {class: "onda", r: n.r}, g);
+    s("circle", {class: "forma", r: n.r, fill: destaque ? "#ffe14d" : "#fff", stroke: "#1b1c1f",
+      "stroke-width": destaque ? 2.6 : 1.5, "stroke-dasharray": b.lido ? "" : "3 3"}, g);
+    const partes = [id, b.delegacia, b.data.split("-").reverse().join("/")];
+    if (b.valor) partes.push(brl.format(b.valor));
+    partes.push(b.lido ? `${b.conferidos} dados conferidos, ${b.descartados} descartados` : "aguardando leitura");
+    t.textContent = partes.filter(Boolean).join(" · ");
+    if (!muitos || destaque) {
+      const r = s("text", {class: "rot", "text-anchor": "middle", y: n.r + 13}, g);
+      r.textContent = id;
+    }
+    if (destaque) {
+      const r = s("text", {class: "rot selo", "text-anchor": "middle", y: -n.r - 6}, g);
+      r.textContent = b.seu ? "seu BO" : "Ana";
+    }
+    if (!b.lido) { g.classList.add("espera"); n.fila = true; }
+  } else {
+    const i = IDS.get(id);
+    n.r = 8;
+    s("circle", {class: "onda", r: 9}, g);
+    if (i.tipo === "conta") {
+      s("circle", {class: "anel", r: 16}, g);
+      if (i.nova) s("rect", {class: "halo", x: -12, y: -12, width: 24, height: 24, rx: 3}, g);
+      s("rect", {class: "forma", x: -8, y: -8, width: 16, height: 16, fill: "#1b1c1f"}, g);
+    } else if (i.tipo === "destino") {
+      s("rect", {class: "halo", x: -12, y: -12, width: 24, height: 24, rx: 12}, g);
+      s("rect", {class: "forma", x: -8, y: -8, width: 16, height: 16, rx: 8, fill: "#fffdf8", stroke: "#1b1c1f", "stroke-width": 2}, g);
+    }
+    else s("rect", {class: "forma", x: -7.5, y: -7.5, width: 15, height: 15, rx: 4, fill: "#ecebe4", stroke: "#8a877c", "stroke-width": 1.2}, g);
+    n.rot = s("text", {class: "rot id", "text-anchor": "middle", y: 21}, g);
+    n.rot.textContent = i.tipo === "chave" ? "chave " + i.rotulo : nomeId(id);
+    t.textContent = (i.tipo === "conta" ? "Conta " : (i.tipo === "destino" ? "Saiu para " : "Chave Pix ")) + id.split(":").slice(1).join(":");
+  }
+  n.g = g;
+  N.set(id, n);
+  return n;
+}
+
+function chave(a, b) { return a < b ? a + "|" + b : b + "|" + a; }
+function novaAresta(a, b, tipo, rotulo, animar) {
+  const k = chave(a, b) + tipo;
+  if (arestas.has(k)) return arestas.get(k);
+  const cls = {id: "aresta", provavel: "aresta provavel", lig: "aresta lig", oculta: "aresta oculta", trava: "aresta trava",
+    sugestao: "aresta sugestao", rif: "aresta rif", dinheiro: "aresta dinheiro"}[tipo];
+  const e = {a, b, tipo, linha: s("line", {class: cls + (animar ? " entra" : "")}, C.arestas)};
+  if (rotulo) {
+    e.rot = s("text", {class: "rot " + (tipo === "provavel" || tipo === "lig" ? "lig" : tipo), "text-anchor": "middle"}, C.rotulos);
+    e.rot.textContent = rotulo;
+  }
+  arestas.set(k, e);
+  return e;
+}
+
+// Põe um BO no grafo; com `ligar`, também as chaves, contas e ligações dele.
+function entrar(id, x, y, ligar, animar) {
+  const b = BO.get(id);
+  const n = N.get(id) || novoNo(id, "bo", x, y);
+  presentes.add(id);
+  if (animar) { n.g.classList.remove("chega"); void n.g.getBBox; n.g.classList.add("chega"); }
+  if (ligar) ligarBO(id, animar);
+  return n;
+}
+function ligarBO(id, animar) {
+  const b = BO.get(id), n = N.get(id);
+  for (const x of b.ids) {
+    if (!N.has(x)) novoNo(x, "id", n.x + (rnd() - .5) * 40, n.y + (rnd() - .5) * 40);
+    if (animar && !N.get(x).visto) { N.get(x).g.classList.add("chega"); }
+    N.get(x).visto = true;
+    novaAresta(id, x, "id", null, animar);
+  }
+  for (const l of D.ligacoes) {
+    const outro = l.a === id ? l.b : (l.b === id ? l.a : null);
+    if (outro && presentes.has(outro)) novaAresta(l.a, l.b, l.provavel ? "provavel" : (l.desenhar ? "lig" : "oculta"), l.provavel ? "provável" : "", animar);
+  }
+  for (const t of D.travas) {
+    const outro = t.a === id ? t.b : (t.b === id ? t.a : null);
+    if (outro && presentes.has(outro)) novaAresta(t.a, t.b, t.barrado ? "trava" : "sugestao", t.rotulo, animar);
+  }
+}
+
+// ---------- componentes (as redes) ----------
+function componentes() {
+  const pai = new Map();
+  const raiz = x => { while (pai.get(x) !== x) { pai.set(x, pai.get(pai.get(x))); x = pai.get(x); } return x; };
+  const une = (a, b) => { const ra = raiz(a), rb = raiz(b); if (ra !== rb) pai.set(ra, rb); };
+  for (const id of N.keys()) pai.set(id, id);
+  // A rede é a do motor: só as ligações dele unem BOs. Chave ou conta entra na rede só se
+  // todos os BOs que a citam estão nela (uma chave genérica fica de fora).
+  for (const e of arestas.values()) if (LIGA.has(e.tipo)) une(e.a, e.b);
+  const donos = new Map();
+  for (const e of arestas.values()) if (e.tipo === "id") {
+    if (!donos.has(e.b)) donos.set(e.b, new Set());
+    donos.get(e.b).add(raiz(e.a));
+  }
+  for (const [x, rs] of donos) if (rs.size === 1) une(x, [...rs][0]);
+  const grupos = new Map();
+  for (const id of N.keys()) {
+    const r = raiz(id);
+    if (!grupos.has(r)) grupos.set(r, []);
+    grupos.get(r).push(id);
+  }
+  return [...grupos.values()].map(m => {
+    const bos = m.filter(x => BO.has(x) && presentes.has(x) && BO.get(x).lido);
+    const nomes = bos.map(x => BO.get(x).rede).filter(Boolean);
+    return {membros: m, bos, rede: nomes.sort((a, b) => nomes.filter(v => v === b).length - nomes.filter(v => v === a).length)[0] || null,
+      valor: bos.reduce((t, x) => t + (BO.get(x).valor || 0), 0), ana: bos.some(x => BO.get(x).ana || BO.get(x).seu)};
+  });
+}
+const LIGA = new Set(["lig", "provavel", "oculta"]);
+const redesAtuais = () => componentes().filter(c => c.bos.length >= 2);
+
+// ---------- física ----------
+function passo() {
+  const nos = [...N.values()];
+  const fila = nos.filter(n => n.fila);
+  fila.forEach((n, k) => { n.alvoY = (k - (fila.length - 1) / 2) * 44; });
+  for (let i = 0; i < nos.length; i++) {
+    const a = nos[i];
+    for (let j = i + 1; j < nos.length; j++) {
+      const b = nos[j];
+      let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
+      if (d2 < 1) { dx = rnd() - .5; dy = rnd() - .5; d2 = 1; }
+      if (d2 > 90000) continue;
+      const f = 520 * alpha / d2;
+      a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f;
+    }
+  }
+  for (const e of arestas.values()) {
+    const a = N.get(e.a), b = N.get(e.b);
+    const longe = e.tipo === "trava" || e.tipo === "sugestao", fluxo = e.tipo === "rif" || e.tipo === "dinheiro";
+    const L = e.tipo === "id" ? 46 : (longe ? 150 : (fluxo ? 125 : 80));
+    const k = longe ? .02 : (fluxo ? .05 : .12);
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+    const f = (d - L) / d * k * alpha;
+    a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
+  }
+  const minX = nos.filter(n => !n.fila).reduce((m, n) => Math.min(m, n.x), 0);
+  const fundo = nos.filter(n => !n.fila && !n.prof).reduce((m, n) => Math.max(m, n.y), 0);
+  for (const n of nos) {
+    if (n.fila) { n.x += (minX - 120 - n.x) * .2; n.y += (n.alvoY - n.y) * .2; n.vx = n.vy = 0; continue; }
+    if (n.prof) { n.vy += (fundo + 95 * n.prof - n.y) * .12; n.vx -= n.x * .004; n.vx *= .58; n.vy *= .5; n.x += n.vx; n.y += n.vy; continue; }
+    n.vx -= n.x * .01 * alpha; n.vy -= n.y * .024 * alpha;
+    n.vx *= .58; n.vy *= .58;
+    n.x += n.vx; n.y += n.vy;
+  }
+  alpha = Math.max(alpha * .985, .035);
+}
+
+// ---------- desenho ----------
+function casco(pts) {
+  const P = [];
+  for (const p of pts) for (let k = 0; k < 10; k++) {
+    const a = k / 10 * Math.PI * 2;
+    P.push([p.x + Math.cos(a) * (p.r + 20), p.y + Math.sin(a) * (p.r + 20)]);
+  }
+  P.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cruz = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const baixo = [], cima = [];
+  for (const p of P) { while (baixo.length > 1 && cruz(baixo[baixo.length - 2], baixo[baixo.length - 1], p) <= 0) baixo.pop(); baixo.push(p); }
+  for (const p of P.slice().reverse()) { while (cima.length > 1 && cruz(cima[cima.length - 2], cima[cima.length - 1], p) <= 0) cima.pop(); cima.push(p); }
+  const H = baixo.slice(0, -1).concat(cima.slice(0, -1));
+  const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  let d = "M" + m(H[H.length - 1], H[0]).join(",");
+  for (let i = 0; i < H.length; i++) d += "Q" + H[i].join(",") + " " + m(H[i], H[(i + 1) % H.length]).join(",");
+  return d + "Z";
+}
+
+function desenhar() {
+  for (const n of N.values()) n.g.setAttribute("transform", `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`);
+  const comps = componentes(), de = new Map();
+  comps.forEach((c, i) => c.membros.forEach(m => de.set(m, i)));
+  const grau = new Map();
+  for (const e of arestas.values()) if (e.tipo === "id" && de.get(e.a) === de.get(e.b)) grau.set(e.b, (grau.get(e.b) || 0) + 1);
+  for (const e of arestas.values()) {
+    const a = N.get(e.a), b = N.get(e.b);
+    e.linha.setAttribute("x1", a.x.toFixed(1)); e.linha.setAttribute("y1", a.y.toFixed(1));
+    e.linha.setAttribute("x2", b.x.toFixed(1)); e.linha.setAttribute("y2", b.y.toFixed(1));
+    if (e.tipo === "id") e.linha.classList.toggle("forte", (grau.get(e.b) || 0) >= 2);
+    if (e.rot) {
+      // dinheiro: o valor fica perto de quem recebe quando o fluxo se abre, e de quem paga quando converge
+      const t = e.tipo === "dinheiro" ? ((b.prof || 0) >= 2 ? .66 : .34) : .5;
+      e.rot.setAttribute("x", (a.x + (b.x - a.x) * t).toFixed(1)); e.rot.setAttribute("y", (a.y + (b.y - a.y) * t - 5).toFixed(1));
+    }
+  }
+  for (const n of N.values()) if (n.rot) n.rot.style.display = (!muitos || (grau.get(n.id) || 0) >= 2) ? "" : "none";
+  C.cascos.replaceChildren(); C.redes.replaceChildren();
+  let maior = null;
+  for (const c of comps.filter(c => c.bos.length >= 2)) {
+    const pts = c.membros.map(x => N.get(x));
+    s("path", {class: "casco " + (c.ana ? "ana" : "outra"), d: casco(pts)}, C.cascos);
+    const topo = pts.reduce((m, p) => Math.min(m, p.y - p.r), Infinity) - 30;
+    const cx = pts.reduce((t, p) => t + p.x, 0) / pts.length;
+    const t = s("text", {class: "nome-rede", x: cx.toFixed(1), y: topo.toFixed(1), "text-anchor": "middle"}, C.redes);
+    t.textContent = `${c.rede ? "Rede " + c.rede : "Rede nova"} · ${c.bos.length} vítimas · ${brl.format(c.valor)}`;
+    if (!maior || c.bos.length > maior.bos.length) maior = c;
+  }
+  el("n-lidos").textContent = [...presentes].filter(x => BO.get(x).lido).length;
+  el("n-redes").textContent = redesAtuais().length;
+  el("n-maior").textContent = maior ? maior.bos.length + " vítimas" : "—";
+  el("n-maior-r").textContent = maior ? brl.format(maior.valor) + (maior.rede ? " · rede " + maior.rede : "") : "na maior rede";
+  enquadrar();
+}
+
+function enquadrar(direto) {
+  const nos = [...N.values()];
+  if (!nos.length) { vb = [-300, -200, 600, 400]; svg.setAttribute("viewBox", vb.join(" ")); return; }
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const n of nos) { x0 = Math.min(x0, n.x - 60); x1 = Math.max(x1, n.x + 60); y0 = Math.min(y0, n.y - 70); y1 = Math.max(y1, n.y + 85); }
+  const w = Math.max(x1 - x0, 520), hh = Math.max(y1 - y0, 340);
+  alvo = [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - hh / 2, w, hh];
+  if (!vb || direto) vb = alvo.slice();
+  else vb = vb.map((v, i) => v + (alvo[i] - v) * .06);
+  svg.setAttribute("viewBox", vb.map(v => v.toFixed(1)).join(" "));
+}
+
+let rodando = false;
+function laco() {
+  passo(); desenhar();
+  requestAnimationFrame(laco);
+}
+
+// ---------- diário ----------
+function registrar(cls, titulo, sub) {
+  const e = h("div", "ent " + (cls || ""));
+  e.appendChild(h("b", null, titulo));
+  if (sub) e.appendChild(h("small", null, sub));
+  linhas.prepend(e);
+  return e;
+}
+function nomeId(x) { const i = IDS.get(x); return i.tipo === "destino" ? i.rotulo : (i.tipo === "conta" ? "conta " : "chave Pix ") + i.rotulo; }
+function paraOnde(x) { return IDS.get(x).tipo === "destino" ? nomeId(x) : "a " + nomeId(x); }
+function compDe(id) { return componentes().find(c => c.membros.includes(id)); }
+
+// ---------- o processo depois da leitura: RIF, pedido, juiz e cofre ----------
+const P = D.processo || {};
+function perto(ids) {
+  const ns = ids.map(x => N.get(x)).filter(Boolean);
+  if (!ns.length) return [(rnd() - .5) * 80, 160];
+  const cx = ns.reduce((t, n) => t + n.x, 0) / ns.length, cy = ns.reduce((t, n) => t + n.y, 0) / ns.length;
+  const d = Math.hypot(cx, cy) || 1;
+  return [cx + cx / d * 140 + (rnd() - .5) * 20, cy + cy / d * 140 + (rnd() - .5) * 20];
+}
+function pulsar(x) { const n = N.get(x); if (!n) return; n.g.classList.remove("bate"); void n.g.getBBox; n.g.classList.add("bate"); }
+function contaNo(x, animar, junto) {
+  if (!IDS.has(x)) return null;
+  let n = N.get(x);
+  if (!n) {
+    const [px, py] = perto(junto || []); n = novoNo(x, "id", px, py);
+    if (IDS.get(x).nova) n.prof = 1 + Math.max(0, ...(junto || []).map(j => (N.get(j) || {}).prof || 0));
+  }
+  if (animar) { n.g.classList.remove("chega"); void n.g.getBBox; n.g.classList.add("chega"); }
+  return n;
+}
+function mostrarLegenda(cls) { document.querySelectorAll("." + cls).forEach(x => { x.hidden = false; }); }
+
+function etapaRif(animar) {
+  const r = P.rif;
+  if (!r) return;
+  if (r.status !== "rif") {
+    registrar("", r.status === "nada_encontrado" ? "O COAF não achou nada" : "O COAF recusou o pedido", r.motivo || "");
+    return;
+  }
+  const e = registrar("rif", `${r.id} chegou do COAF`, `${r.comunicacoes} comunicações dos bancos que estavam paradas`);
+  for (const p of r.pistas) {
+    if (animar) p.de.forEach(pulsar);
+    const n = contaNo(p.id, animar, p.de);
+    if (!n) continue;
+    if (!n.selo) { n.selo = s("text", {class: "rot selo", "text-anchor": "middle", y: -18}, n.g); n.selo.textContent = "veio do RIF"; }
+    for (const d of p.de) if (N.has(d)) novaAresta(d, p.id, "rif", "", animar);
+    e.appendChild(h("p", "res", `Pista nova: ${nomeId(p.id)} recebeu ${brl.format(p.recebido)} das contas da rede` +
+      `${p.titular ? ", titular " + p.titular : ""}. Nenhum BO cita esta conta.`));
+  }
+  if (!r.pistas.length) e.appendChild(h("p", null, "Nenhuma conta nova além das que os BOs já citavam."));
+  mostrarLegenda("leg-rif");
+  alpha = Math.max(alpha, .6);
+}
+function etapaPedido(animar) {
+  const p = P.pedido;
+  if (!p) return;
+  for (const x of p.contas) { const n = contaNo(x, animar, []); if (n) n.g.classList.add("pedida"); }
+  const e = registrar("", `${p.id} enviado ao juiz`, `${p.contas.length} contas, só as da rede e as que o RIF apontou`);
+  e.appendChild(h("p", null, "O extrato continua trancado no cofre."));
+}
+function etapaAssinado(animar) {
+  const p = P.pedido;
+  if (!p || p.status !== "assinado") return;
+  for (const x of p.contas) { const n = N.get(x); if (n) { n.g.classList.add("autorizada"); if (animar) pulsar(x); } }
+  registrar("", `O juiz assinou o ${p.id} (simulado)`, "Assinatura digital: o cofre só abre estas contas e recusa pedido alterado.");
+}
+function etapaCofre(animar) {
+  if (!P.dinheiro || !P.dinheiro.length) return;
+  for (const d of P.dinheiro) {
+    contaNo(d.de, animar, []);
+    contaNo(d.para, animar, [d.de]);
+    if (N.has(d.de) && N.has(d.para)) novaAresta(d.de, d.para, "dinheiro", brl.format(d.valor), animar);
+  }
+  const porDestino = new Map();
+  for (const d of P.dinheiro) porDestino.set(d.para, (porDestino.get(d.para) || 0) + d.valor);
+  const e = registrar("cofre", "Cofre aberto: o caminho do dinheiro", `Extratos das ${P.pedido ? P.pedido.contas.length : ""} contas autorizadas`);
+  for (const [x, v] of [...porDestino].sort((a, b) => b[1] - a[1]).slice(0, 3)) {
+    const de = P.dinheiro.filter(d => d.para === x).length;
+    e.appendChild(h("p", "res", `${brl.format(v)} foram para ${paraOnde(x)}, vindos de ${de} ${de === 1 ? "conta" : "contas"}`));
+  }
+  mostrarLegenda("leg-dinheiro");
+  alpha = Math.max(alpha, .6);
+}
+const ETAPAS = [["rif", etapaRif], ["pedido", etapaPedido], ["assinado", etapaAssinado], ["cofre", etapaCofre]];
+const ATUAL = P.pedido ? (P.pedido.aberto ? "cofre" : (P.pedido.status === "assinado" ? "assinado" : "pedido")) : (P.rif ? "rif" : "");
+const FEITAS = ETAPAS.findIndex(e => e[0] === ATUAL) + 1;
+function aplicar(de, ate, animar) { for (let k = de; k < ate; k++) ETAPAS[k][1](animar); }
+
+// ---------- montagem ----------
+function preparar(lista) {
+  lista.forEach((id, k) => {
+    const a = k / Math.max(lista.length, 1) * Math.PI * 2;
+    entrar(id, Math.cos(a) * 120 + rnd() * 10, Math.sin(a) * 90 + rnd() * 10, false, false);
+  });
+  lista.forEach(id => { if (BO.get(id).lido) ligarBO(id, false); });
+  for (let i = 0; i < 320; i++) passo();
+  alpha = .1;
+}
+
+function lerUm(id, dur) {
+  const b = BO.get(id);
+  const antes = new Map();
+  for (const c of componentes()) for (const m of c.membros) antes.set(m, c);
+  const n = entrar(id, vb[0] + 40, vb[1] + vb[3] / 2 + (rnd() - .5) * vb[3] * .4, false, true);
+  n.fila = false;
+  n.g.classList.remove("espera");
+  alpha = Math.max(alpha, .7);
+  const e = registrar(b.seu ? "seu" : "", `Lendo ${id}${b.seu ? " (seu BO)" : ""}`,
+    [b.delegacia, b.data.split("-").reverse().join("/"), b.valor ? brl.format(b.valor) : ""].filter(Boolean).join(" · "));
+  timers.push(setTimeout(() => {
+    ligarBO(id, true);
+    alpha = Math.max(alpha, .8);
+    e.appendChild(h("p", null, b.ids.length ? "A IA achou " + b.ids.map(nomeId).join(", ") + ` · ${b.conferidos} dados conferidos pelo código`
+      : `${b.conferidos} dados conferidos, nenhuma chave ou conta do golpista`));
+  }, dur * .3));
+  timers.push(setTimeout(() => {
+    const c = compDe(id);
+    const outros = c.bos.filter(x => x !== id);
+    const vizinhos = new Set(c.membros.filter(m => m !== id && antes.has(m)).map(m => antes.get(m)));
+    const semLigacao = [];
+    for (const x of b.ids) {
+      const comuns = [...arestas.values()].filter(a => a.tipo === "id" && a.b === x && a.a !== id).map(a => a.a);
+      if (!comuns.length) continue;
+      if (comuns.every(o => c.bos.includes(o))) { const g = N.get(x).g; g.classList.remove("bate"); void g.getBBox; g.classList.add("bate"); }
+      else semLigacao.push(`${nomeId(x)} também está em ${comuns.filter(o => !c.bos.includes(o)).join(", ")}, mas o Rastro não liga por ela`);
+    }
+    let texto;
+    if (outros.length) {
+      const nome = c.rede ? "rede " + c.rede : "uma rede nova";
+      const juntou = [...vizinhos].filter(v => v.bos.length).length;
+      texto = (juntou > 1 ? `Junta ${juntou} grupos: ` : `Bate com ${outros.slice(0, 3).join(", ")}${outros.length > 3 ? " e mais " + (outros.length - 3) : ""}: `) +
+        `entra na ${nome} · ${c.bos.length} vítimas · ${brl.format(c.valor)}`;
+      e.classList.add("rede");
+    } else {
+      texto = b.lido ? "Nada em comum com outro BO: fica fora de rede por enquanto" : "Não foi lido";
+      e.classList.add("fora");
+    }
+    e.appendChild(h("p", "res", texto));
+    for (const t of semLigacao) e.appendChild(h("p", "sugestao", t));
+    for (const t of D.travas) {
+      if ((t.a === id && presentes.has(t.b)) || (t.b === id && presentes.has(t.a))) {
+        e.appendChild(h("p", t.barrado ? "trava" : "sugestao", `${t.a === id ? t.b : t.a}: ${t.rotulo}`));
+      }
+    }
+  }, dur * .58));
+}
+
+function tocar() {
+  zerar(); vb = null;
+  linhas.replaceChildren();
+  const base = D.base.filter(x => BO.has(x));
+  preparar(base);
+  enquadrar(true);
+  const ordem = D.ordem.filter(x => BO.has(x) && !base.includes(x));
+  if (base.length) registrar("", `${base.filter(x => BO.get(x).lido).length} BOs já estavam no histórico`, "As redes de antes do lote de hoje.");
+  if (!ordem.length) { mostrarFim(); return; }
+  if (reduzir) { ordem.forEach(id => { entrar(id, 0, 0, true, false); }); fimResumo(); aplicar(0, FEITAS, false); acabou(); return; }
+  tocando = true; botao.textContent = "Pular para o fim";
+  const dur = Math.max(900, Math.min(2600, 11000 / ordem.length));
+  ordem.forEach((id, k) => timers.push(setTimeout(() => lerUm(id, dur), 500 + k * dur)));
+  const fim = 500 + ordem.length * dur + 300;
+  timers.push(setTimeout(fimResumo, fim));
+  for (let k = 0; k < FEITAS; k++) timers.push(setTimeout(() => aplicar(k, k + 1, true), fim + 900 + k * 1900));
+  timers.push(setTimeout(acabou, fim + 900 + FEITAS * 1900));
+}
+
+function acabou() { tocando = false; botao.textContent = D.foco ? "Ver a rede se formando" : "Rever a montagem"; }
+
+function fimResumo() {
+  const r = redesAtuais().sort((a, b) => b.bos.length - a.bos.length);
+  const e = registrar("rede", "Pronto", `${[...presentes].filter(x => BO.get(x).lido).length} BOs lidos · ${r.length} ${r.length === 1 ? "rede" : "redes"}`);
+  for (const c of r.slice(0, 4)) e.appendChild(h("p", "res", `${c.rede ? "Rede " + c.rede : "Rede nova"}: ${c.bos.length} vítimas, ${brl.format(c.valor)}`));
+}
+
+function mostrarFim(semUltima) {
+  (timers || []).forEach(clearTimeout); timers = [];
+  zerar(); vb = null;
+  linhas.replaceChildren();
+  const tudo = [...new Set(D.base.concat(D.ordem))].filter(x => BO.has(x));
+  preparar(tudo);
+  enquadrar(true);
+  tocando = false; botao.textContent = D.foco ? "Ver a rede se formando" : "Rever a montagem";
+  if (D.pendentes.length) {
+    const e = registrar("", `${D.pendentes.length} BOs na fila de leitura`, "Rode o Rastro para ver cada um entrar no grafo.");
+    e.appendChild(h("p", null, D.pendentes.join(", ")));
+  }
+  if (!D.foco && D.ordem.length) {
+    for (const id of D.ordem.slice().reverse()) {
+      const b = BO.get(id), c = compDe(id);
+      const e = registrar(b.seu ? "seu" : (c && c.bos.length >= 2 ? "rede" : "fora"), id + (b.seu ? " (seu BO)" : ""), b.delegacia);
+      e.appendChild(h("p", "res", c && c.bos.length >= 2 ? `na ${c.rede ? "rede " + c.rede : "rede nova"} · ${c.bos.length} vítimas` : "fora de rede"));
+    }
+  }
+  if (D.foco) registrar("rede", `Rede ${D.foco}`, "Clique em “Ver a rede se formando” para ver os BOs entrando na ordem em que foram registrados.");
+  if (!D.ordem.length && !D.pendentes.length && !D.foco) registrar("", "Nada para ler hoje", "");
+  aplicar(0, FEITAS - (semUltima ? 1 : 0), false);
+  for (let i = 0; i < 200; i++) passo();
+  enquadrar(true);
+}
+
+botao.addEventListener("click", () => { if (tocando) mostrarFim(); else tocar(); });
+// D.tocar: "lote" depois de uma leitura nova, o nome da etapa que acabou de acontecer, ou vazio.
+if (D.tocar === "lote" && !reduzir) tocar();
+else if (D.tocar && FEITAS && ETAPAS[FEITAS - 1][0] === D.tocar && !reduzir) {
+  mostrarFim(true);
+  timers.push(setTimeout(() => aplicar(FEITAS - 1, FEITAS, true), 450));
+} else mostrarFim();
+requestAnimationFrame(laco);
+</script>
+</body>
+</html>
