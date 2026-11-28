@@ -4,6 +4,8 @@ Modo "real": lê `saidas/` e `dados/`. Se `saidas/` ainda não existe, `preparar
 Modo "exemplo": lê `saidas/exemplo/` (gerado por `python -m tela.gerar_exemplo`); só com RASTRO_TELA=exemplo
 ou se a esteira falhar.
 A variável RASTRO_TELA=exemplo|real força um dos dois.
+No modo real e com NEO4J_URI, os BOs e a leitura da polícia vêm do Neo4j (`tela/banco_grafo.py`);
+se o banco ainda não os tem, vêm dos arquivos e a tela os grava no banco.
 """
 
 import json
@@ -63,6 +65,11 @@ def _ler_jsonl(caminho: Path) -> list:
 
 
 def bos() -> list[dict]:
+    from tela import banco_grafo
+
+    do_banco = banco_grafo.bos()
+    if do_banco:
+        return do_banco
     return _ler_jsonl((DADOS if modo() == "real" else EXEMPLO) / "bos.jsonl")
 
 
@@ -75,6 +82,11 @@ def lote_novo() -> list[str]:
 
 
 def extracao_policia() -> dict[str, dict]:
+    from tela import banco_grafo
+
+    do_banco = banco_grafo.leituras()
+    if do_banco:
+        return do_banco
     return {i["id"]: i for i in _ler_json(_base() / "policia_extracao.json", {"itens": []})["itens"]}
 
 

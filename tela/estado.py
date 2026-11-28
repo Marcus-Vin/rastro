@@ -21,7 +21,7 @@ def iniciar():
     ss.lidos = {i: extracao[i] for i in todos if i in extracao and i not in lote}
     ss.lidos_hoje = []
     ss.erros = {}
-    ss.redes, ss.travas = motor.montar_redes(ss.lidos)
+    ss.redes, ss.travas = motor.montar_redes(ss.lidos, ss.bos)
     ss.rifs = {}
     ss.pedidos_rif = []
     ss.rif_aberto = set()
@@ -108,7 +108,7 @@ def processar_lote(ao_vivo: bool, escrever):
             except Exception as e:  # um BO com problema não derruba o lote
                 ss.erros[bid] = str(e)
                 escrever(f"**{bid}**: não deu para ler ({e})")
-    ss.redes, ss.travas = motor.montar_redes(ss.lidos)
+    ss.redes, ss.travas = motor.montar_redes(ss.lidos, ss.bos)
     motor.registrar("policia", "lote_lido", f"{len(fila)} BOs lidos ({'IA ao vivo' if ao_vivo else 'cache'})")
 
 

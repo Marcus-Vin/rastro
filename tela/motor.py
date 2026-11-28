@@ -89,14 +89,21 @@ def identificadores(item: dict) -> set[str]:
     return ids
 
 
-def montar_redes(itens: dict[str, dict]) -> tuple[list[dict], list[dict]]:
-    """Devolve (grupos, travas) para os itens já lidos."""
+def montar_redes(itens: dict[str, dict], bos: dict[str, dict] | None = None) -> tuple[list[dict], list[dict]]:
+    """Devolve (grupos, travas) para os itens já lidos.
+
+    Com NEO4J_URI, o motor grava o grafo no Neo4j; a tela grava o conteúdo de `bos` e mostra o que leu de volta.
+    """
     # As redes saem sempre do motor do P2 quando ele está instalado, também no modo exemplo:
     # o grafo da tela tem de mostrar o que o motor liga, inclusive para um BO escrito na hora.
     f = _importar("rastro.policia", "montar_redes")
     if f:
         r = f(list(itens.values()))
         grupos = r["grupos"]["grupos"] if isinstance(r["grupos"], dict) else r["grupos"]
+        from tela import banco_grafo
+
+        if banco_grafo.ligado():
+            return banco_grafo.montagem(list((bos or {}).values()), list(itens.values()), grupos, r["travas"])
         return grupos, r["travas"]
 
     # Exemplo: as ligações gravadas entre itens presentes + "mesmo identificador" para itens novos.

@@ -196,3 +196,49 @@ def test_sem_plugin_gds(driver):
     with driver.session() as sessao:
         procedimentos = sessao.run("SHOW PROCEDURES YIELD name WHERE name STARTS WITH 'gds.' RETURN count(*) AS n").single()
     assert procedimentos["n"] == 0
+
+
+def test_trava_guarda_os_trechos(driver):
+    montar_redes(ITENS)
+    with driver.session() as sessao:
+        trechos = [linha["trechos"] for linha in sessao.run("MATCH ()-[t:TRAVA]->() RETURN t.trechos AS trechos")]
+    assert trechos and all(len(par) == 2 for par in trechos)
+
+
+def test_montagem_lida_do_banco_e_a_do_montar_redes(driver):
+    from rastro.policia import grafo
+
+    esperado = montar_redes(ITENS)
+    lido = grafo.ler_montagem(driver, [item["id"] for item in ITENS])
+    assert lido["grupos"] == esperado["grupos"]["grupos"]
+    assert lido["travas"] == esperado["travas"]
+
+
+def test_montagem_ignora_bo_que_nao_e_da_chamada(driver):
+    from rastro.policia import grafo
+
+    montar_redes(ITENS)
+    parte = ITENS[4:]
+    esperado = montar_redes(parte)  # os BOs 1 a 4 ficam no banco com as arestas, sem rede
+    lido = grafo.ler_montagem(driver, [item["id"] for item in parte])
+    assert lido["grupos"] == esperado["grupos"]["grupos"]
+    assert lido["travas"] == esperado["travas"]
+    assert all(not {t["a"], t["b"]} & {"BO-0001", "BO-0002", "BO-0003", "BO-0004"} for t in lido["travas"])
+
+
+def test_conteudo_do_bo_vai_e_volta_sem_mexer_nas_arestas(driver):
+    from rastro.policia import grafo
+
+    montar_redes(ITENS)
+    arestas = _contar(driver, "MATCH ()-[r]->() RETURN count(r)")
+    registros = [{"id": "BO-0001", "delegacia": "DP Mangabeira", "registrado_em": "2026-11-27",
+                  "texto": "Fiz o pix pra chave (83) 99123-4567. Ação, não é?",
+                  "anexos": [{"tipo": "comprovante_pix", "texto": "Valor: R$ 800,00\nChave: 83991234567"}]},
+                 {"id": "BO-0002", "delegacia": "Plantão", "registrado_em": "2026-11-28", "texto": "", "anexos": []}]
+    grafo.gravar_conteudo(driver, registros, ITENS[:3])
+    grafo.gravar_conteudo(driver, registros, ITENS[:3])
+    assert grafo.ler_bos(driver) == registros
+    assert grafo.ler_leituras(driver) == ITENS[:3]
+    assert _contar(driver, "MATCH ()-[r]->() RETURN count(r)") == arestas
+    assert _ler_redes(driver) == redes.nomear_redes(
+        redes.componentes_networkx([i["id"] for i in ITENS], redes.calcular_ligacoes(ITENS)[0]))

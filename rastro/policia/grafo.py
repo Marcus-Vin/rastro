@@ -4,11 +4,15 @@ Aqui não há regra de ligação nem conta de rede: quem decide o que liga é o
 `redes.py`, e as redes saem do `networkx`. O Neo4j só guarda o resultado,
 para a visualização no Browser e as consultas Cypher (`consultas.cypher`).
 
-    (:BO {id, rede})
+    (:BO {id, rede, delegacia, registrado_em, texto, anexos, leitura})
     (:Identificador {id, campo, valor, generico})
     (:BO)-[:CITA {trecho, fonte, comprovado}]->(:Identificador)
     (:BO)-[:LIGADO {tipo, motivo, trechos, comprovada}]->(:BO)
-    (:BO)-[:TRAVA {tipo, motivo}]->(:BO)
+    (:BO)-[:TRAVA {tipo, motivo, trechos}]->(:BO)
+
+O conteúdo do BO (`gravar_conteudo`) serve à tela, que com NEO4J_URI consulta o banco em vez
+dos arquivos: `texto`, `delegacia` e `registrado_em` como vieram, e `anexos` e `leitura` (a saída
+do `ler_bo`) como texto JSON, porque o Neo4j não guarda mapa aninhado.
 
 A ingestão é por `MERGE` e não apaga o grafo: o BO e os identificadores entram
 ou se atualizam, e só as arestas dos BOs que vieram na chamada são refeitas.
@@ -20,6 +24,7 @@ O RIF só é gravado com RASTRO_NEO4J_RIF=1 na instalação da polícia.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 from typing import TYPE_CHECKING
@@ -78,7 +83,7 @@ def _ingerir(tx, bos: list[str], citacoes: list[dict], ligacoes: list[dict], tra
     tx.run(
         "UNWIND $travas AS t "
         "MATCH (a:BO {id: t.a}), (b:BO {id: t.b}) "
-        "MERGE (a)-[r:TRAVA {tipo: t.tipo}]->(b) SET r.motivo = t.motivo",
+        "MERGE (a)-[r:TRAVA {tipo: t.tipo}]->(b) SET r.motivo = t.motivo, r.trechos = t.trechos",
         travas=travas,
     )
     # identificador que nenhum BO cita mais (o BO foi relido sem ele)
@@ -236,3 +241,75 @@ def ler_redes(driver: Driver) -> dict[str, list[str]]:
             "RETURN rede, collect(id) AS bos"
         )
         return {linha["rede"]: linha["bos"] for linha in linhas}
+
+
+def gravar_conteudo(driver: Driver, bos: list[dict], itens: list[dict]) -> None:
+    """Guarda em cada (:BO) o registro (relato e anexos) e a leitura do `ler_bo`, sem tocar nas arestas.
+
+    `bos` são as linhas de `dados/bos.jsonl` e `itens` as de `policia_extracao.json`; cada lista
+    só atualiza os BOs que traz.
+    """
+    registros = [{"id": bo["id"], "delegacia": bo.get("delegacia"), "registrado_em": bo.get("registrado_em"),
+                  "texto": bo.get("texto", ""), "anexos": json.dumps(bo.get("anexos", []), ensure_ascii=False)}
+                 for bo in bos]
+    leituras = [{"id": item["id"], "leitura": json.dumps(item, ensure_ascii=False)} for item in itens]
+    with driver.session() as sessao:
+        _garantir_ids(sessao, ROTULOS_DO_P2)
+        sessao.run(
+            "UNWIND $registros AS r MERGE (b:BO {id: r.id}) "
+            "SET b.delegacia = r.delegacia, b.registrado_em = r.registrado_em, b.texto = r.texto, b.anexos = r.anexos",
+            registros=registros,
+        ).consume()
+        sessao.run("UNWIND $leituras AS l MERGE (b:BO {id: l.id}) SET b.leitura = l.leitura",
+                   leituras=leituras).consume()
+
+
+def ler_bos(driver: Driver) -> list[dict]:
+    """Os BOs com relato gravado, no formato de `dados/bos.jsonl`."""
+    with driver.session() as sessao:
+        linhas = sessao.run(
+            "MATCH (b:BO) WHERE b.texto IS NOT NULL "
+            "RETURN b.id AS id, b.delegacia AS delegacia, b.registrado_em AS registrado_em, b.texto AS texto, "
+            "b.anexos AS anexos ORDER BY id"
+        )
+        return [{**linha.data(), "anexos": json.loads(linha["anexos"] or "[]")} for linha in linhas]
+
+
+def ler_leituras(driver: Driver) -> list[dict]:
+    """A leitura gravada de cada BO, no formato dos itens de `policia_extracao.json`."""
+    with driver.session() as sessao:
+        linhas = sessao.run("MATCH (b:BO) WHERE b.leitura IS NOT NULL RETURN b.leitura AS leitura ORDER BY b.id")
+        return [json.loads(linha["leitura"]) for linha in linhas]
+
+
+def ler_montagem(driver: Driver, bos: list[str]) -> dict:
+    """`{"grupos": [...], "travas": [...]}` como o `montar_redes` devolve, lido do banco.
+
+    Só entram os BOs de `bos`: o banco guarda as arestas de BOs de outras chamadas, que não são desta montagem.
+    """
+    from rastro.policia.redes import tratar_trava_na_mesma_rede
+
+    with driver.session() as sessao:
+        rede_de = {linha["id"]: linha["rede"] for linha in sessao.run(
+            "MATCH (b:BO) WHERE b.id IN $bos AND b.rede IS NOT NULL RETURN b.id AS id, b.rede AS rede", bos=bos)}
+        contas: dict[str, set[str]] = {}
+        for linha in sessao.run(
+                "MATCH (b:BO)-[c:CITA]->(i:Identificador {campo: 'conta'}) "
+                "WHERE b.id IN $bos AND b.rede IS NOT NULL AND coalesce(c.fonte, '') <> 'rif' "
+                "RETURN b.rede AS rede, i.valor AS conta", bos=bos):
+            contas.setdefault(linha["rede"], set()).add(linha["conta"])
+        ligacoes = [linha.data() for linha in sessao.run(
+            "MATCH (a:BO)-[l:LIGADO]->(b:BO) WHERE a.id IN $bos AND b.id IN $bos AND a.rede = b.rede "
+            "RETURN a.id AS a, b.id AS b, l.tipo AS tipo, l.motivo AS motivo, l.trechos AS trechos, "
+            "l.comprovada AS comprovada ORDER BY a, b", bos=bos)]
+        travas = [linha.data() for linha in sessao.run(
+            "MATCH (a:BO)-[t:TRAVA]->(b:BO) WHERE a.id IN $bos AND b.id IN $bos AND coalesce(t.fonte, '') <> 'rif' "
+            "RETURN a.id AS a, b.id AS b, t.tipo AS tipo, t.motivo AS motivo, coalesce(t.trechos, []) AS trechos "
+            "ORDER BY a, b, tipo", bos=bos)]
+    redes: dict[str, list[str]] = {}
+    for bo, rede in rede_de.items():
+        redes.setdefault(rede, []).append(bo)
+    grupos = [{"grupo_id": rede, "itens": sorted(itens), "contas": sorted(contas.get(rede, ())),
+               "ligacoes": [lig for lig in ligacoes if rede_de[lig["a"]] == rede]}
+              for rede, itens in sorted(redes.items(), key=lambda par: int(par[0].split("-")[1]))]
+    return {"grupos": grupos, "travas": tratar_trava_na_mesma_rede(travas, rede_de)}
