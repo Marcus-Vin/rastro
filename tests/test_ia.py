@@ -185,6 +185,7 @@ def test_parametros_da_chamada(ambiente, monkeypatch):
     assert BO["texto"] in conteudo
     assert BO["anexos"][0]["texto"] in conteudo
     assert 'fonte="comprovante_pix"' in conteudo
+    assert "betas" not in parametros
 
 
 def test_fonte_nao_fecha_a_propria_marca():
@@ -216,10 +217,10 @@ def test_resposta_cortada_diz_que_foi_o_limite_e_nao_grava(ambiente, monkeypatch
     assert not list((ambiente / "cache").rglob("*.json"))
 
 
-def test_saida_fora_do_formato_diz_o_campo_e_nao_grava(ambiente, monkeypatch):
-    fora = {"dados": [dict(LEITURA["dados"][0], campo="email")]}
-    usar_cliente(monkeypatch, ClienteFalso(saida=fora))
-    with pytest.raises(ia.RespostaInvalida, match=r"dados\.0\.campo"):
+@pytest.mark.parametrize("saida", ["não é json", {"dados": "x"}])
+def test_saida_fora_do_envelope_nao_grava(ambiente, monkeypatch, saida):
+    usar_cliente(monkeypatch, ClienteFalso(saida=saida))
+    with pytest.raises(ia.RespostaInvalida, match=r"fora do formato \(stop_reason='end_turn'\)"):
         ia.chamar("ler_bo", BO, Leitura, forcar_ao_vivo=True)
     assert not list((ambiente / "cache").rglob("*.json"))
 
@@ -228,11 +229,11 @@ def test_saida_fora_do_formato_diz_o_campo_e_nao_grava(ambiente, monkeypatch):
     "conteudo",
     [
         '{"saida": {"dados": [{"campo"',
-        '{"saida": {"dados": [{"campo": "inventado"}]}}',
         "{}",
         '{"saida": {"recusa": true}}',
         '{"saida": {"dados": [], "recusa": "false"}}',
-        '{"saida": {"dados": [{"campo": "inventado"}], "recusa": true}}',
+        '{"saida": {"dados": [{"campo": "x"}], "recusa": true}}',
+        '{"saida": {"dados": ["x"]}}',
     ],
 )
 def test_replay_com_cache_invalido_avisa_e_nao_devolve(ambiente, monkeypatch, conteudo):
@@ -242,7 +243,29 @@ def test_replay_com_cache_invalido_avisa_e_nao_devolve(ambiente, monkeypatch, co
     arquivo.write_text(conteudo, encoding="utf-8")
     with pytest.raises(ia.CacheInvalido, match="BO-9001"):
         ia.chamar("ler_bo", BO, Leitura)
+    with pytest.raises(ia.CacheAusente):
+        ia.chamar("ler_bo", BO, Leitura)
     assert arquivo.read_text(encoding="utf-8") == conteudo
+
+
+def test_cache_com_itens_fora_do_schema_passa_pelo_envelope(ambiente, monkeypatch):
+    sem_api(monkeypatch)
+    saida = {"dados": [{"campo": "inventado"}]}
+    arquivo = ia.caminho_cache("ler_bo", ia.calcular_hash("ler_bo", BO, Leitura))
+    arquivo.parent.mkdir(parents=True)
+    arquivo.write_text(json.dumps({"saida": saida}), encoding="utf-8")
+
+    assert ia.chamar("ler_bo", BO, Leitura) == saida
+
+
+def test_resposta_com_item_fora_do_schema_e_cacheada(ambiente, monkeypatch):
+    itens = [*LEITURA["dados"], dict(LEITURA["dados"][0], campo="email")]
+    usar_cliente(monkeypatch, ClienteFalso(saida={"dados": itens}))
+
+    assert ia.chamar("ler_bo", BO, Leitura, forcar_ao_vivo=True) == {"dados": itens}
+
+    arquivo = ia.caminho_cache("ler_bo", ia.calcular_hash("ler_bo", BO, Leitura))
+    assert json.loads(arquivo.read_text(encoding="utf-8"))["saida"] == {"dados": itens}
 
 
 def test_recusa_vira_leitura_vazia(ambiente, monkeypatch, caplog):

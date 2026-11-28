@@ -15,7 +15,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from dotenv import load_dotenv
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel
 
 RAIZ = Path(__file__).resolve().parents[2]
 PASTA_PROMPTS = Path(__file__).resolve().parent / "prompts"
@@ -42,6 +42,22 @@ class CacheInvalido(CacheAusente):
 
 class RespostaInvalida(RuntimeError):
     """A IA respondeu, mas a saída não serve: cortada ou fora do formato."""
+
+
+def _envelope_ok(saida) -> bool:
+    if not isinstance(saida, dict):
+        return False
+    if (
+        saida.keys() == RECUSA.keys()
+        and saida.get("dados") == []
+        and saida.get("recusa") is True
+    ):
+        return True
+    return (
+        saida.keys() == {"dados"}
+        and isinstance(saida["dados"], list)
+        and all(isinstance(item, dict) for item in saida["dados"])
+    )
 
 
 def _lf(valor):
@@ -130,23 +146,23 @@ def _chamar_api(prompt: str, entrada: dict, schema: type[BaseModel]) -> dict:
         )
     texto = "".join(bloco.text for bloco in resposta.content if getattr(bloco, "type", None) == "text")
     try:
-        return schema.model_validate_json(texto).model_dump(mode="json")
-    except ValidationError as erro:
-        detalhe = erro.errors()[0]
-        onde = ".".join(str(parte) for parte in detalhe["loc"]) or "resposta"
+        saida = json.loads(texto)
+    except json.JSONDecodeError as erro:
         raise RespostaInvalida(
-            f"A IA devolveu uma saída fora do formato (stop_reason={resposta.stop_reason!r}; "
-            f"{onde}: {detalhe['msg']})."
+            f"A IA devolveu uma saída fora do formato (stop_reason={resposta.stop_reason!r})."
         ) from erro
+    if not _envelope_ok(saida):
+        raise RespostaInvalida(
+            f"A IA devolveu uma saída fora do formato (stop_reason={resposta.stop_reason!r})."
+        )
+    return saida
 
 
-def _ler_cache(arquivo: Path, tarefa: str, id_entrada: str, schema: type[BaseModel]) -> dict:
+def _ler_cache(arquivo: Path, tarefa: str, id_entrada: str) -> dict:
     try:
         saida = json.loads(arquivo.read_text(encoding="utf-8"))["saida"]
-        if saida != RECUSA:
-            schema.model_validate(saida)
-            if "recusa" in saida:
-                raise ValueError("recusa fora do formato")
+        if not _envelope_ok(saida):
+            raise ValueError("envelope fora do formato")
     except (ValueError, KeyError, TypeError, AttributeError) as erro:
         raise CacheInvalido(
             f"Cache inválido: a resposta gravada da tarefa '{tarefa}' para a entrada '{id_entrada}' "
@@ -175,7 +191,7 @@ def chamar(tarefa: str, entrada: dict, schema: type[BaseModel], forcar_ao_vivo: 
                 f"'{id_entrada}' ({arquivo.name}). Rode esta entrada com RASTRO_MODO=ao_vivo "
                 "para gravar."
             )
-        return _ler_cache(arquivo, tarefa, id_entrada, schema)
+        return _ler_cache(arquivo, tarefa, id_entrada)
 
     saida = _chamar_api(prompt, entrada, schema)
     if saida.get("recusa"):
