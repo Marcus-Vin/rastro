@@ -17,7 +17,7 @@ from rastro.comum.bancos import BANCOS
 _UUID = re.compile(r"[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}")
 _EMAIL = re.compile(r"[a-z0-9._%+\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)+")
 _CONTA_ID = re.compile(r"([A-Za-z]{3})\s*-\s*(\d{1,4})\s*-\s*(\d{1,7})\s*-\s*([\dxX])")
-_AGENCIA = re.compile(r"\bag(?:encia)?\b[\s.:]*(?:n[ro]?\b[\s.:]*)?(\d{1,4})(?:-[\dx])?(?![\d-])")
+_AGENCIA = re.compile(r"\bag(?:encia)?\b[\s.:]*(?:n[ro]?\b[\s.:]*)?(\d{1,4})(?:\s*-\s*[\dx])?(?![\d-])")
 _MARCA_CONTA = r"\b(?:c\s*/\s*c|cc|ct|conta(?:\s+corrente)?|corrente)\b[\s.:]*(?:n[ro]?\b[\s.:]*)?"
 _CONTA_MARCADA = re.compile(_MARCA_CONTA + r"(\d[\d.]*)(?:\s*-\s*([\dx]))?(?![\d-])")
 _CONTA_COM_DIGITO = re.compile(r"(?<![\d-])(\d[\d.]*)\s*-\s*([\dx])(?![\d-])")
