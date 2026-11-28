@@ -1,0 +1,45 @@
+{
+ "id": "MED-0156",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Leonardo Nascimento Costa",
+  "genero": "M"
+ },
+ "valor": 3930.0,
+ "pago_em": "2026-09-01T19:20",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "3930 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "aline.ofertas19@caixapostal.com"
+  ],
+  "conta": [
+   "LIT-0026-0032464-7"
+  ],
+  "telefone_vitima": [
+   "83998230244"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.449.261-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

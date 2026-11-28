@@ -1,36 +1,33 @@
 {
  "id": "MED-0049",
  "tipo": "contestacao",
- "golpe": "desacordo_comercial",
+ "golpe": "falsa_central",
  "rede": null,
- "historia": {
-  "produto": "kit de panelas",
-  "loja": "MARIA DAS GRACAS FARIAS"
- },
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Diego Gomes Rodrigues",
+  "nome": "Felipe Almeida Correia",
   "genero": "M"
  },
- "valor": 380.0,
- "pago_em": "2026-10-19T15:16",
+ "valor": 2850.0,
+ "pago_em": "2026-09-20T18:04",
  "banco_recebedor": "Banco Serra",
  "estilo": [
-  "giria"
+  "formal"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 380"
+  "valor": "2.850 reais"
  },
  "permitidos": {
   "chave": [
-   "maria.negocios47@correio.net"
+   "83989063148"
   ],
   "conta": [
-   "SER-0022-0836307-8"
+   "SER-0023-0729205-6"
   ],
   "telefone_vitima": [
-   "81986055268"
+   "84982237342"
   ],
   "sac": [
    "0800 701 1100",
@@ -41,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.927.876-**"
+   "***.777.637-**"
   ]
  },
  "limite_caracteres": 2000

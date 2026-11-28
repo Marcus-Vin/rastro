@@ -1,0 +1,46 @@
+{
+ "id": "MED-0118",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Patrícia Gomes Pinto",
+  "genero": "F"
+ },
+ "valor": 2690.0,
+ "pago_em": "2026-09-23T09:12",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 2.690,00",
+  "nome": "Tatiane Batista Araujo"
+ },
+ "permitidos": {
+  "chave": [
+   "ce7e4991-8cca-0148-e075-ceeda0ab2c75"
+  ],
+  "conta": [
+   "SER-0022-0416181-7"
+  ],
+  "telefone_vitima": [
+   "83987527819"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.675.527-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

@@ -1,49 +1,50 @@
 {
  "id": "BO-0077",
  "tipo": "bo",
- "golpe": "falso_investimento",
- "rede": "R-6",
- "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
- "vitima": {
-  "nome": "Nelson Cavalcanti Moura",
-  "genero": "M"
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
  },
- "valor": 2310.0,
- "pago_em": "2026-09-24T19:26",
+ "persona": null,
+ "vitima": {
+  "nome": "Gabriela Carvalho Monteiro",
+  "genero": "F"
+ },
+ "valor": 900.0,
+ "pago_em": "2026-11-13T21:07",
  "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Jaguaribe",
- "registrado_em": "2026-09-29",
+ "delegacia": "DP Cabedelo",
+ "registrado_em": "2026-11-20",
  "estilo": [
-  "curto",
-  "erros_digitacao"
+  "giria",
+  "longo"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "rafael.oficial15@correio.net",
-  "nome": "RAFAEL R OLIVEIRA",
-  "banco": "litoral",
-  "valor": "R$ 2310",
-  "telefone_vitima": "(83) 99238-7419",
-  "sac_banco_vitima": "0800 701 1100"
+  "nome": "BEATRIZ PINTO VIEIRA",
+  "banco": "bc litoral",
+  "valor": "900 reais",
+  "central_feiraja": "(11) 3090-4412"
  },
  "frases_golpista": [
-  "pra sacar precisa pagar o imposto da operação antes"
+  "preço baixo pq preciso vender rapido"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "rafael.oficial15@correio.net"
+   "7366cdcf-1ba1-cde1-1df5-1cf198d4af11"
   ],
   "conta": [
-   "LIT-0001-0043097-3"
+   "LIT-0029-0397765-5"
   ],
   "cpf": [
-   "***.495.934-**"
+   "***.947.190-**"
   ],
   "telefone_vitima": [
-   "83992387419"
+   "83998430894"
   ],
   "sac": [
    "0800 701 1100",

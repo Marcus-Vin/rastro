@@ -1,34 +1,33 @@
 {
  "id": "MED-0102",
  "tipo": "contestacao",
- "golpe": "encomenda",
+ "golpe": "falso_ingresso",
  "rede": null,
  "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Wagner Vieira Araújo",
-  "genero": "M"
+  "nome": "Sandra Medeiros Lima",
+  "genero": "F"
  },
- "valor": 96.01,
- "pago_em": "2026-10-04T11:34",
- "banco_recebedor": "Banco Litoral",
+ "valor": 330.0,
+ "pago_em": "2026-11-16T20:44",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "giria"
+  "curto"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "96,01",
-  "nome": "Igor"
+  "valor": "R$ 330"
  },
  "permitidos": {
   "chave": [
-   "83983383449"
+   "83991879549"
   ],
   "conta": [
-   "LIT-0014-0203982-8"
+   "AUR-0023-0542412-4"
   ],
   "telefone_vitima": [
-   "83983875490"
+   "83996987174"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.459.737-**"
+   "***.548.154-**"
   ]
  },
  "limite_caracteres": 2000

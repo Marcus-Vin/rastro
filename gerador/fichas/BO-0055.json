@@ -1,46 +1,46 @@
 {
  "id": "BO-0055",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-5",
+ "golpe": "falso_investimento",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Adriana Silva Araújo",
-  "genero": "F"
+  "nome": "Paulo Rocha Correia",
+  "genero": "M"
  },
- "valor": 380.0,
- "pago_em": "2026-10-27T18:34",
+ "valor": 950.0,
+ "pago_em": "2026-11-20T11:32",
  "banco_recebedor": "Banco Serra",
- "delegacia": "DP Santa Rita",
- "registrado_em": "2026-10-28",
+ "delegacia": "Delegacia de Crimes Cibernéticos",
+ "registrado_em": "2026-11-21",
  "estilo": [
-  "formal",
-  "hora_aproximada"
+  "giria",
+  "curto"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "banco": "bc serra",
-  "nome": "TATIANE C. NASCIMENTO",
-  "valor": "R$ 380"
+  "conta": "ag 6 conta 131738-1",
+  "nome": "RENATA ROCHA RODRIGUES",
+  "valor": "R$ 950,00"
  },
  "frases_golpista": [
-  "todo mundo do grupo já sacou hoje"
+  "pra sacar precisa pagar o imposto da operação antes"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "tatiane.ofertas5@caixapostal.com"
+   "renata.oficial99@caixapostal.com"
   ],
   "conta": [
-   "SER-0017-0033283-4"
+   "SER-0006-0131738-1"
   ],
   "cpf": [
-   "***.642.757-**"
+   "***.445.798-**"
   ],
   "telefone_vitima": [
-   "81995493572"
+   "81990563769"
   ],
   "sac": [
    "0800 701 1100",
@@ -54,7 +54,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 380,00\nData: 27/10/2026 18:34\nRecebedor: TATIANE COSTA NASCIMENTO\nCPF/CNPJ: ***.642.757-**\nInstituição: Banco Serra\nChave: tatiane.ofertas5@caixapostal.com\nE2E: E99000002202610271834HRPWNDG6PW1"
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 20/11/2026 11:32\nValor: R$ 950,00\nDestino: RENATA ROCHA RODRIGUES\nCPF: ***.445.798-**\nInstituição: BANCO SERRA\nChave Pix: renata.oficial99@caixapostal.com\nID: E99000002202611201132L22U7UHYBTF"
   }
  ]
 }

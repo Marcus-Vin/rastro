@@ -1,0 +1,60 @@
+{
+ "id": "BO-0147",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Roberto Ribeiro Medeiros",
+  "genero": "M"
+ },
+ "valor": 220.0,
+ "pago_em": "2026-10-01T14:55",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-10-08",
+ "estilo": [
+  "giria",
+  "longo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b",
+  "valor": "R$ 220,00"
+ },
+ "frases_golpista": [
+  "pra liberar o saque precisa pagar a taxa de ativação da conta",
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b"
+  ],
+  "conta": [
+   "LIT-0005-0496881-9"
+  ],
+  "cpf": [
+   "***.255.800-**"
+  ],
+  "telefone_vitima": [
+   "84998030342"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 01/10/2026 14:55\nValor: R$ 220,00\nDestino: FABIANA ROCHA NASCIMENTO\nCPF: ***.255.800-**\nInstituição: BANCO LITORAL\nChave Pix: 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b\nID: E990000032026100114550QP1J9TSC2Z"
+  }
+ ]
+}

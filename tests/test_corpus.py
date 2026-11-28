@@ -2,7 +2,7 @@
 
 import json
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -182,7 +182,7 @@ def test_prazo_e_status_das_contestacoes(corpus):
         aberta = datetime.fromisoformat(m["aberta_em"])
         pago = datetime.fromisoformat(m["pago_em"])
         assert pago <= aberta and (aberta - pago).days <= 80, m["id"]
-        recente = (DATA_REFERENCIA - aberta.date()).days < 7
+        recente = datetime.combine(DATA_REFERENCIA, datetime.min.time()) - aberta < timedelta(days=7)
         assert (m["status"] == "em_analise") == recente, m["id"]
         assert m["status"] in {"em_analise", "aprovada", "rejeitada"}
         assert len(m["texto"]) <= 2000

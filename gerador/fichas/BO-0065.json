@@ -1,49 +1,46 @@
 {
  "id": "BO-0065",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
- },
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Gabriela Carvalho Monteiro",
-  "genero": "F"
+  "nome": "Rafael Ribeiro Teixeira",
+  "genero": "M"
  },
- "valor": 900.0,
- "pago_em": "2026-11-13T21:07",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "Delegacia de Crimes Cibernéticos",
- "registrado_em": "2026-11-13",
+ "valor": 135.73,
+ "pago_em": "2026-09-03T18:03",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Tambaú",
+ "registrado_em": "2026-09-04",
  "estilo": [
-  "erros_digitacao"
+  "curto"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "7366cdcf-1ba1-cde1-1df5-1cf198d4af11",
-  "nome": "beatriz pinto vieira",
-  "banco": "litoral",
-  "valor": "R$ 900"
+  "chave": "otavio.loja21@mail.com",
+  "nome": "OTAVIO S. OLIVEIRA",
+  "banco": "bco aurora",
+  "valor": "R$ 135,73"
  },
  "frases_golpista": [
-  "preço baixo pq preciso vender rapido"
+  "sua encomenda está retida, pague a taxa de liberação"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "7366cdcf-1ba1-cde1-1df5-1cf198d4af11"
+   "otavio.loja21@mail.com"
   ],
   "conta": [
-   "LIT-0029-0397765-5"
+   "AUR-0002-0300788-3"
   ],
   "cpf": [
-   "***.947.190-**"
+   "***.607.641-**"
   ],
   "telefone_vitima": [
-   "83998430894"
+   "84981059033"
   ],
   "sac": [
    "0800 701 1100",
@@ -54,5 +51,13 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "após o pagamento a entrega é feita em 24 horas"
+   ]
+  }
+ ]
 }

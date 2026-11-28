@@ -1,50 +1,46 @@
 {
  "id": "BO-0085",
  "tipo": "bo",
- "golpe": "falso_aluguel",
- "rede": null,
+ "golpe": "falsa_central",
+ "rede": "R-2",
  "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Aline Teixeira Vieira",
-  "genero": "F"
+  "nome": "Márcio Batista Brito",
+  "genero": "M"
  },
- "valor": 1070.0,
- "pago_em": "2026-10-08T16:11",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Santa Rita",
- "registrado_em": "2026-10-11",
+ "valor": 4440.0,
+ "pago_em": "2026-09-10T10:27",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-09-13",
  "estilo": [
-  "erros_digitacao"
+  "longo",
+  "minusculo"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "(84) 99758-3529",
-  "banco": "serra",
-  "valor": "R$ 1.040,00",
-  "central_feiraja": "(11) 3090-4412"
+  "chave": "08F0EC3B-611C-E71D-A182-46F850271622",
+  "nome": "Roberto",
+  "valor": "R$ 4.440"
  },
  "frases_golpista": [
-  "a casa tem vista pro mar, só mais uma data livre",
-  "faz a reserva hoje que eu bloqueio a data"
+  "não desligue, estou com o setor de fraudes na linha"
  ],
- "erro_corrigido_pelo_comprovante": {
-  "campo": "valor",
-  "escrito_no_texto": "1040.0"
- },
+ "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "84997583529"
+   "08f0ec3b-611c-e71d-a182-46f850271622"
   ],
   "conta": [
-   "SER-0028-0452602-0"
+   "AUR-0022-0959032-5"
   ],
   "cpf": [
-   "***.426.766-**"
+   "***.169.764-**"
   ],
   "telefone_vitima": [
-   "83982977788"
+   "83981188270"
   ],
   "sac": [
    "0800 701 1100",
@@ -58,7 +54,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 08/10/2026 16:11\nValor: R$ 1.070,00\nDestino: BRUNO RODRIGUES MEDEIROS\nCPF: ***.426.766-**\nInstituição: BANCO SERRA\nChave Pix: 84997583529\nID: E990000032026100816110FJZWSA0V3C"
+   "texto": "Pix enviado\nR$ 4.440,00\nPara: ROBERTO NASCIMENTO LIMA\nBANCO AURORA\nAgência: 0022 Conta: 0959032-5\n10/09/2026 10:27\nID da transação: E99000001202609101027URX314BT5S7"
   }
  ]
 }

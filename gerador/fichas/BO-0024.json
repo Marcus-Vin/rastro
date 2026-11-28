@@ -1,47 +1,46 @@
 {
  "id": "BO-0024",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-5",
+ "golpe": "falso_ingresso",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "José Rodrigues Cavalcanti",
-  "genero": "M"
+  "nome": "Luciana Barbosa Santos",
+  "genero": "F"
  },
- "valor": 330.0,
- "pago_em": "2026-11-23T14:11",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Cristo Redentor",
- "registrado_em": "2026-11-27",
+ "valor": 510.0,
+ "pago_em": "2026-11-15T20:35",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-11-25",
  "estilo": [
-  "formal",
-  "erros_digitacao"
+  "longo"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "banco": "bc serra",
-  "nome": "TATIANE C NASCIMENTO",
-  "valor": "R$ 330"
+  "conta": "agência 0005 conta 0791224-5",
+  "nome": "carlos pinto teixeira",
+  "valor": "510 reais",
+  "central_feiraja": "(11) 3090-4412"
  },
  "frases_golpista": [
-  "falta só a última tarefa premium pra liberar tudo",
-  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
+  "tem outro rapaz querendo, preciso confirmar agora"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "tatiane.ofertas5@caixapostal.com"
+   "carlos.ofertas58@mail.com"
   ],
   "conta": [
-   "SER-0017-0033283-4"
+   "LIT-0005-0791224-5"
   ],
   "cpf": [
-   "***.642.757-**"
+   "***.491.267-**"
   ],
   "telefone_vitima": [
-   "83984633092"
+   "83997097311"
   ],
   "sac": [
    "0800 701 1100",
@@ -52,10 +51,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 330,00\nData: 23/11/2026 14:11\nRecebedor: TATIANE COSTA NASCIMENTO\nCPF/CNPJ: ***.642.757-**\nInstituição: Banco Serra\nChave: tatiane.ofertas5@caixapostal.com\nE2E: E990000012026112314119S847R0JS12"
-  }
- ]
+ "anexos": []
 }

@@ -1,45 +1,46 @@
 {
  "id": "BO-0111",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-4",
+ "golpe": "falsa_central",
+ "rede": "R-2",
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Larissa Pereira Batista",
+  "nome": "Karina Lima Melo",
   "genero": "F"
  },
- "valor": 220.0,
- "pago_em": "2026-10-24T22:10",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Mangabeira",
- "registrado_em": "2026-10-25",
+ "valor": 1940.0,
+ "pago_em": "2026-09-10T22:33",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-09-20",
  "estilo": [
-  "giria"
+  "erros_digitacao",
+  "curto"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "karina.ofertas55@caixapostal.com",
-  "nome": "KARINA LIMA FARIAS",
-  "valor": "220 reais"
+  "chave": "08f0ec3b611ce71da18246f850271622",
+  "banco": "aurora",
+  "valor": "R$ 1.940,00"
  },
  "frases_golpista": [
-  "todo mundo do grupo já sacou hoje"
+  "é um procedimento padrão de segurança"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "karina.ofertas55@caixapostal.com"
+   "08f0ec3b-611c-e71d-a182-46f850271622"
   ],
   "conta": [
-   "SER-0017-0555471-4"
+   "AUR-0022-0959032-5"
   ],
   "cpf": [
-   "***.918.266-**"
+   "***.169.764-**"
   ],
   "telefone_vitima": [
-   "83989180463"
+   "84999237044"
   ],
   "sac": [
    "0800 701 1100",
@@ -50,10 +51,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 220,00\nData: 24/10/2026 22:10\nRecebedor: KARINA LIMA FARIAS\nCPF/CNPJ: ***.918.266-**\nInstituição: Banco Serra\nChave: karina.ofertas55@caixapostal.com\nE2E: E99000001202610242210KSPSCE8753L"
-  }
- ]
+ "anexos": []
 }

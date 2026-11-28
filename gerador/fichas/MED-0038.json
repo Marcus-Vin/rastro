@@ -1,37 +1,34 @@
 {
  "id": "MED-0038",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
+ "golpe": "falsa_central",
  "rede": null,
- "historia": {
-  "produto": "celular top de linha",
-  "preco_anunciado": 1900
- },
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Paulo Farias Carvalho",
+  "nome": "Diego Cavalcanti Dias",
   "genero": "M"
  },
- "valor": 830.0,
- "pago_em": "2026-09-04T13:59",
- "banco_recebedor": "Banco Litoral",
+ "valor": 1970.0,
+ "pago_em": "2026-09-06T22:00",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "minusculo"
+  "giria"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 830",
-  "nome": "T. R. OLIVEIRA"
+  "valor": "R$ 1.970",
+  "nome": "Rosangela Oliveira Brito"
  },
  "permitidos": {
   "chave": [
-   "tatiane.oficial91@caixapostal.com"
+   "81996840244"
   ],
   "conta": [
-   "LIT-0018-0463744-7"
+   "AUR-0010-0389020-8"
   ],
   "telefone_vitima": [
-   "83985283556"
+   "83984478267"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.974.355-**"
+   "***.404.876-**"
   ]
  },
  "limite_caracteres": 2000

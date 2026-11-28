@@ -1,0 +1,45 @@
+{
+ "id": "MED-0163",
+ "tipo": "contestacao",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Mariana Moura Medeiros",
+  "genero": "F"
+ },
+ "valor": 700.0,
+ "pago_em": "2026-09-11T15:48",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "700 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "tatiane.oficial9@caixapostal.com"
+  ],
+  "conta": [
+   "LIT-0004-0428784-9"
+  ],
+  "telefone_vitima": [
+   "83998008050"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.354.729-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

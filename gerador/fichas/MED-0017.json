@@ -1,35 +1,38 @@
 {
  "id": "MED-0017",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-4",
- "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
- "vitima": {
-  "nome": "Fernanda Oliveira Medeiros",
-  "genero": "F"
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "videogame com dois controles",
+  "preco_anunciado": 1500
  },
- "valor": 220.0,
- "pago_em": "2026-10-15T18:02",
- "banco_recebedor": "Banco Aurora",
+ "persona": null,
+ "vitima": {
+  "nome": "Igor Teixeira Vieira",
+  "genero": "M"
+ },
+ "valor": 820.0,
+ "pago_em": "2026-11-08T14:30",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "minusculo"
+  "curto"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 220",
-  "nome": "J. D. OLIVEIRA",
-  "chave": "joana.9625 @ caixapostal.com"
+  "valor": "R$ 820,00",
+  "nome": "C. D. BATISTA",
+  "chave": "(81)985254313"
  },
  "permitidos": {
   "chave": [
-   "joana.9625@caixapostal.com"
+   "81985254313"
   ],
   "conta": [
-   "AUR-0004-0930734-3"
+   "LIT-0008-0374878-8"
   ],
   "telefone_vitima": [
-   "83996663632"
+   "83982686141"
   ],
   "sac": [
    "0800 701 1100",
@@ -40,7 +43,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.926.287-**"
+   "***.729.623-**"
   ]
  },
  "limite_caracteres": 2000

@@ -1,46 +1,45 @@
 {
  "id": "BO-0099",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-4",
+ "golpe": "encomenda",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Larissa Silva Teixeira",
-  "genero": "F"
+  "nome": "André Rocha Carvalho",
+  "genero": "M"
  },
- "valor": 390.0,
- "pago_em": "2026-10-09T09:31",
+ "valor": 107.04,
+ "pago_em": "2026-11-02T10:47",
  "banco_recebedor": "Banco Serra",
- "delegacia": "DP Torre",
- "registrado_em": "2026-10-09",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-11-09",
  "estilo": [
-  "hora_aproximada"
+  "minusculo"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "Karina.ofertas55@caixapostal.com",
-  "nome": "K. L. FARIAS",
-  "banco": "bc serra",
-  "valor": "390 reais"
+  "nome": "ISABELA R COSTA",
+  "banco": "Banco Serra",
+  "valor": "R$ 107,04"
  },
  "frases_golpista": [
-  "todo mundo do grupo já sacou hoje"
+  "o prazo para pagamento vence hoje"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "karina.ofertas55@caixapostal.com"
+   "0c7e0c2b-837f-a04d-f4db-5240dec540b3"
   ],
   "conta": [
-   "SER-0017-0555471-4"
+   "SER-0020-0265225-8"
   ],
   "cpf": [
-   "***.918.266-**"
+   "***.334.545-**"
   ],
   "telefone_vitima": [
-   "83984794123"
+   "84992844438"
   ],
   "sac": [
    "0800 701 1100",
@@ -51,5 +50,10 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 02/11/2026 10:47\nValor: R$ 107,04\nDestino: ISABELA RIBEIRO COSTA\nCPF: ***.334.545-**\nInstituição: BANCO SERRA\nChave Pix: 0c7e0c2b-837f-a04d-f4db-5240dec540b3\nID: E990000022026110210470ZXC9H091DE"
+  }
+ ]
 }

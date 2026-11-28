@@ -2,35 +2,36 @@
  "id": "MED-0100",
  "tipo": "contestacao",
  "golpe": "anuncio_falso",
- "rede": "R-1",
+ "rede": null,
  "historia": {
-  "produto": "moto 160 cilindradas 2019",
-  "preco_anunciado": 3500
+  "produto": "videogame com dois controles",
+  "preco_anunciado": 1500
  },
  "persona": null,
  "vitima": {
-  "nome": "Joana Souza Medeiros",
-  "genero": "F"
+  "nome": "Francisco Brito Carvalho",
+  "genero": "M"
  },
- "valor": 830.0,
- "pago_em": "2026-11-05T13:00",
- "banco_recebedor": "Banco Litoral",
+ "valor": 600.0,
+ "pago_em": "2026-10-17T15:21",
+ "banco_recebedor": "Banco Serra",
  "estilo": [
-  "formal"
+  "longo"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 830"
+  "valor": "R$ 600",
+  "chave": "77b57bb1b93b7275725e08cbbe515017"
  },
  "permitidos": {
   "chave": [
-   "jp.ofertas.vendas@mail.com"
+   "77b57bb1-b93b-7275-725e-08cbbe515017"
   ],
   "conta": [
-   "LIT-0002-0099881-1"
+   "SER-0023-0263557-8"
   ],
   "telefone_vitima": [
-   "84990957023"
+   "83992024949"
   ],
   "sac": [
    "0800 701 1100",
@@ -41,7 +42,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.554.210-**"
+   "***.729.393-**"
   ]
  },
  "limite_caracteres": 2000

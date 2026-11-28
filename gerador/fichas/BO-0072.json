@@ -1,47 +1,54 @@
 {
  "id": "BO-0072",
  "tipo": "bo",
- "golpe": "falso_investimento",
- "rede": "R-6",
- "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
- "vitima": {
-  "nome": "Vanessa Pereira Lima",
-  "genero": "F"
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
  },
- "valor": 800.0,
- "pago_em": "2026-10-16T14:14",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Jaguaribe",
- "registrado_em": "2026-10-17",
+ "persona": null,
+ "vitima": {
+  "nome": "Rafael Ribeiro Farias",
+  "genero": "M"
+ },
+ "valor": 700.0,
+ "pago_em": "2026-11-18T20:13",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-11-23",
  "estilo": [
-  "formal"
+  "curto"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "banco": "bco litoral",
-  "nome": "VANESSA MONTEIRO RODRIGUES",
-  "valor": "800 reais",
-  "telefone_vitima": "81 9 8133 9281",
-  "sac_banco_vitima": "0800 721 0000"
+  "chave": "83991234576",
+  "nome": "MARCOS SILVA LIMA",
+  "banco": "bco aurora",
+  "valor": "R$ 700",
+  "telefone_vitima": "+55 81 99085-0593",
+  "sac_banco_vitima": "0800 721 0000",
+  "central_feiraja": "(11) 3090-4412"
  },
  "frases_golpista": [
-  "pra sacar precisa pagar o imposto da operação antes"
+  "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+  "preço baixo pq preciso vender rapido"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "f48cec78-7265-f93a-37bc-1b99d2b193d1"
+   "83991234567",
+   "83991234576"
   ],
   "conta": [
-   "LIT-0012-0959082-2"
+   "AUR-0001-0045123-9"
   ],
   "cpf": [
-   "***.965.666-**"
+   "***.123.456-**"
   ],
   "telefone_vitima": [
-   "81981339281"
+   "81990850593"
   ],
   "sac": [
    "0800 701 1100",
@@ -54,10 +61,15 @@
  },
  "anexos": [
   {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 18/11/2026 20:13\nValor: R$ 700,00\nDestino: MARCOS SILVA LIMA\nCPF: ***.123.456-**\nInstituição: BANCO AURORA\nChave Pix: 83991234567\nID: E99000002202611182013TJ7LF3B7F9R"
+  },
+  {
    "tipo": "conversa",
    "escrever": true,
    "obrigatorias": [
-    "rendimento garantido de 5% ao dia"
+    "faz o pix que amanhã cedo eu te entrego",
+    "83991234567"
    ]
   }
  ]

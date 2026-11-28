@@ -9,29 +9,29 @@
  },
  "persona": null,
  "vitima": {
-  "nome": "Diego Farias Medeiros",
-  "genero": "M"
+  "nome": "Patrícia Medeiros Melo",
+  "genero": "F"
  },
- "valor": 620.0,
- "pago_em": "2026-11-27T19:24",
+ "valor": 1000.0,
+ "pago_em": "2026-11-18T16:54",
  "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "curto"
+  "formal"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 620",
-  "nome": "beatriz pinto vieira"
+  "valor": "R$ 1.000,00",
+  "chave": "83994536202"
  },
  "permitidos": {
   "chave": [
-   "7366cdcf-1ba1-cde1-1df5-1cf198d4af11"
+   "83994536202"
   ],
   "conta": [
-   "LIT-0029-0397765-5"
+   "LIT-0020-0390801-1"
   ],
   "telefone_vitima": [
-   "84994062589"
+   "83998521517"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +42,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.947.190-**"
+   "***.720.670-**"
   ]
  },
  "limite_caracteres": 2000

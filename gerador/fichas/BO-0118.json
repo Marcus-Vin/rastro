@@ -1,46 +1,46 @@
 {
  "id": "BO-0118",
  "tipo": "bo",
- "golpe": "falso_investimento",
- "rede": "R-6",
+ "golpe": "falso_ingresso",
+ "rede": null,
  "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "persona": null,
  "vitima": {
-  "nome": "Thiago Oliveira Santos",
-  "genero": "M"
+  "nome": "Mariana Farias Gomes",
+  "genero": "F"
  },
- "valor": 920.0,
- "pago_em": "2026-11-17T20:33",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Santa Rita",
- "registrado_em": "2026-11-18",
+ "valor": 540.0,
+ "pago_em": "2026-09-09T14:00",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-09-16",
  "estilo": [
   "formal"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "KARINA.OFICIAL34@MAIL.COM",
-  "nome": "karina silva freitas",
-  "banco": "banco aurora",
-  "valor": "R$ 920"
+  "conta": "banco litoral ag 17 cc 659441-7",
+  "nome": "JULIANA P MELO",
+  "valor": "540 reais"
  },
  "frases_golpista": [
-  "quanto mais você coloca, mais o robô rende"
+  "os ingressos são originais, comprei e não vou poder ir",
+  "tem outro rapaz querendo, preciso confirmar agora"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "karina.oficial34@mail.com"
+   "juliana.oficial71@caixapostal.com"
   ],
   "conta": [
-   "AUR-0028-0255469-1"
+   "LIT-0017-0659441-7"
   ],
   "cpf": [
-   "***.947.132-**"
+   "***.491.776-**"
   ],
   "telefone_vitima": [
-   "83982496412"
+   "81990847054"
   ],
   "sac": [
    "0800 701 1100",
@@ -51,5 +51,13 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "tem outro rapaz querendo, preciso confirmar agora"
+   ]
+  }
+ ]
 }

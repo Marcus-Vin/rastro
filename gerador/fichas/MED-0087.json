@@ -1,35 +1,36 @@
 {
  "id": "MED-0087",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-3",
- "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
+ "persona": null,
  "vitima": {
-  "nome": "Sérgio Nascimento Dias",
+  "nome": "Fábio Rodrigues Carvalho",
   "genero": "M"
  },
- "valor": 210.0,
- "pago_em": "2026-09-23T22:20",
- "banco_recebedor": "Banco Serra",
+ "valor": 780.0,
+ "pago_em": "2026-11-10T20:13",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "longo"
+  "giria"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 210",
-  "nome": "Edson Farias",
-  "chave": "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+  "valor": "780 reais"
  },
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "83994536202"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "LIT-0020-0390801-1"
   ],
   "telefone_vitima": [
-   "81991324138"
+   "81984794859"
   ],
   "sac": [
    "0800 701 1100",
@@ -40,7 +41,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.720.670-**"
   ]
  },
  "limite_caracteres": 2000

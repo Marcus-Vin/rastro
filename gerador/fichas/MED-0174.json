@@ -1,0 +1,46 @@
+{
+ "id": "MED-0174",
+ "tipo": "contestacao",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Otávio Freitas Moura",
+  "genero": "M"
+ },
+ "valor": 680.0,
+ "pago_em": "2026-11-22T20:46",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 680",
+  "nome": "Sergio"
+ },
+ "permitidos": {
+  "chave": [
+   "83989728028"
+  ],
+  "conta": [
+   "SER-0027-0076952-1"
+  ],
+  "telefone_vitima": [
+   "84981563667"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.195.597-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

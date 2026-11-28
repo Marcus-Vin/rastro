@@ -2,48 +2,46 @@
  "id": "BO-0100",
  "tipo": "bo",
  "golpe": "falso_emprego",
- "rede": "R-5",
+ "rede": "R-3",
  "historia": {},
  "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Beatriz Cavalcanti Teixeira",
-  "genero": "F"
+  "nome": "José Oliveira Monteiro",
+  "genero": "M"
  },
- "valor": 110.0,
- "pago_em": "2026-11-18T17:25",
+ "valor": 190.0,
+ "pago_em": "2026-09-14T16:23",
  "banco_recebedor": "Banco Serra",
- "delegacia": "Central de Flagrantes",
- "registrado_em": "2026-11-28",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-09-14",
  "estilo": [
-  "hora_aproximada"
+  "minusculo"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "tatiane.ofertas5@caixapostal.com",
-  "nome": "Tatiane Costa Nascimento",
-  "banco": "banco serra",
-  "valor": "110 reais",
-  "telefone_vitima": "+55 81 98223-1749",
-  "sac_banco_vitima": "0800 701 1100"
+  "chave": "(83)987024856",
+  "nome": "felipe correia vieira",
+  "banco": "serra",
+  "valor": "R$ 190"
  },
  "frases_golpista": [
   "todo mundo do grupo já sacou hoje",
-  "falta só a última tarefa premium pra liberar tudo"
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "tatiane.ofertas5@caixapostal.com"
+   "83987024856"
   ],
   "conta": [
-   "SER-0017-0033283-4"
+   "SER-0022-0974425-4"
   ],
   "cpf": [
-   "***.642.757-**"
+   "***.877.320-**"
   ],
   "telefone_vitima": [
-   "81982231749"
+   "84981130405"
   ],
   "sac": [
    "0800 701 1100",

@@ -1,54 +1,45 @@
 {
  "id": "BO-0042",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
- },
- "persona": null,
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "André Souza Lima",
+  "nome": "Carlos Almeida Pereira",
   "genero": "M"
  },
  "valor": 840.0,
- "pago_em": "2026-11-26T17:18",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Bayeux",
- "registrado_em": "2026-11-26",
+ "pago_em": "2026-09-26T17:00",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-10-06",
  "estilo": [
-  "hora_aproximada",
-  "minusculo"
+  "erros_digitacao"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "83 9 9453 6202",
-  "nome": "MARIANA P MONTEIRO",
-  "banco": "litoral",
-  "valor": "R$ 810,00",
-  "central_feiraja": "(11) 3090-4412"
+  "chave": "(84)985847400",
+  "nome": "N. M. ROCHA",
+  "valor": "840 reais"
  },
  "frases_golpista": [
-  "só consigo mostrar depois do sinal, to viajando"
+  "pra sacar precisa pagar o imposto da operação antes"
  ],
- "erro_corrigido_pelo_comprovante": {
-  "campo": "valor",
-  "escrito_no_texto": "810.0"
- },
- "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83994536202"
+   "84985847400"
   ],
   "conta": [
-   "LIT-0020-0390801-1"
+   "SER-0015-0980784-8"
   ],
   "cpf": [
-   "***.720.670-**"
+   "***.649.222-**"
   ],
   "telefone_vitima": [
-   "83981937135"
+   "83990934012"
   ],
   "sac": [
    "0800 701 1100",
@@ -59,10 +50,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 26/11/2026 17:18\nValor: R$ 840,00\nDestino: MARIANA PINTO MONTEIRO\nCPF: ***.720.670-**\nInstituição: BANCO LITORAL\nChave Pix: 83994536202\nID: E99000003202611261718JZGQPU6L2F2"
-  }
- ]
+ "anexos": []
 }

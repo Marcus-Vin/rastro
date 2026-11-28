@@ -4,34 +4,35 @@
  "golpe": "anuncio_falso",
  "rede": "R-1",
  "historia": {
-  "produto": "notebook gamer",
-  "preco_anunciado": 2400
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
  },
  "persona": null,
  "vitima": {
-  "nome": "Beatriz Santos Almeida",
+  "nome": "Helena Santos Souza",
   "genero": "F"
  },
- "valor": 840.0,
- "pago_em": "2026-11-20T18:37",
- "banco_recebedor": "Banco Litoral",
+ "valor": 950.0,
+ "pago_em": "2026-11-27T19:41",
+ "banco_recebedor": "Banco Serra",
  "estilo": [
-  "minusculo"
+  "longo"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "840 reais",
-  "nome": "mariana pinto monteiro"
+  "valor": "950 reais",
+  "nome": "D. S. PINTO",
+  "chave": "83 9 9090 7902"
  },
  "permitidos": {
   "chave": [
-   "83994536202"
+   "83990907902"
   ],
   "conta": [
-   "LIT-0020-0390801-1"
+   "SER-0026-0951163-2"
   ],
   "telefone_vitima": [
-   "81992831654"
+   "83986716115"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +43,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.720.670-**"
+   "***.456.597-**"
   ]
  },
  "limite_caracteres": 2000

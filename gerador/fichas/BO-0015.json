@@ -1,47 +1,45 @@
 {
  "id": "BO-0015",
  "tipo": "bo",
- "golpe": "falso_investimento",
- "rede": "R-6",
+ "golpe": "falsa_central",
+ "rede": null,
  "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "persona": null,
  "vitima": {
-  "nome": "André Barbosa Farias",
-  "genero": "M"
+  "nome": "Fabiana Ribeiro Carvalho",
+  "genero": "F"
  },
- "valor": 2500.0,
- "pago_em": "2026-09-28T22:27",
+ "valor": 1670.0,
+ "pago_em": "2026-10-20T14:03",
  "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Torre",
- "registrado_em": "2026-09-29",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-10-30",
  "estilo": [
-  "minusculo"
+  "erros_digitacao"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "Rafael.oficial15@correio.net",
-  "nome": "Rafael Rodrigues Oliveira",
-  "valor": "2.500 reais",
-  "telefone_vitima": "84982304478",
-  "sac_banco_vitima": "0800 721 0000"
+  "chave": "bruno.oficial5 @ caixapostal.com",
+  "banco": "Banco Litoral",
+  "valor": "R$ 1.670,00"
  },
  "frases_golpista": [
-  "rendimento garantido de 5% ao dia"
+  "é um procedimento padrão de segurança"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "rafael.oficial15@correio.net"
+   "bruno.oficial5@caixapostal.com"
   ],
   "conta": [
-   "LIT-0001-0043097-3"
+   "LIT-0015-0191722-0"
   ],
   "cpf": [
-   "***.495.934-**"
+   "***.474.198-**"
   ],
   "telefone_vitima": [
-   "84982304478"
+   "83986084866"
   ],
   "sac": [
    "0800 701 1100",

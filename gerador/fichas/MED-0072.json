@@ -1,33 +1,34 @@
 {
  "id": "MED-0072",
  "tipo": "contestacao",
- "golpe": "falsa_central",
- "rede": "R-2",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
  "historia": {},
- "persona": null,
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "André Freitas Correia",
+  "nome": "Diego Rodrigues Rocha",
   "genero": "M"
  },
- "valor": 2910.0,
- "pago_em": "2026-09-30T16:06",
+ "valor": 90.0,
+ "pago_em": "2026-09-19T16:58",
  "banco_recebedor": "Banco Aurora",
  "estilo": [
   "formal"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 2.910"
+  "valor": "90 reais",
+  "nome": "Roberto Barbosa"
  },
  "permitidos": {
   "chave": [
-   "08f0ec3b-611c-e71d-a182-46f850271622"
+   "83984271611"
   ],
   "conta": [
-   "AUR-0022-0959032-5"
+   "AUR-0006-0866602-4"
   ],
   "telefone_vitima": [
-   "83989370721"
+   "84999525708"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.169.764-**"
+   "***.218.966-**"
   ]
  },
  "limite_caracteres": 2000

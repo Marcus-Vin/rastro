@@ -1,33 +1,38 @@
 {
  "id": "MED-0031",
  "tipo": "contestacao",
- "golpe": "falso_investimento",
- "rede": "R-6",
- "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "notebook gamer",
+  "preco_anunciado": 2400
+ },
+ "persona": null,
  "vitima": {
-  "nome": "Fernanda Melo Teixeira",
+  "nome": "Beatriz Santos Almeida",
   "genero": "F"
  },
- "valor": 2420.0,
- "pago_em": "2026-10-07T17:37",
+ "valor": 840.0,
+ "pago_em": "2026-11-20T18:37",
  "banco_recebedor": "Banco Litoral",
  "estilo": [
   "minusculo"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 2.420"
+  "valor": "840 reais",
+  "nome": "Mariana",
+  "chave": "83994536202"
  },
  "permitidos": {
   "chave": [
-   "rafael.oficial15@correio.net"
+   "83994536202"
   ],
   "conta": [
-   "LIT-0001-0043097-3"
+   "LIT-0020-0390801-1"
   ],
   "telefone_vitima": [
-   "83984481597"
+   "81992831654"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +43,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.495.934-**"
+   "***.720.670-**"
   ]
  },
  "limite_caracteres": 2000

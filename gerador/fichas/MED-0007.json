@@ -1,33 +1,34 @@
 {
  "id": "MED-0007",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-5",
+ "golpe": "falsa_central",
+ "rede": "R-2",
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Mateus Cavalcanti Costa",
+  "nome": "Diego Pinto Batista",
   "genero": "M"
  },
- "valor": 220.0,
- "pago_em": "2026-11-22T12:18",
- "banco_recebedor": "Banco Serra",
+ "valor": 4850.0,
+ "pago_em": "2026-10-10T10:46",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "formal"
+  "longo"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "220 reais"
+  "valor": "R$ 4850",
+  "chave": "08F0EC3B-611C-E71D-A182-46F850271622"
  },
  "permitidos": {
   "chave": [
-   "tatiane.ofertas5@caixapostal.com"
+   "08f0ec3b-611c-e71d-a182-46f850271622"
   ],
   "conta": [
-   "SER-0017-0033283-4"
+   "AUR-0022-0959032-5"
   ],
   "telefone_vitima": [
-   "84990014174"
+   "83989406400"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.642.757-**"
+   "***.169.764-**"
   ]
  },
  "limite_caracteres": 2000

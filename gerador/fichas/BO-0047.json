@@ -1,46 +1,47 @@
 {
  "id": "BO-0047",
  "tipo": "bo",
- "golpe": "falso_investimento",
- "rede": "R-6",
+ "golpe": "falsa_central",
+ "rede": null,
  "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "persona": null,
  "vitima": {
-  "nome": "Edson Souza Freitas",
-  "genero": "M"
+  "nome": "Vanessa Barbosa Dias",
+  "genero": "F"
  },
- "valor": 1570.0,
- "pago_em": "2026-11-18T16:24",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Jaguaribe",
- "registrado_em": "2026-11-25",
+ "valor": 2090.0,
+ "pago_em": "2026-11-25T19:23",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-11-27",
  "estilo": [
-  "formal",
-  "longo"
+  "hora_aproximada",
+  "curto"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "conta": "agência 0028 conta 0255469-1",
-  "valor": "R$ 1.570,00"
+  "chave": "21b2c119-e45f-f2f6-1394-8d5d1b077587",
+  "nome": "antonio moura rodrigues",
+  "banco": "bco litoral",
+  "valor": "R$ 2090"
  },
  "frases_golpista": [
-  "pra sacar precisa pagar o imposto da operação antes",
-  "quanto mais você coloca, mais o robô rende"
+  "não desligue, estou com o setor de fraudes na linha"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "karina.oficial34@mail.com"
+   "21b2c119-e45f-f2f6-1394-8d5d1b077587"
   ],
   "conta": [
-   "AUR-0028-0255469-1"
+   "LIT-0003-0800479-8"
   ],
   "cpf": [
-   "***.947.132-**"
+   "***.393.609-**"
   ],
   "telefone_vitima": [
-   "83987533893"
+   "83984830488"
   ],
   "sac": [
    "0800 701 1100",
@@ -54,7 +55,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 1.570,00\nData: 18/11/2026 16:24\nRecebedor: KARINA SILVA FREITAS\nCPF/CNPJ: ***.947.132-**\nInstituição: Banco Aurora\nChave: karina.oficial34@mail.com\nE2E: E99000001202611181624XFLZ47VXTCG"
+   "texto": "Pix enviado\nR$ 2.090,00\nPara: ANTONIO MOURA RODRIGUES\nBANCO LITORAL\nAgência: 0003 Conta: 0800479-8\n25/11/2026 19:23\nID da transação: E990000022026112519230LAA7TY867M"
   }
  ]
 }

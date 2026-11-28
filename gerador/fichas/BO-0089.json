@@ -1,48 +1,48 @@
 {
  "id": "BO-0089",
  "tipo": "bo",
- "golpe": "falso_aluguel",
+ "golpe": "encomenda",
  "rede": null,
  "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Luiz Rocha Almeida",
-  "genero": "M"
+  "nome": "Vanessa Medeiros Cavalcanti",
+  "genero": "F"
  },
- "valor": 420.0,
- "pago_em": "2026-09-08T16:26",
+ "valor": 125.01,
+ "pago_em": "2026-10-20T10:28",
  "banco_recebedor": "Banco Litoral",
  "delegacia": "DP Torre",
- "registrado_em": "2026-09-15",
+ "registrado_em": "2026-10-22",
  "estilo": [
-  "giria",
-  "hora_aproximada"
+  "formal"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "+55 81 98146-1587",
-  "nome": "NATALIA B. DIAS",
+  "chave": "83 9 9107 0592",
+  "nome": "Francisco Pereira Ribeiro",
   "banco": "bco litoral",
-  "valor": "R$ 420",
-  "central_feiraja": "(11) 3090-4412"
+  "valor": "125,01",
+  "telefone_vitima": "+55 81 99188-2052",
+  "sac_banco_vitima": "0800 701 1100"
  },
  "frases_golpista": [
-  "metade agora e metade na entrega das chaves"
+  "após o pagamento a entrega é feita em 24 horas"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "81981461587"
+   "83991070592"
   ],
   "conta": [
-   "LIT-0025-0148973-4"
+   "LIT-0024-0224015-8"
   ],
   "cpf": [
-   "***.731.524-**"
+   "***.157.531-**"
   ],
   "telefone_vitima": [
-   "84994563989"
+   "81991882052"
   ],
   "sac": [
    "0800 701 1100",
@@ -55,8 +55,12 @@
  },
  "anexos": [
   {
-   "tipo": "comprovante_pix",
-   "texto": "Pix enviado\nR$ 420,00\nPara: NATALIA BARBOSA DIAS\nBANCO LITORAL\nAgência: 0025 Conta: 0148973-4\n08/09/2026 16:26\nID da transação: E99000001202609081626PL5NY51UY8P"
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "após o pagamento a entrega é feita em 24 horas",
+    "83 9 9107 0592"
+   ]
   }
  ]
 }

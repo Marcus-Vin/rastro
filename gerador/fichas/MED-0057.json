@@ -6,19 +6,18 @@
  "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Renata Farias Almeida",
+  "nome": "Camila Dias Ribeiro",
   "genero": "F"
  },
- "valor": 3130.0,
- "pago_em": "2026-09-29T12:21",
+ "valor": 4990.0,
+ "pago_em": "2026-09-13T12:33",
  "banco_recebedor": "Banco Litoral",
  "estilo": [
   "giria"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "3130 reais",
-  "chave": "aline.ofertas19 @ caixapostal.com"
+  "valor": "4.990 reais"
  },
  "permitidos": {
   "chave": [
@@ -28,7 +27,7 @@
    "LIT-0026-0032464-7"
   ],
   "telefone_vitima": [
-   "81991949091"
+   "83987930272"
   ],
   "sac": [
    "0800 701 1100",

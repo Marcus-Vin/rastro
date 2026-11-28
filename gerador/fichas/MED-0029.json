@@ -1,35 +1,38 @@
 {
  "id": "MED-0029",
  "tipo": "contestacao",
- "golpe": "falsa_central",
- "rede": "R-2",
- "historia": {},
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "celular top de linha",
+  "preco_anunciado": 1900
+ },
  "persona": null,
  "vitima": {
-  "nome": "Mateus Pereira Dias",
-  "genero": "M"
+  "nome": "Eliane Pereira Lima",
+  "genero": "F"
  },
- "valor": 2910.0,
- "pago_em": "2026-09-30T10:10",
- "banco_recebedor": "Banco Litoral",
+ "valor": 710.0,
+ "pago_em": "2026-11-11T22:35",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "curto"
+  "formal"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 2.910,00",
-  "nome": "A. S. OLIVEIRA",
-  "chave": "aline.ofertas19@caixapostal.com"
+  "valor": "R$ 710",
+  "nome": "Marcos",
+  "chave": "83991234567"
  },
  "permitidos": {
   "chave": [
-   "aline.ofertas19@caixapostal.com"
+   "83991234567"
   ],
   "conta": [
-   "LIT-0026-0032464-7"
+   "AUR-0001-0045123-9"
   ],
   "telefone_vitima": [
-   "81997569676"
+   "83985273796"
   ],
   "sac": [
    "0800 701 1100",
@@ -40,7 +43,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.449.261-**"
+   "***.123.456-**"
   ]
  },
  "limite_caracteres": 2000

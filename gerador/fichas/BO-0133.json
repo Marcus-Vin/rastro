@@ -1,0 +1,58 @@
+{
+ "id": "BO-0133",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Camila Nascimento Melo",
+  "genero": "F"
+ },
+ "valor": 2900.0,
+ "pago_em": "2026-09-12T18:49",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-09-12",
+ "estilo": [
+  "hora_aproximada",
+  "giria"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "aline.ofertas19 @ caixapostal.com",
+  "nome": "A. S. OLIVEIRA",
+  "banco": "litoral",
+  "valor": "R$ 2900",
+  "telefone_vitima": "+55 83 99545-0539",
+  "sac_banco_vitima": "0800 701 1100"
+ },
+ "frases_golpista": [
+  "detectamos uma compra suspeita no seu cartão"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "aline.ofertas19@caixapostal.com"
+  ],
+  "conta": [
+   "LIT-0026-0032464-7"
+  ],
+  "cpf": [
+   "***.449.261-**"
+  ],
+  "telefone_vitima": [
+   "83995450539"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

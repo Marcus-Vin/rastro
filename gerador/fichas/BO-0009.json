@@ -1,50 +1,45 @@
 {
  "id": "BO-0009",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": null,
- "historia": {
-  "produto": "videogame com dois controles",
-  "preco_anunciado": 1500
- },
- "persona": null,
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Débora Medeiros Freitas",
+  "nome": "Priscila Ribeiro Rocha",
   "genero": "F"
  },
- "valor": 900.0,
- "pago_em": "2026-11-23T09:39",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "Central de Flagrantes",
- "registrado_em": "2026-11-28",
+ "valor": 1290.0,
+ "pago_em": "2026-10-29T21:33",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "Delegacia de Crimes Cibernéticos",
+ "registrado_em": "2026-10-29",
  "estilo": [
-  "erros_digitacao",
-  "minusculo"
+  "giria"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "(83) 98967-1410",
-  "nome": "Isabela",
-  "banco": "banco litoral",
-  "valor": "R$ 900,00"
+  "chave": "gabriela.loja53 @ mail.com",
+  "banco": "banco aurora",
+  "valor": "1.290 reais"
  },
  "frases_golpista": [
-  "faz o pix que amanhã cedo eu te entrego"
+  "pra sacar precisa pagar o imposto da operação antes"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83989671410"
+   "gabriela.loja53@mail.com"
   ],
   "conta": [
-   "LIT-0021-0695314-8"
+   "AUR-0006-0041498-8"
   ],
   "cpf": [
-   "***.464.689-**"
+   "***.939.600-**"
   ],
   "telefone_vitima": [
-   "84999316511"
+   "81988624288"
   ],
   "sac": [
    "0800 701 1100",
@@ -57,12 +52,8 @@
  },
  "anexos": [
   {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "faz o pix que amanhã cedo eu te entrego",
-    "(83) 98967-1410"
-   ]
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 1.290,00\nPara: GABRIELA MONTEIRO LIMA\nBANCO AURORA\nAgência: 0006 Conta: 0041498-8\n29/10/2026 21:33\nID da transação: E99000002202610292133CH43ASDPE7W"
   }
  ]
 }

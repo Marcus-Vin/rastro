@@ -1,51 +1,46 @@
 {
  "id": "BO-0084",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
- },
- "persona": null,
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Fábio Rodrigues Carvalho",
+  "nome": "Sérgio Barbosa Medeiros",
   "genero": "M"
  },
- "valor": 780.0,
- "pago_em": "2026-11-10T20:13",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Santa Rita",
- "registrado_em": "2026-11-11",
+ "valor": 310.0,
+ "pago_em": "2026-09-29T18:34",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-10-02",
  "estilo": [
-  "erros_digitacao",
-  "curto"
+  "minusculo",
+  "erros_digitacao"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "83 99453-6202",
-  "nome": "MARIANA PINTO MONTEIRO",
-  "banco": "bco litoral",
-  "valor": "R$ 780,00"
+  "chave": "83 98702-4856",
+  "valor": "R$ 310"
  },
  "frases_golpista": [
-  "preço baixo pq preciso vender rapido",
-  "manda o sinal que eu seguro pra vc"
+  "falta só a última tarefa premium pra liberar tudo",
+  "pra liberar o saque precisa pagar a taxa de ativação da conta"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "83994536202"
+   "83987024856"
   ],
   "conta": [
-   "LIT-0020-0390801-1"
+   "SER-0022-0974425-4"
   ],
   "cpf": [
-   "***.720.670-**"
+   "***.877.320-**"
   ],
   "telefone_vitima": [
-   "81984794859"
+   "81984660770"
   ],
   "sac": [
    "0800 701 1100",
@@ -56,5 +51,17 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 29/09/2026 18:34\nValor: R$ 310,00\nDestino: FELIPE CORREIA VIEIRA\nCPF: ***.877.320-**\nInstituição: BANCO SERRA\nChave Pix: 83987024856\nID: E99000001202609291834M6VBACJ8VDB"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "pra liberar o saque precisa pagar a taxa de ativação da conta"
+   ]
+  }
+ ]
 }

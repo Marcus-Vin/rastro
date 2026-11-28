@@ -1,34 +1,34 @@
 {
  "id": "MED-0065",
  "tipo": "contestacao",
- "golpe": "falso_ingresso",
+ "golpe": "falso_aluguel",
  "rede": null,
  "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Simone Lima Costa",
+  "nome": "Juliana Dias Freitas",
   "genero": "F"
  },
- "valor": 750.0,
- "pago_em": "2026-10-03T15:04",
- "banco_recebedor": "Banco Serra",
+ "valor": 570.0,
+ "pago_em": "2026-09-26T19:15",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "formal"
+  "curto"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "750 reais",
-  "nome": "marcos ferreira lima"
+  "valor": "R$ 570,00",
+  "chave": "81 99931-5060"
  },
  "permitidos": {
   "chave": [
-   "marcos.ingressos@mail.com"
+   "81999315060"
   ],
   "conta": [
-   "SER-0002-0054410-6"
+   "AUR-0009-0582741-8"
   ],
   "telefone_vitima": [
-   "83998256137"
+   "81987689506"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.987.654-**"
+   "***.752.917-**"
   ]
  },
  "limite_caracteres": 2000

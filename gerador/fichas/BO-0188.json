@@ -1,0 +1,61 @@
+{
+ "id": "BO-0188",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Otávio Freitas Moura",
+  "genero": "M"
+ },
+ "valor": 680.0,
+ "pago_em": "2026-11-22T20:46",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-11-23",
+ "estilo": [
+  "longo",
+  "erros_digitacao"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "nome": "SERGIO O. BARBOSA",
+  "banco": "bco serra",
+  "valor": "R$ 680,00",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "faz a reserva hoje que eu bloqueio a data"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83989728028"
+  ],
+  "conta": [
+   "SER-0027-0076952-1"
+  ],
+  "cpf": [
+   "***.195.597-**"
+  ],
+  "telefone_vitima": [
+   "84981563667"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 22/11/2026 20:46\nValor: R$ 680,00\nDestino: SERGIO OLIVEIRA BARBOSA\nCPF: ***.195.597-**\nInstituição: BANCO SERRA\nChave Pix: 83989728028\nID: E99000002202611222046NQJF10MMM8Y"
+  }
+ ]
+}

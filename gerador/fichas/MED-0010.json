@@ -1,33 +1,33 @@
 {
  "id": "MED-0010",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-3",
+ "golpe": "falsa_central",
+ "rede": "R-2",
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Rafael Vieira Silva",
+  "nome": "André Freitas Correia",
   "genero": "M"
  },
- "valor": 190.0,
- "pago_em": "2026-09-20T15:29",
- "banco_recebedor": "Banco Serra",
+ "valor": 2910.0,
+ "pago_em": "2026-09-30T16:06",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "formal"
+  "giria"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 190"
+  "valor": "2910 reais"
  },
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "aline.ofertas19@caixapostal.com"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "LIT-0026-0032464-7"
   ],
   "telefone_vitima": [
-   "81995626782"
+   "83989370721"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.449.261-**"
   ]
  },
  "limite_caracteres": 2000

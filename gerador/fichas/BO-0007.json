@@ -1,53 +1,46 @@
 {
  "id": "BO-0007",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "celular top de linha",
-  "preco_anunciado": 1900
- },
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Daniela Araújo Nascimento",
+  "nome": "Aline Moura Rocha",
   "genero": "F"
  },
- "valor": 600.0,
- "pago_em": "2026-11-27T22:07",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Valentina",
- "registrado_em": "2026-11-27",
+ "valor": 1230.0,
+ "pago_em": "2026-09-14T18:11",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-09-14",
  "estilo": [
-  "minusculo",
-  "longo"
+  "formal"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "83.99453.6202",
-  "nome": "Mariana Monteiro",
-  "banco": "bco litoral",
-  "valor": "R$ 600",
-  "telefone_vitima": "83994182436",
-  "sac_banco_vitima": "0800 721 0000",
-  "central_feiraja": "(11) 3090-4412"
+  "chave": "8adb239a-2026-0a82-7a29-7e3f35147ccf",
+  "nome": "marcio rocha monteiro",
+  "valor": "1.230 reais"
  },
  "frases_golpista": [
-  "preço baixo pq preciso vender rapido"
+  "to sem acesso ao banco, paga um boleto pra mim?",
+  "oi mãe, troquei de número, salva esse"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83994536202"
+   "8adb239a-2026-0a82-7a29-7e3f35147ccf"
   ],
   "conta": [
-   "LIT-0020-0390801-1"
+   "SER-0005-0890838-5"
   ],
   "cpf": [
-   "***.720.670-**"
+   "***.501.299-**"
   ],
   "telefone_vitima": [
-   "83994182436"
+   "81996272585"
   ],
   "sac": [
    "0800 701 1100",

@@ -6,29 +6,28 @@
  "historia": {},
  "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Fábio Farias Brito",
-  "genero": "M"
+  "nome": "Joana Melo Barbosa",
+  "genero": "F"
  },
- "valor": 2570.0,
- "pago_em": "2026-09-18T19:10",
- "banco_recebedor": "Banco Litoral",
+ "valor": 1230.0,
+ "pago_em": "2026-11-11T20:17",
+ "banco_recebedor": "Banco Serra",
  "estilo": [
-  "minusculo"
+  "giria"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 2.570,00",
-  "nome": "Vanessa Monteiro Rodrigues"
+  "valor": "R$ 1.230,00"
  },
  "permitidos": {
   "chave": [
-   "f48cec78-7265-f93a-37bc-1b99d2b193d1"
+   "84985847400"
   ],
   "conta": [
-   "LIT-0012-0959082-2"
+   "SER-0015-0980784-8"
   ],
   "telefone_vitima": [
-   "81998231144"
+   "83988145784"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.965.666-**"
+   "***.649.222-**"
   ]
  },
  "limite_caracteres": 2000

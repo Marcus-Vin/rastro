@@ -1,34 +1,35 @@
 {
  "id": "MED-0109",
  "tipo": "contestacao",
- "golpe": "falso_aluguel",
- "rede": null,
+ "golpe": "falsa_central",
+ "rede": "R-2",
  "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Mateus Barbosa Batista",
+  "nome": "José Ribeiro Costa",
   "genero": "M"
  },
- "valor": 680.0,
- "pago_em": "2026-09-24T17:12",
- "banco_recebedor": "Banco Serra",
+ "valor": 2160.0,
+ "pago_em": "2026-10-08T13:06",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "giria"
+  "minusculo"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 680,00",
-  "nome": "Ricardo Freitas Pereira"
+  "valor": "R$ 2.160",
+  "nome": "aline santos oliveira",
+  "chave": "ALINE.OFERTAS19@CAIXAPOSTAL.COM"
  },
  "permitidos": {
   "chave": [
-   "83997924957"
+   "aline.ofertas19@caixapostal.com"
   ],
   "conta": [
-   "SER-0018-0956614-0"
+   "LIT-0026-0032464-7"
   ],
   "telefone_vitima": [
-   "83995197088"
+   "84993262893"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +40,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.735.144-**"
+   "***.449.261-**"
   ]
  },
  "limite_caracteres": 2000

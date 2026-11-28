@@ -1,47 +1,51 @@
 {
  "id": "BO-0019",
  "tipo": "bo",
- "golpe": "falsa_central",
- "rede": null,
- "historia": {},
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "bicicleta elétrica",
+  "preco_anunciado": 2100
+ },
  "persona": null,
  "vitima": {
-  "nome": "Sérgio Cavalcanti Batista",
-  "genero": "M"
+  "nome": "Larissa Araújo Almeida",
+  "genero": "F"
  },
- "valor": 4490.0,
- "pago_em": "2026-09-29T18:47",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Torre",
- "registrado_em": "2026-10-01",
+ "valor": 860.0,
+ "pago_em": "2026-11-26T18:14",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-11-26",
  "estilo": [
   "minusculo",
-  "hora_aproximada"
+  "erros_digitacao"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "conta": "agência 1, conta 973369-4",
-  "valor": "4490 reais",
-  "telefone_vitima": "83 9 9683 9556",
-  "sac_banco_vitima": "0800 721 0000"
+  "chave": "83 9 9090 7902",
+  "banco": "bc serra",
+  "valor": "R$ 860",
+  "central_feiraja": "(11) 3090-4412"
  },
  "frases_golpista": [
-  "detectamos uma compra suspeita no seu cartão"
+  "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+  "faz o pix que amanhã cedo eu te entrego"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "thiago.loja26@correio.net"
+   "83990907902"
   ],
   "conta": [
-   "AUR-0001-0973369-4"
+   "SER-0026-0951163-2"
   ],
   "cpf": [
-   "***.639.875-**"
+   "***.456.597-**"
   ],
   "telefone_vitima": [
-   "83996839556"
+   "83995434275"
   ],
   "sac": [
    "0800 701 1100",
@@ -52,13 +56,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "detectamos uma compra suspeita no seu cartão"
-   ]
-  }
- ]
+ "anexos": []
 }

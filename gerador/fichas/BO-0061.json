@@ -1,45 +1,47 @@
 {
  "id": "BO-0061",
  "tipo": "bo",
- "golpe": "falsa_central",
- "rede": "R-2",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
  "historia": {},
- "persona": null,
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Camila Nascimento Melo",
+  "nome": "Joana Melo Barbosa",
   "genero": "F"
  },
- "valor": 2900.0,
- "pago_em": "2026-09-12T18:49",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Valentina",
- "registrado_em": "2026-09-15",
+ "valor": 1230.0,
+ "pago_em": "2026-11-11T20:17",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-12",
  "estilo": [
   "minusculo"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "08f0ec3b611ce71da18246f850271622",
-  "banco": "bco aurora",
-  "valor": "2900 reais"
+  "conta": "Banco Serra ag 15 cc 980784-8",
+  "nome": "Nelson Rocha",
+  "valor": "R$ 1230",
+  "telefone_vitima": "83988145784",
+  "sac_banco_vitima": "0800 721 0000"
  },
  "frases_golpista": [
-  "detectamos uma compra suspeita no seu cartão"
+  "é o último lote do robô de investimento"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "08f0ec3b-611c-e71d-a182-46f850271622"
+   "84985847400"
   ],
   "conta": [
-   "AUR-0022-0959032-5"
+   "SER-0015-0980784-8"
   ],
   "cpf": [
-   "***.169.764-**"
+   "***.649.222-**"
   ],
   "telefone_vitima": [
-   "83995450539"
+   "83988145784"
   ],
   "sac": [
    "0800 701 1100",
@@ -50,5 +52,10 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 11/11/2026 20:17\nValor: R$ 1.230,00\nDestino: NELSON MEDEIROS ROCHA\nCPF: ***.649.222-**\nInstituição: BANCO SERRA\nChave Pix: 84985847400\nID: E99000002202611112017QLU5J4CD1WH"
+  }
+ ]
 }

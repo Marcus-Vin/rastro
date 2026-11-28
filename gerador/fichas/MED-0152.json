@@ -1,0 +1,45 @@
+{
+ "id": "MED-0152",
+ "tipo": "contestacao",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Natália Almeida Costa",
+  "genero": "F"
+ },
+ "valor": 151.83,
+ "pago_em": "2026-09-04T21:25",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "151,83"
+ },
+ "permitidos": {
+  "chave": [
+   "83995010004"
+  ],
+  "conta": [
+   "SER-0026-0955502-7"
+  ],
+  "telefone_vitima": [
+   "81984334098"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.243.403-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

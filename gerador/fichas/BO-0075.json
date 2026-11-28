@@ -1,45 +1,52 @@
 {
  "id": "BO-0075",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-3",
- "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
- "vitima": {
-  "nome": "Luciana Freitas Rocha",
-  "genero": "F"
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
  },
- "valor": 110.0,
- "pago_em": "2026-10-07T16:42",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Tambaú",
- "registrado_em": "2026-10-10",
+ "persona": null,
+ "vitima": {
+  "nome": "André Souza Lima",
+  "genero": "M"
+ },
+ "valor": 840.0,
+ "pago_em": "2026-11-26T17:18",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-11-26",
  "estilo": [
-  "minusculo"
+  "erros_digitacao",
+  "curto"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "2f2a7707-a36f-6f1b-7362-36c903dd07ff",
-  "banco": "serra",
-  "valor": "110 reais"
+  "chave": "83 99453-6202",
+  "nome": "MARIANA P. MONTEIRO",
+  "banco": "banco litoral",
+  "valor": "R$ 840",
+  "telefone_vitima": "83 98193-7135",
+  "sac_banco_vitima": "0800 733 2200"
  },
  "frases_golpista": [
-  "falta só a última tarefa premium pra liberar tudo"
+  "preço baixo pq preciso vender rapido"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "83994536202"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "LIT-0020-0390801-1"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.720.670-**"
   ],
   "telefone_vitima": [
-   "81982059321"
+   "83981937135"
   ],
   "sac": [
    "0800 701 1100",
@@ -50,18 +57,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "Pix enviado\nR$ 110,00\nPara: EDSON LIMA FARIAS\nBANCO SERRA\nAgência: 0004 Conta: 0866430-1\n07/10/2026 16:42\nID da transação: E990000032026100716426FR0B1NRM38"
-  },
-  {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "pra liberar o saque precisa pagar a taxa de ativação da conta",
-    "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
-   ]
-  }
- ]
+ "anexos": []
 }

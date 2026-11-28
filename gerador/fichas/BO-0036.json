@@ -2,44 +2,44 @@
  "id": "BO-0036",
  "tipo": "bo",
  "golpe": "falso_investimento",
- "rede": null,
+ "rede": "R-6",
  "historia": {},
  "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Rosângela Gomes Medeiros",
-  "genero": "F"
+  "nome": "Fábio Moura Melo",
+  "genero": "M"
  },
- "valor": 520.0,
- "pago_em": "2026-09-14T13:18",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Torre",
- "registrado_em": "2026-09-19",
+ "valor": 1230.0,
+ "pago_em": "2026-10-23T15:26",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Tambaú",
+ "registrado_em": "2026-10-28",
  "estilo": [
-  "minusculo"
+  "longo"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "84 9 9011 2900",
-  "banco": "bco serra",
-  "valor": "R$ 520,00"
+  "chave": "GABRIELA.LOJA53@MAIL.COM",
+  "banco": "bc aurora",
+  "valor": "1.230 reais"
  },
  "frases_golpista": [
-  "pra sacar precisa pagar o imposto da operação antes"
+  "é o último lote do robô de investimento"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "84990112900"
+   "gabriela.loja53@mail.com"
   ],
   "conta": [
-   "SER-0002-0181538-0"
+   "AUR-0006-0041498-8"
   ],
   "cpf": [
-   "***.669.729-**"
+   "***.939.600-**"
   ],
   "telefone_vitima": [
-   "83995938315"
+   "83997830245"
   ],
   "sac": [
    "0800 701 1100",
@@ -50,13 +50,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "quanto mais você coloca, mais o robô rende"
-   ]
-  }
- ]
+ "anexos": []
 }

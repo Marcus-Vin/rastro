@@ -1,48 +1,50 @@
 {
  "id": "BO-0031",
  "tipo": "bo",
- "golpe": "falso_investimento",
- "rede": "R-6",
- "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
- "vitima": {
-  "nome": "Fábio Farias Brito",
-  "genero": "M"
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "celular top de linha",
+  "preco_anunciado": 1900
  },
- "valor": 2570.0,
- "pago_em": "2026-09-18T19:10",
+ "persona": null,
+ "vitima": {
+  "nome": "Tatiane Pereira Correia",
+  "genero": "F"
+ },
+ "valor": 820.0,
+ "pago_em": "2026-10-11T19:10",
  "banco_recebedor": "Banco Litoral",
- "delegacia": "Central de Flagrantes",
- "registrado_em": "2026-09-18",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-10-18",
  "estilo": [
-  "formal",
+  "curto",
   "giria"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "f48cec78-7265-f93a-37bc-1b99d2b193d1",
-  "nome": "Vanessa Rodrigues",
-  "banco": "litoral",
-  "valor": "R$ 2.570,00"
+  "chave": "otavio.negocios77@mail.com",
+  "nome": "O. M. BARBOSA",
+  "banco": "Banco Litoral",
+  "valor": "R$ 820,00"
  },
  "frases_golpista": [
-  "quanto mais você coloca, mais o robô rende",
-  "é o último lote do robô de investimento"
+  "tenho mais 3 interessado, se mandar o sinal hj ela é sua"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "f48cec78-7265-f93a-37bc-1b99d2b193d1"
+   "otavio.negocios77@mail.com"
   ],
   "conta": [
-   "LIT-0012-0959082-2"
+   "LIT-0028-0171798-9"
   ],
   "cpf": [
-   "***.965.666-**"
+   "***.839.892-**"
   ],
   "telefone_vitima": [
-   "81998231144"
+   "83992571361"
   ],
   "sac": [
    "0800 701 1100",
@@ -55,12 +57,8 @@
  },
  "anexos": [
   {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "é o último lote do robô de investimento",
-    "f48cec78-7265-f93a-37bc-1b99d2b193d1"
-   ]
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 820,00\nData: 11/10/2026 19:10\nRecebedor: OTAVIO MONTEIRO BARBOSA\nCPF/CNPJ: ***.839.892-**\nInstituição: Banco Litoral\nChave: otavio.negocios77@mail.com\nE2E: E99000001202610111910H6TP6WDZS17"
   }
  ]
 }

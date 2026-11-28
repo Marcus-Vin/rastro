@@ -1,46 +1,45 @@
 {
  "id": "BO-0032",
  "tipo": "bo",
- "golpe": "falso_investimento",
- "rede": "R-6",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
  "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Roberto Araújo Dias",
+  "nome": "Diego Rodrigues Rocha",
   "genero": "M"
  },
- "valor": 2850.0,
- "pago_em": "2026-10-15T20:57",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Cristo Redentor",
- "registrado_em": "2026-10-18",
+ "valor": 90.0,
+ "pago_em": "2026-09-19T16:58",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-09-20",
  "estilo": [
-  "giria"
+  "erros_digitacao",
+  "curto"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "rafael.oficial15@correio.net",
-  "nome": "RAFAEL R. OLIVEIRA",
-  "banco": "banco litoral",
-  "valor": "R$ 2.850,00"
+  "conta": "agência 0006 conta 0866602-4",
+  "valor": "R$ 90,00"
  },
  "frases_golpista": [
-  "rendimento garantido de 5% ao dia"
+  "pra liberar o saque precisa pagar a taxa de ativação da conta"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "rafael.oficial15@correio.net"
+   "83984271611"
   ],
   "conta": [
-   "LIT-0001-0043097-3"
+   "AUR-0006-0866602-4"
   ],
   "cpf": [
-   "***.495.934-**"
+   "***.218.966-**"
   ],
   "telefone_vitima": [
-   "83985815345"
+   "84999525708"
   ],
   "sac": [
    "0800 701 1100",
@@ -56,7 +55,7 @@
    "tipo": "conversa",
    "escrever": true,
    "obrigatorias": [
-    "quanto mais você coloca, mais o robô rende"
+    "falta só a última tarefa premium pra liberar tudo"
    ]
   }
  ]

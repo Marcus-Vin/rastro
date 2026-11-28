@@ -1,50 +1,46 @@
 {
  "id": "BO-0074",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 160 cilindradas 2019",
-  "preco_anunciado": 3500
- },
- "persona": null,
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Leonardo Moura Souza",
-  "genero": "M"
+  "nome": "Helena Teixeira Ribeiro",
+  "genero": "F"
  },
- "valor": 620.0,
- "pago_em": "2026-11-16T19:21",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Santa Rita",
- "registrado_em": "2026-11-19",
+ "valor": 90.0,
+ "pago_em": "2026-10-13T22:06",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-10-15",
  "estilo": [
-  "longo"
+  "minusculo",
+  "erros_digitacao"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "+55 83 99453-6202",
-  "nome": "MARIANA PINTO MONTEIRO",
-  "banco": "banco litoral",
-  "valor": "620 reais"
+  "chave": "(83) 98702-4856",
+  "nome": "Felipe Correia Vieira",
+  "valor": "R$ 90,00"
  },
  "frases_golpista": [
-  "preço baixo pq preciso vender rapido",
-  "manda o sinal que eu seguro pra vc"
+  "todo mundo do grupo já sacou hoje"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83994536202"
+   "83987024856"
   ],
   "conta": [
-   "LIT-0020-0390801-1"
+   "SER-0022-0974425-4"
   ],
   "cpf": [
-   "***.720.670-**"
+   "***.877.320-**"
   ],
   "telefone_vitima": [
-   "83986513364"
+   "81987732546"
   ],
   "sac": [
    "0800 701 1100",
@@ -55,5 +51,10 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 90,00\nData: 13/10/2026 22:06\nRecebedor: FELIPE CORREIA VIEIRA\nCPF/CNPJ: ***.877.320-**\nInstituição: Banco Serra\nChave: 83987024856\nE2E: E99000003202610132206RM3852S506D"
+  }
+ ]
 }

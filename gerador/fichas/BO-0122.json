@@ -1,47 +1,46 @@
 {
  "id": "BO-0122",
  "tipo": "bo",
- "golpe": "encomenda",
- "rede": null,
+ "golpe": "falso_emprego",
+ "rede": "R-3",
  "historia": {},
- "persona": null,
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Gustavo Rodrigues Souza",
-  "genero": "M"
+  "nome": "Simone Brito Pereira",
+  "genero": "F"
  },
- "valor": 101.85,
- "pago_em": "2026-09-25T20:46",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Jaguaribe",
- "registrado_em": "2026-10-05",
+ "valor": 290.0,
+ "pago_em": "2026-09-11T18:15",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "Delegacia de Crimes Cibernéticos",
+ "registrado_em": "2026-09-12",
  "estilo": [
-  "hora_aproximada"
+  "curto"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "83 9 8388 7697",
-  "nome": "Larissa Rocha Farias",
-  "banco": "bco serra",
-  "valor": "101,85"
+  "chave": "83 98427-1611",
+  "nome": "roberto ribeiro barbosa",
+  "banco": "aurora",
+  "valor": "R$ 290"
  },
  "frases_golpista": [
-  "o prazo para pagamento vence hoje",
-  "sua encomenda está retida, pague a taxa de liberação"
+  "falta só a última tarefa premium pra liberar tudo"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83983887697"
+   "83984271611"
   ],
   "conta": [
-   "SER-0027-0734677-8"
+   "AUR-0006-0866602-4"
   ],
   "cpf": [
-   "***.501.271-**"
+   "***.218.966-**"
   ],
   "telefone_vitima": [
-   "81996486996"
+   "83981775911"
   ],
   "sac": [
    "0800 701 1100",

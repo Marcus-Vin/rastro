@@ -1,38 +1,34 @@
 {
  "id": "MED-0077",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 160 cilindradas 2019",
-  "preco_anunciado": 3500
- },
- "persona": null,
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Eduardo Nascimento Melo",
+  "nome": "Felipe Carvalho Nascimento",
   "genero": "M"
  },
- "valor": 600.0,
- "pago_em": "2026-10-30T21:16",
- "banco_recebedor": "Banco Litoral",
+ "valor": 180.0,
+ "pago_em": "2026-11-05T15:34",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "formal"
+  "giria"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 600,00",
-  "nome": "Joao Pereira Souza",
-  "chave": "JP.OFERTAS.VENDAS@MAIL.COM"
+  "valor": "R$ 180,00",
+  "nome": "Severino"
  },
  "permitidos": {
   "chave": [
-   "jp.ofertas.vendas@mail.com"
+   "severino.pix7@correio.net"
   ],
   "conta": [
-   "LIT-0002-0099881-1"
+   "AUR-0030-0730826-5"
   ],
   "telefone_vitima": [
-   "81986526629"
+   "83984264957"
   ],
   "sac": [
    "0800 701 1100",
@@ -43,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.554.210-**"
+   "***.225.541-**"
   ]
  },
  "limite_caracteres": 2000

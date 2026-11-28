@@ -1,47 +1,49 @@
 {
  "id": "BO-0112",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-3",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Sérgio Nascimento Dias",
+  "nome": "José Monteiro Freitas",
   "genero": "M"
  },
- "valor": 210.0,
- "pago_em": "2026-09-23T22:20",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Valentina",
- "registrado_em": "2026-09-23",
+ "valor": 1690.0,
+ "pago_em": "2026-10-20T10:15",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-10-27",
  "estilo": [
   "erros_digitacao",
   "formal"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "2F2A7707-A36F-6F1B-7362-36C903DD07FF",
-  "nome": "EDSON L. FARIAS",
-  "banco": "bc serra",
-  "valor": "R$ 210"
+  "chave": "GABRIELA.LOJA53@MAIL.COM",
+  "nome": "Gabriela Lima",
+  "banco": "banco aurora",
+  "valor": "R$ 1.690,00",
+  "telefone_vitima": "+55 83 99425-2603",
+  "sac_banco_vitima": "0800 701 1100"
  },
  "frases_golpista": [
-  "falta só a última tarefa premium pra liberar tudo"
+  "pra sacar precisa pagar o imposto da operação antes"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "gabriela.loja53@mail.com"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "AUR-0006-0041498-8"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.939.600-**"
   ],
   "telefone_vitima": [
-   "81991324138"
+   "83994252603"
   ],
   "sac": [
    "0800 701 1100",
@@ -52,10 +54,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 210,00\nData: 23/09/2026 22:20\nRecebedor: EDSON LIMA FARIAS\nCPF/CNPJ: ***.244.696-**\nInstituição: Banco Serra\nChave: 2f2a7707-a36f-6f1b-7362-36c903dd07ff\nE2E: E99000003202609232220D15Z0NSCSGJ"
-  }
- ]
+ "anexos": []
 }

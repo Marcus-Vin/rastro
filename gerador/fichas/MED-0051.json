@@ -9,29 +9,30 @@
  },
  "persona": null,
  "vitima": {
-  "nome": "Bruno Lima Santos",
-  "genero": "M"
+  "nome": "Natália Vieira Batista",
+  "genero": "F"
  },
- "valor": 760.0,
- "pago_em": "2026-11-24T22:00",
- "banco_recebedor": "Banco Serra",
+ "valor": 830.0,
+ "pago_em": "2026-11-17T10:59",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "minusculo"
+  "formal"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 760",
-  "nome": "Diego Silva Pinto"
+  "valor": "830 reais",
+  "nome": "F. R. ALMEIDA",
+  "chave": "(83)983884209"
  },
  "permitidos": {
   "chave": [
-   "83990907902"
+   "83983884209"
   ],
   "conta": [
-   "SER-0026-0951163-2"
+   "AUR-0026-0401506-3"
   ],
   "telefone_vitima": [
-   "81995055535"
+   "83987214619"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +43,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.456.597-**"
+   "***.889.197-**"
   ]
  },
  "limite_caracteres": 2000

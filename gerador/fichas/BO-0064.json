@@ -1,46 +1,50 @@
 {
  "id": "BO-0064",
  "tipo": "bo",
- "golpe": "encomenda",
- "rede": null,
- "historia": {},
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
  "persona": null,
  "vitima": {
-  "nome": "Sérgio Ribeiro Nascimento",
-  "genero": "M"
+  "nome": "Aline Farias Carvalho",
+  "genero": "F"
  },
- "valor": 125.73,
- "pago_em": "2026-09-11T16:48",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Bancários",
- "registrado_em": "2026-09-14",
+ "valor": 860.0,
+ "pago_em": "2026-11-20T22:28",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-11-27",
  "estilo": [
-  "minusculo"
+  "longo"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "+55 84 99248-4281",
-  "nome": "edson rodrigues brito",
-  "banco": "banco serra",
-  "valor": "R$ 125,73"
+  "chave": "7366CDCF-1BA1-CDE1-1DF5-1CF198D4AF11",
+  "nome": "BEATRIZ PINTO VIEIRA",
+  "banco": "banco litoral",
+  "valor": "860 reais"
  },
  "frases_golpista": [
-  "sua encomenda está retida, pague a taxa de liberação"
+  "preço baixo pq preciso vender rapido",
+  "manda o sinal que eu seguro pra vc"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "84992484281"
+   "7366cdcf-1ba1-cde1-1df5-1cf198d4af11"
   ],
   "conta": [
-   "SER-0021-0346863-7"
+   "LIT-0029-0397765-5"
   ],
   "cpf": [
-   "***.764.815-**"
+   "***.947.190-**"
   ],
   "telefone_vitima": [
-   "83984512980"
+   "84995000409"
   ],
   "sac": [
    "0800 701 1100",
@@ -56,8 +60,7 @@
    "tipo": "conversa",
    "escrever": true,
    "obrigatorias": [
-    "o prazo para pagamento vence hoje",
-    "+55 84 99248-4281"
+    "só consigo mostrar depois do sinal, to viajando"
    ]
   }
  ]

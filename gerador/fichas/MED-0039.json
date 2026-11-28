@@ -1,33 +1,38 @@
 {
  "id": "MED-0039",
  "tipo": "contestacao",
- "golpe": "falso_investimento",
- "rede": null,
- "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
  "vitima": {
-  "nome": "Rosângela Gomes Medeiros",
+  "nome": "Tatiane Pereira Nascimento",
   "genero": "F"
  },
- "valor": 520.0,
- "pago_em": "2026-09-14T13:18",
+ "valor": 680.0,
+ "pago_em": "2026-11-22T19:39",
  "banco_recebedor": "Banco Serra",
  "estilo": [
-  "formal"
+  "longo"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "520 reais"
+  "valor": "R$ 680",
+  "nome": "Vanessa Freitas",
+  "chave": "(83) 99538-2758"
  },
  "permitidos": {
   "chave": [
-   "84990112900"
+   "83995382758"
   ],
   "conta": [
-   "SER-0002-0181538-0"
+   "SER-0020-0742878-3"
   ],
   "telefone_vitima": [
-   "83995938315"
+   "83996976659"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +43,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.669.729-**"
+   "***.549.339-**"
   ]
  },
  "limite_caracteres": 2000

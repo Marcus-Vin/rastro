@@ -1,35 +1,34 @@
 {
  "id": "MED-0030",
  "tipo": "contestacao",
- "golpe": "falso_investimento",
- "rede": null,
+ "golpe": "falsa_central",
+ "rede": "R-2",
  "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "persona": null,
  "vitima": {
-  "nome": "Vinícius Correia Rodrigues",
+  "nome": "Thiago Araújo Cavalcanti",
   "genero": "M"
  },
- "valor": 1940.0,
- "pago_em": "2026-11-19T19:59",
- "banco_recebedor": "Banco Aurora",
+ "valor": 4090.0,
+ "pago_em": "2026-09-19T09:55",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "minusculo"
+  "formal"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "1940 reais",
-  "nome": "Henrique",
-  "chave": "8751c97c-eb66-90bf-3d84-f7287d578111"
+  "valor": "R$ 4.090,00",
+  "nome": "Aline Oliveira"
  },
  "permitidos": {
   "chave": [
-   "8751c97c-eb66-90bf-3d84-f7287d578111"
+   "aline.ofertas19@caixapostal.com"
   ],
   "conta": [
-   "AUR-0008-0013660-2"
+   "LIT-0026-0032464-7"
   ],
   "telefone_vitima": [
-   "84989114663"
+   "83997687022"
   ],
   "sac": [
    "0800 701 1100",
@@ -40,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.347.522-**"
+   "***.449.261-**"
   ]
  },
  "limite_caracteres": 2000

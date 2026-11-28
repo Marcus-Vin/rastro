@@ -1,47 +1,50 @@
 {
  "id": "BO-0017",
  "tipo": "bo",
- "golpe": "falsa_central",
- "rede": null,
+ "golpe": "falso_emprego",
+ "rede": "R-5",
  "historia": {},
- "persona": null,
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Roberto Costa Teixeira",
+  "nome": "André Santos Costa",
   "genero": "M"
  },
- "valor": 4060.0,
- "pago_em": "2026-11-13T19:02",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Torre",
- "registrado_em": "2026-11-20",
+ "valor": 120.0,
+ "pago_em": "2026-11-08T21:40",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-11-08",
  "estilo": [
-  "curto",
-  "formal"
+  "giria",
+  "erros_digitacao"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "conta": "agência 0030 conta 0602265-4",
-  "nome": "Severino Nascimento",
-  "valor": "4060 reais"
+  "chave": "SEVERINO.PIX7@CORREIO.NET",
+  "nome": "Severino Araujo",
+  "banco": "Banco Aurora",
+  "valor": "R$ 120",
+  "telefone_vitima": "83 9 8224 2227",
+  "sac_banco_vitima": "0800 721 0000"
  },
  "frases_golpista": [
-  "detectamos uma compra suspeita no seu cartão",
-  "é um procedimento padrão de segurança"
+  "falta só a última tarefa premium pra liberar tudo",
+  "todo mundo do grupo já sacou hoje"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "81994684374"
+   "severino.pix7@correio.net"
   ],
   "conta": [
-   "LIT-0030-0602265-4"
+   "AUR-0030-0730826-5"
   ],
   "cpf": [
-   "***.869.645-**"
+   "***.225.541-**"
   ],
   "telefone_vitima": [
-   "83985619397"
+   "83982242227"
   ],
   "sac": [
    "0800 701 1100",
@@ -55,7 +58,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Pix enviado\nR$ 4.060,00\nPara: SEVERINO FREITAS NASCIMENTO\nBANCO LITORAL\nAgência: 0030 Conta: 0602265-4\n13/11/2026 19:02\nID da transação: E99000002202611131902FUNM5AMZLH1"
+   "texto": "Comprovante Pix\nValor: R$ 120,00\nData: 08/11/2026 21:40\nRecebedor: SEVERINO MEDEIROS ARAUJO\nCPF/CNPJ: ***.225.541-**\nInstituição: Banco Aurora\nChave: severino.pix7@correio.net\nE2E: E99000002202611082140JGJLK5XLH5H"
   }
  ]
 }

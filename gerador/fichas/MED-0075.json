@@ -1,34 +1,33 @@
 {
  "id": "MED-0075",
  "tipo": "contestacao",
- "golpe": "falso_investimento",
- "rede": "R-6",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
  "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Edson Souza Freitas",
-  "genero": "M"
+  "nome": "Simone Brito Pereira",
+  "genero": "F"
  },
- "valor": 1570.0,
- "pago_em": "2026-11-18T16:24",
+ "valor": 290.0,
+ "pago_em": "2026-09-11T18:15",
  "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "giria"
+  "minusculo"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "1.570 reais",
-  "chave": "karina.oficial34 @ mail.com"
+  "valor": "290 reais"
  },
  "permitidos": {
   "chave": [
-   "karina.oficial34@mail.com"
+   "83984271611"
   ],
   "conta": [
-   "AUR-0028-0255469-1"
+   "AUR-0006-0866602-4"
   ],
   "telefone_vitima": [
-   "83987533893"
+   "83981775911"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.947.132-**"
+   "***.218.966-**"
   ]
  },
  "limite_caracteres": 2000

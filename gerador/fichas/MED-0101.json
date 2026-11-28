@@ -1,35 +1,37 @@
 {
  "id": "MED-0101",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-5",
- "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "notebook gamer",
+  "preco_anunciado": 2400
+ },
+ "persona": null,
  "vitima": {
-  "nome": "Beatriz Cavalcanti Teixeira",
+  "nome": "Camila Monteiro Santos",
   "genero": "F"
  },
- "valor": 110.0,
- "pago_em": "2026-11-18T17:25",
+ "valor": 630.0,
+ "pago_em": "2026-09-08T17:56",
  "banco_recebedor": "Banco Serra",
  "estilo": [
-  "formal"
+  "minusculo"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 110",
-  "nome": "Tatiane Nascimento",
-  "chave": "tatiane.ofertas5@caixapostal.com"
+  "valor": "630 reais",
+  "nome": "ana ribeiro araujo"
  },
  "permitidos": {
   "chave": [
-   "tatiane.ofertas5@caixapostal.com"
+   "b618f039-8df5-3f12-b106-9cedcec90b54"
   ],
   "conta": [
-   "SER-0017-0033283-4"
+   "SER-0012-0642978-3"
   ],
   "telefone_vitima": [
-   "81982231749"
+   "83994405711"
   ],
   "sac": [
    "0800 701 1100",
@@ -40,7 +42,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.642.757-**"
+   "***.467.733-**"
   ]
  },
  "limite_caracteres": 2000

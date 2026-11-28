@@ -1,33 +1,34 @@
 {
  "id": "MED-0064",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-3",
+ "golpe": "falso_aluguel",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Renata Costa Dias",
+  "nome": "Simone Ribeiro Brito",
   "genero": "F"
  },
- "valor": 400.0,
- "pago_em": "2026-10-09T12:40",
+ "valor": 1080.0,
+ "pago_em": "2026-10-24T20:52",
  "banco_recebedor": "Banco Serra",
  "estilo": [
-  "longo"
+  "formal"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "400 reais"
+  "valor": "1.080 reais",
+  "nome": "Roberto Monteiro"
  },
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "18bde9e0-905e-f6a6-efa5-23c2f3d5a010"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "SER-0019-0318835-6"
   ],
   "telefone_vitima": [
-   "83997564848"
+   "81991274588"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.881.227-**"
   ]
  },
  "limite_caracteres": 2000

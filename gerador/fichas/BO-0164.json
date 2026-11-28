@@ -1,0 +1,68 @@
+{
+ "id": "BO-0164",
+ "tipo": "bo",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "bicicleta elétrica",
+  "preco_anunciado": 2100
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Luciana Nascimento Souza",
+  "genero": "F"
+ },
+ "valor": 650.0,
+ "pago_em": "2026-10-02T10:36",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-10-02",
+ "estilo": [
+  "minusculo",
+  "erros_digitacao"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "Sergio.pix63@mail.com",
+  "nome": "SERGIO OLIVEIRA LIMA",
+  "banco": "bc litoral",
+  "valor": "650 reais"
+ },
+ "frases_golpista": [
+  "preço baixo pq preciso vender rapido"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "sergio.pix63@mail.com"
+  ],
+  "conta": [
+   "LIT-0022-0469505-3"
+  ],
+  "cpf": [
+   "***.525.413-**"
+  ],
+  "telefone_vitima": [
+   "83991023087"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "preço baixo pq preciso vender rapido",
+    "Sergio.pix63@mail.com"
+   ]
+  }
+ ]
+}

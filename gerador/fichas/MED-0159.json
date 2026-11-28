@@ -1,0 +1,46 @@
+{
+ "id": "MED-0159",
+ "tipo": "contestacao",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Henrique Nascimento Freitas",
+  "genero": "M"
+ },
+ "valor": 530.0,
+ "pago_em": "2026-09-12T19:04",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 530,00",
+  "nome": "N. P. FREITAS"
+ },
+ "permitidos": {
+  "chave": [
+   "nelson.9755@correio.net"
+  ],
+  "conta": [
+   "AUR-0005-0225199-3"
+  ],
+  "telefone_vitima": [
+   "83990228157"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.416.171-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

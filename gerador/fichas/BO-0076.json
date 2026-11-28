@@ -1,51 +1,45 @@
 {
  "id": "BO-0076",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 160 cilindradas 2019",
-  "preco_anunciado": 3500
- },
- "persona": null,
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Joana Souza Moura",
-  "genero": "F"
+  "nome": "Nelson Pinto Farias",
+  "genero": "M"
  },
- "valor": 610.0,
- "pago_em": "2026-11-12T20:20",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Mangabeira",
- "registrado_em": "2026-11-14",
+ "valor": 180.0,
+ "pago_em": "2026-10-24T15:45",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Cabedelo",
+ "registrado_em": "2026-10-29",
  "estilo": [
-  "formal",
-  "longo"
+  "hora_aproximada"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "nome": "JULIANA BARBOSA TEIXEIRA",
-  "banco": "serra",
-  "valor": "R$ 610",
-  "central_feiraja": "(11) 3090-4412"
+  "chave": "Daniela.negocios33@correio.net",
+  "banco": "aurora",
+  "valor": "R$ 180"
  },
  "frases_golpista": [
-  "manda o sinal que eu seguro pra vc",
-  "tenho mais 3 interessado, se mandar o sinal hj ela é sua"
+  "todo mundo do grupo já sacou hoje"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "c7ec02e5-f2a2-5212-efce-f3c4647d7e4a"
+   "daniela.negocios33@correio.net"
   ],
   "conta": [
-   "SER-0012-0763615-2"
+   "AUR-0030-0499488-3"
   ],
   "cpf": [
-   "***.403.822-**"
+   "***.267.381-**"
   ],
   "telefone_vitima": [
-   "84982423053"
+   "83987468364"
   ],
   "sac": [
    "0800 701 1100",
@@ -56,10 +50,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 610,00\nData: 12/11/2026 20:20\nRecebedor: JULIANA BARBOSA TEIXEIRA\nCPF/CNPJ: ***.403.822-**\nInstituição: Banco Serra\nChave: c7ec02e5-f2a2-5212-efce-f3c4647d7e4a\nE2E: E99000003202611122020SDKU3TLMZ06"
-  }
- ]
+ "anexos": []
 }

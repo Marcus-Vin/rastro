@@ -1,37 +1,34 @@
 {
  "id": "MED-0098",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
+ "golpe": "falso_aluguel",
  "rede": null,
- "historia": {
-  "produto": "celular top de linha",
-  "preco_anunciado": 1900
- },
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Mateus Costa Vieira",
+  "nome": "Gustavo Oliveira Monteiro",
   "genero": "M"
  },
- "valor": 960.0,
- "pago_em": "2026-11-11T19:20",
- "banco_recebedor": "Banco Aurora",
+ "valor": 690.0,
+ "pago_em": "2026-10-21T20:06",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
   "giria"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 960",
-  "nome": "claudia dias rocha"
+  "valor": "R$ 690,00",
+  "nome": "Isabela Araujo"
  },
  "permitidos": {
   "chave": [
-   "83995797248"
+   "83981479002"
   ],
   "conta": [
-   "AUR-0001-0780147-0"
+   "LIT-0007-0558895-3"
   ],
   "telefone_vitima": [
-   "84997985133"
+   "83987238476"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.441.770-**"
+   "***.702.976-**"
   ]
  },
  "limite_caracteres": 2000

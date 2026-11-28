@@ -1,47 +1,47 @@
 {
  "id": "BO-0117",
  "tipo": "bo",
- "golpe": "falso_aluguel",
+ "golpe": "anuncio_falso",
  "rede": null,
- "historia": {},
+ "historia": {
+  "produto": "notebook gamer",
+  "preco_anunciado": 2400
+ },
  "persona": null,
  "vitima": {
-  "nome": "Priscila Farias Araújo",
+  "nome": "Yasmin Souza Nascimento",
   "genero": "F"
  },
- "valor": 980.0,
- "pago_em": "2026-11-21T16:54",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Cabedelo",
- "registrado_em": "2026-11-28",
+ "valor": 870.0,
+ "pago_em": "2026-11-25T10:16",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-11-26",
  "estilo": [
-  "hora_aproximada",
-  "formal"
+  "erros_digitacao"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "83991234568",
-  "nome": "FERNANDA C RAMOS",
-  "banco": "banco litoral",
-  "valor": "R$ 980"
+  "conta": "ag 3 conta 421497-2",
+  "valor": "R$ 870"
  },
  "frases_golpista": [
-  "metade agora e metade na entrega das chaves"
+  "tenho mais 3 interessado, se mandar o sinal hj ela é sua"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83991234568"
+   "gustavo.loja60@correio.net"
   ],
   "conta": [
-   "LIT-0006-0071839-0"
+   "AUR-0003-0421497-2"
   ],
   "cpf": [
-   "***.640.233-**"
+   "***.942.361-**"
   ],
   "telefone_vitima": [
-   "83996200094"
+   "81993236767"
   ],
   "sac": [
    "0800 701 1100",

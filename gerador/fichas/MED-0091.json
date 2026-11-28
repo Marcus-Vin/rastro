@@ -1,37 +1,33 @@
 {
  "id": "MED-0091",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
- },
- "persona": null,
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Eduardo Gomes Silva",
-  "genero": "M"
+  "nome": "Natália Barbosa Cavalcanti",
+  "genero": "F"
  },
- "valor": 730.0,
- "pago_em": "2026-11-19T21:48",
- "banco_recebedor": "Banco Litoral",
+ "valor": 890.0,
+ "pago_em": "2026-11-07T13:00",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
   "curto"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "730 reais",
-  "nome": "B. P. VIEIRA"
+  "valor": "890 reais"
  },
  "permitidos": {
   "chave": [
-   "7366cdcf-1ba1-cde1-1df5-1cf198d4af11"
+   "83987073792"
   ],
   "conta": [
-   "LIT-0029-0397765-5"
+   "AUR-0011-0161436-9"
   ],
   "telefone_vitima": [
-   "84985544216"
+   "83981485786"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.947.190-**"
+   "***.697.706-**"
   ]
  },
  "limite_caracteres": 2000

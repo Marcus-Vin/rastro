@@ -1,38 +1,34 @@
 {
  "id": "MED-0095",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
- },
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "André Brito Nascimento",
-  "genero": "M"
+  "nome": "Fernanda Pinto Souza",
+  "genero": "F"
  },
- "valor": 790.0,
- "pago_em": "2026-10-30T21:53",
- "banco_recebedor": "Banco Serra",
+ "valor": 3440.0,
+ "pago_em": "2026-09-15T15:10",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "minusculo"
+  "formal"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "790 reais",
-  "nome": "V. N. FREITAS",
-  "chave": "(83)995382758"
+  "valor": "R$ 3.440",
+  "nome": "Roberto"
  },
  "permitidos": {
   "chave": [
-   "83995382758"
+   "08f0ec3b-611c-e71d-a182-46f850271622"
   ],
   "conta": [
-   "SER-0020-0742878-3"
+   "AUR-0022-0959032-5"
   ],
   "telefone_vitima": [
-   "81981264250"
+   "81983287436"
   ],
   "sac": [
    "0800 701 1100",
@@ -43,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.549.339-**"
+   "***.169.764-**"
   ]
  },
  "limite_caracteres": 2000

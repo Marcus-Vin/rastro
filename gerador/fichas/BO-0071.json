@@ -4,48 +4,50 @@
  "golpe": "anuncio_falso",
  "rede": null,
  "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
+  "produto": "bicicleta elétrica",
+  "preco_anunciado": 2100
  },
  "persona": null,
  "vitima": {
-  "nome": "Gabriela Medeiros Freitas",
+  "nome": "Beatriz Vieira Farias",
   "genero": "F"
  },
- "valor": 860.0,
- "pago_em": "2026-11-07T11:57",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Bayeux",
- "registrado_em": "2026-11-08",
+ "valor": 980.0,
+ "pago_em": "2026-10-28T18:01",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-07",
  "estilo": [
-  "curto",
-  "erros_digitacao"
+  "hora_aproximada",
+  "curto"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "+55 83 98240-1541",
-  "nome": "JOANA C. MELO",
-  "banco": "banco litoral",
-  "valor": "860 reais",
-  "central_feiraja": "(11) 3090-4412"
+  "chave": "6757b1b6-a87c-67a6-a0dd-9e52b7a0dc74",
+  "nome": "C. M. ROCHA",
+  "banco": "Banco Serra",
+  "valor": "R$ 980",
+  "telefone_vitima": "84 99077-8294",
+  "sac_banco_vitima": "0800 721 0000"
  },
  "frases_golpista": [
-  "faz o pix que amanhã cedo eu te entrego"
+  "manda o sinal que eu seguro pra vc",
+  "só consigo mostrar depois do sinal, to viajando"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83982401541"
+   "6757b1b6-a87c-67a6-a0dd-9e52b7a0dc74"
   ],
   "conta": [
-   "LIT-0013-0162750-7"
+   "SER-0021-0551353-4"
   ],
   "cpf": [
-   "***.787.709-**"
+   "***.868.303-**"
   ],
   "telefone_vitima": [
-   "83989038318"
+   "84990778294"
   ],
   "sac": [
    "0800 701 1100",

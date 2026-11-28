@@ -1,37 +1,34 @@
 {
  "id": "MED-0016",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
- },
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Eliane Nascimento Araújo",
+  "nome": "Vanessa Monteiro Silva",
   "genero": "F"
  },
- "valor": 610.0,
- "pago_em": "2026-11-27T19:00",
- "banco_recebedor": "Banco Aurora",
+ "valor": 400.0,
+ "pago_em": "2026-10-23T14:52",
+ "banco_recebedor": "Banco Serra",
  "estilo": [
-  "longo"
+  "curto"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 610,00",
-  "nome": "mateus monteiro rocha"
+  "valor": "R$ 400",
+  "chave": "(81)993110263"
  },
  "permitidos": {
   "chave": [
-   "17b3f6f8-b137-ddda-52a7-6d045cc89778"
+   "81993110263"
   ],
   "conta": [
-   "AUR-0001-0680839-6"
+   "SER-0029-0110920-9"
   ],
   "telefone_vitima": [
-   "83992765915"
+   "83999120399"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.971.583-**"
+   "***.872.454-**"
   ]
  },
  "limite_caracteres": 2000

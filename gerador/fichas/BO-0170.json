@@ -1,0 +1,72 @@
+{
+ "id": "BO-0170",
+ "tipo": "bo",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Simone Santos Farias",
+  "genero": "F"
+ },
+ "valor": 990.0,
+ "pago_em": "2026-11-21T09:25",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-28",
+ "estilo": [
+  "formal",
+  "minusculo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "tatiane.3249 @ caixapostal.com",
+  "nome": "Tatiane",
+  "banco": "banco litoral",
+  "valor": "R$ 990",
+  "telefone_vitima": "83 9 9182 3145",
+  "sac_banco_vitima": "0800 701 1100"
+ },
+ "frases_golpista": [
+  "oi mãe, troquei de número, salva esse",
+  "to sem acesso ao banco, paga um boleto pra mim?"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "tatiane.3249@caixapostal.com"
+  ],
+  "conta": [
+   "LIT-0009-0112809-0"
+  ],
+  "cpf": [
+   "***.369.654-**"
+  ],
+  "telefone_vitima": [
+   "83991823145"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 21/11/2026 09:25\nValor: R$ 990,00\nDestino: TATIANE PEREIRA SOUZA\nCPF: ***.369.654-**\nInstituição: BANCO LITORAL\nChave Pix: tatiane.3249@caixapostal.com\nID: E9900000120261121092541TBTL4YNUT"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "amanhã cedo eu te devolvo",
+    "tatiane.3249 @ caixapostal.com"
+   ]
+  }
+ ]
+}

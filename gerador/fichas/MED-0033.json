@@ -2,36 +2,36 @@
  "id": "MED-0033",
  "tipo": "contestacao",
  "golpe": "anuncio_falso",
- "rede": "R-1",
+ "rede": null,
  "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
+  "produto": "bicicleta elétrica",
+  "preco_anunciado": 2100
  },
  "persona": null,
  "vitima": {
-  "nome": "Gabriela Freitas Ribeiro",
+  "nome": "Beatriz Vieira Farias",
   "genero": "F"
  },
- "valor": 610.0,
- "pago_em": "2026-11-19T10:37",
- "banco_recebedor": "Banco Litoral",
+ "valor": 980.0,
+ "pago_em": "2026-10-28T18:01",
+ "banco_recebedor": "Banco Serra",
  "estilo": [
-  "curto"
+  "formal"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "610 reais",
-  "nome": "mariana pinto monteiro"
+  "valor": "980 reais",
+  "nome": "C. M. ROCHA"
  },
  "permitidos": {
   "chave": [
-   "83994536202"
+   "6757b1b6-a87c-67a6-a0dd-9e52b7a0dc74"
   ],
   "conta": [
-   "LIT-0020-0390801-1"
+   "SER-0021-0551353-4"
   ],
   "telefone_vitima": [
-   "84992441776"
+   "84990778294"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +42,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.720.670-**"
+   "***.868.303-**"
   ]
  },
  "limite_caracteres": 2000

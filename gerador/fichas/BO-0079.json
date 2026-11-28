@@ -6,40 +6,42 @@
  "historia": {},
  "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Renata Costa Dias",
+  "nome": "Natália Cavalcanti Dias",
   "genero": "F"
  },
- "valor": 400.0,
- "pago_em": "2026-10-09T12:40",
+ "valor": 120.0,
+ "pago_em": "2026-10-03T09:12",
  "banco_recebedor": "Banco Serra",
- "delegacia": "DP Bancários",
+ "delegacia": "DP Bayeux",
  "registrado_em": "2026-10-10",
  "estilo": [
-  "erros_digitacao"
+  "giria"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "2f2a7707a36f6f1b736236c903dd07ff",
-  "banco": "serra",
-  "valor": "R$ 400,00"
+  "chave": "(83) 98702-4856",
+  "nome": "F. C. VIEIRA",
+  "banco": "bc serra",
+  "valor": "R$ 120,00"
  },
  "frases_golpista": [
-  "todo mundo do grupo já sacou hoje"
+  "pra liberar o saque precisa pagar a taxa de ativação da conta",
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "83987024856"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "SER-0022-0974425-4"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.877.320-**"
   ],
   "telefone_vitima": [
-   "83997564848"
+   "83989837863"
   ],
   "sac": [
    "0800 701 1100",
@@ -53,7 +55,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 400,00\nData: 09/10/2026 12:40\nRecebedor: EDSON LIMA FARIAS\nCPF/CNPJ: ***.244.696-**\nInstituição: Banco Serra\nChave: 2f2a7707-a36f-6f1b-7362-36c903dd07ff\nE2E: E99000002202610091240DD7PLT36VA7"
+   "texto": "Comprovante Pix\nValor: R$ 120,00\nData: 03/10/2026 09:12\nRecebedor: FELIPE CORREIA VIEIRA\nCPF/CNPJ: ***.877.320-**\nInstituição: Banco Serra\nChave: 83987024856\nE2E: E990000012026100309121V7331D5STE"
   }
  ]
 }

@@ -1,36 +1,34 @@
 {
  "id": "MED-0056",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
- },
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Fábio Rodrigues Carvalho",
-  "genero": "M"
+  "nome": "Gabriela Oliveira Vieira",
+  "genero": "F"
  },
- "valor": 780.0,
- "pago_em": "2026-11-10T20:13",
- "banco_recebedor": "Banco Litoral",
+ "valor": 950.0,
+ "pago_em": "2026-11-24T15:22",
+ "banco_recebedor": "Banco Serra",
  "estilo": [
-  "minusculo"
+  "longo"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 780"
+  "valor": "950 reais",
+  "nome": "larissa silva oliveira"
  },
  "permitidos": {
   "chave": [
-   "83994536202"
+   "larissa.oficial27@correio.net"
   ],
   "conta": [
-   "LIT-0020-0390801-1"
+   "SER-0028-0169375-5"
   ],
   "telefone_vitima": [
-   "81984794859"
+   "83996858439"
   ],
   "sac": [
    "0800 701 1100",
@@ -41,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.720.670-**"
+   "***.664.562-**"
   ]
  },
  "limite_caracteres": 2000

@@ -1,34 +1,34 @@
 {
  "id": "MED-0092",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-4",
+ "golpe": "encomenda",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Larissa Silva Teixeira",
+  "nome": "Patrícia Farias Gomes",
   "genero": "F"
  },
- "valor": 390.0,
- "pago_em": "2026-10-09T09:31",
- "banco_recebedor": "Banco Serra",
+ "valor": 112.39,
+ "pago_em": "2026-11-05T13:13",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "giria"
+  "curto"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 390",
-  "chave": "karina.ofertas55 @ caixapostal.com"
+  "valor": "R$ 112,39",
+  "nome": "S. O. ROCHA"
  },
  "permitidos": {
   "chave": [
-   "karina.ofertas55@caixapostal.com"
+   "simone.oficial20@caixapostal.com"
   ],
   "conta": [
-   "SER-0017-0555471-4"
+   "AUR-0003-0506965-6"
   ],
   "telefone_vitima": [
-   "83984794123"
+   "83983021857"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.918.266-**"
+   "***.662.870-**"
   ]
  },
  "limite_caracteres": 2000

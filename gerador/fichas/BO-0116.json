@@ -1,45 +1,45 @@
 {
  "id": "BO-0116",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-4",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Fabiana Costa Barbosa",
+  "nome": "Beatriz Monteiro Brito",
   "genero": "F"
  },
- "valor": 260.0,
- "pago_em": "2026-10-03T21:49",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Tambaú",
- "registrado_em": "2026-10-13",
+ "valor": 2170.0,
+ "pago_em": "2026-11-17T15:55",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Cabedelo",
+ "registrado_em": "2026-11-20",
  "estilo": [
-  "longo"
+  "minusculo"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "Karina.ofertas55@caixapostal.com",
-  "nome": "Karina",
-  "valor": "R$ 260"
+  "chave": "83 98707-3792",
+  "nome": "Fernanda Lima Dias",
+  "valor": "2170 reais"
  },
  "frases_golpista": [
-  "todo mundo do grupo já sacou hoje"
+  "quanto mais você coloca, mais o robô rende"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "karina.ofertas55@caixapostal.com"
+   "83987073792"
   ],
   "conta": [
-   "SER-0017-0555471-4"
+   "AUR-0011-0161436-9"
   ],
   "cpf": [
-   "***.918.266-**"
+   "***.697.706-**"
   ],
   "telefone_vitima": [
-   "83997308993"
+   "81983921193"
   ],
   "sac": [
    "0800 701 1100",
@@ -50,5 +50,10 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 2.170,00\nPara: FERNANDA LIMA DIAS\nBANCO AURORA\nAgência: 0011 Conta: 0161436-9\n17/11/2026 15:55\nID da transação: E99000001202611171555ZWSA0V3C15J"
+  }
+ ]
 }

@@ -1,33 +1,36 @@
 {
  "id": "MED-0083",
  "tipo": "contestacao",
- "golpe": "falso_investimento",
- "rede": "R-6",
- "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
- "vitima": {
-  "nome": "Roberto Araújo Dias",
-  "genero": "M"
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "bicicleta elétrica",
+  "preco_anunciado": 2100
  },
- "valor": 2850.0,
- "pago_em": "2026-10-15T20:57",
- "banco_recebedor": "Banco Litoral",
+ "persona": null,
+ "vitima": {
+  "nome": "Vanessa Carvalho Farias",
+  "genero": "F"
+ },
+ "valor": 940.0,
+ "pago_em": "2026-09-24T20:05",
+ "banco_recebedor": "Banco Serra",
  "estilo": [
-  "minusculo"
+  "formal"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 2.850,00"
+  "valor": "940 reais"
  },
  "permitidos": {
   "chave": [
-   "rafael.oficial15@correio.net"
+   "ce88653b-39cb-c5bd-589e-e8f0f9d43147"
   ],
   "conta": [
-   "LIT-0001-0043097-3"
+   "SER-0010-0479835-7"
   ],
   "telefone_vitima": [
-   "83985815345"
+   "83990071148"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +41,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.495.934-**"
+   "***.270.984-**"
   ]
  },
  "limite_caracteres": 2000

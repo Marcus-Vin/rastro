@@ -1,48 +1,47 @@
 {
  "id": "BO-0039",
  "tipo": "bo",
- "golpe": "falso_parente",
- "rede": null,
+ "golpe": "falso_emprego",
+ "rede": "R-4",
  "historia": {},
- "persona": null,
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Antônio Batista Correia",
-  "genero": "M"
+  "nome": "Daniela Rocha Souza",
+  "genero": "F"
  },
- "valor": 1450.0,
- "pago_em": "2026-10-02T14:13",
- "banco_recebedor": "Banco Serra",
+ "valor": 190.0,
+ "pago_em": "2026-11-08T22:52",
+ "banco_recebedor": "Banco Aurora",
  "delegacia": "DP Jaguaribe",
- "registrado_em": "2026-10-12",
+ "registrado_em": "2026-11-09",
  "estilo": [
-  "giria",
-  "erros_digitacao"
+  "minusculo",
+  "hora_aproximada"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "84 98263-0290",
-  "nome": "Yasmin",
-  "banco": "Banco Serra",
-  "valor": "R$ 1450"
+  "chave": "daniela.negocios33@correio.net",
+  "nome": "daniela souza lima",
+  "banco": "aurora",
+  "valor": "R$ 190"
  },
  "frases_golpista": [
-  "oi mãe, troquei de número, salva esse",
-  "to sem acesso ao banco, paga um boleto pra mim?"
+  "todo mundo do grupo já sacou hoje"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "84982630290"
+   "daniela.negocios33@correio.net"
   ],
   "conta": [
-   "SER-0027-0983662-2"
+   "AUR-0030-0499488-3"
   ],
   "cpf": [
-   "***.435.673-**"
+   "***.267.381-**"
   ],
   "telefone_vitima": [
-   "84988246392"
+   "83991577075"
   ],
   "sac": [
    "0800 701 1100",
@@ -56,15 +55,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Pix enviado\nR$ 1.450,00\nPara: YASMIN MELO BATISTA\nBANCO SERRA\nAgência: 0027 Conta: 0983662-2\n02/10/2026 14:13\nID da transação: E99000001202610021413CAZK2F90NTG"
-  },
-  {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "oi mãe, troquei de número, salva esse",
-    "84 98263-0290"
-   ]
+   "texto": "Comprovante Pix\nValor: R$ 190,00\nData: 08/11/2026 22:52\nRecebedor: DANIELA SOUZA LIMA\nCPF/CNPJ: ***.267.381-**\nInstituição: Banco Aurora\nChave: daniela.negocios33@correio.net\nE2E: E99000003202611082252BZE0ZD7C1N1"
   }
  ]
 }

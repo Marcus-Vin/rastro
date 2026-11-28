@@ -1,33 +1,34 @@
 {
  "id": "MED-0084",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-4",
+ "golpe": "falsa_central",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Antônio Brito Freitas",
+  "nome": "Carlos Rocha Nascimento",
   "genero": "M"
  },
- "valor": 160.0,
- "pago_em": "2026-10-19T13:06",
+ "valor": 4960.0,
+ "pago_em": "2026-11-23T22:56",
  "banco_recebedor": "Banco Serra",
  "estilo": [
   "formal"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "160 reais"
+  "valor": "4.960 reais",
+  "nome": "Carlos Almeida Gomes"
  },
  "permitidos": {
   "chave": [
-   "karina.ofertas55@caixapostal.com"
+   "carlos.loja89@correio.net"
   ],
   "conta": [
-   "SER-0017-0555471-4"
+   "SER-0018-0820038-3"
   ],
   "telefone_vitima": [
-   "83999584206"
+   "83995634553"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.918.266-**"
+   "***.897.661-**"
   ]
  },
  "limite_caracteres": 2000

@@ -1,45 +1,51 @@
 {
  "id": "BO-0109",
  "tipo": "bo",
- "golpe": "falso_investimento",
- "rede": null,
- "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
  "vitima": {
-  "nome": "Vinícius Lima Oliveira",
+  "nome": "Felipe Brito Santos",
   "genero": "M"
  },
- "valor": 690.0,
- "pago_em": "2026-09-09T19:45",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Cristo Redentor",
- "registrado_em": "2026-09-16",
+ "valor": 800.0,
+ "pago_em": "2026-11-14T15:51",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-14",
  "estilo": [
-  "curto"
+  "erros_digitacao",
+  "hora_aproximada"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "conta": "agência 0011 conta 0060507-9",
-  "nome": "DIEGO SOUZA CORREIA",
-  "valor": "R$ 690"
+  "chave": "jp.ofertas.vendas @ mail.com",
+  "nome": "Joao",
+  "banco": "bco litoral",
+  "valor": "R$ 800",
+  "central_feiraja": "(11) 3090-4412"
  },
  "frases_golpista": [
-  "é o último lote do robô de investimento"
+  "só consigo mostrar depois do sinal, to viajando"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83989516076"
+   "jp.ofertas.vendas@mail.com"
   ],
   "conta": [
-   "SER-0011-0060507-9"
+   "LIT-0002-0099881-1"
   ],
   "cpf": [
-   "***.393.568-**"
+   "***.554.210-**"
   ],
   "telefone_vitima": [
-   "81998405539"
+   "81983526075"
   ],
   "sac": [
    "0800 701 1100",
@@ -50,5 +56,10 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 800,00\nData: 14/11/2026 15:51\nRecebedor: JOAO PEREIRA SOUZA\nCPF/CNPJ: ***.554.210-**\nInstituição: Banco Litoral\nChave: jp.ofertas.vendas@mail.com\nE2E: E99000003202611141551M0L6D3ZHJVZ"
+  }
+ ]
 }

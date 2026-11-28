@@ -1,49 +1,48 @@
 {
  "id": "BO-0105",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
- },
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Aline Farias Carvalho",
-  "genero": "F"
+  "nome": "Carlos Rocha Nascimento",
+  "genero": "M"
  },
- "valor": 860.0,
- "pago_em": "2026-11-20T22:28",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Cabedelo",
- "registrado_em": "2026-11-22",
+ "valor": 4960.0,
+ "pago_em": "2026-11-23T22:56",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-11-27",
  "estilo": [
-  "erros_digitacao"
+  "longo",
+  "giria"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "7366cdcf1ba1cde11df51cf198d4af11",
-  "banco": "banco litoral",
-  "valor": "860 reais"
+  "chave": "Carlos.loja89@correio.net",
+  "nome": "CARLOS A GOMES",
+  "banco": "banco serra",
+  "valor": "4960 reais"
  },
  "frases_golpista": [
-  "só consigo mostrar depois do sinal, to viajando",
-  "preço baixo pq preciso vender rapido"
+  "detectamos uma compra suspeita no seu cartão",
+  "precisamos transferir seu saldo para uma conta segura"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "7366cdcf-1ba1-cde1-1df5-1cf198d4af11"
+   "carlos.loja89@correio.net"
   ],
   "conta": [
-   "LIT-0029-0397765-5"
+   "SER-0018-0820038-3"
   ],
   "cpf": [
-   "***.947.190-**"
+   "***.897.661-**"
   ],
   "telefone_vitima": [
-   "84995000409"
+   "83995634553"
   ],
   "sac": [
    "0800 701 1100",
@@ -54,5 +53,14 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "não desligue, estou com o setor de fraudes na linha",
+    "Carlos.loja89@correio.net"
+   ]
+  }
+ ]
 }

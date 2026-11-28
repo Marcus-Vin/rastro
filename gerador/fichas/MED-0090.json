@@ -1,34 +1,35 @@
 {
  "id": "MED-0090",
  "tipo": "contestacao",
- "golpe": "falso_investimento",
- "rede": "R-6",
+ "golpe": "falsa_central",
+ "rede": null,
  "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "persona": null,
  "vitima": {
-  "nome": "Beatriz Almeida Nascimento",
-  "genero": "F"
+  "nome": "Severino Farias Medeiros",
+  "genero": "M"
  },
- "valor": 1720.0,
- "pago_em": "2026-11-18T17:11",
- "banco_recebedor": "Banco Litoral",
+ "valor": 2270.0,
+ "pago_em": "2026-10-22T19:25",
+ "banco_recebedor": "Banco Serra",
  "estilo": [
-  "longo"
+  "formal"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 1.720",
-  "nome": "rafael rodrigues oliveira"
+  "valor": "2.270 reais",
+  "nome": "Fabio Lima Teixeira",
+  "chave": "fabio.3752@mail.com"
  },
  "permitidos": {
   "chave": [
-   "rafael.oficial15@correio.net"
+   "fabio.3752@mail.com"
   ],
   "conta": [
-   "LIT-0001-0043097-3"
+   "SER-0017-0359738-9"
   ],
   "telefone_vitima": [
-   "81995000525"
+   "83999521615"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +40,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.495.934-**"
+   "***.596.317-**"
   ]
  },
  "limite_caracteres": 2000

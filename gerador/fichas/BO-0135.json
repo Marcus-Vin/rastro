@@ -1,0 +1,65 @@
+{
+ "id": "BO-0135",
+ "tipo": "bo",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Patrícia Silva Correia",
+  "genero": "F"
+ },
+ "valor": 700.0,
+ "pago_em": "2026-09-21T20:30",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-09-28",
+ "estilo": [
+  "curto"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "(83)993187343",
+  "nome": "LARISSA PINTO FREITAS",
+  "banco": "bco aurora",
+  "valor": "700 reais",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "os ingressos são originais, comprei e não vou poder ir"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83993187343"
+  ],
+  "conta": [
+   "AUR-0002-0468517-7"
+  ],
+  "cpf": [
+   "***.507.916-**"
+  ],
+  "telefone_vitima": [
+   "83991926159"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "os ingressos são originais, comprei e não vou poder ir",
+    "(83)993187343"
+   ]
+  }
+ ]
+}

@@ -1,38 +1,34 @@
 {
  "id": "MED-0037",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
- },
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Helena Santos Souza",
+  "nome": "Rosângela Cavalcanti Almeida",
   "genero": "F"
  },
- "valor": 950.0,
- "pago_em": "2026-11-27T19:41",
+ "valor": 270.0,
+ "pago_em": "2026-11-12T19:10",
  "banco_recebedor": "Banco Serra",
  "estilo": [
   "formal"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 950",
-  "nome": "D. S. PINTO",
-  "chave": "(83) 99090-7902"
+  "valor": "R$ 270",
+  "nome": "Otavio Carvalho Farias"
  },
  "permitidos": {
   "chave": [
-   "83990907902"
+   "663f437f-d1ad-5158-46d2-1c7ea29277fa"
   ],
   "conta": [
-   "SER-0026-0951163-2"
+   "SER-0002-0719062-6"
   ],
   "telefone_vitima": [
-   "83986716115"
+   "81993577046"
   ],
   "sac": [
    "0800 701 1100",
@@ -43,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.456.597-**"
+   "***.113.454-**"
   ]
  },
  "limite_caracteres": 2000

@@ -1,34 +1,33 @@
 {
  "id": "MED-0048",
  "tipo": "contestacao",
- "golpe": "falsa_central",
- "rede": "R-2",
+ "golpe": "encomenda",
+ "rede": null,
  "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Fabiana Pereira Souza",
-  "genero": "F"
+  "nome": "Rafael Ribeiro Teixeira",
+  "genero": "M"
  },
- "valor": 2300.0,
- "pago_em": "2026-09-25T11:02",
+ "valor": 135.73,
+ "pago_em": "2026-09-03T18:03",
  "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "longo"
+  "curto"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "2300 reais",
-  "nome": "roberto nascimento lima"
+  "valor": "135,73"
  },
  "permitidos": {
   "chave": [
-   "08f0ec3b-611c-e71d-a182-46f850271622"
+   "otavio.loja21@mail.com"
   ],
   "conta": [
-   "AUR-0022-0959032-5"
+   "AUR-0002-0300788-3"
   ],
   "telefone_vitima": [
-   "83993769181"
+   "84981059033"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.169.764-**"
+   "***.607.641-**"
   ]
  },
  "limite_caracteres": 2000

@@ -1,50 +1,45 @@
 {
  "id": "BO-0073",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
- },
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "André Brito Nascimento",
+  "nome": "Eduardo Dias Barbosa",
   "genero": "M"
  },
- "valor": 790.0,
- "pago_em": "2026-10-30T21:53",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Torre",
- "registrado_em": "2026-10-31",
+ "valor": 3390.0,
+ "pago_em": "2026-09-22T22:25",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-09-22",
  "estilo": [
-  "longo",
-  "giria"
+  "curto"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "(83) 99538-2758",
-  "nome": "V. N. FREITAS",
-  "banco": "Banco Serra",
-  "valor": "790 reais"
+  "conta": "agência 22, conta 959032-5",
+  "valor": "3.390 reais"
  },
  "frases_golpista": [
-  "preço baixo pq preciso vender rapido"
+  "não desligue, estou com o setor de fraudes na linha",
+  "é um procedimento padrão de segurança"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83995382758"
+   "08f0ec3b-611c-e71d-a182-46f850271622"
   ],
   "conta": [
-   "SER-0020-0742878-3"
+   "AUR-0022-0959032-5"
   ],
   "cpf": [
-   "***.549.339-**"
+   "***.169.764-**"
   ],
   "telefone_vitima": [
-   "81981264250"
+   "81998065111"
   ],
   "sac": [
    "0800 701 1100",
@@ -55,14 +50,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "só consigo mostrar depois do sinal, to viajando",
-    "(83) 99538-2758"
-   ]
-  }
- ]
+ "anexos": []
 }

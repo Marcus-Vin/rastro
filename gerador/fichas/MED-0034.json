@@ -1,34 +1,34 @@
 {
  "id": "MED-0034",
  "tipo": "contestacao",
- "golpe": "falso_investimento",
- "rede": null,
+ "golpe": "falso_emprego",
+ "rede": "R-4",
  "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Wagner Nascimento Farias",
-  "genero": "M"
+  "nome": "Camila Costa Cavalcanti",
+  "genero": "F"
  },
- "valor": 2710.0,
- "pago_em": "2026-11-21T20:30",
- "banco_recebedor": "Banco Litoral",
+ "valor": 290.0,
+ "pago_em": "2026-10-23T20:48",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "giria"
+  "formal"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 2.710",
-  "nome": "joana souza ribeiro"
+  "valor": "290 reais",
+  "chave": "daniela.negocios33 @ correio.net"
  },
  "permitidos": {
   "chave": [
-   "f43c2d25-607b-1ce5-c0f6-2428832a3c5c"
+   "daniela.negocios33@correio.net"
   ],
   "conta": [
-   "LIT-0004-0352837-9"
+   "AUR-0030-0499488-3"
   ],
   "telefone_vitima": [
-   "83992544368"
+   "81996010860"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.365.630-**"
+   "***.267.381-**"
   ]
  },
  "limite_caracteres": 2000

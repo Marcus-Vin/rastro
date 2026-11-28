@@ -1,34 +1,34 @@
 {
  "id": "MED-0089",
  "tipo": "contestacao",
- "golpe": "falsa_central",
- "rede": null,
+ "golpe": "falso_investimento",
+ "rede": "R-6",
  "historia": {},
- "persona": null,
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Roberto Costa Teixeira",
-  "genero": "M"
+  "nome": "Luciana Rodrigues Costa",
+  "genero": "F"
  },
- "valor": 4060.0,
- "pago_em": "2026-11-13T19:02",
- "banco_recebedor": "Banco Litoral",
+ "valor": 1690.0,
+ "pago_em": "2026-11-12T20:43",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "minusculo"
+  "formal"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 4.060,00",
-  "nome": "severino freitas nascimento"
+  "valor": "R$ 1690",
+  "nome": "Gabriela Monteiro Lima"
  },
  "permitidos": {
   "chave": [
-   "81994684374"
+   "gabriela.loja53@mail.com"
   ],
   "conta": [
-   "LIT-0030-0602265-4"
+   "AUR-0006-0041498-8"
   ],
   "telefone_vitima": [
-   "83985619397"
+   "83992738304"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.869.645-**"
+   "***.939.600-**"
   ]
  },
  "limite_caracteres": 2000

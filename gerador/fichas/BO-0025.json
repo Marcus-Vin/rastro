@@ -1,45 +1,53 @@
 {
  "id": "BO-0025",
  "tipo": "bo",
- "golpe": "falsa_central",
+ "golpe": "anuncio_falso",
  "rede": null,
- "historia": {},
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
  "persona": null,
  "vitima": {
-  "nome": "Bruno Moura Ribeiro",
-  "genero": "M"
+  "nome": "Adriana Araújo Gomes",
+  "genero": "F"
  },
- "valor": 2250.0,
- "pago_em": "2026-11-20T19:07",
+ "valor": 950.0,
+ "pago_em": "2026-09-22T11:21",
  "banco_recebedor": "Banco Serra",
- "delegacia": "DP Bancários",
- "registrado_em": "2026-11-26",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-09-27",
  "estilo": [
+  "giria",
   "formal"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "Thiago.oficial69@correio.net",
-  "nome": "THIAGO M. TEIXEIRA",
-  "valor": "2250 reais"
+  "chave": "f1476fde-3c2a-7aeb-a84b-18d24c6099ac",
+  "nome": "mateus pereira rodrigues",
+  "banco": "Banco Serra",
+  "valor": "950 reais",
+  "telefone_vitima": "84 98942-4347",
+  "sac_banco_vitima": "0800 701 1100"
  },
  "frases_golpista": [
-  "é um procedimento padrão de segurança"
+  "só consigo mostrar depois do sinal, to viajando",
+  "faz o pix que amanhã cedo eu te entrego"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "thiago.oficial69@correio.net"
+   "f1476fde-3c2a-7aeb-a84b-18d24c6099ac"
   ],
   "conta": [
-   "SER-0011-0442160-2"
+   "SER-0029-0636427-4"
   ],
   "cpf": [
-   "***.714.213-**"
+   "***.293.115-**"
   ],
   "telefone_vitima": [
-   "83985876933"
+   "84989424347"
   ],
   "sac": [
    "0800 701 1100",
@@ -53,7 +61,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 2.250,00\nData: 20/11/2026 19:07\nRecebedor: THIAGO MONTEIRO TEIXEIRA\nCPF/CNPJ: ***.714.213-**\nInstituição: Banco Serra\nChave: thiago.oficial69@correio.net\nE2E: E99000001202611201907D4PF1JVC9FZ"
+   "texto": "Comprovante Pix\nValor: R$ 950,00\nData: 22/09/2026 11:21\nRecebedor: MATEUS PEREIRA RODRIGUES\nCPF/CNPJ: ***.293.115-**\nInstituição: Banco Serra\nChave: f1476fde-3c2a-7aeb-a84b-18d24c6099ac\nE2E: E990000012026092211211N29Z93N66A"
   }
  ]
 }

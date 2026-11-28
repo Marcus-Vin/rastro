@@ -4,34 +4,34 @@
  "golpe": "anuncio_falso",
  "rede": "R-1",
  "historia": {
-  "produto": "moto 160 cilindradas 2019",
-  "preco_anunciado": 3500
+  "produto": "bicicleta elétrica",
+  "preco_anunciado": 2100
  },
  "persona": null,
  "vitima": {
-  "nome": "José Costa Batista",
-  "genero": "M"
+  "nome": "Karina Farias Souza",
+  "genero": "F"
  },
- "valor": 980.0,
- "pago_em": "2026-11-07T19:23",
- "banco_recebedor": "Banco Aurora",
+ "valor": 610.0,
+ "pago_em": "2026-11-25T14:23",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "formal"
+  "curto"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 980",
-  "nome": "Marcos"
+  "valor": "R$ 610,00",
+  "nome": "beatriz pinto vieira"
  },
  "permitidos": {
   "chave": [
-   "83991234567"
+   "7366cdcf-1ba1-cde1-1df5-1cf198d4af11"
   ],
   "conta": [
-   "AUR-0001-0045123-9"
+   "LIT-0029-0397765-5"
   ],
   "telefone_vitima": [
-   "83986604861"
+   "83995791374"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +42,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.123.456-**"
+   "***.947.190-**"
   ]
  },
  "limite_caracteres": 2000

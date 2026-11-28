@@ -1,35 +1,33 @@
 {
  "id": "MED-0020",
  "tipo": "contestacao",
- "golpe": "falsa_central",
- "rede": null,
+ "golpe": "falso_emprego",
+ "rede": "R-3",
  "historia": {},
- "persona": null,
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Nelson Batista Freitas",
-  "genero": "M"
+  "nome": "Mariana Teixeira Nascimento",
+  "genero": "F"
  },
- "valor": 4410.0,
- "pago_em": "2026-09-22T13:23",
+ "valor": 190.0,
+ "pago_em": "2026-09-18T17:21",
  "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "minusculo"
+  "longo"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "4.410 reais",
-  "nome": "Severino Cavalcanti",
-  "chave": "(81)990261768"
+  "valor": "R$ 190"
  },
  "permitidos": {
   "chave": [
-   "81990261768"
+   "83984271611"
   ],
   "conta": [
-   "AUR-0001-0580798-7"
+   "AUR-0006-0866602-4"
   ],
   "telefone_vitima": [
-   "83981456752"
+   "83984869326"
   ],
   "sac": [
    "0800 701 1100",
@@ -40,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.759.388-**"
+   "***.218.966-**"
   ]
  },
  "limite_caracteres": 2000

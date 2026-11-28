@@ -1,0 +1,62 @@
+{
+ "id": "BO-0193",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Débora Almeida Pereira",
+  "genero": "F"
+ },
+ "valor": 240.0,
+ "pago_em": "2026-11-01T16:48",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-11-08",
+ "estilo": [
+  "longo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "daniela.negocios33@correio.net",
+  "banco": "bc aurora",
+  "valor": "R$ 240",
+  "telefone_vitima": "+55 83 98973-8874",
+  "sac_banco_vitima": "0800 701 1100"
+ },
+ "frases_golpista": [
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia",
+  "pra liberar o saque precisa pagar a taxa de ativação da conta"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "daniela.negocios33@correio.net"
+  ],
+  "conta": [
+   "AUR-0030-0499488-3"
+  ],
+  "cpf": [
+   "***.267.381-**"
+  ],
+  "telefone_vitima": [
+   "83989738874"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 01/11/2026 16:48\nValor: R$ 240,00\nDestino: DANIELA SOUZA LIMA\nCPF: ***.267.381-**\nInstituição: BANCO AURORA\nChave Pix: daniela.negocios33@correio.net\nID: E99000001202611011648E8753L621YT"
+  }
+ ]
+}

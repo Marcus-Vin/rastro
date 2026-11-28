@@ -1,46 +1,46 @@
 {
  "id": "BO-0056",
  "tipo": "bo",
- "golpe": "encomenda",
- "rede": null,
+ "golpe": "falso_emprego",
+ "rede": "R-5",
  "historia": {},
- "persona": null,
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Wagner Vieira Araújo",
+  "nome": "Márcio Cavalcanti Batista",
   "genero": "M"
  },
- "valor": 96.01,
- "pago_em": "2026-10-04T11:34",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Mangabeira",
- "registrado_em": "2026-10-14",
+ "valor": 320.0,
+ "pago_em": "2026-10-21T14:24",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-10-28",
  "estilo": [
-  "longo"
+  "formal",
+  "erros_digitacao"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "83983383449",
-  "nome": "IGOR R. CORREIA",
-  "banco": "bco litoral",
-  "valor": "R$ 96,01"
+  "conta": "bc aurora ag 30 cc 730826-5",
+  "nome": "SEVERINO M ARAUJO",
+  "valor": "R$ 320,00"
  },
  "frases_golpista": [
-  "o prazo para pagamento vence hoje"
+  "falta só a última tarefa premium pra liberar tudo"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83983383449"
+   "severino.pix7@correio.net"
   ],
   "conta": [
-   "LIT-0014-0203982-8"
+   "AUR-0030-0730826-5"
   ],
   "cpf": [
-   "***.459.737-**"
+   "***.225.541-**"
   ],
   "telefone_vitima": [
-   "83983875490"
+   "83982006700"
   ],
   "sac": [
    "0800 701 1100",
@@ -53,12 +53,8 @@
  },
  "anexos": [
   {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "após o pagamento a entrega é feita em 24 horas",
-    "83983383449"
-   ]
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 21/10/2026 14:24\nValor: R$ 320,00\nDestino: SEVERINO MEDEIROS ARAUJO\nCPF: ***.225.541-**\nInstituição: BANCO AURORA\nChave Pix: severino.pix7@correio.net\nID: E9900000120261021142411VH72QTCWY"
   }
  ]
 }

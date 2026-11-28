@@ -1,34 +1,34 @@
 {
  "id": "MED-0069",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-4",
+ "golpe": "falso_aluguel",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Sérgio Farias Carvalho",
+  "nome": "Edson Ribeiro Correia",
   "genero": "M"
  },
- "valor": 390.0,
- "pago_em": "2026-10-16T10:04",
- "banco_recebedor": "Banco Aurora",
+ "valor": 850.0,
+ "pago_em": "2026-10-04T21:19",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "formal"
+  "giria"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 390",
-  "nome": "Joana Dias Oliveira"
+  "valor": "R$ 850",
+  "chave": "PRISCILA.OFERTAS23@CAIXAPOSTAL.COM"
  },
  "permitidos": {
   "chave": [
-   "joana.9625@caixapostal.com"
+   "priscila.ofertas23@caixapostal.com"
   ],
   "conta": [
-   "AUR-0004-0930734-3"
+   "LIT-0006-0409175-9"
   ],
   "telefone_vitima": [
-   "83993937136"
+   "83989135353"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.926.287-**"
+   "***.661.204-**"
   ]
  },
  "limite_caracteres": 2000
