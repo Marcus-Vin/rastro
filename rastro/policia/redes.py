@@ -1,0 +1,421 @@
+"""Liga os BOs lidos pelo mesmo golpista e monta as redes (ESCOPO, Bloco 2, passos 5 a 7).
+
+Este arquivo é Python puro: decide quem liga com quem e o que fica barrado.
+O banco de grafos (`grafo.py`, Neo4j) só guarda o resultado e calcula os
+componentes conexos; sem `NEO4J_URI`, o `networkx` faz a mesma conta.
+
+Só entram os dados aceitos e de papel golpista. Dado de vítima, de instituição
+ou recusado na conferência não liga nada.
+"""
+
+import logging
+import os
+from itertools import combinations
+from pathlib import Path
+
+import networkx as nx
+from dotenv import load_dotenv
+from rapidfuzz.distance import DamerauLevenshtein
+
+from rastro.comum.genericos import CAMPOS_COM_GENERICO, eh_generico
+from rastro.comum.normalizar import identificador
+
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+
+_log = logging.getLogger(__name__)
+
+SISTEMA = "policia"
+
+# Telefone ou e-mail em mais de 15% dos BOs é dado genérico e não liga.
+# PONTO ABERTO: o ESCOPO também pede "em BOs de tipos de golpe diferentes", mas
+# o BO não tem tipo de golpe. Até o time decidir, vale só a fração e a lista fixa.
+FRACAO_GENERICO = 0.15
+# Em lote pequeno, 2 BOs já passam de 15%. Abaixo deste número de BOs com o
+# mesmo dado, a regra dos 15% não dispara (a lista fixa continua valendo).
+MINIMO_BOS_GENERICO = 4
+
+# Homônimo em cadeia: A e B têm CPF do meio diferente (não ligam entre si), mas
+# caem na mesma rede por um terceiro BO. PROVISÓRIO, o dono do P2 ainda decide:
+#   "manter": a rede fica (a ligação certa vale) e a trava sai com
+#             `mesma_rede: true`.
+# Para trocar a regra, mude só `tratar_trava_na_mesma_rede`.
+HOMONIMO_EM_CADEIA = "manter"
+AVISO_MESMA_REDE = " Os dois BOs estão na mesma rede por outro caminho."
+
+_ORDEM_FONTE = {"comprovante_pix": 0, "conversa": 1, "texto": 2}
+_CAMPOS_CONTATO = ("chave_pix", *sorted(CAMPOS_COM_GENERICO))
+_CAMPOS_QUE_LIGAM = (*_CAMPOS_CONTATO, "conta", "e2e")
+_NOME_DO_CAMPO = {"chave_pix": "chave Pix", "conta": "conta", "telefone": "telefone do golpista",
+                  "email": "e-mail do golpista", "e2e": "E2E"}
+_PARTICULAS = frozenset({"DA", "DE", "DO", "DAS", "DOS", "E"})
+
+
+# ---------------- nome compatível ----------------
+
+def _pedaco_bate(a: str, b: str) -> bool:
+    if a == b:
+        return True
+    return (len(a) == 1 and b.startswith(a)) or (len(b) == 1 and a.startswith(b))
+
+
+def nome_compativel(a: str, b: str) -> bool:
+    """Cada pedaço do nome menor bate com um do maior, na mesma ordem.
+
+    Uma inicial vale ("M" bate com "MARCOS"), e é preciso ao menos um sobrenome
+    inteiro em comum. `M S LIMA` é compatível com `MARCOS SILVA LIMA`.
+    """
+    menor, maior = sorted(((a or "").split(), (b or "").split()), key=len)
+    if not menor:
+        return False
+    sobrenome_em_comum = False
+    posicao = 0
+    for pedaco in menor:
+        while posicao < len(maior) and not _pedaco_bate(pedaco, maior[posicao]):
+            posicao += 1
+        if posicao == len(maior):
+            return False
+        if pedaco == maior[posicao] and len(pedaco) > 1 and posicao > 0 and pedaco not in _PARTICULAS:
+            sobrenome_em_comum = True
+        posicao += 1
+    return sobrenome_em_comum
+
+
+# ---------------- o que cada BO traz ----------------
+
+class _BO:
+    """Os dados aceitos e de papel golpista de um BO, por campo."""
+
+    def __init__(self, bo_id: str):
+        self.id = bo_id
+        self.valores: dict[str, dict[str, dict]] = {}
+
+    def acrescentar(self, dado: dict) -> None:
+        do_campo = self.valores.setdefault(dado["campo"], {})
+        valor = dado["padronizado"]
+        atual = do_campo.get(valor)
+        if atual is None or _ORDEM_FONTE.get(dado.get("fonte"), 9) < _ORDEM_FONTE.get(atual.get("fonte"), 9):
+            do_campo[valor] = dado
+
+    def de(self, campo: str) -> list[str]:
+        return sorted(self.valores.get(campo, {}))
+
+    def trecho(self, campo: str, valor: str | None = None) -> str:
+        do_campo = self.valores.get(campo, {})
+        if valor is None:
+            valor = min(do_campo, default=None)
+        return (do_campo.get(valor) or {}).get("trecho", "")
+
+    @property
+    def bancos(self) -> set[str]:
+        return set(self.de("banco")) | {conta.split("-", 1)[0] for conta in self.de("conta")}
+
+
+def _ler_itens(itens: list[dict]) -> dict[str, _BO]:
+    bos: dict[str, _BO] = {}
+    for item in itens:
+        bo = bos.setdefault(item["id"], _BO(item["id"]))
+        for dado in item.get("dados") or []:
+            if not dado.get("aceito") or dado.get("papel") != "golpista":
+                continue
+            if not isinstance(dado.get("padronizado"), str) or not dado["padronizado"]:
+                continue
+            bo.acrescentar(dado)
+    return dict(sorted(bos.items()))
+
+
+def _cpf(valor: str) -> str:
+    return f"{valor[:3]}.{valor[3:]}" if len(valor) == 6 else valor
+
+
+def _cpf_diferente(a: _BO, b: _BO) -> bool:
+    """A trava do homônimo: os dois têm CPF do meio e nenhum é igual."""
+    cpfs_a, cpfs_b = set(a.de("cpf_mascarado")), set(b.de("cpf_mascarado"))
+    return bool(cpfs_a) and bool(cpfs_b) and not (cpfs_a & cpfs_b)
+
+
+def _nomes_compativeis(a: _BO, b: _BO) -> str | None:
+    for nome_a in a.de("nome"):
+        for nome_b in b.de("nome"):
+            if nome_compativel(nome_a, nome_b):
+                return min(nome_a, nome_b, key=lambda n: (len(n), n))
+    return None
+
+
+# ---------------- ligações e travas ----------------
+
+class _Calculo:
+    def __init__(self, bos: dict[str, _BO]):
+        self.bos = bos
+        self.ligacoes: dict[tuple[str, str], dict] = {}
+        self.travas: dict[tuple[str, str, str], dict] = {}
+        self._pai = {bo_id: bo_id for bo_id in bos}
+
+    # união de conjuntos: só para não repetir ligação entre BOs que já estão juntos
+    def _raiz(self, bo_id: str) -> str:
+        while self._pai[bo_id] != bo_id:
+            self._pai[bo_id] = self._pai[self._pai[bo_id]]
+            bo_id = self._pai[bo_id]
+        return bo_id
+
+    def juntos(self, a: str, b: str) -> bool:
+        return self._raiz(a) == self._raiz(b)
+
+    def ligar(self, a: str, b: str, tipo: str, motivo: str, trecho_a: str, trecho_b: str) -> None:
+        if (a, b) not in self.ligacoes:
+            self.ligacoes[(a, b)] = {"a": a, "b": b, "tipo": tipo, "motivo": motivo, "trechos": [trecho_a, trecho_b]}
+        self._pai[self._raiz(b)] = self._raiz(a)
+
+    def travar(self, a: str, b: str, tipo: str, motivo: str, trecho_a: str, trecho_b: str) -> None:
+        self.travas.setdefault((a, b, tipo), {"a": a, "b": b, "tipo": tipo, "motivo": motivo,
+                                              "trechos": [trecho_a, trecho_b]})
+
+    def travar_homonimo(self, a: str, b: str, visto: str) -> None:
+        bo_a, bo_b = self.bos[a], self.bos[b]
+        cpfs = " × ".join("/".join(_cpf(c) for c in bo.de("cpf_mascarado")) for bo in (bo_a, bo_b))
+        self.travar(a, b, "homonimo", f"{visto}, mas o CPF do meio é diferente: {cpfs}",
+                    bo_a.trecho("cpf_mascarado"), bo_b.trecho("cpf_mascarado"))
+
+
+def _genericos(bos: dict[str, _BO]) -> dict[tuple[str, str], str]:
+    """(campo, valor) de telefone ou e-mail que não liga, com o motivo."""
+    achados = {}
+    for campo in sorted(CAMPOS_COM_GENERICO):
+        quantos: dict[str, int] = {}
+        for bo in bos.values():
+            for valor in bo.de(campo):
+                quantos[valor] = quantos.get(valor, 0) + 1
+        for valor, n in quantos.items():
+            rotulo = "telefone" if campo == "telefone" else "e-mail"
+            if eh_generico(campo, valor):
+                achados[(campo, valor)] = f"{rotulo} {valor} está na lista fixa de dado genérico: não liga"
+            elif n >= MINIMO_BOS_GENERICO and n > FRACAO_GENERICO * len(bos):
+                achados[(campo, valor)] = (f"{rotulo} {valor} aparece em {n} de {len(bos)} BOs "
+                                           f"(mais de {FRACAO_GENERICO:.0%}): dado genérico, não liga")
+    return achados
+
+
+def _motivo_certa(campo_a: str, campo_b: str, valor: str) -> str:
+    if campo_a == campo_b:
+        nome = _NOME_DO_CAMPO[campo_a]
+        return f"{'mesma' if campo_a in ('chave_pix', 'conta') else 'mesmo'} {nome} {valor}"
+    if "chave_pix" in (campo_a, campo_b):
+        outro = campo_b if campo_a == "chave_pix" else campo_a
+        return f"chave Pix igual ao {_NOME_DO_CAMPO[outro]} {valor}"
+    return f"mesmo dado de contato do golpista {valor}"
+
+
+def _ligar_certas(c: _Calculo, genericos: dict[tuple[str, str], str]) -> None:
+    # Chave Pix, telefone e e-mail dividem o mesmo espaço de valores: a chave
+    # pode ser o próprio telefone do golpista. Conta e E2E têm cada um o seu.
+    donos: dict[tuple[int, str], dict[str, str]] = {}
+    barrados: dict[tuple[str, str], list[str]] = {}
+    for bo in c.bos.values():
+        for campo in _CAMPOS_QUE_LIGAM:
+            espaco = 0 if campo in _CAMPOS_CONTATO else _CAMPOS_QUE_LIGAM.index(campo)
+            for valor in bo.de(campo):
+                if (campo, valor) in genericos:
+                    barrados.setdefault((campo, valor), []).append(bo.id)
+                else:
+                    donos.setdefault((espaco, valor), {}).setdefault(bo.id, campo)
+
+    for (_, valor), campo_de in sorted(donos.items()):
+        # Dentro de um mesmo valor, liga só o que falta para juntar (árvore), sem
+        # passar por cima da trava do homônimo: o resultado é o mesmo de ligar
+        # todos os pares, com muito menos arestas.
+        grupo: dict[str, str] = {}
+
+        def raiz(bo_id: str) -> str:
+            while grupo[bo_id] != bo_id:
+                bo_id = grupo[bo_id]
+            return bo_id
+
+        for bo_id in campo_de:
+            grupo[bo_id] = bo_id
+        for a, b in combinations(sorted(campo_de), 2):
+            motivo = _motivo_certa(campo_de[a], campo_de[b], valor)
+            if _cpf_diferente(c.bos[a], c.bos[b]):
+                c.travar_homonimo(a, b, motivo)
+                continue
+            if raiz(a) == raiz(b):
+                continue
+            grupo[raiz(b)] = raiz(a)
+            c.ligar(a, b, "certa", motivo, c.bos[a].trecho(campo_de[a], valor), c.bos[b].trecho(campo_de[b], valor))
+
+    for (campo, valor), quem in sorted(barrados.items()):
+        for a, b in zip(sorted(quem), sorted(quem)[1:]):
+            if (a, b) not in c.ligacoes:
+                c.travar(a, b, "dado_generico", genericos[(campo, valor)],
+                         c.bos[a].trecho(campo, valor), c.bos[b].trecho(campo, valor))
+
+
+def _a_um_digito(a: str, b: str) -> bool:
+    return abs(len(a) - len(b)) <= 1 and DamerauLevenshtein.distance(a, b, score_cutoff=1) == 1
+
+
+def _ligar_provaveis(c: _Calculo) -> None:
+    for campo in ("chave_pix", "conta"):
+        rotulo = "chave" if campo == "chave_pix" else "conta"
+        donos: dict[str, list[str]] = {}
+        for bo in c.bos.values():
+            for valor in bo.de(campo):
+                donos.setdefault(valor, []).append(bo.id)
+        for v, w in combinations(sorted(donos), 2):
+            if not _a_um_digito(v, w):
+                continue
+            perto = f"{rotulo} a 1 dígito ({v} × {w})"
+            ligou = False
+            sem_par: list[tuple[str, str, str]] = []
+            for dono_v in donos[v]:
+                for dono_w in donos[w]:
+                    if dono_v == dono_w:
+                        continue
+                    (a, valor_a), (b, valor_b) = sorted([(dono_v, v), (dono_w, w)])
+                    bo_a, bo_b = c.bos[a], c.bos[b]
+                    if _cpf_diferente(bo_a, bo_b):
+                        c.travar_homonimo(a, b, perto)
+                        continue
+                    faltas = []
+                    if not bo_a.de("nome") or not bo_b.de("nome"):
+                        faltas.append("um dos BOs não traz o nome")
+                    elif not _nomes_compativeis(bo_a, bo_b):
+                        faltas.append("os nomes não são compatíveis")
+                    if not bo_a.bancos or not bo_b.bancos:
+                        faltas.append("um dos BOs não traz o banco")
+                    elif not (bo_a.bancos & bo_b.bancos):
+                        faltas.append("os bancos são diferentes")
+                    if faltas:
+                        sem_par.append((a, b, " e ".join(faltas)))
+                        continue
+                    ligou = True
+                    if not c.juntos(a, b):
+                        c.ligar(a, b, "provavel", f"{perto}, nome e banco compatíveis",
+                                bo_a.trecho(campo, valor_a), bo_b.trecho(campo, valor_b))
+            if ligou:
+                continue
+            # Vizinho: um aviso por BO do lado com menos BOs, para não encher a tela.
+            lado = donos[v] if len(donos[v]) <= len(donos[w]) else donos[w]
+            avisados = set()
+            for a, b, falta in sorted(sem_par):
+                do_lado = a if a in lado else b
+                if do_lado in avisados or (a, b) in c.ligacoes:
+                    continue
+                avisados.add(do_lado)
+                valor_a, valor_b = (v, w) if v in c.bos[a].de(campo) and w in c.bos[b].de(campo) else (w, v)
+                c.travar(a, b, "vizinho", f"{perto}, mas {falta}: não liga",
+                         c.bos[a].trecho(campo, valor_a), c.bos[b].trecho(campo, valor_b))
+
+
+def _travar_homonimos_pelo_nome(c: _Calculo) -> None:
+    com_cpf = [bo for bo in c.bos.values() if bo.de("cpf_mascarado")]
+    for bo_a, bo_b in combinations(com_cpf, 2):
+        if (bo_a.id, bo_b.id, "homonimo") in c.travas or not _cpf_diferente(bo_a, bo_b):
+            continue
+        nome = _nomes_compativeis(bo_a, bo_b)
+        if nome:
+            c.travar_homonimo(bo_a.id, bo_b.id, f"nome compatível ({nome})")
+
+
+def calcular_ligacoes(itens: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Devolve (ligações, travas) entre os BOs, sem montar as redes e sem banco.
+
+    Ligação: `{"a", "b", "tipo": "certa" | "provavel", "motivo", "trechos": [2]}`.
+    Trava: `{"a", "b", "tipo": "homonimo" | "vizinho" | "dado_generico", "motivo", "trechos": [2]}`.
+    Em todas, `a` < `b`, e a lista sai ordenada.
+    """
+    c = _Calculo(_ler_itens(itens))
+    _ligar_certas(c, _genericos(c.bos))
+    _ligar_provaveis(c)
+    _travar_homonimos_pelo_nome(c)
+    return [c.ligacoes[k] for k in sorted(c.ligacoes)], [c.travas[k] for k in sorted(c.travas)]
+
+
+# ---------------- redes ----------------
+
+def tratar_trava_na_mesma_rede(travas: list[dict], rede_de: dict[str, str]) -> list[dict]:
+    """O que fazer quando os dois BOs de uma trava caem na mesma rede por outro caminho.
+
+    Regra provisória (`HOMONIMO_EM_CADEIA = "manter"`): a rede não é desfeita, e
+    a trava sai marcada com `mesma_rede: true` e o aviso no motivo. É o único
+    ponto do código que conhece essa regra.
+    """
+    saida = []
+    for trava in travas:
+        junta = rede_de.get(trava["a"]) is not None and rede_de.get(trava["a"]) == rede_de.get(trava["b"])
+        motivo = trava["motivo"] + (AVISO_MESMA_REDE if junta else "")
+        saida.append({**trava, "motivo": motivo, "mesma_rede": junta})
+    return saida
+
+
+def componentes_networkx(bos: list[str], ligacoes: list[dict]) -> list[list[str]]:
+    grafo = nx.Graph()
+    grafo.add_nodes_from(bos)
+    grafo.add_edges_from((lig["a"], lig["b"]) for lig in ligacoes)
+    return [sorted(comp) for comp in nx.connected_components(grafo)]
+
+
+def nomear_redes(componentes: list[list[str]]) -> dict[str, list[str]]:
+    """`G-1`, `G-2`... do maior para o menor; no empate, pelo menor id de BO."""
+    redes = sorted((sorted(comp) for comp in componentes if len(comp) >= 2), key=lambda comp: (-len(comp), comp[0]))
+    return {f"G-{n}": comp for n, comp in enumerate(redes, start=1)}
+
+
+def _citacoes(bos: dict[str, _BO]) -> list[dict]:
+    """O que cada BO cita e pode ligar: vira (:BO)-[:CITA]->(:Identificador)."""
+    citacoes = []
+    for bo in bos.values():
+        for campo in _CAMPOS_QUE_LIGAM:
+            for valor in bo.de(campo):
+                dado = bo.valores[campo][valor]
+                citacoes.append({"bo": bo.id, "id": f"{campo}:{valor}", "campo": campo, "valor": valor,
+                                 "trecho": dado.get("trecho", ""), "fonte": dado.get("fonte", "")})
+    return citacoes
+
+
+def _redes_no_neo4j(bos: dict[str, _BO], ligacoes: list[dict], travas: list[dict]) -> dict[str, list[str]]:
+    from rastro.policia import grafo
+
+    with grafo.conectar() as driver:
+        grafo.gravar(driver, sorted(bos), _citacoes(bos), ligacoes, travas)
+        redes = nomear_redes(grafo.componentes(driver))
+        grafo.gravar_redes(driver, redes)
+        return grafo.ler_redes(driver)
+
+
+def montar_redes(itens: list[dict]) -> dict:
+    """Liga os BOs lidos por `ler_bo` e monta as redes da polícia.
+
+    Devolve `{"grupos": <grupos_policia.json>, "travas": <policia_travas.json>,
+    "ids": <policia_ids.json>}`. `ids` é `{"G-1": ["chave:...", "conta:..."]}`,
+    os alvos do pedido de RIF de cada rede.
+
+    Com `NEO4J_URI` definido, grava o grafo no Neo4j e lê as redes de lá; sem
+    ele (ou com o Neo4j fora do ar), usa o `networkx`. O resultado é o mesmo.
+    """
+    bos = _ler_itens(itens)
+    ligacoes, travas = calcular_ligacoes(itens)
+
+    redes = None
+    if os.environ.get("NEO4J_URI", "").strip():
+        try:
+            redes = _redes_no_neo4j(bos, ligacoes, travas)
+        except Exception as erro:  # noqa: BLE001 - a tela não pode parar porque o banco caiu
+            _log.warning("Neo4j indisponível (%s: %s); redes montadas com o networkx.", type(erro).__name__, erro)
+    if redes is None:
+        redes = nomear_redes(componentes_networkx(sorted(bos), ligacoes))
+
+    rede_de = {bo_id: grupo_id for grupo_id, itens_da_rede in redes.items() for bo_id in itens_da_rede}
+    grupos, ids = [], {}
+    for grupo_id, itens_da_rede in sorted(redes.items(), key=lambda par: int(par[0].split("-")[1])):
+        itens_da_rede = sorted(itens_da_rede)
+        identificadores = {identificador(campo, valor) for bo_id in itens_da_rede
+                           for campo in ("chave_pix", "conta") for valor in bos[bo_id].de(campo)}
+        ids[grupo_id] = sorted(identificadores)
+        grupos.append({
+            "grupo_id": grupo_id,
+            "itens": itens_da_rede,
+            "contas": sorted({conta for bo_id in itens_da_rede for conta in bos[bo_id].de("conta")}),
+            "ligacoes": [lig for lig in ligacoes if rede_de.get(lig["a"]) == grupo_id],
+        })
+    return {"grupos": {"sistema": SISTEMA, "grupos": grupos},
+            "travas": tratar_trava_na_mesma_rede(travas, rede_de),
+            "ids": ids}
