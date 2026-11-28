@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "43074cd682ab62cc22ddb2eedd65183f505b892062448c3267eb6b305de5c428",
+  "data": "2026-11-28T16:59:45+00:00",
+  "entrada": {
+    "id": "MED-0056",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa noite. Na terça-feira à tarde fiz um Pix de 950 reais para larissa silva oliveira, como reserva de uma casa de praia para o fim de ano. Ela mandou fotos, um contrato simples e disse que me passaria o endereço completo perto da data. Desde quarta ela não responde mais e o anúncio foi apagado. Liguei para o número que ela usava e está desligado. Estou abrindo esta contestação porque percebi que era golpe. Peço a análise e a devolução do valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "950 reais",
+        "papel": "vitima",
+        "trecho": "fiz um Pix de 950 reais para larissa silva oliveira",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "larissa silva oliveira",
+        "papel": "golpista",
+        "trecho": "fiz um Pix de 950 reais para larissa silva oliveira",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "terça-feira à tarde",
+        "papel": "vitima",
+        "trecho": "Na terça-feira à tarde fiz um Pix",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "me passaria o endereço completo perto da data",
+        "papel": "golpista",
+        "trecho": "disse que me passaria o endereço completo perto da data",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

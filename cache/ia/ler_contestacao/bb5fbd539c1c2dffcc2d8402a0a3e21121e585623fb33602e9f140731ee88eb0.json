@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "bb5fbd539c1c2dffcc2d8402a0a3e21121e585623fb33602e9f140731ee88eb0",
+  "data": "2026-11-28T16:59:39+00:00",
+  "entrada": {
+    "id": "MED-0022",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "faz umas duas semanas que coloquei R$ 2160 num investimento que um tal de rafael me indicou. nunca consegui sacar e agora ele não responde. quero contestar"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2160",
+        "papel": "vitima",
+        "trecho": "coloquei R$ 2160 num investimento",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "faz umas duas semanas",
+        "papel": "vitima",
+        "trecho": "faz umas duas semanas que coloquei",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "rafael",
+        "papel": "golpista",
+        "trecho": "um tal de rafael me indicou",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

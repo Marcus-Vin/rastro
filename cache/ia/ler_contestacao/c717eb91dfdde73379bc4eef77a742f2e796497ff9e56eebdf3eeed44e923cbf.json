@@ -1,0 +1,27 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "c717eb91dfdde73379bc4eef77a742f2e796497ff9e56eebdf3eeed44e923cbf",
+  "data": "2026-11-28T17:00:04+00:00",
+  "entrada": {
+    "id": "MED-0149",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "comprei ingressos na quinta, paguei 490 reais e até hoje nada"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "490 reais",
+        "papel": "vitima",
+        "trecho": "paguei 490 reais",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

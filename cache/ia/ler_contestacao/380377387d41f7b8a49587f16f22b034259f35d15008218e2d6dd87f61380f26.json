@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "380377387d41f7b8a49587f16f22b034259f35d15008218e2d6dd87f61380f26",
+  "data": "2026-11-28T16:59:36+00:00",
+  "entrada": {
+    "id": "MED-0009",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Bom dia. Recebi agora há pouco uma mensagem dizendo que minha encomenda estava retida e que eu precisava pagar uma taxa para liberar. Paguei 125,01 por Pix para F. P. RIBEIRO, às dez e meia. Logo depois desconfiei, porque não estou esperando nenhuma encomenda, e liguei para a transportadora, que disse que não cobra esse tipo de taxa. Abri esta contestação o mais rápido possível. Peço o bloqueio do valor e a devolução, e deixo os prints da mensagem à disposição."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "125,01",
+        "papel": "vitima",
+        "trecho": "Paguei 125,01 por Pix para F. P. RIBEIRO, às dez e meia.",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "F. P. RIBEIRO",
+        "papel": "golpista",
+        "trecho": "Paguei 125,01 por Pix para F. P. RIBEIRO, às dez e meia.",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "às dez e meia",
+        "papel": "vitima",
+        "trecho": "Paguei 125,01 por Pix para F. P. RIBEIRO, às dez e meia.",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "minha encomenda estava retida e que eu precisava pagar uma taxa para liberar",
+        "papel": "golpista",
+        "trecho": "Recebi agora há pouco uma mensagem dizendo que minha encomenda estava retida e que eu precisava pagar uma taxa para liberar.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

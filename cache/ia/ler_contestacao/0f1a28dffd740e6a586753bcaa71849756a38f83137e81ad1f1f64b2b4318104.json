@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "0f1a28dffd740e6a586753bcaa71849756a38f83137e81ad1f1f64b2b4318104",
+  "data": "2026-11-28T16:59:37+00:00",
+  "entrada": {
+    "id": "MED-0018",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa noite. Hoje à tarde efetuei o pagamento de R$ 90,58 a Juliana Correia, referente a uma suposta taxa de liberação de encomenda. Constatei que se tratava de golpe e solicito a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 90,58",
+        "papel": "vitima",
+        "trecho": "efetuei o pagamento de R$ 90,58 a Juliana Correia",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana Correia",
+        "papel": "golpista",
+        "trecho": "a Juliana Correia, referente a uma suposta taxa",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "Hoje à tarde",
+        "papel": "vitima",
+        "trecho": "Hoje à tarde efetuei o pagamento",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

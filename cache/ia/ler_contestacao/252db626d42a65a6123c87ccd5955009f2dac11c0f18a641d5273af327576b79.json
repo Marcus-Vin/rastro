@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "252db626d42a65a6123c87ccd5955009f2dac11c0f18a641d5273af327576b79",
+  "data": "2026-11-28T16:59:46+00:00",
+  "entrada": {
+    "id": "MED-0062",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "hoje de tarde coloquei 1340 reais num investimento com o nelson medeiros rocha e já vi que é golpe. quero contestar"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "nelson medeiros rocha",
+        "papel": "golpista",
+        "trecho": "com o nelson medeiros rocha",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "1340 reais",
+        "papel": "vitima",
+        "trecho": "coloquei 1340 reais num investimento",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje de tarde",
+        "papel": "vitima",
+        "trecho": "hoje de tarde coloquei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "d5ad2a4acaec947bfcb59a77e99f9632fd333d6636ffc0bf28a36d61f24d08f7",
+  "data": "2026-11-28T16:59:34+00:00",
+  "entrada": {
+    "id": "MED-0004",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei R$ 270,00 de taxa para um trabalho online e não recebi nada. Peço devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 270,00",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 270,00 de taxa",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

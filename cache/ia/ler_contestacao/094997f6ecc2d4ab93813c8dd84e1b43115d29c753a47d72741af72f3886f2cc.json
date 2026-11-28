@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "094997f6ecc2d4ab93813c8dd84e1b43115d29c753a47d72741af72f3886f2cc",
+  "data": "2026-11-28T17:00:02+00:00",
+  "entrada": {
+    "id": "MED-0134",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "mano, no domingo mandei R$ 1050 pra Fernanda num robô de investimento. não consigo sacar"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1050",
+        "papel": "vitima",
+        "trecho": "mandei R$ 1050 pra Fernanda",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Fernanda",
+        "papel": "golpista",
+        "trecho": "pra Fernanda num robô",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "no domingo",
+        "papel": "vitima",
+        "trecho": "no domingo mandei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}
