@@ -103,6 +103,13 @@ def test_hash_muda_quando_a_entrada_muda(ambiente):
     assert ia.calcular_hash("ler_bo", outro, Leitura) != ia.calcular_hash("ler_bo", BO, Leitura)
 
 
+def test_hash_muda_quando_a_mensagem_muda(ambiente, monkeypatch):
+    montar_fonte = ia.montar_fonte
+    antes = ia.calcular_hash("ler_bo", BO, Leitura)
+    monkeypatch.setattr(ia, "montar_fonte", lambda entrada: montar_fonte(entrada) + "\n")
+    assert ia.calcular_hash("ler_bo", BO, Leitura) != antes
+
+
 def test_replay_sem_cache_diz_o_que_falta(ambiente, monkeypatch):
     sem_api(monkeypatch)
     with pytest.raises(ia.CacheAusente) as erro:

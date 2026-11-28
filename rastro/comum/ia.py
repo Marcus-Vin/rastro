@@ -76,12 +76,14 @@ def ler_prompt(tarefa: str) -> str:
 
 def calcular_hash(tarefa: str, entrada: dict, schema: type[BaseModel], prompt: str | None = None) -> str:
     """sha256 de modelo, tarefa, texto do prompt, schema JSON e entrada."""
+    entrada = _lf(entrada)
     partes = {
         "modelo": MODELO,
         "tarefa": tarefa,
         "prompt": ler_prompt(tarefa) if prompt is None else prompt,
         "schema": schema.model_json_schema(),
         "entrada": entrada,
+        "mensagem": montar_fonte(entrada),
     }
     texto = json.dumps(_lf(partes), sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(texto.encode("utf-8")).hexdigest()
