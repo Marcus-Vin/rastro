@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "c4c661f54de71e0cfcdc33d1cc91288fca192339fea77dde4247b43652ca3dff",
+  "data": "2026-11-28T16:59:36+00:00",
+  "entrada": {
+    "id": "MED-0010",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "fala, faz quase um mês que caí num golpe de falsa central e mandei 2910 reais. só agora tive coragem de contar e abrir isso aqui. quero ver se ainda dá pra recuperar alguma coisa"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "2910 reais",
+        "papel": "vitima",
+        "trecho": "mandei 2910 reais",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "faz quase um mês",
+        "papel": "vitima",
+        "trecho": "faz quase um mês que caí num golpe",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "b7251ea233d5f984a3d599c01e2d16d1d513c5587e565cce133ddad2d52cfd74",
+  "data": "2026-11-28T16:59:42+00:00",
+  "entrada": {
+    "id": "MED-0040",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Olá. Há poucos minutos recebi uma ligação de alguém que dizia ser do setor de segurança do meu banco. A pessoa disse que havia movimentações estranhas na minha conta e me orientou a transferir o saldo para uma conta de proteção, em nome de Eduardo Rocha Araujo. Fiz um Pix de 3020 reais às dez e cinquenta. Assim que desliguei, liguei para o número do meu cartão e fui informada de que o banco não fez esse contato. Peço o bloqueio imediato e a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Eduardo Rocha Araujo",
+        "papel": "golpista",
+        "trecho": "em nome de Eduardo Rocha Araujo",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "3020 reais",
+        "papel": "vitima",
+        "trecho": "Fiz um Pix de 3020 reais às dez e cinquenta",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "dez e cinquenta",
+        "papel": "vitima",
+        "trecho": "Fiz um Pix de 3020 reais às dez e cinquenta",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco",
+        "papel": "instituicao",
+        "trecho": "do setor de segurança do meu banco",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "me orientou a transferir o saldo para uma conta de proteção",
+        "papel": "golpista",
+        "trecho": "me orientou a transferir o saldo para uma conta de proteção",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

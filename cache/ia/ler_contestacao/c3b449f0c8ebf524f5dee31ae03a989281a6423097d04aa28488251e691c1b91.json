@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "c3b449f0c8ebf524f5dee31ae03a989281a6423097d04aa28488251e691c1b91",
+  "data": "2026-11-28T17:00:08+00:00",
+  "entrada": {
+    "id": "MED-0169",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei 910 reais de sinal duma moto pra Vanessa na segunda. Sumiu."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "910 reais",
+        "papel": "vitima",
+        "trecho": "Paguei 910 reais de sinal",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "segunda",
+        "papel": "vitima",
+        "trecho": "na segunda",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Vanessa",
+        "papel": "golpista",
+        "trecho": "pra Vanessa na segunda",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

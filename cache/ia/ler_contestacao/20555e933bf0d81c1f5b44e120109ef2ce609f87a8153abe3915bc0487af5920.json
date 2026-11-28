@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "20555e933bf0d81c1f5b44e120109ef2ce609f87a8153abe3915bc0487af5920",
+  "data": "2026-11-28T17:00:09+00:00",
+  "entrada": {
+    "id": "MED-0175",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "mano, no domingo passado paguei 230 reais de taxa dum trampo online. nada caiu"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "230 reais",
+        "papel": "vitima",
+        "trecho": "paguei 230 reais de taxa dum trampo online",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "domingo passado",
+        "papel": "vitima",
+        "trecho": "no domingo passado paguei 230 reais",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

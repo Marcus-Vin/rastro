@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "7099da791d825b99c7a1e90294e33f8a19ab24551a7ebd249f4081b4c6f27b02",
+  "data": "2026-11-28T17:00:01+00:00",
+  "entrada": {
+    "id": "MED-0131",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Olá. No dia 28 de setembro paguei R$ 150 por Pix como taxa de ativação de um trabalho online de avaliação de produtos. A recrutadora, que dizia ser do RH de uma empresa, prometia liberar meus ganhos logo depois. Nas semanas seguintes ela pediu outras taxas, que eu não paguei, e depois me removeu do grupo. Demorei a abrir esta contestação porque achei que ainda fosse receber. Peço a análise e a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 150",
+        "papel": "vitima",
+        "trecho": "paguei R$ 150 por Pix como taxa",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "28 de setembro",
+        "papel": "vitima",
+        "trecho": "No dia 28 de setembro paguei",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "prometia liberar meus ganhos logo depois",
+        "papel": "golpista",
+        "trecho": "prometia liberar meus ganhos logo depois",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

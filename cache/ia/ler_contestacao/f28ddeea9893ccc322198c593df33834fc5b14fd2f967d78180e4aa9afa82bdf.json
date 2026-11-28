@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "f28ddeea9893ccc322198c593df33834fc5b14fd2f967d78180e4aa9afa82bdf",
+  "data": "2026-11-28T17:32:40+00:00",
+  "entrada": {
+    "id": "MED-0143",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa noite. Ontem, perto das dez da noite, paguei R$ 760 por Pix para diego silva pinto, como sinal de uma moto 150 anunciada na internet. Ele disse que ia segurar a moto até hoje. Pouco depois apagou as mensagens e me bloqueou. Estou abrindo a contestação agora, logo depois da meia-noite, para tentar recuperar o valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 760",
+        "papel": "vitima",
+        "trecho": "paguei R$ 760 por Pix para diego silva pinto",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "diego silva pinto",
+        "papel": "golpista",
+        "trecho": "paguei R$ 760 por Pix para diego silva pinto",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "Ontem, perto das dez da noite",
+        "papel": "vitima",
+        "trecho": "Ontem, perto das dez da noite, paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

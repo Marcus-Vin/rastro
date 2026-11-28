@@ -1,0 +1,122 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "1db06641ac5315d74ff4fcb8e55d37e350a37f2a700863929dd2dc159713968c",
+  "data": "2026-11-28T17:33:39+00:00",
+  "entrada": {
+    "id": "BO-0066",
+    "texto": "a vítima relata que, lá pelas 9 da noite, o nelson, que trabalhava com o rafael da vértice invest, prometeu \"rendimento garantido de 5% ao dia\". ela pagou 1270 reais na chave (84) 98584-7400, NELSON M. ROCHA, Banco Serra. não conseguiu retirar o dinheiro.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 17/10/2026 20:48\nValor: R$ 1.270,00\nDestino: NELSON MEDEIROS ROCHA\nCPF: ***.649.222-**\nInstituição: BANCO SERRA\nChave Pix: 84985847400\nID: E990000032026101720486JG0E2ELPAR"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Nelson: seu lucro ja ta em 2.300\nNelson: pra sacar precisa pagar o imposto da operação antes\nNelson: manda no (84) 98584-7400"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "NELSON M. ROCHA",
+        "papel": "golpista",
+        "trecho": "NELSON M. ROCHA, Banco Serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(84) 98584-7400",
+        "papel": "golpista",
+        "trecho": "ela pagou 1270 reais na chave (84) 98584-7400, NELSON M. ROCHA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "1270 reais",
+        "papel": "vitima",
+        "trecho": "ela pagou 1270 reais na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Serra",
+        "papel": "golpista",
+        "trecho": "NELSON M. ROCHA, Banco Serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "rendimento garantido de 5% ao dia",
+        "papel": "golpista",
+        "trecho": "prometeu \"rendimento garantido de 5% ao dia\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "17/10/2026 20:48",
+        "papel": "vitima",
+        "trecho": "Data: 17/10/2026 20:48",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.270,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 1.270,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "NELSON MEDEIROS ROCHA",
+        "papel": "golpista",
+        "trecho": "Destino: NELSON MEDEIROS ROCHA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.649.222-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.649.222-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO SERRA",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO SERRA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "84985847400",
+        "papel": "golpista",
+        "trecho": "Chave Pix: 84985847400",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E990000032026101720486JG0E2ELPAR",
+        "papel": "vitima",
+        "trecho": "ID: E990000032026101720486JG0E2ELPAR",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pra sacar precisa pagar o imposto da operação antes",
+        "papel": "golpista",
+        "trecho": "Nelson: pra sacar precisa pagar o imposto da operação antes",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(84) 98584-7400",
+        "papel": "golpista",
+        "trecho": "Nelson: manda no (84) 98584-7400",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

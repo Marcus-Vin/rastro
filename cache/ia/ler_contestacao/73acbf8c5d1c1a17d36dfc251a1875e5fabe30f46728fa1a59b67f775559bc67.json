@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "73acbf8c5d1c1a17d36dfc251a1875e5fabe30f46728fa1a59b67f775559bc67",
+  "data": "2026-11-28T16:59:59+00:00",
+  "entrada": {
+    "id": "MED-0121",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "hoje de manhã coloquei 2.450 reais num investimento, chave 84 98584-7400. já vi que é golpe"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "2.450 reais",
+        "papel": "vitima",
+        "trecho": "hoje de manhã coloquei 2.450 reais num investimento",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje de manhã",
+        "papel": "vitima",
+        "trecho": "hoje de manhã coloquei 2.450 reais",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "84 98584-7400",
+        "papel": "golpista",
+        "trecho": "chave 84 98584-7400.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "ee22a23df7d52ce94b76493e627694b0fccbcd72337fe94dcf2a6f9fbfbb42d0",
+  "data": "2026-11-28T17:34:13+00:00",
+  "entrada": {
+    "id": "BO-0171",
+    "texto": "Paguei R$ 490 numa casa de praia que vi no FeiraJá, da Ana, chave ana.6812@mail.example, banco litoral. Anúncio dizia \"a casa tem vista pro mar, só mais uma data livre\". O (11) 3090-4412 não atendeu.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 490",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 490 numa casa de praia",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Ana",
+        "papel": "golpista",
+        "trecho": "da Ana, chave ana.6812@mail.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "ana.6812@mail.example",
+        "papel": "golpista",
+        "trecho": "chave ana.6812@mail.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco litoral",
+        "papel": "golpista",
+        "trecho": "banco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "a casa tem vista pro mar, só mais uma data livre",
+        "papel": "golpista",
+        "trecho": "a casa tem vista pro mar, só mais uma data livre",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "golpista",
+        "trecho": "O (11) 3090-4412 não atendeu.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

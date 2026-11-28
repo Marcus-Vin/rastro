@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "e45463e4fe186e9abbda2afe3fea8f5e376c1ae459d14e25df6a2df040f9f688",
+  "data": "2026-11-28T17:00:04+00:00",
+  "entrada": {
+    "id": "MED-0151",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a devolução de R$ 640,00 pagos na terça-feira a S. S. PINTO por um celular não entregue."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 640,00",
+        "papel": "vitima",
+        "trecho": "Solicito a devolução de R$ 640,00 pagos na terça-feira",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "terça-feira",
+        "papel": "vitima",
+        "trecho": "pagos na terça-feira a S. S. PINTO",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "S. S. PINTO",
+        "papel": "golpista",
+        "trecho": "a S. S. PINTO por um celular não entregue",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "916815c733f4ddefea47a9840700fc0e81b5f74e0c9cb89e413243aa1faada6e",
+  "data": "2026-11-28T17:33:47+00:00",
+  "entrada": {
+    "id": "BO-0085",
+    "texto": "no dia 10 de setembro, uma quinta, recebi ligação de um homem dizendo ser do setor de segurança do meu banco. ele disse que tinham tentado fazer uma compra grande no meu cartão e que eu precisava proteger meu saldo. ele falava o tempo todo \"não desligue, estou com o setor de fraudes na linha\" e passava a ligação pra outra pessoa que dizia ser supervisora. eles me orientaram a fazer um pix de R$ 4.440 para a chave 08F0EC3B-611C-E71D-A182-46F850271622, em nome de Roberto, que seria o responsável pela conta de segurança. assim que fiz, a ligação caiu. liguei de volta no número que tinha aparecido e não existia. fui na minha agência e o gerente confirmou que o banco não liga pedindo transferência.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 4.440,00\nPara: ROBERTO NASCIMENTO LIMA\nBANCO AURORA\nAgência: 0022 Conta: 0959032-5\n10/09/2026 10:27\nID da transação: E99000001202609101027URX314BT5S7"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "data_hora",
+        "valor_original": "10 de setembro",
+        "papel": "vitima",
+        "trecho": "no dia 10 de setembro, uma quinta",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "não desligue, estou com o setor de fraudes na linha",
+        "papel": "golpista",
+        "trecho": "não desligue, estou com o setor de fraudes na linha",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco",
+        "papel": "instituicao",
+        "trecho": "do setor de segurança do meu banco",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "08F0EC3B-611C-E71D-A182-46F850271622",
+        "papel": "golpista",
+        "trecho": "para a chave 08F0EC3B-611C-E71D-A182-46F850271622",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Roberto",
+        "papel": "golpista",
+        "trecho": "em nome de Roberto",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 4.440",
+        "papel": "vitima",
+        "trecho": "fazer um pix de R$ 4.440 para a chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ROBERTO NASCIMENTO LIMA",
+        "papel": "golpista",
+        "trecho": "Para: ROBERTO NASCIMENTO LIMA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "BANCO AURORA\nAgência: 0022 Conta: 0959032-5",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA\nAgência: 0022 Conta: 0959032-5",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 4.440,00",
+        "papel": "vitima",
+        "trecho": "R$ 4.440,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "10/09/2026 10:27",
+        "papel": "vitima",
+        "trecho": "10/09/2026 10:27",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202609101027URX314BT5S7",
+        "papel": "vitima",
+        "trecho": "ID da transação: E99000001202609101027URX314BT5S7",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

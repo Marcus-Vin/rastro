@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "8553e1426e927e148ed6e803bd0542fb5a4d5d6292fd4197a1a5b77b71460101",
+  "data": "2026-11-28T17:00:06+00:00",
+  "entrada": {
+    "id": "MED-0159",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei R$ 530,00 a N. P. FREITAS por ingressos há duas semanas. Nunca recebi."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 530,00",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 530,00 a N. P. FREITAS",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "N. P. FREITAS",
+        "papel": "golpista",
+        "trecho": "a N. P. FREITAS por ingressos",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "há duas semanas",
+        "papel": "vitima",
+        "trecho": "por ingressos há duas semanas",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

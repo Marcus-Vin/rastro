@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "462a269b7b89b7da54805f87d62fa86e9aef7b6471ec1c6dfa37af9c720dc1ce",
+  "data": "2026-11-28T17:32:22+00:00",
+  "entrada": {
+    "id": "MED-0039",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa noite, desculpe o horário. No domingo à noite eu paguei R$ 680 de sinal de uma moto 160 para Vanessa Freitas, na chave (83) 99538-2758. Ela disse que tinha outros interessados e que a moto ficaria reservada pra mim. Na segunda ela não respondeu e na terça o anúncio tinha sumido do site. Esperei mais um dia achando que podia ser algum problema, mas hoje tive certeza de que era golpe. Estou sem dormir pensando nisso. Peço a contestação e a devolução do valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 680",
+        "papel": "vitima",
+        "trecho": "eu paguei R$ 680 de sinal",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Vanessa Freitas",
+        "papel": "golpista",
+        "trecho": "para Vanessa Freitas, na chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83) 99538-2758",
+        "papel": "golpista",
+        "trecho": "na chave (83) 99538-2758",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(83) 99538-2758",
+        "papel": "golpista",
+        "trecho": "na chave (83) 99538-2758",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "domingo à noite",
+        "papel": "vitima",
+        "trecho": "No domingo à noite eu paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

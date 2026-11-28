@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "eb739f6c3e688d88573b1a2d5827aaf398b2ef702d7a1d5d95b44d0fc5a4f612",
+  "data": "2026-11-28T16:59:55+00:00",
+  "entrada": {
+    "id": "MED-0100",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Olá. Ontem à tarde paguei R$ 600 por Pix na chave 77b57bb1b93b7275725e08cbbe515017 por um videogame com dois controles anunciado num site de vendas. O vendedor disse que entregaria hoje de manhã. Esperei o dia todo e ninguém apareceu, e agora ele não responde. Peço a análise e a devolução do valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 600",
+        "papel": "vitima",
+        "trecho": "paguei R$ 600 por Pix na chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "77b57bb1b93b7275725e08cbbe515017",
+        "papel": "golpista",
+        "trecho": "na chave 77b57bb1b93b7275725e08cbbe515017 por um videogame",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "Ontem à tarde",
+        "papel": "vitima",
+        "trecho": "Ontem à tarde paguei R$ 600",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

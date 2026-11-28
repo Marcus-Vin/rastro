@@ -1,0 +1,62 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "87f8b6ef8ab01e6df43f2ad6b1fc0b5be4b233f2f3cc1d72097d7c4d87a1f9f9",
+  "data": "2026-11-28T16:52:21+00:00",
+  "entrada": {
+    "id": "BO-0065",
+    "texto": "Relata o comunicante que recebeu aviso de que \"sua encomenda está retida, pague a taxa de liberação\" e pagou R$ 135,73 para otavio.loja21@mail.example, OTAVIO S. OLIVEIRA, bco aurora.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Entregas: sua encomenda está retida\nEntregas: após o pagamento a entrega é feita em 24 horas\nRafael: ok, vou pagar"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "otavio.loja21@mail.example",
+        "papel": "golpista",
+        "trecho": "pagou R$ 135,73 para otavio.loja21@mail.example, OTAVIO S. OLIVEIRA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "OTAVIO S. OLIVEIRA",
+        "papel": "golpista",
+        "trecho": "para otavio.loja21@mail.example, OTAVIO S. OLIVEIRA, bco aurora.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco aurora",
+        "papel": "golpista",
+        "trecho": "OTAVIO S. OLIVEIRA, bco aurora.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 135,73",
+        "papel": "vitima",
+        "trecho": "e pagou R$ 135,73 para",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "após o pagamento a entrega é feita em 24 horas",
+        "papel": "golpista",
+        "trecho": "Entregas: após o pagamento a entrega é feita em 24 horas",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "sua encomenda está retida",
+        "papel": "golpista",
+        "trecho": "Entregas: sua encomenda está retida",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

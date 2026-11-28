@@ -1,0 +1,90 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "fdb9f47c679829736db8d72fd02ae8e04f8cb557c363aa9a09a3fd15c41fb06b",
+  "data": "2026-11-28T16:52:26+00:00",
+  "entrada": {
+    "id": "BO-0079",
+    "texto": "Relata a vítima que a Juliana, do RH da Conecta Talentos, chegou dizendo que \"é só curtir e avaliar produtos, você ganha de 50 a 300 por dia\" e depois que \"pra liberar o saque precisa pagar a taxa de ativação da conta\". A vítima mandou R$ 120,00 pro pix (83) 98702-4856, do F. C. VIEIRA, bc serra, e ficou a ver navios.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 120,00\nData: 03/10/2026 09:12\nRecebedor: FELIPE CORREIA VIEIRA\nCPF/CNPJ: ***.877.320-**\nInstituição: Banco Serra\nChave: 83987024856\nE2E: E990000012026100309121V7331D5STE"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia",
+        "papel": "golpista",
+        "trecho": "\"é só curtir e avaliar produtos, você ganha de 50 a 300 por dia\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pra liberar o saque precisa pagar a taxa de ativação da conta",
+        "papel": "golpista",
+        "trecho": "\"pra liberar o saque precisa pagar a taxa de ativação da conta\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 120,00",
+        "papel": "vitima",
+        "trecho": "A vítima mandou R$ 120,00 pro pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 120,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 120,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "03/10/2026 09:12",
+        "papel": "vitima",
+        "trecho": "Data: 03/10/2026 09:12",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "FELIPE CORREIA VIEIRA",
+        "papel": "golpista",
+        "trecho": "Recebedor: FELIPE CORREIA VIEIRA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.877.320-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.877.320-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Serra",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Serra",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83987024856",
+        "papel": "golpista",
+        "trecho": "Chave: 83987024856",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E990000012026100309121V7331D5STE",
+        "papel": "vitima",
+        "trecho": "E2E: E990000012026100309121V7331D5STE",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

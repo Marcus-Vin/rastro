@@ -1,0 +1,57 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "ff2efe9d18b5c1db19524f0cb37cc80a6d7232300bfffee0b80497aa6c5c9490",
+  "data": "2026-11-28T16:52:15+00:00",
+  "entrada": {
+    "id": "BO-0049",
+    "texto": "a vítima diz q o rafael da vértice invest prometeu \"rendimento garantido de 5% ao dia\". ela mandou 2160 reais pra fabiana.oficial40 @ mail.example, Fabiana Monteiro Silva, bc aurora. ficou no prejuízo.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "rafael",
+        "papel": "golpista",
+        "trecho": "o rafael da vértice invest",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "rendimento garantido de 5% ao dia",
+        "papel": "golpista",
+        "trecho": "\"rendimento garantido de 5% ao dia\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "2160 reais",
+        "papel": "vitima",
+        "trecho": "mandou 2160 reais pra fabiana",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "fabiana.oficial40 @ mail.example",
+        "papel": "golpista",
+        "trecho": "pra fabiana.oficial40 @ mail.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Fabiana Monteiro Silva",
+        "papel": "golpista",
+        "trecho": "Fabiana Monteiro Silva",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc aurora",
+        "papel": "golpista",
+        "trecho": "bc aurora",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

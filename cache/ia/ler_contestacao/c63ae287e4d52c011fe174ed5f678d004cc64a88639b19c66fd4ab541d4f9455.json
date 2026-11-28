@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "c63ae287e4d52c011fe174ed5f678d004cc64a88639b19c66fd4ab541d4f9455",
+  "data": "2026-11-28T16:59:43+00:00",
+  "entrada": {
+    "id": "MED-0038",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "véi, no domingo à noite os cara ligaram dizendo que era do banco e entraram na minha conta. saiu R$ 1.970 pra Rosangela Oliveira Brito. só agora consegui abrir isso aqui"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.970",
+        "papel": "vitima",
+        "trecho": "saiu R$ 1.970 pra Rosangela Oliveira Brito",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Rosangela Oliveira Brito",
+        "papel": "golpista",
+        "trecho": "saiu R$ 1.970 pra Rosangela Oliveira Brito",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "domingo à noite",
+        "papel": "vitima",
+        "trecho": "no domingo à noite os cara ligaram",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "era do banco",
+        "papel": "golpista",
+        "trecho": "os cara ligaram dizendo que era do banco",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

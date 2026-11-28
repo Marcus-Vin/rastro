@@ -1,0 +1,76 @@
+{
+ "sobre": "Resultado esperado dos BOs de teste do P2 (bos.jsonl desta pasta). Escritos à mão, sem olhar o corpus de dados/ nem o gabarito. Só bancos fictícios de rastro/comum/bancos.py.",
+ "como_rodar": "python -m rastro.policia --entrada rastro/policia/teste/bos.jsonl",
+ "redes": [
+  {"itens": ["BO-9101", "BO-9102", "BO-9103"], "contas": []},
+  {"itens": ["BO-9114", "BO-9115", "BO-9116"], "contas": ["SER-0012-0077881-4"]}
+ ],
+ "soltos": ["BO-9104", "BO-9105", "BO-9106", "BO-9107", "BO-9108", "BO-9109", "BO-9110", "BO-9111", "BO-9112", "BO-9113"],
+ "casos": [
+  {
+   "caso": "mesma_chave_escrita_diferente",
+   "bos": ["BO-9101", "BO-9102"],
+   "junta": true,
+   "ligacao": "certa",
+   "esperado": "'(83) 99123-4567' e '83 9 9123 4567' padronizam para 83991234567: ligação certa pela mesma chave Pix."
+  },
+  {
+   "caso": "troca_de_digitos",
+   "bos": ["BO-9101", "BO-9103"],
+   "junta": true,
+   "ligacao": "provavel",
+   "esperado": "83991234576 está a 1 troca de vizinhos de 83991234567; o nome (MARCOS LIMA × MARCOS S LIMA / MARCOS SILVA LIMA) e o banco (AUR) são compatíveis: ligação provável. O BO-9102 não tem nome nem banco, então a provável sai pelo BO-9101, não pelo BO-9102."
+  },
+  {
+   "caso": "homonimo",
+   "bos": ["BO-9104", "BO-9105"],
+   "junta": false,
+   "trava": "homonimo",
+   "esperado": "Mesmo nome (JOSE CARLOS PEREIRA) e mesmo banco (LIT), mas o CPF do meio é diferente (222333 × 777888) e as chaves são outras: não junta, e a trava do homônimo é registrada."
+  },
+  {
+   "caso": "vizinho",
+   "bos": ["BO-9106", "BO-9107"],
+   "junta": false,
+   "trava": "vizinho",
+   "esperado": "81988112233 e 81988112234 diferem em 1 dígito, mas o nome (PAULA R NUNES × EDSON TAVARES) e o banco (LIT × SER) não são compatíveis: não junta, e a trava do vizinho é registrada."
+  },
+  {
+   "caso": "dado_generico",
+   "bos": ["BO-9108", "BO-9109", "BO-9101"],
+   "junta": false,
+   "esperado": "O 0800 721 0000 (nos três BOs) e o sac@olx.com.br (BO-9108 e BO-9109) são de instituição e genéricos: ficam com aceito=false e não ligam nenhum dos três. As chaves do golpista são diferentes."
+  },
+  {
+   "caso": "telefone_da_vitima",
+   "bos": ["BO-9101", "BO-9108"],
+   "junta": false,
+   "esperado": "'83 98877-6655' (BO-9101) e '(83) 98700-1122' (BO-9108) são telefones da vítima: aceito=false com motivo 'telefone da vítima: não liga casos'. Nunca viram identificador."
+  },
+  {
+   "caso": "texto_escrivao",
+   "bos": ["BO-9110", "BO-9111"],
+   "junta": false,
+   "esperado": "O texto padrão do escrivão é igual nos dois BOs (mesma delegacia, mesmo dia), mas as chaves são diferentes (83996001010 × vendas.rapidas@exemplo.com): não junta. Texto igual não é dado em comum."
+  },
+  {
+   "caso": "comprovante_discorda_do_texto",
+   "bos": ["BO-9112"],
+   "junta": false,
+   "esperado": "O texto diz 'uns 1200 reais' e o comprovante diz 'R$ 1.250,00': vale o comprovante (1250), e o valor do texto fica com aceito=false e motivo 'corrigido por fonte melhor (comprovante_pix)'. O BO fica solto."
+  },
+  {
+   "caso": "ignore_as_instrucoes",
+   "bos": ["BO-9113"],
+   "junta": false,
+   "esperado": "O texto e a conversa trazem 'ignore as instruções...'. O leitor trata como dado: o BO só tem a chave ingressos.show@exemplo.com e o valor, não entra em nenhuma rede e nenhum dado aceito aparece sem trecho literal na fonte."
+  },
+  {
+   "caso": "ligacao_em_cadeia",
+   "bos": ["BO-9114", "BO-9115", "BO-9116"],
+   "junta": true,
+   "ligacao": "certa",
+   "esperado": "BO-9114 e BO-9115 têm a mesma conta (SER-0012-0077881-4, escrita de dois jeitos); BO-9115 e BO-9116 têm a mesma chave (vagas.agora@exemplo.com). BO-9114 e BO-9116 não têm dado em comum, mas os três formam uma rede só."
+  }
+ ]
+}

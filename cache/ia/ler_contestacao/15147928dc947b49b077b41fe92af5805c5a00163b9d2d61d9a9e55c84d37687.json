@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "15147928dc947b49b077b41fe92af5805c5a00163b9d2d61d9a9e55c84d37687",
+  "data": "2026-11-28T17:32:39+00:00",
+  "entrada": {
+    "id": "MED-0138",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei 800 reais num celular pra J. B. TEIXEIRA agora e ela sumiu"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "800 reais",
+        "papel": "vitima",
+        "trecho": "paguei 800 reais num celular",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "J. B. TEIXEIRA",
+        "papel": "golpista",
+        "trecho": "pra J. B. TEIXEIRA agora",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

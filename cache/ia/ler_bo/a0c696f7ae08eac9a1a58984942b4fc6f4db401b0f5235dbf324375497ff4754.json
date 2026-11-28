@@ -1,0 +1,43 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "a0c696f7ae08eac9a1a58984942b4fc6f4db401b0f5235dbf324375497ff4754",
+  "data": "2026-11-28T16:52:12+00:00",
+  "entrada": {
+    "id": "BO-0040",
+    "texto": "Relata o comunicante q comprou um celular top de linha de um tal Diego Pinto, q disse \"faz o pix que amanhã cedo eu te entrego\". Pagou R$ 780 na chave 83.99090.7902 e o celuar nunca chegou.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Diego Pinto",
+        "papel": "golpista",
+        "trecho": "de um tal Diego Pinto",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "faz o pix que amanhã cedo eu te entrego",
+        "papel": "golpista",
+        "trecho": "faz o pix que amanhã cedo eu te entrego",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 780",
+        "papel": "vitima",
+        "trecho": "Pagou R$ 780 na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83.99090.7902",
+        "papel": "golpista",
+        "trecho": "na chave 83.99090.7902",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

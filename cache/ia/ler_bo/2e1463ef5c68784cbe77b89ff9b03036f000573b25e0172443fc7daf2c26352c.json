@@ -1,0 +1,69 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "2e1463ef5c68784cbe77b89ff9b03036f000573b25e0172443fc7daf2c26352c",
+  "data": "2026-11-28T17:33:51+00:00",
+  "entrada": {
+    "id": "BO-0105",
+    "texto": "Pô, deixa eu explicar como foi. Na segunda à noite, quase onze horas, me ligou um cara dizendo que era da central do meu banco. Ele falou \"detectamos uma compra suspeita no seu cartão\" e começou a ler uns dados meus, que tava tudo certo, aí eu acreditei. Ele disse que alguém tava tentando limpar minha conta e que \"precisamos transferir seu saldo para uma conta segura\". Fiquei nervoso pra caramba e fiz o que ele mandou: um Pix de 4960 reais pra Carlos.loja89@correio.example, que tava no nome de CARLOS A GOMES, banco serra. Ele disse que no outro dia o dinheiro voltava pra minha conta. No outro dia eu fui no banco e o gerente falou que ninguém tinha ligado. Perdi a grana toda que eu tinha guardado. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Central: não desligue, estou com o setor de fraudes na linha\nCentral: a conta segura é Carlos.loja89@correio.example\nCarlos: ta, fazendo"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "4960 reais",
+        "papel": "vitima",
+        "trecho": "um Pix de 4960 reais pra Carlos.loja89@correio.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "Carlos.loja89@correio.example",
+        "papel": "golpista",
+        "trecho": "um Pix de 4960 reais pra Carlos.loja89@correio.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "CARLOS A GOMES",
+        "papel": "golpista",
+        "trecho": "que tava no nome de CARLOS A GOMES",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco serra",
+        "papel": "golpista",
+        "trecho": "banco serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "precisamos transferir seu saldo para uma conta segura",
+        "papel": "golpista",
+        "trecho": "precisamos transferir seu saldo para uma conta segura",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "Carlos.loja89@correio.example",
+        "papel": "golpista",
+        "trecho": "a conta segura é Carlos.loja89@correio.example",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "não desligue, estou com o setor de fraudes na linha",
+        "papel": "golpista",
+        "trecho": "não desligue, estou com o setor de fraudes na linha",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

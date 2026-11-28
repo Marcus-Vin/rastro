@@ -1,0 +1,69 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "d3da6066b993b9f78ff979f9d50d15063f7a1af613273964542dc36307c67f68",
+  "data": "2026-11-28T16:52:44+00:00",
+  "entrada": {
+    "id": "BO-0135",
+    "texto": "Relata a vítima que comprou ingressos anunciados no FeiraJá de LARISSA PINTO FREITAS e pagou 700 reais na chave (83)993187343, bco aurora. Os ingressos não chegaram. O (11) 3090-4412 do site não deu retorno.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Larissa: os ingressos são originais, comprei e não vou poder ir\nLarissa: pix (83)993187343\nPatrícia: ja mandei"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "LARISSA PINTO FREITAS",
+        "papel": "golpista",
+        "trecho": "de LARISSA PINTO FREITAS e pagou",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83)993187343",
+        "papel": "golpista",
+        "trecho": "na chave (83)993187343, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco aurora",
+        "papel": "golpista",
+        "trecho": "na chave (83)993187343, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "700 reais",
+        "papel": "vitima",
+        "trecho": "pagou 700 reais na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "O (11) 3090-4412 do site não deu retorno.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83)993187343",
+        "papel": "golpista",
+        "trecho": "pix (83)993187343",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "os ingressos são originais, comprei e não vou poder ir",
+        "papel": "golpista",
+        "trecho": "os ingressos são originais, comprei e não vou poder ir",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

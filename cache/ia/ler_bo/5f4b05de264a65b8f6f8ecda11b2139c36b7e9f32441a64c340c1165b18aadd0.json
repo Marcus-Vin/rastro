@@ -1,0 +1,111 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5f4b05de264a65b8f6f8ecda11b2139c36b7e9f32441a64c340c1165b18aadd0",
+  "data": "2026-11-28T17:34:13+00:00",
+  "entrada": {
+    "id": "BO-0167",
+    "texto": "o comunicante relata que um falso atendente ligou e dizia \"não desligue, estou com o setor de fraudes na linha\". na pressão, mandou R$ 2.580 pra ALINE.OFERTAS19@CAIXAPOSTAL.EXAMPLE, ALINE S OLIVEIRA, bc litoral. depois ligou no 0800 721 0000 e viu que caiu. tel: +55 83 99249-2207.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 2.580,00\nPara: ALINE SANTOS OLIVEIRA\nBANCO LITORAL\nAgência: 0026 Conta: 0032464-7\n14/10/2026 14:14\nID da transação: E99000002202610141414YZ0JPHGASZE"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "não desligue, estou com o setor de fraudes na linha",
+        "papel": "golpista",
+        "trecho": "\"não desligue, estou com o setor de fraudes na linha\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "ALINE.OFERTAS19@CAIXAPOSTAL.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "mandou R$ 2.580 pra ALINE.OFERTAS19@CAIXAPOSTAL.EXAMPLE, ALINE S OLIVEIRA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ALINE S OLIVEIRA",
+        "papel": "golpista",
+        "trecho": "ALINE.OFERTAS19@CAIXAPOSTAL.EXAMPLE, ALINE S OLIVEIRA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc litoral",
+        "papel": "golpista",
+        "trecho": "ALINE S OLIVEIRA, bc litoral.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.580",
+        "papel": "vitima",
+        "trecho": "mandou R$ 2.580 pra ALINE",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "+55 83 99249-2207",
+        "papel": "golpista",
+        "trecho": "tel: +55 83 99249-2207.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 721 0000",
+        "papel": "instituicao",
+        "trecho": "depois ligou no 0800 721 0000 e viu que caiu.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.580,00",
+        "papel": "vitima",
+        "trecho": "R$ 2.580,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ALINE SANTOS OLIVEIRA",
+        "papel": "golpista",
+        "trecho": "Para: ALINE SANTOS OLIVEIRA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO LITORAL",
+        "papel": "golpista",
+        "trecho": "BANCO LITORAL\nAgência: 0026 Conta: 0032464-7",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "BANCO LITORAL\nAgência: 0026 Conta: 0032464-7",
+        "papel": "golpista",
+        "trecho": "BANCO LITORAL\nAgência: 0026 Conta: 0032464-7",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "14/10/2026 14:14",
+        "papel": "vitima",
+        "trecho": "14/10/2026 14:14",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000002202610141414YZ0JPHGASZE",
+        "papel": "vitima",
+        "trecho": "ID da transação: E99000002202610141414YZ0JPHGASZE",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

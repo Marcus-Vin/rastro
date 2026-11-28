@@ -1,4 +1,4 @@
-"""Estado da sessão: o que já foi lido, as redes, as consultas ao hub e os pedidos."""
+"""Estado da sessão: o que já foi lido, as redes, os pedidos de RIF e os pedidos ao juiz."""
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -22,8 +22,9 @@ def iniciar():
     ss.lidos_hoje = []
     ss.erros = {}
     ss.redes, ss.travas = motor.montar_redes(ss.lidos)
-    ss.hub = {}
-    ss.consultas_banco = []
+    ss.rifs = {}
+    ss.pedidos_rif = []
+    ss.rif_aberto = set()
     ss.pedidos = []
     ss.rede_aberta = None
     ss.iniciado = True
@@ -37,14 +38,19 @@ def valor_do_bo(bid: str) -> float:
     item = st.session_state.lidos.get(bid)
     if not item:
         return 0.0
-    candidatos = [d for d in item["dados"] if d["campo"] == "valor" and d.get("aceito", True)]
-    candidatos.sort(key=lambda d: d["fonte"] != "comprovante_pix")
+    # O motor marca o valor pago pela vítima como "não liga casos" (aceito=False): o trecho foi
+    # conferido, só não serve de ligação. Para somar o prejuízo ele vale; o de trecho recusado, não.
+    candidatos = [d for d in item["dados"] if d["campo"] == "valor"
+                  and (d.get("aceito", True) or str(d.get("motivo", "")).startswith("valor da vítima"))]
+    # Vale o comprovante; sem ele, o menor valor do relato: o preço anunciado ("moto por R$ 3.200")
+    # também é lido como valor, e o que a vítima pagou de sinal nunca passa dele.
+    valores = []
     for d in candidatos:
         try:
-            return float(str(d["padronizado"]).replace(",", "."))
+            valores.append((d["fonte"] != "comprovante_pix", float(str(d["padronizado"]).replace(",", "."))))
         except ValueError:
             continue
-    return 0.0
+    return min(valores)[1] if valores else 0.0
 
 
 def resumo(g: dict) -> dict:
@@ -66,11 +72,11 @@ def destino(bid: str) -> tuple[str, str]:
         return "aguardando leitura", "neutro"
     g = rede_de(bid)
     if not g:
-        return "caso solto: nenhuma ligação com outro caso", "neutro"
+        return "fora de rede", "neutro"
     r = resumo(g)
     if all(i in ss.lidos_hoje for i in g["itens"]):
-        return f"rede nova {g['grupo_id']} ({r['vitimas']} vítimas)", "alerta"
-    return f"entrou na rede {g['grupo_id']}: {r['vitimas']} vítimas, {_reais(r['prejuizo'])}", "ok"
+        return f"rede nova {g['grupo_id']}", "alerta"
+    return f"rede {g['grupo_id']}", "ok"
 
 
 def _reais(v: float) -> str:
@@ -114,3 +120,15 @@ def novo_bo(texto: str, delegacia: str) -> str:
                    "texto": texto, "anexos": []}
     ss.lote.append(bid)
     return bid
+
+
+def avisar(texto: str):
+    """Guarda um aviso curto do que acabou de acontecer; o app.py mostra no próximo desenho da tela."""
+    st.session_state._aviso = texto
+
+
+def resumo_do_lote() -> str:
+    ss = st.session_state
+    na_rede = [b for b in ss.lote if b in ss.lidos and rede_de(b)]
+    fora = [b for b in ss.lote if b in ss.lidos and not rede_de(b)]
+    return f"{len(na_rede) + len(fora)} BOs lidos: {len(na_rede)} na rede, {len(fora)} fora."

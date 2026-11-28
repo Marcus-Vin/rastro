@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "6001bf9850eba67349db2dbb04e55d469952c920061e536857b75963a9d53a26",
+  "data": "2026-11-28T17:32:26+00:00",
+  "entrada": {
+    "id": "MED-0070",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Olá. No dia 23 de outubro fiz um Pix de R$ 1.920 para Fernanda, que me foi indicada por um assessor de investimentos chamado Rafael. Ele mostrava resultados de outros clientes e prometia lucro diário com um robô. Durante a semana o painel mostrou meu saldo crescendo, mas quando pedi o resgate ele disse que eu precisava pagar uma taxa. Não paguei e ele sumiu. Esperei alguns dias achando que podia ser atraso, mas agora tenho certeza de que é golpe. Peço a análise e a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.920",
+        "papel": "vitima",
+        "trecho": "fiz um Pix de R$ 1.920 para Fernanda",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "23 de outubro",
+        "papel": "vitima",
+        "trecho": "No dia 23 de outubro fiz um Pix",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Fernanda",
+        "papel": "golpista",
+        "trecho": "para Fernanda, que me foi indicada",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Rafael",
+        "papel": "golpista",
+        "trecho": "um assessor de investimentos chamado Rafael",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "precisava pagar uma taxa",
+        "papel": "golpista",
+        "trecho": "ele disse que eu precisava pagar uma taxa",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

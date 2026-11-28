@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "c1ea062aee3d18a2c3b888080d3770a06b4eb6b8270a43b6542acc70c6037ccb",
+  "data": "2026-11-28T17:32:31+00:00",
+  "entrada": {
+    "id": "MED-0097",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei 860 reais de sinal duma moto pra Juliana na quarta e ela sumiu"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "860 reais",
+        "papel": "vitima",
+        "trecho": "paguei 860 reais de sinal",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "pra Juliana na quarta",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "quarta",
+        "papel": "vitima",
+        "trecho": "pra Juliana na quarta e ela sumiu",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

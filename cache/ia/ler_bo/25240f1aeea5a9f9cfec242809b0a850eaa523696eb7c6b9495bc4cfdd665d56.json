@@ -1,0 +1,69 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "25240f1aeea5a9f9cfec242809b0a850eaa523696eb7c6b9495bc4cfdd665d56",
+  "data": "2026-11-28T17:33:25+00:00",
+  "entrada": {
+    "id": "BO-0030",
+    "texto": "Paguei 1050 reais pro Rafael da Vértice Invest, que dizia \"rendimento garantido de 5% ao dia\". Depositei na banco aurora ag 11 cc 161436-9, em nome de FERNANDA L DIAS. Não recebi nada.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Rafael Vértice: seu saldo já está em 3.400\nRafael Vértice: pra sacar precisa pagar o imposto da operação antes\nFelipe: e quanto é?\nRafael Vértice: 1.050, depois cai tudo"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "1050 reais",
+        "papel": "vitima",
+        "trecho": "Paguei 1050 reais pro Rafael",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "rendimento garantido de 5% ao dia",
+        "papel": "golpista",
+        "trecho": "rendimento garantido de 5% ao dia",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "FERNANDA L DIAS",
+        "papel": "golpista",
+        "trecho": "em nome de FERNANDA L DIAS",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco aurora",
+        "papel": "golpista",
+        "trecho": "Depositei na banco aurora ag 11 cc 161436-9",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "banco aurora ag 11 cc 161436-9",
+        "papel": "golpista",
+        "trecho": "Depositei na banco aurora ag 11 cc 161436-9",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pra sacar precisa pagar o imposto da operação antes",
+        "papel": "golpista",
+        "trecho": "Rafael Vértice: pra sacar precisa pagar o imposto da operação antes",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "1.050",
+        "papel": "golpista",
+        "trecho": "Rafael Vértice: 1.050, depois cai tudo",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "d005c02b8a3fd4addd30ac9ea5928e0be960262cc5a3e7ae2dceada14278bc5a",
+  "data": "2026-11-28T17:34:21+00:00",
+  "entrada": {
+    "id": "BO-0187",
+    "texto": "Na sexta-feira, dia 27, de manhã, eu estava procurando uma casa para passar o fim de ano com a família e achei um anúncio de uma casa grande perto da praia. O dono, FELIPE B. BARBOSA, respondeu rápido e mandou várias fotos e um vídeo da varanda. Ele disse que era \"metade agora e metade na entrega das chaves\" e que tinha outra família interessada. Por volta das dez e meia, fiz um Pix de 460 reais para a chave (83)998588228 como metade da reserva. Ele mandou um contrato em PDF, sem assinatura. Pouco depois, quando perguntei o endereço exato para mostrar ao meu marido, ele parou de responder e o anúncio sumiu. Vim registrar no mesmo dia porque tenho medo de que ele faça isso com outras pessoas.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "FELIPE B. BARBOSA",
+        "papel": "golpista",
+        "trecho": "O dono, FELIPE B. BARBOSA, respondeu rápido",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "460 reais",
+        "papel": "vitima",
+        "trecho": "fiz um Pix de 460 reais para a chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83)998588228",
+        "papel": "golpista",
+        "trecho": "para a chave (83)998588228 como metade da reserva",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "sexta-feira, dia 27",
+        "papel": "vitima",
+        "trecho": "Na sexta-feira, dia 27, de manhã",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "Por volta das dez e meia",
+        "papel": "vitima",
+        "trecho": "Por volta das dez e meia, fiz um Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "metade agora e metade na entrega das chaves",
+        "papel": "golpista",
+        "trecho": "\"metade agora e metade na entrega das chaves\"",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

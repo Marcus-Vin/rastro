@@ -1,0 +1,90 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "a0c2fd2a993f610d7a30571ca635e0167b03744f6a3a15d9b7e0815f21239d03",
+  "data": "2026-11-28T17:34:07+00:00",
+  "entrada": {
+    "id": "BO-0150",
+    "texto": "Recebi zap \"oi mãe, troquei de número, salva esse\" e depois um pedido de dinheiro. Mandei R$ 1.110,00 pra agência 27, conta 707219-4, de beatriz pinto rodrigues. Meu filho nao tinha trocado de numero. Cai no golpe.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 1.110,00\nPara: BEATRIZ PINTO RODRIGUES\nBANCO AURORA\nAgência: 0027 Conta: 0707219-4\n24/10/2026 20:58\nID da transação: E99000002202610242058T37P8U975UJ"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "oi mãe, troquei de número, salva esse",
+        "papel": "golpista",
+        "trecho": "Recebi zap \"oi mãe, troquei de número, salva esse\" e depois",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.110,00",
+        "papel": "vitima",
+        "trecho": "Mandei R$ 1.110,00 pra agência 27",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "agência 27, conta 707219-4",
+        "papel": "golpista",
+        "trecho": "Mandei R$ 1.110,00 pra agência 27, conta 707219-4, de beatriz pinto rodrigues.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "beatriz pinto rodrigues",
+        "papel": "golpista",
+        "trecho": "conta 707219-4, de beatriz pinto rodrigues.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.110,00",
+        "papel": "vitima",
+        "trecho": "R$ 1.110,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "BEATRIZ PINTO RODRIGUES",
+        "papel": "golpista",
+        "trecho": "Para: BEATRIZ PINTO RODRIGUES",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "BANCO AURORA\nAgência: 0027 Conta: 0707219-4",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA\nAgência: 0027 Conta: 0707219-4",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "24/10/2026 20:58",
+        "papel": "vitima",
+        "trecho": "24/10/2026 20:58",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000002202610242058T37P8U975UJ",
+        "papel": "vitima",
+        "trecho": "ID da transação: E99000002202610242058T37P8U975UJ",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

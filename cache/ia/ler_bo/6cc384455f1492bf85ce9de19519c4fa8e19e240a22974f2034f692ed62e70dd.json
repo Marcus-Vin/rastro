@@ -1,0 +1,104 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "6cc384455f1492bf85ce9de19519c4fa8e19e240a22974f2034f692ed62e70dd",
+  "data": "2026-11-28T16:52:51+00:00",
+  "entrada": {
+    "id": "BO-0149",
+    "texto": "a vítima relata que recebeu mensagem do suposto neto gustavo, que perguntou \"to sem acesso ao banco, paga um boleto pra mim?\". ela mandou 930 reais pro pix gustavo.oficial95@correio.example, Gustavo Vieira, bco aurora. o neto de verdade não tinha pedido nada.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 930,00\nData: 27/09/2026 16:25\nRecebedor: GUSTAVO SANTOS VIEIRA\nCPF/CNPJ: ***.223.940-**\nInstituição: Banco Aurora\nChave: gustavo.oficial95@correio.example\nE2E: E990000032026092716256UH73GN7MDJ"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "to sem acesso ao banco, paga um boleto pra mim?",
+        "papel": "golpista",
+        "trecho": "perguntou \"to sem acesso ao banco, paga um boleto pra mim?\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "gustavo.oficial95@correio.example",
+        "papel": "golpista",
+        "trecho": "pro pix gustavo.oficial95@correio.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Gustavo Vieira",
+        "papel": "golpista",
+        "trecho": "Gustavo Vieira, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco aurora",
+        "papel": "golpista",
+        "trecho": "Gustavo Vieira, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "930 reais",
+        "papel": "vitima",
+        "trecho": "ela mandou 930 reais pro pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 930,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 930,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "27/09/2026 16:25",
+        "papel": "vitima",
+        "trecho": "Data: 27/09/2026 16:25",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "GUSTAVO SANTOS VIEIRA",
+        "papel": "golpista",
+        "trecho": "Recebedor: GUSTAVO SANTOS VIEIRA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.223.940-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.223.940-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Aurora",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "gustavo.oficial95@correio.example",
+        "papel": "golpista",
+        "trecho": "Chave: gustavo.oficial95@correio.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E990000032026092716256UH73GN7MDJ",
+        "papel": "golpista",
+        "trecho": "E2E: E990000032026092716256UH73GN7MDJ",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

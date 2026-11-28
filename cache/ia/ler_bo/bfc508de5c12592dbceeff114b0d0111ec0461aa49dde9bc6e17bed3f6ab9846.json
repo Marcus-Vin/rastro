@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "bfc508de5c12592dbceeff114b0d0111ec0461aa49dde9bc6e17bed3f6ab9846",
+  "data": "2026-11-28T16:52:54+00:00",
+  "entrada": {
+    "id": "BO-0162",
+    "texto": "a comunicante relata que pagou R$ 110,00 à recrutadora fabiana nascimento, do grupo da juliana do rh da conecta talentos, que dizia \"falta só a última tarefa premium pra liberar tudo\". o pix foi para a chave 880DDB67-4F91-9F5C-2B30-7EBFB0BEFF0B, em nome de Fabiana Nascimento. não recebeu nada.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 110,00",
+        "papel": "vitima",
+        "trecho": "pagou R$ 110,00 à recrutadora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "fabiana nascimento",
+        "papel": "golpista",
+        "trecho": "pagou R$ 110,00 à recrutadora fabiana nascimento",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta só a última tarefa premium pra liberar tudo",
+        "papel": "golpista",
+        "trecho": "que dizia \"falta só a última tarefa premium pra liberar tudo\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "880DDB67-4F91-9F5C-2B30-7EBFB0BEFF0B",
+        "papel": "golpista",
+        "trecho": "a chave 880DDB67-4F91-9F5C-2B30-7EBFB0BEFF0B",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Fabiana Nascimento",
+        "papel": "golpista",
+        "trecho": "em nome de Fabiana Nascimento",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

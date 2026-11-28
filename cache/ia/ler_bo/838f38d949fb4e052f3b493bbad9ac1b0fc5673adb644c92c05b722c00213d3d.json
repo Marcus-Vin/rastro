@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "838f38d949fb4e052f3b493bbad9ac1b0fc5673adb644c92c05b722c00213d3d",
+  "data": "2026-11-28T16:53:02+00:00",
+  "entrada": {
+    "id": "BO-0186",
+    "texto": "o cara ligou dizendo \"detectamos uma compra suspeita no seu cartão\" e me fez tranferir 4.990 reais pra ALINE.OFERTAS19@CAIXAPOSTAL.EXAMPLE, Aline Oliveira, Banco Litoral. perdi tudo, mó vacilo. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "detectamos uma compra suspeita no seu cartão",
+        "papel": "golpista",
+        "trecho": "detectamos uma compra suspeita no seu cartão",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "4.990 reais",
+        "papel": "vitima",
+        "trecho": "me fez tranferir 4.990 reais pra ALINE",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "ALINE.OFERTAS19@CAIXAPOSTAL.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "pra ALINE.OFERTAS19@CAIXAPOSTAL.EXAMPLE, Aline Oliveira",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Aline Oliveira",
+        "papel": "golpista",
+        "trecho": "EXAMPLE, Aline Oliveira, Banco Litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Litoral",
+        "papel": "golpista",
+        "trecho": "Aline Oliveira, Banco Litoral. perdi",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

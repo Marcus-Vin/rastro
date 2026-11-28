@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "ba1b17afe3adb8441bc833099e17f2f40d8b7eb0dfaa37d0ab463d219363f01e",
+  "data": "2026-11-28T16:59:54+00:00",
+  "entrada": {
+    "id": "MED-0094",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa noite. Hoje, por volta das sete e quarenta, fiz um Pix de 950 reais para D. S. PINTO, na chave 83 9 9090 7902, como sinal de uma moto 150 anunciada na internet. O vendedor disse que tinha pressa para vender e que eu poderia buscar amanhã. Depois do pagamento mandei mensagem para combinar o horário e ele não respondeu mais. Estou abrindo esta contestação ainda hoje porque acredito que seja golpe. Peço o bloqueio e a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "950 reais",
+        "papel": "vitima",
+        "trecho": "fiz um Pix de 950 reais para D. S. PINTO",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "D. S. PINTO",
+        "papel": "golpista",
+        "trecho": "fiz um Pix de 950 reais para D. S. PINTO",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83 9 9090 7902",
+        "papel": "golpista",
+        "trecho": "na chave 83 9 9090 7902",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje, por volta das sete e quarenta",
+        "papel": "vitima",
+        "trecho": "Hoje, por volta das sete e quarenta",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "O vendedor disse que tinha pressa para vender e que eu poderia buscar amanhã.",
+        "papel": "golpista",
+        "trecho": "O vendedor disse que tinha pressa para vender e que eu poderia buscar amanhã.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

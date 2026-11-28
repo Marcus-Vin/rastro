@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "1dc8194d89b1ccd794d6b58f11212d8e452732ec33aa35e49bdfec70709f835f",
+  "data": "2026-11-28T17:32:23+00:00",
+  "entrada": {
+    "id": "MED-0052",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a devolução de 240 reais transferidos na quinta-feira para a chave severino.pix7 @ correio.example, referentes a uma taxa de trabalho online que não foi honrada."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "240 reais",
+        "papel": "vitima",
+        "trecho": "devolução de 240 reais transferidos",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "quinta-feira",
+        "papel": "vitima",
+        "trecho": "240 reais transferidos na quinta-feira para a chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "severino.pix7 @ correio.example",
+        "papel": "golpista",
+        "trecho": "para a chave severino.pix7 @ correio.example, referentes",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "cc2d25fbf4d35ef7e64af115876199e325c995e365a0264a4f8f16041df8bb1e",
+  "data": "2026-11-28T16:52:30+00:00",
+  "entrada": {
+    "id": "BO-0091",
+    "texto": "o comunicante relata que conheceu a juliana, do rh da conecta talentos, por mensagem, numa quarta-feira de manhã. ela ofereceu um trabalho de avaliar produtos e colocou ele num grupo com outras pessoas, que postavam prints de pagamentos. ele fez as tarefas do dia e, perto do meio-dia, a recrutadora disse que \"falta só a última tarefa premium pra liberar tudo\". para fazer essa tarefa era preciso depositar R$ 110 na chave severino.pix7@correio.example, de Severino Medeiros Araujo, bco aurora. ele pagou, a tarefa nunca foi liberada e o grupo foi encerrado no mesmo dia.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "juliana",
+        "papel": "golpista",
+        "trecho": "conheceu a juliana, do rh da conecta talentos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta só a última tarefa premium pra liberar tudo",
+        "papel": "golpista",
+        "trecho": "\"falta só a última tarefa premium pra liberar tudo\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 110",
+        "papel": "golpista",
+        "trecho": "depositar R$ 110 na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "severino.pix7@correio.example",
+        "papel": "golpista",
+        "trecho": "na chave severino.pix7@correio.example, de",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Severino Medeiros Araujo",
+        "papel": "golpista",
+        "trecho": "de Severino Medeiros Araujo, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco aurora",
+        "papel": "golpista",
+        "trecho": "Severino Medeiros Araujo, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "numa quarta-feira de manhã",
+        "papel": "vitima",
+        "trecho": "por mensagem, numa quarta-feira de manhã",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

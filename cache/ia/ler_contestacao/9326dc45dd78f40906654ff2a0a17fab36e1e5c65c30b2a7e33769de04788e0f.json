@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "9326dc45dd78f40906654ff2a0a17fab36e1e5c65c30b2a7e33769de04788e0f",
+  "data": "2026-11-28T17:32:26+00:00",
+  "entrada": {
+    "id": "MED-0071",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa tarde. Hoje, perto das quatro horas, paguei 180 reais por Pix como taxa de um trabalho online. A recrutadora dizia que todo mundo no grupo já tinha sacado e que eu só precisava ativar a conta. Logo depois do pagamento ela pediu mais uma taxa e eu percebi o golpe. Conversei com meu filho, que me ajudou a abrir esta contestação no mesmo dia. Peço o bloqueio do valor e a devolução, se ainda for possível."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "180 reais",
+        "papel": "vitima",
+        "trecho": "paguei 180 reais por Pix como taxa",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "perto das quatro horas",
+        "papel": "vitima",
+        "trecho": "perto das quatro horas, paguei 180 reais",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "todo mundo no grupo já tinha sacado e que eu só precisava ativar a conta",
+        "papel": "golpista",
+        "trecho": "todo mundo no grupo já tinha sacado e que eu só precisava ativar a conta",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

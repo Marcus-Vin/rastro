@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "143a1449188c74761c6c951b25186cc58177c492688a6df5d3c1a52f71b5d2a1",
+  "data": "2026-11-28T17:00:08+00:00",
+  "entrada": {
+    "id": "MED-0170",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "mano, faz quase três semanas que paguei R$ 290 pro Severino Medeiros Araujo, taxa de trampo online. só agora abri isso"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 290",
+        "papel": "vitima",
+        "trecho": "paguei R$ 290 pro Severino Medeiros Araujo",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Severino Medeiros Araujo",
+        "papel": "golpista",
+        "trecho": "pro Severino Medeiros Araujo, taxa de trampo online",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "faz quase três semanas",
+        "papel": "vitima",
+        "trecho": "faz quase três semanas que paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

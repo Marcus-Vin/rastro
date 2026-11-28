@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "a69ff2f31c23aca26afbcbc338dcef5ac9a3587aeaa944c6b7470a9f323f5aa3",
+  "data": "2026-11-28T17:32:39+00:00",
+  "entrada": {
+    "id": "MED-0139",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a devolução de R$ 600 pagos ontem à noite a Joao Pereira Souza, chave JP.OFERTAS.VENDAS@MAIL.EXAMPLE, como sinal de uma motocicleta."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 600",
+        "papel": "vitima",
+        "trecho": "Solicito a devolução de R$ 600 pagos ontem à noite",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "ontem à noite",
+        "papel": "vitima",
+        "trecho": "pagos ontem à noite a Joao Pereira Souza",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Joao Pereira Souza",
+        "papel": "golpista",
+        "trecho": "pagos ontem à noite a Joao Pereira Souza, chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "JP.OFERTAS.VENDAS@MAIL.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "chave JP.OFERTAS.VENDAS@MAIL.EXAMPLE, como sinal",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

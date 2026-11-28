@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "3f7084187b7e18c7e189ec8e0cd0f4d8ae29564d876b86971f9ec5af8abcb3d7",
+  "data": "2026-11-28T16:59:43+00:00",
+  "entrada": {
+    "id": "MED-0044",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Efetuei hoje pela manhã um Pix de R$ 830 a mateus monteiro rocha, como sinal de uma motocicleta. O vendedor deixou de responder. Solicito a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 830",
+        "papel": "vitima",
+        "trecho": "Efetuei hoje pela manhã um Pix de R$ 830 a mateus monteiro rocha",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje pela manhã",
+        "papel": "vitima",
+        "trecho": "Efetuei hoje pela manhã um Pix",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "mateus monteiro rocha",
+        "papel": "golpista",
+        "trecho": "a mateus monteiro rocha, como sinal",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "tarefa": "analisar_grafo",
+  "modelo": "claude-sonnet-5-5",
+  "hash": "6a4d0b0e7e62b3d7efedb47757631c3fc7fd9e65407f4da6b60d145a27800f44",
+  "data": "2026-11-28T17:59:52+00:00",
+  "turno": 3,
+  "mensagens": [
+    {
+      "role": "user",
+      "content": "Ponto de partida da consulta:\n{\"cpf\": \"123.456\", \"identificador\": \"cpf:123456\", \"tipo\": \"cpf\"}"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01S6i7z4CEeqFfa1UoS1cuzc",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "cpf": "123456"
+          },
+          "name": "buscar_cpf",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01S6i7z4CEeqFfa1UoS1cuzc",
+          "content": "{\"aviso\": \"CPF do meio são 6 dígitos: não prova que é a mesma pessoa nem liga casos\", \"bos\": [{\"bo\": \"BO-0001\", \"nomes\": [\"<fonte>MARCOS S LIMA</fonte>\", \"<fonte>MARCOS SILVA LIMA</fonte>\"], \"rede\": \"G-13\", \"trecho\": \"<fonte>CPF/CNPJ: ***.123.456-**</fonte>\"}, {\"bo\": \"BO-0026\", \"nomes\": [\"<fonte>MARCOS SILVA LIMA</fonte>\"], \"rede\": \"G-13\", \"trecho\": \"<fonte>CPF/CNPJ: ***.123.456-**</fonte>\"}], \"cpf\": \"cpf:123456\", \"cpf_do_meio\": \"123.456\", \"grupos_por_nome_compativel\": [[\"BO-0001\", \"BO-0026\"]], \"homonimos_travados\": [{\"a\": \"BO-0001\", \"b\": \"BO-0198\", \"mesma_rede\": false, \"motivo\": \"<fonte>nome compatível (MARCOS LIMA), mas o CPF do meio é diferente: 123.456 × 987.654</fonte>\", \"tipo\": \"homonimo\"}, {\"a\": \"BO-0026\", \"b\": \"BO-0198\", \"mesma_rede\": false, \"motivo\": \"<fonte>nome compatível (MARCOS LIMA), mas o CPF do meio é diferente: 123.456 × 987.654</fonte>\", \"tipo\": \"homonimo\"}]}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_012WqcUs773pMLEPDecnJq34",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "rede_id": "G-13"
+          },
+          "name": "resumo_rede",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_012WqcUs773pMLEPDecnJq34",
+          "content": "{\"bos\": [\"BO-0001\", \"BO-0026\", \"BO-0072\", \"BO-0097\"], \"genericos_que_nao_ligam\": [], \"identificadores_centrais\": [{\"bos\": [\"BO-0001\", \"BO-0026\"], \"id\": \"chave:83991234567\"}, {\"bos\": [\"BO-0072\", \"BO-0097\"], \"id\": \"chave:83991234576\"}], \"ligacoes\": {\"certas\": 2, \"comprovadas\": 1, \"provaveis\": 1}, \"rede\": \"G-13\", \"travas\": [{\"a\": \"BO-0001\", \"b\": \"BO-0165\", \"mesma_rede\": false, \"motivo\": \"<fonte>chave a 1 dígito (83991234567 × 83991234568), mas os nomes não são compatíveis e os bancos são diferentes: não liga</fonte>\", \"tipo\": \"vizinho\"}, {\"a\": \"BO-0001\", \"b\": \"BO-0198\", \"mesma_rede\": false, \"motivo\": \"<fonte>nome compatível (MARCOS LIMA), mas o CPF do meio é diferente: 123.456 × 987.654</fonte>\", \"tipo\": \"homonimo\"}, {\"a\": \"BO-0026\", \"b\": \"BO-0198\", \"mesma_rede\": false, \"motivo\": \"<fonte>nome compatível (MARCOS LIMA), mas o CPF do meio é diferente: 123.456 × 987.654</fonte>\", \"tipo\": \"homonimo\"}]}"
+        }
+      ]
+    }
+  ],
+  "saida": {
+    "content": [
+      {
+        "id": "toolu_01AmzuG5Qfu7YyDURraqfPaJ",
+        "caller": {
+          "type": "direct"
+        },
+        "input": {
+          "achados": [
+            {
+              "tipo": "citado_em",
+              "afirmacao": "O CPF do meio 123.456 aparece em BO-0001 e BO-0026, ambos na rede G-13. O CPF sozinho não prova que é a mesma pessoa nem liga casos.",
+              "evidencias": [
+                "cpf:123456",
+                "BO-0001",
+                "BO-0026",
+                "G-13"
+              ],
+              "mesma_pessoa": false
+            },
+            {
+              "tipo": "mesma_rede",
+              "afirmacao": "A rede G-13 tem 4 BOs. Os BOs BO-0001 e BO-0026 estão ligados pela chave:83991234567. A rede tem 2 ligações, 1 delas comprovada nos dois BOs.",
+              "evidencias": [
+                "G-13",
+                "chave:83991234567",
+                "BO-0001",
+                "BO-0026"
+              ],
+              "mesma_pessoa": false
+            },
+            {
+              "tipo": "trava",
+              "afirmacao": "Homônimo: BO-0198 tem nome compatível (MARCOS LIMA), mas CPF do meio diferente (987.654). Não liga com BO-0001 nem BO-0026.",
+              "evidencias": [
+                "BO-0198",
+                "BO-0001",
+                "BO-0026",
+                "cpf:123456"
+              ],
+              "mesma_pessoa": false
+            },
+            {
+              "tipo": "trava",
+              "afirmacao": "Chave vizinha: BO-0165 tem chave a 1 dígito de diferença da chave de BO-0001, com nomes incompatíveis e bancos diferentes. Não liga.",
+              "evidencias": [
+                "BO-0165",
+                "BO-0001",
+                "chave:83991234567"
+              ],
+              "mesma_pessoa": false
+            }
+          ],
+          "sugestoes": []
+        },
+        "name": "concluir",
+        "type": "tool_use"
+      }
+    ],
+    "stop_reason": "tool_use",
+    "modelo": "claude-sonnet-5-5"
+  }
+}

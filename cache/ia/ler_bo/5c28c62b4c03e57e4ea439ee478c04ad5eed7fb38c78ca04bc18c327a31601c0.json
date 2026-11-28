@@ -1,0 +1,104 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5c28c62b4c03e57e4ea439ee478c04ad5eed7fb38c78ca04bc18c327a31601c0",
+  "data": "2026-11-28T17:33:44+00:00",
+  "entrada": {
+    "id": "BO-0080",
+    "texto": "Paguei R$ 600 de sinal de uma moto do FeiraJá pro Joao Pereira Souza, chave JP.OFERTAS.VENDAS@MAIL.EXAMPLE, bc litoral. Ele disse \"manda o sinal que eu seguro pra vc\" e sumiu. O (11) 3090-4412 do FeiraJá não ajudou.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 600,00\nData: 30/10/2026 21:16\nRecebedor: JOAO PEREIRA SOUZA\nCPF/CNPJ: ***.554.210-**\nInstituição: Banco Litoral\nChave: jp.ofertas.vendas@mail.example\nE2E: E99000002202610302116VJ44GXD6WH9"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 600",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 600 de sinal",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "JP.OFERTAS.VENDAS@MAIL.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "chave JP.OFERTAS.VENDAS@MAIL.EXAMPLE, bc litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Joao Pereira Souza",
+        "papel": "golpista",
+        "trecho": "pro Joao Pereira Souza, chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "O (11) 3090-4412 do FeiraJá não ajudou.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "manda o sinal que eu seguro pra vc",
+        "papel": "golpista",
+        "trecho": "Ele disse \"manda o sinal que eu seguro pra vc\" e sumiu.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 600,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 600,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "30/10/2026 21:16",
+        "papel": "vitima",
+        "trecho": "Data: 30/10/2026 21:16",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "JOAO PEREIRA SOUZA",
+        "papel": "golpista",
+        "trecho": "Recebedor: JOAO PEREIRA SOUZA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.554.210-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.554.210-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Litoral",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Litoral",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "jp.ofertas.vendas@mail.example",
+        "papel": "golpista",
+        "trecho": "Chave: jp.ofertas.vendas@mail.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000002202610302116VJ44GXD6WH9",
+        "papel": "vitima",
+        "trecho": "E2E: E99000002202610302116VJ44GXD6WH9",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

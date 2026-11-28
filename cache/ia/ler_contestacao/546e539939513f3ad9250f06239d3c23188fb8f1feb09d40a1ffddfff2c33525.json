@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "546e539939513f3ad9250f06239d3c23188fb8f1feb09d40a1ffddfff2c33525",
+  "data": "2026-11-28T17:32:36+00:00",
+  "entrada": {
+    "id": "MED-0122",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Olá. No dia 29 de outubro, à noite, fiz um Pix de 1.290 reais para a chave gabriela.loja53 @ mail.example. O valor seria um imposto para liberar o saque de um investimento num robô, indicado por um assessor chamado Rafael. Depois do pagamento o saque não foi liberado, e ele começou a pedir outras taxas. Nos últimos dias o grupo foi apagado e ele parou de responder. Peço a análise e a devolução do valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "1.290 reais",
+        "papel": "vitima",
+        "trecho": "fiz um Pix de 1.290 reais para a chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "gabriela.loja53 @ mail.example",
+        "papel": "golpista",
+        "trecho": "para a chave gabriela.loja53 @ mail.example.",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "29 de outubro, à noite",
+        "papel": "vitima",
+        "trecho": "No dia 29 de outubro, à noite, fiz um Pix",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Rafael",
+        "papel": "golpista",
+        "trecho": "indicado por um assessor chamado Rafael.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

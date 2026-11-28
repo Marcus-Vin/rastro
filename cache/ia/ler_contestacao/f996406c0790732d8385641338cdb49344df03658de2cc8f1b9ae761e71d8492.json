@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "f996406c0790732d8385641338cdb49344df03658de2cc8f1b9ae761e71d8492",
+  "data": "2026-11-28T17:00:07+00:00",
+  "entrada": {
+    "id": "MED-0165",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei R$ 1.300,00 num investimento falso hoje à noite."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.300,00",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 1.300,00 num investimento falso hoje à noite.",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje à noite",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 1.300,00 num investimento falso hoje à noite.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}
