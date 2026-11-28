@@ -22,6 +22,7 @@ _MARCA_CONTA = r"\b(?:c\s*/\s*c|cc|ct|conta(?:\s+corrente)?|corrente)\b[\s.:]*(?
 _CONTA_MARCADA = re.compile(_MARCA_CONTA + r"(\d[\d.]*)(?:\s*-\s*([\dx]))?(?![\d-])")
 _CONTA_COM_DIGITO = re.compile(r"(?<![\d-])(\d[\d.]*)\s*-\s*([\dx])(?![\d-])")
 _FORMATO_CPF = re.compile(r"\d{3}\.\d{3}\.\d{3}\s*[-/\u2010-\u2015]")
+_CPF = re.compile(r"(?<!\d)\d{3}[.\s]?\d{3}[.\s]?\d{3}\s*[-/\u2010-\u2015]?\s*\d{2}(?!\d)")
 _NUMERO = re.compile(r"\d[\d.,]*")
 _HORA_MINUTO = re.compile(r"(?<!\d)(\d{1,2})\s*(?::|h(?:oras?|rs?|s)?)\s*(\d{2})(?!\d)")
 _HORA_CHEIA = re.compile(
@@ -64,7 +65,9 @@ def telefone(texto: str) -> str | None:
 def cpf(texto: str) -> str | None:
     """Os 11 dígitos, sem conferir o dígito verificador. `123.456.789-09` -> `12345678909`."""
     digitos = re.sub(r"\D", "", texto)
-    return digitos if len(digitos) == 11 else None
+    if len(digitos) != 11 or not _CPF.search(texto):
+        return None
+    return digitos
 
 
 def cpf_mascarado(texto: str) -> str | None:
