@@ -1,0 +1,64 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "b126b28c9a855484dba2c875c1a40f776bd118bffe4e6d5977dd39d1e5529e23",
+  "data": "2026-11-28T17:33:33+00:00",
+  "entrada": {
+    "id": "BO-0054",
+    "texto": "véi, vi uma moto 160 no feiraja e a mina que vendia, fernanda rodrigues almeida, disse \"só consigo mostrar depois do sinal, to viajando\" e \"manda o sinal que eu seguro pra vc\". mandei 690 reais no pix 83983884209, Banco Aurora, na quinta de noite. no outro dia ela tinha sumido e o anúncio também. levei um baita prejuízo.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "fernanda rodrigues almeida",
+        "papel": "golpista",
+        "trecho": "a mina que vendia, fernanda rodrigues almeida, disse",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "só consigo mostrar depois do sinal, to viajando",
+        "papel": "golpista",
+        "trecho": "disse \"só consigo mostrar depois do sinal, to viajando\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "manda o sinal que eu seguro pra vc",
+        "papel": "golpista",
+        "trecho": "\"manda o sinal que eu seguro pra vc\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83983884209",
+        "papel": "golpista",
+        "trecho": "no pix 83983884209, Banco Aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "no pix 83983884209, Banco Aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "690 reais",
+        "papel": "vitima",
+        "trecho": "mandei 690 reais no pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "quinta de noite",
+        "papel": "vitima",
+        "trecho": "na quinta de noite",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

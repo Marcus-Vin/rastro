@@ -1,0 +1,76 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "10414f3396627963e2649022f7aa5a85bc153a05c96294f0bbce5ece06dc2e6c",
+  "data": "2026-11-28T17:33:33+00:00",
+  "entrada": {
+    "id": "BO-0048",
+    "texto": "lá pelas 10 da manhã a juliana do rh da conecta talentos me mandou \"é só curtir e avaliar produtos, você ganha de 50 a 300 por dia\". depois de umas tarefas pediu taxa e eu mandei R$ 130 pro pix 83.98427.1611, do R. R. BARBOSA, Banco Aurora. levei um cano.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Juliana RH: todo mundo do grupo já sacou hoje\nJuliana RH: so falta vc pagar a taxa\nJuliana RH: pix 83.98427.1611"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia",
+        "papel": "golpista",
+        "trecho": "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 130",
+        "papel": "vitima",
+        "trecho": "eu mandei R$ 130 pro pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83.98427.1611",
+        "papel": "golpista",
+        "trecho": "pix 83.98427.1611, do R. R. BARBOSA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "R. R. BARBOSA",
+        "papel": "golpista",
+        "trecho": "do R. R. BARBOSA, Banco Aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "R. R. BARBOSA, Banco Aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "a juliana do rh da conecta talentos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "so falta vc pagar a taxa",
+        "papel": "golpista",
+        "trecho": "Juliana RH: so falta vc pagar a taxa",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83.98427.1611",
+        "papel": "golpista",
+        "trecho": "Juliana RH: pix 83.98427.1611",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

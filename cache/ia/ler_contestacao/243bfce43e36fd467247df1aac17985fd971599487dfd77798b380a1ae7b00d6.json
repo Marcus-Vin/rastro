@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "243bfce43e36fd467247df1aac17985fd971599487dfd77798b380a1ae7b00d6",
+  "data": "2026-11-28T17:32:29+00:00",
+  "entrada": {
+    "id": "MED-0086",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Fiz Pix de R$ 1670 numa ligação de falsa central hoje."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1670",
+        "papel": "vitima",
+        "trecho": "Fiz Pix de R$ 1670 numa ligação",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje",
+        "papel": "vitima",
+        "trecho": "numa ligação de falsa central hoje.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

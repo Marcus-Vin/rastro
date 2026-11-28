@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "707e20be14ab0e39ba7f3a5c559d4c188e19744afbd453c8ce97193854e5236e",
+  "data": "2026-11-28T17:32:35+00:00",
+  "entrada": {
+    "id": "MED-0116",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "pô, faz quase três semanas que paguei 200 reais pro Roberto, taxa de trampo online. nada"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "200 reais",
+        "papel": "vitima",
+        "trecho": "paguei 200 reais pro Roberto",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Roberto",
+        "papel": "golpista",
+        "trecho": "paguei 200 reais pro Roberto",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "faz quase três semanas",
+        "papel": "vitima",
+        "trecho": "faz quase três semanas que paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

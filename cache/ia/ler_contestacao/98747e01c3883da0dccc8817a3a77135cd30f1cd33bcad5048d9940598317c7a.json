@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "98747e01c3883da0dccc8817a3a77135cd30f1cd33bcad5048d9940598317c7a",
+  "data": "2026-11-28T17:32:43+00:00",
+  "entrada": {
+    "id": "MED-0156",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa noite. Na terça-feira, dia 1º, à noite, recebi ligação de uma moça que dizia ser da segurança do meu banco. Ela me convenceu a transferir 3930 reais para uma conta segura, dizendo que meu saldo estava em risco. Liguei para o banco depois e descobri que era golpe. Passei os últimos dias reunindo prints e o protocolo da ligação, e só agora consegui abrir esta contestação. Peço a análise e a devolução do valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "3930 reais",
+        "papel": "vitima",
+        "trecho": "transferir 3930 reais para uma conta segura",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "terça-feira, dia 1º, à noite",
+        "papel": "vitima",
+        "trecho": "Na terça-feira, dia 1º, à noite, recebi ligação",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "meu saldo estava em risco",
+        "papel": "golpista",
+        "trecho": "dizendo que meu saldo estava em risco",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

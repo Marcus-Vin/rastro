@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "b009ad7e940fab4ff13a7bddea004014d312f07e2ff1d1596776cf82bd0e9e70",
+  "data": "2026-11-28T17:32:20+00:00",
+  "entrada": {
+    "id": "MED-0032",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Olá, bom dia. Na quinta-feira passada recebi uma mensagem dizendo que uma encomenda minha estava retida e que eu precisava pagar uma taxa. Paguei 86,53 por Pix para J. M. MEDEIROS, porque estava esperando uma compra pela internet. No fim de semana a minha encomenda chegou normalmente, sem taxa nenhuma, e percebi que tinha caído num golpe. Liguei para a loja, que confirmou que não cobra nada na entrega. Peço a análise e a devolução do valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "86,53",
+        "papel": "vitima",
+        "trecho": "Paguei 86,53 por Pix para J. M. MEDEIROS",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "J. M. MEDEIROS",
+        "papel": "golpista",
+        "trecho": "Paguei 86,53 por Pix para J. M. MEDEIROS",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "uma encomenda minha estava retida e que eu precisava pagar uma taxa",
+        "papel": "golpista",
+        "trecho": "uma mensagem dizendo que uma encomenda minha estava retida e que eu precisava pagar uma taxa",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

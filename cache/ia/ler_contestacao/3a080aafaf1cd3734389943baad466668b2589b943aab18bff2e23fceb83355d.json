@@ -1,0 +1,27 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "3a080aafaf1cd3734389943baad466668b2589b943aab18bff2e23fceb83355d",
+  "data": "2026-11-28T17:32:28+00:00",
+  "entrada": {
+    "id": "MED-0075",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "acabei de pagar 290 reais de taxa de trabalho online e já vi que é golpe"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "290 reais",
+        "papel": "vitima",
+        "trecho": "acabei de pagar 290 reais de taxa de trabalho online",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

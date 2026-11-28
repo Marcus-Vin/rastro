@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "40ee52e7f7c73ab35985d8c271bf3575bbc7a5c6a3a0b7678e1cc39d1b5382e7",
+  "data": "2026-11-28T17:32:39+00:00",
+  "entrada": {
+    "id": "MED-0132",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei R$ 1.110,00 para B. P. RODRIGUES, chave 84.99589.3597, achando que era meu filho."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.110,00",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 1.110,00 para B. P. RODRIGUES",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "B. P. RODRIGUES",
+        "papel": "golpista",
+        "trecho": "para B. P. RODRIGUES, chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "84.99589.3597",
+        "papel": "golpista",
+        "trecho": "chave 84.99589.3597, achando",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

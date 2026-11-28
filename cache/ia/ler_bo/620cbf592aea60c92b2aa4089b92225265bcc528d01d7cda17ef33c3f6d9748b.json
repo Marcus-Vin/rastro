@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "620cbf592aea60c92b2aa4089b92225265bcc528d01d7cda17ef33c3f6d9748b",
+  "data": "2026-11-28T17:33:51+00:00",
+  "entrada": {
+    "id": "BO-0102",
+    "texto": "Paguei R$ 130 pra Juliana do RH da Conecta Talentos, que disse \"falta só a última tarefa premium pra liberar tudo\". Depositei na agência 22, conta 974425-4, no nome de felipe correia vieira. Nao recebi o pagamento das tarefas.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 130",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 130 pra Juliana",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "Paguei R$ 130 pra Juliana do RH",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta só a última tarefa premium pra liberar tudo",
+        "papel": "golpista",
+        "trecho": "falta só a última tarefa premium pra liberar tudo",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "agência 22, conta 974425-4",
+        "papel": "golpista",
+        "trecho": "Depositei na agência 22, conta 974425-4",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "felipe correia vieira",
+        "papel": "golpista",
+        "trecho": "no nome de felipe correia vieira",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

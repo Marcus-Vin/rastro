@@ -1,0 +1,64 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "06d0344b7afaf7f4023086ab31414edeebbc2a4662534975851f24bbd092f23c",
+  "data": "2026-11-28T17:33:46+00:00",
+  "entrada": {
+    "id": "BO-0087",
+    "texto": "Paguei R$ 220 de taxa pra Juliana do RH, na agência 5, conta 496881-9, F. R. NASCIMENTO. Ela disse \"pra liberar o saque precisa pagar a taxa de ativação da conta\". Liguei no 0800 721 0000. Tel 83988527023.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 220",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 220 de taxa pra Juliana do RH",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "Paguei R$ 220 de taxa pra Juliana do RH",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "agência 5, conta 496881-9",
+        "papel": "golpista",
+        "trecho": "na agência 5, conta 496881-9, F. R. NASCIMENTO",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "F. R. NASCIMENTO",
+        "papel": "golpista",
+        "trecho": "conta 496881-9, F. R. NASCIMENTO",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pra liberar o saque precisa pagar a taxa de ativação da conta",
+        "papel": "golpista",
+        "trecho": "Ela disse \"pra liberar o saque precisa pagar a taxa de ativação da conta\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83988527023",
+        "papel": "golpista",
+        "trecho": "Tel 83988527023",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 721 0000",
+        "papel": "instituicao",
+        "trecho": "Liguei no 0800 721 0000",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

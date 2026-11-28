@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "d70ccc666f69e03f81b9a09d7c965e58ebbeaaceca3df82797bee52d2d065dd3",
+  "data": "2026-11-28T17:32:41+00:00",
+  "entrada": {
+    "id": "MED-0144",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "faz um mês que coloquei R$ 2.900,00 num investimento com um assessor. nunca consegui sacar e ele sumiu. quero contestar"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.900,00",
+        "papel": "vitima",
+        "trecho": "coloquei R$ 2.900,00 num investimento",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "faz um mês",
+        "papel": "vitima",
+        "trecho": "faz um mês que coloquei R$ 2.900,00",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

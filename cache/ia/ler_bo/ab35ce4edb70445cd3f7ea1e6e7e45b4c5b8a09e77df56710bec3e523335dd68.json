@@ -1,0 +1,90 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "ab35ce4edb70445cd3f7ea1e6e7e45b4c5b8a09e77df56710bec3e523335dd68",
+  "data": "2026-11-28T17:34:14+00:00",
+  "entrada": {
+    "id": "BO-0172",
+    "texto": "Relata a vitima q comprou um notbook gamer da FERNANDA R. ALMEIDA, q dizia \"preço baixo pq preciso vender rapido\". Pagou R$ 940 na chave 83 98388-4209, banco aurora, e nao recebeu. Ligou no (11) 3090-4412 do FeiraJá, sem resposta.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 940,00\nPara: FERNANDA RODRIGUES ALMEIDA\nBANCO AURORA\nAgência: 0026 Conta: 0401506-3\n16/11/2026 18:00\nID da transação: E99000001202611161800FMRW39XYG55"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "FERNANDA R. ALMEIDA",
+        "papel": "golpista",
+        "trecho": "comprou um notbook gamer da FERNANDA R. ALMEIDA, q dizia",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 940",
+        "papel": "vitima",
+        "trecho": "Pagou R$ 940 na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83 98388-4209",
+        "papel": "golpista",
+        "trecho": "na chave 83 98388-4209, banco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco aurora",
+        "papel": "golpista",
+        "trecho": "na chave 83 98388-4209, banco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "Ligou no (11) 3090-4412 do FeiraJá",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 940,00",
+        "papel": "vitima",
+        "trecho": "R$ 940,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "FERNANDA RODRIGUES ALMEIDA",
+        "papel": "golpista",
+        "trecho": "Para: FERNANDA RODRIGUES ALMEIDA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "BANCO AURORA\nAgência: 0026 Conta: 0401506-3",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA\nAgência: 0026 Conta: 0401506-3",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "16/11/2026 18:00",
+        "papel": "vitima",
+        "trecho": "16/11/2026 18:00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202611161800FMRW39XYG55",
+        "papel": "vitima",
+        "trecho": "ID da transação: E99000001202611161800FMRW39XYG55",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

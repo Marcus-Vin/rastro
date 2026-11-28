@@ -1,0 +1,62 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "156eb5bc39fd819ed1b17db93bea8e4bb6827829dc3ca33a84161ad9f2518eba",
+  "data": "2026-11-28T17:33:50+00:00",
+  "entrada": {
+    "id": "BO-0103",
+    "texto": "Relata a comunicante que trabalhava em tarefas online para a Juliana, do RH da Conecta Talentos. Na noite de 20 de outubro, efetuou pagamento de 340 reais a SEVERINO MEDEIROS ARAUJO, bco aurora, como taxa para liberar seus ganhos. Não recebeu valor algum.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Juliana RH: falta só a última tarefa premium pra liberar tudo\nRosângela: é a ultima mesmo?\nJuliana RH: sim, prometo"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "SEVERINO MEDEIROS ARAUJO",
+        "papel": "golpista",
+        "trecho": "pagamento de 340 reais a SEVERINO MEDEIROS ARAUJO, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "340 reais",
+        "papel": "vitima",
+        "trecho": "efetuou pagamento de 340 reais a SEVERINO",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco aurora",
+        "papel": "golpista",
+        "trecho": "SEVERINO MEDEIROS ARAUJO, bco aurora, como taxa",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "20 de outubro",
+        "papel": "vitima",
+        "trecho": "Na noite de 20 de outubro, efetuou",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta só a última tarefa premium pra liberar tudo",
+        "papel": "golpista",
+        "trecho": "falta só a última tarefa premium pra liberar tudo",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "sim, prometo",
+        "papel": "golpista",
+        "trecho": "sim, prometo",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

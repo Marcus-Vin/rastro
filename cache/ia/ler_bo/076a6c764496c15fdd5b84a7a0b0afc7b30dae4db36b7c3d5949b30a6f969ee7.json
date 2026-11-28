@@ -1,0 +1,62 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "076a6c764496c15fdd5b84a7a0b0afc7b30dae4db36b7c3d5949b30a6f969ee7",
+  "data": "2026-11-28T17:34:06+00:00",
+  "entrada": {
+    "id": "BO-0151",
+    "texto": "mano, os cara ligou fingindo ser do banco e dizia \"não desligue, estou com o setor de fraudes na linha\". tranferi R$ 4.590,00 pra 08F0EC3B-611C-E71D-A182-46F850271622, bco aurora. perdi tudo q tinha.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Central: é um procedimento padrão de segurança\nFábio: e o meu dinheiro?\nCentral: volta em 24h"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "08F0EC3B-611C-E71D-A182-46F850271622",
+        "papel": "golpista",
+        "trecho": "tranferi R$ 4.590,00 pra 08F0EC3B-611C-E71D-A182-46F850271622, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 4.590,00",
+        "papel": "vitima",
+        "trecho": "tranferi R$ 4.590,00 pra 08F0EC3B-611C-E71D-A182-46F850271622",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco aurora",
+        "papel": "golpista",
+        "trecho": "pra 08F0EC3B-611C-E71D-A182-46F850271622, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "não desligue, estou com o setor de fraudes na linha",
+        "papel": "golpista",
+        "trecho": "não desligue, estou com o setor de fraudes na linha",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é um procedimento padrão de segurança",
+        "papel": "golpista",
+        "trecho": "é um procedimento padrão de segurança",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "volta em 24h",
+        "papel": "golpista",
+        "trecho": "volta em 24h",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

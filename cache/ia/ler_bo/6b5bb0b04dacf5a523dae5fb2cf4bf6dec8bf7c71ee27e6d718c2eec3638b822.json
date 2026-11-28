@@ -1,0 +1,104 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "6b5bb0b04dacf5a523dae5fb2cf4bf6dec8bf7c71ee27e6d718c2eec3638b822",
+  "data": "2026-11-28T17:33:35+00:00",
+  "entrada": {
+    "id": "BO-0056",
+    "texto": "Relata o comunicante que participou de um grupo de trabalho online da Juliana, do RH da Conecta Talentos. Após algumas tarefas, foi avisado de que \"falta só a última tarefa premium pra liberar tudo\" e efetuou o pagameto de R$ 320,00 para a bc aurora ag 30 cc 730826-5, em nome de SEVERINO M ARAUJO. Não recebeu nehum valor.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 21/10/2026 14:24\nValor: R$ 320,00\nDestino: SEVERINO MEDEIROS ARAUJO\nCPF: ***.225.541-**\nInstituição: BANCO AURORA\nChave Pix: severino.pix7@correio.example\nID: E9900000120261021142411VH72QTCWY"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta só a última tarefa premium pra liberar tudo",
+        "papel": "golpista",
+        "trecho": "\"falta só a última tarefa premium pra liberar tudo\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 320,00",
+        "papel": "vitima",
+        "trecho": "efetuou o pagameto de R$ 320,00 para a bc aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc aurora",
+        "papel": "golpista",
+        "trecho": "para a bc aurora ag 30 cc 730826-5",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "bc aurora ag 30 cc 730826-5",
+        "papel": "golpista",
+        "trecho": "para a bc aurora ag 30 cc 730826-5",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "SEVERINO M ARAUJO",
+        "papel": "golpista",
+        "trecho": "em nome de SEVERINO M ARAUJO",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 320,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 320,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "21/10/2026 14:24",
+        "papel": "vitima",
+        "trecho": "Data: 21/10/2026 14:24",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "SEVERINO MEDEIROS ARAUJO",
+        "papel": "golpista",
+        "trecho": "Destino: SEVERINO MEDEIROS ARAUJO",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.225.541-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.225.541-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "severino.pix7@correio.example",
+        "papel": "golpista",
+        "trecho": "Chave Pix: severino.pix7@correio.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E9900000120261021142411VH72QTCWY",
+        "papel": "vitima",
+        "trecho": "ID: E9900000120261021142411VH72QTCWY",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

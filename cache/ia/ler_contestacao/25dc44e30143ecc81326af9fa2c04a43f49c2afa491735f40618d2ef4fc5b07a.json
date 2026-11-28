@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "25dc44e30143ecc81326af9fa2c04a43f49c2afa491735f40618d2ef4fc5b07a",
+  "data": "2026-11-28T17:32:29+00:00",
+  "entrada": {
+    "id": "MED-0084",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito o bloqueio de uma transferência de 4.960 reais feita há poucos minutos para Carlos Almeida Gomes, após ligação de falsa central."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "4.960 reais",
+        "papel": "vitima",
+        "trecho": "transferência de 4.960 reais feita há poucos minutos",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Carlos Almeida Gomes",
+        "papel": "golpista",
+        "trecho": "para Carlos Almeida Gomes, após ligação de falsa central",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "ligação de falsa central",
+        "papel": "golpista",
+        "trecho": "após ligação de falsa central",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

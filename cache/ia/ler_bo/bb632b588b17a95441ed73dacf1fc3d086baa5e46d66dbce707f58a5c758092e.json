@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "bb632b588b17a95441ed73dacf1fc3d086baa5e46d66dbce707f58a5c758092e",
+  "data": "2026-11-28T17:33:29+00:00",
+  "entrada": {
+    "id": "BO-0041",
+    "texto": "o comunicante caiu na conversa do rafael da vértice invest, que prometia \"rendimento garantido de 5% ao dia\". botou R$ 2.900 no pix sandra.1127@correio.example, de S. P. MEDEIROS, e o dinheiro evaporou.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "rafael",
+        "papel": "golpista",
+        "trecho": "conversa do rafael da vértice invest",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "rendimento garantido de 5% ao dia",
+        "papel": "golpista",
+        "trecho": "\"rendimento garantido de 5% ao dia\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.900",
+        "papel": "vitima",
+        "trecho": "botou R$ 2.900 no pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "sandra.1127@correio.example",
+        "papel": "golpista",
+        "trecho": "pix sandra.1127@correio.example, de",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "S. P. MEDEIROS",
+        "papel": "golpista",
+        "trecho": "de S. P. MEDEIROS, e",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

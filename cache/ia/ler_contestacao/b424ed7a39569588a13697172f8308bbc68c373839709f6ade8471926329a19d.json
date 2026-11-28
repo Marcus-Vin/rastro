@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "b424ed7a39569588a13697172f8308bbc68c373839709f6ade8471926329a19d",
+  "data": "2026-11-28T17:32:40+00:00",
+  "entrada": {
+    "id": "MED-0140",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "pô, sexta passada paguei 790 reais de sinal pra Vanessa Freitas. sumiu"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "790 reais",
+        "papel": "vitima",
+        "trecho": "paguei 790 reais de sinal",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "sexta passada",
+        "papel": "vitima",
+        "trecho": "sexta passada paguei",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Vanessa Freitas",
+        "papel": "golpista",
+        "trecho": "pra Vanessa Freitas. sumiu",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

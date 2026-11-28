@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "21286836edb03c60615ffc7c6722a54ef2281e2c7999e493d161b3cce15c74e6",
+  "data": "2026-11-28T17:32:30+00:00",
+  "entrada": {
+    "id": "MED-0079",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa tarde. Hoje, por volta das quatro horas, paguei 240 reais por Pix como taxa de ativação de um trabalho online de avaliação de produtos. A recrutadora tinha me colocado num grupo e dizia que eu só ia sacar meus ganhos depois de pagar. Assim que paguei, ela pediu outra taxa maior. Percebi o golpe e estou abrindo a contestação logo em seguida. Peço a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "240 reais",
+        "papel": "vitima",
+        "trecho": "paguei 240 reais por Pix como taxa de ativação",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "Hoje, por volta das quatro horas",
+        "papel": "vitima",
+        "trecho": "Hoje, por volta das quatro horas",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "dizia que eu só ia sacar meus ganhos depois de pagar",
+        "papel": "golpista",
+        "trecho": "dizia que eu só ia sacar meus ganhos depois de pagar",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

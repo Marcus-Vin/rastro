@@ -1,0 +1,129 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "c6da3a3e3304d995dc734c30d14702cdf9d38408bbdb5410b8ecbf606e736706",
+  "data": "2026-11-28T17:34:16+00:00",
+  "entrada": {
+    "id": "BO-0173",
+    "texto": "Lá pelas 5 da tarde paguei R$ 1.000 de sinal duma moto 150 da MARIANA P. MONTEIRO, bco litoral. Ela disse \"tenho mais 3 interessado, se mandar o sinal hj ela é sua\". Liguei no (11) 3090-4412 e no 0800 701 1100. Meu tel (83) 99852-1517.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 1.000,00\nData: 18/11/2026 16:54\nRecebedor: MARIANA PINTO MONTEIRO\nCPF/CNPJ: ***.720.670-**\nInstituição: Banco Litoral\nChave: 83994536202\nE2E: E99000001202611181654ARDT5SGWKD1"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Mariana: só consigo mostrar depois do sinal, to viajando\nPatrícia: certo\nMariana: aguardo o pix"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "MARIANA P. MONTEIRO",
+        "papel": "golpista",
+        "trecho": "paguei R$ 1.000 de sinal duma moto 150 da MARIANA P. MONTEIRO, bco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco litoral",
+        "papel": "golpista",
+        "trecho": "paguei R$ 1.000 de sinal duma moto 150 da MARIANA P. MONTEIRO, bco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+        "papel": "golpista",
+        "trecho": "Ela disse \"tenho mais 3 interessado, se mandar o sinal hj ela é sua\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "Liguei no (11) 3090-4412 e no 0800 701 1100",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 701 1100",
+        "papel": "instituicao",
+        "trecho": "Liguei no (11) 3090-4412 e no 0800 701 1100",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(83) 99852-1517",
+        "papel": "vitima",
+        "trecho": "Meu tel (83) 99852-1517",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.000,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 1.000,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "18/11/2026 16:54",
+        "papel": "vitima",
+        "trecho": "Data: 18/11/2026 16:54",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "MARIANA PINTO MONTEIRO",
+        "papel": "golpista",
+        "trecho": "Recebedor: MARIANA PINTO MONTEIRO",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.720.670-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.720.670-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Litoral",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Litoral",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83994536202",
+        "papel": "golpista",
+        "trecho": "Chave: 83994536202",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202611181654ARDT5SGWKD1",
+        "papel": "vitima",
+        "trecho": "E2E: E99000001202611181654ARDT5SGWKD1",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Mariana",
+        "papel": "golpista",
+        "trecho": "Mariana: só consigo mostrar depois do sinal, to viajando",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "só consigo mostrar depois do sinal, to viajando",
+        "papel": "golpista",
+        "trecho": "Mariana: só consigo mostrar depois do sinal, to viajando",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}
