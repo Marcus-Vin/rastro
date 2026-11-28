@@ -241,3 +241,25 @@ def test_sem_arquivo_de_rifs_prontos_calcula_pelo_historico():
     assert resposta["status"] == "rif"
     assert "rifs_prontos" not in resposta["rif"]
     assert resposta["rif"]["comunicacoes"] == ["COM-AUR-0001", "COM-SER-0002"]
+
+
+def test_comunicacao_recebida_entra_no_rif_mesmo_com_arquivo_de_prontos(rifs_prontos):
+    receber_comunicacao({
+        "id": "COM-LIT-NOVA",
+        "conta_id": CONTA_B,
+        "chaves_pix": ["recebida@mail.example"],
+        "movimentacao": {"periodo": ["2026-11-27", "2026-11-28"], "creditos": 800.0,
+                         "debitos": 700.0, "pagadores_distintos": 1},
+        "contrapartes": [{"conta_id": CENTRAL, "enviado": 700.0}],
+    })
+
+    recebido = pedir_rif(_pedido("chave:recebida@mail.example"))
+    misto = pedir_rif(_pedido(f"conta:{CONTA_A}", "chave:recebida@mail.example"))
+
+    assert recebido["status"] == misto["status"] == "rif"
+    assert recebido["rif"]["comunicacoes"] == ["COM-LIT-NOVA"]
+    rif = misto["rif"]
+    assert rif["rifs_prontos"] == ["RIF-0001"]
+    assert rif["comunicacoes"] == ["COM-AUR-0001", "COM-SER-0002", "COM-LIT-NOVA"]
+    assert rif["contrapartes_principais"] == [{"conta_id": CENTRAL, "recebido": 5230.0, "de": [CONTA_A, CONTA_B]}]
+    assert rif["movimentacao"]["creditos"] == 5390.0

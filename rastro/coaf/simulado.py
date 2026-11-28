@@ -200,18 +200,22 @@ def _unir_contrapartes(rifs: list[dict]) -> list[dict]:
     return sorted(contrapartes.values(), key=lambda cp: (-cp["recebido"], cp["conta_id"]))
 
 
-def _juntar_rifs(pedido: dict, rifs: list[dict]) -> dict:
+def _juntar_rifs(pedido: dict, prontos: list[dict], recebido: dict | None) -> dict:
+    rifs = [*prontos, recebido] if recebido is not None else prontos
     comunicacoes = list(dict.fromkeys(com for rif in rifs for com in rif["comunicacoes"]))
+    fontes = f"{len(prontos)} RIFs pré-calculados"
+    if recebido is not None:
+        fontes += " e comunicações recebidas"
     return {
         **_cabecalho(pedido),
         "pre_calculado": True,
-        "rifs_prontos": [rif["id"] for rif in rifs],
+        "rifs_prontos": [rif["id"] for rif in prontos],
         "envolvidos": _unir_envolvidos(rifs),
         "comunicacoes": comunicacoes,
         "movimentacao": _movimentacao(rifs),
         "contrapartes_principais": _unir_contrapartes(rifs),
-        "narrativa": f"Foram consolidados {len(rifs)} RIFs pré-calculados, com {len(comunicacoes)} comunicações.",
-        "aviso": rifs[0]["aviso"],
+        "narrativa": f"Foram consolidados {fontes}, com {len(comunicacoes)} comunicações.",
+        "aviso": prontos[0]["aviso"],
     }
 
 
@@ -224,7 +228,9 @@ def pedir_rif(pedido: dict) -> dict:
     alvos = pedido.get("alvos") or []
     if RIFS_PRONTOS.exists():
         prontos = _selecionar_prontos(alvos, _ler_jsonl(RIFS_PRONTOS))
-        rif = _juntar_rifs(pedido, prontos) if prontos else None
+        comunicacoes, diretas = _selecionar(alvos, _ler_jsonl(RECEBIDAS))
+        recebido = _montar_rif(pedido, comunicacoes, diretas) if comunicacoes else None
+        rif = _juntar_rifs(pedido, prontos, recebido) if prontos else recebido
     else:
         base = _ler_jsonl(HISTORICO) + _ler_jsonl(RECEBIDAS)
         comunicacoes, diretas = _selecionar(alvos, base)
