@@ -1,0 +1,64 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "10acb134362b98e446e4b27ece37623d5fe8eb9cc81d6040aa5456344a9c5b8f",
+  "data": "2026-11-28T16:52:32+00:00",
+  "entrada": {
+    "id": "BO-0097",
+    "texto": "vou contar do começo. no dia 19 eu tava procurando um celular top de linha pra dar de presente pro meu filho e achei um anúncio no feiraja por um preço bom demais, quase metade do valor da loja. chamei o vendedor pelo chat e depois ele pediu pra continuar no zap. ele mandou foto da nota fiscal e da caixa lacrada, disse que tinha ganhado num sorteio e não ia usar. quando eu perguntei se podia buscar pessoalmente ele falou que morava em outra cidade e que mandava pelo correio, e que \"faz o pix que amanhã cedo eu te entrego\" pra um motoboy dele. eu mandei 810 reais lá pelas 7 da noite na chave 83991234576, que aparecia no nome de MARCOS S. LIMA, bc aurora. o app mostrou o nome dele e eu achei que tava tudo certo. no outro dia de manhã eu fiquei esperando o motoboy e nada. mandei mensagem e só tinha um tique. à tarde o anúncio tinha sumido do feiraja. eu achei no próprio anúncio o número da central do feiraja, (11) 3090-4412, liguei e só me mandaram um protocolo e disseram que o site não se responsabiliza. depois fui no meu banco pedir o dinheiro de volta e me mandaram vir aqui fazer o boletim.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "810 reais",
+        "papel": "vitima",
+        "trecho": "eu mandei 810 reais lá pelas 7 da noite",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83991234576",
+        "papel": "golpista",
+        "trecho": "na chave 83991234576, que aparecia no nome de MARCOS S. LIMA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "MARCOS S. LIMA",
+        "papel": "golpista",
+        "trecho": "que aparecia no nome de MARCOS S. LIMA, bc aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc aurora",
+        "papel": "golpista",
+        "trecho": "no nome de MARCOS S. LIMA, bc aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "19",
+        "papel": "vitima",
+        "trecho": "no dia 19 eu tava procurando",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "o número da central do feiraja, (11) 3090-4412",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "faz o pix que amanhã cedo eu te entrego",
+        "papel": "golpista",
+        "trecho": "\"faz o pix que amanhã cedo eu te entrego\"",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

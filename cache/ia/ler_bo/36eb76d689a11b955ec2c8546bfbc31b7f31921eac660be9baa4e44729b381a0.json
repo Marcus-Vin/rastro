@@ -1,0 +1,143 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "36eb76d689a11b955ec2c8546bfbc31b7f31921eac660be9baa4e44729b381a0",
+  "data": "2026-11-28T16:52:18+00:00",
+  "entrada": {
+    "id": "BO-0051",
+    "texto": "No domingo, dia 25 de outubro, recebi mensagem da Juliana, do RH da Conecta Talentos, com uma vaga de trabalho em casa. Ela me colocou num grupo de tarefas, e no começo eu ganhava uns troquinhos curtindo e avaliando produtos. Mais tarde, quando pedi o saque, ela disse que \"pra liberar o saque precisa pagar a taxa de ativação da conta\". Eu acretidei e fiz um Pix de R$ 240,00 pra agência 0030 conta 0730826-5, no nome de S. M. ARAUJO, por volta das dez e meia da noite. Logo depois ela pediu outra taxa maior, e aí eu desconfiei. Pedi meu dinheiro de volta e fui bloqueada no grupo. Liguei no 0800 721 0000 do meu banco, e a atendente me disse pra regisrtar o boletim. Meu telefone é 84 98163-5661.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 240,00\nData: 25/10/2026 22:28\nRecebedor: SEVERINO MEDEIROS ARAUJO\nCPF/CNPJ: ***.225.541-**\nInstituição: Banco Aurora\nChave: severino.pix7@correio.example\nE2E: E99000002202610252228H3K0Y2N6ME1"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Juliana RH: todo mundo do grupo já sacou hoje\nJuliana RH: so falta vc ativar a conta\nDébora: e quanto é a taxa?\nJuliana RH: 240, cai na hora"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "mensagem da Juliana, do RH da Conecta Talentos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pra liberar o saque precisa pagar a taxa de ativação da conta",
+        "papel": "golpista",
+        "trecho": "pra liberar o saque precisa pagar a taxa de ativação da conta",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 240,00",
+        "papel": "vitima",
+        "trecho": "Pix de R$ 240,00 pra agência 0030",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "agência 0030 conta 0730826-5",
+        "papel": "golpista",
+        "trecho": "agência 0030 conta 0730826-5",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "S. M. ARAUJO",
+        "papel": "golpista",
+        "trecho": "no nome de S. M. ARAUJO",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "domingo, dia 25 de outubro",
+        "papel": "vitima",
+        "trecho": "No domingo, dia 25 de outubro",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "84 98163-5661",
+        "papel": "vitima",
+        "trecho": "Meu telefone é 84 98163-5661.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Aurora",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 240,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 240,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "25/10/2026 22:28",
+        "papel": "vitima",
+        "trecho": "Data: 25/10/2026 22:28",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "SEVERINO MEDEIROS ARAUJO",
+        "papel": "golpista",
+        "trecho": "Recebedor: SEVERINO MEDEIROS ARAUJO",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.225.541-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.225.541-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "severino.pix7@correio.example",
+        "papel": "golpista",
+        "trecho": "Chave: severino.pix7@correio.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000002202610252228H3K0Y2N6ME1",
+        "papel": "vitima",
+        "trecho": "E2E: E99000002202610252228H3K0Y2N6ME1",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "todo mundo do grupo já sacou hoje",
+        "papel": "golpista",
+        "trecho": "Juliana RH: todo mundo do grupo já sacou hoje",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "so falta vc ativar a conta",
+        "papel": "golpista",
+        "trecho": "Juliana RH: so falta vc ativar a conta",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "240",
+        "papel": "golpista",
+        "trecho": "Juliana RH: 240, cai na hora",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

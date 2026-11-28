@@ -1,0 +1,143 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "0a953fcf2144af5ba1e63e2991dbde2edc04a82e08a49b1997f23edaafafed0c",
+  "data": "2026-11-28T16:52:09+00:00",
+  "entrada": {
+    "id": "BO-0026",
+    "texto": "Relata o comunicante que viu uma moto anunciada na internete e o vendedor, Marcos, disse \"preço baixo pq preciso vender rapido\". Fez um pix de R$ 930,00 pra chave +55 83 99123-4567, banco aurora, como sinal. Depois o vendedor falou \"só consigo mostrar depois do sinal, to viajando\" e sumiu sem dar mais notica. No dia seguinte o comunicante ligou no 0800 733 2200 do seu banco, que mandou ele registar a ocorrencia. Antes disso ja tinha tentado a central do FeiraJá, no (11) 3090-4412, mas niguém atendeu. Telefone: 83986604861.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 980,00\nData: 07/11/2026 19:23\nRecebedor: MARCOS SILVA LIMA\nCPF/CNPJ: ***.123.456-**\nInstituição: Banco Aurora\nChave: 83991234567\nE2E: E99000003202611071923LFHWHMAYF89"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Vendedor: manda o sinal que eu seguro pra vc\nVendedor: pix +55 83 99123-4567\nJosé: blz, vou fazer agora"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 930,00",
+        "papel": "vitima",
+        "trecho": "Fez um pix de R$ 930,00 pra chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "+55 83 99123-4567",
+        "papel": "golpista",
+        "trecho": "pra chave +55 83 99123-4567, banco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco aurora",
+        "papel": "golpista",
+        "trecho": "banco aurora, como sinal",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "preço baixo pq preciso vender rapido",
+        "papel": "golpista",
+        "trecho": "preço baixo pq preciso vender rapido",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "só consigo mostrar depois do sinal, to viajando",
+        "papel": "golpista",
+        "trecho": "só consigo mostrar depois do sinal, to viajando",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Marcos",
+        "papel": "golpista",
+        "trecho": "o vendedor, Marcos, disse",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83986604861",
+        "papel": "golpista",
+        "trecho": "Telefone: 83986604861.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 980,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 980,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "07/11/2026 19:23",
+        "papel": "vitima",
+        "trecho": "Data: 07/11/2026 19:23",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "MARCOS SILVA LIMA",
+        "papel": "golpista",
+        "trecho": "Recebedor: MARCOS SILVA LIMA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.123.456-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.123.456-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Aurora",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83991234567",
+        "papel": "golpista",
+        "trecho": "Chave: 83991234567",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000003202611071923LFHWHMAYF89",
+        "papel": "vitima",
+        "trecho": "E2E: E99000003202611071923LFHWHMAYF89",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "manda o sinal que eu seguro pra vc",
+        "papel": "golpista",
+        "trecho": "manda o sinal que eu seguro pra vc",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "+55 83 99123-4567",
+        "papel": "golpista",
+        "trecho": "pix +55 83 99123-4567",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "José",
+        "papel": "vitima",
+        "trecho": "José: blz, vou fazer agora",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

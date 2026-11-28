@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "4cae1d85229fa3adc7a6199e0fe4b8581858845dc5d287f7f26f1a514f9cfccd",
+  "data": "2026-11-28T16:52:30+00:00",
+  "entrada": {
+    "id": "BO-0095",
+    "texto": "vi um notbook gamer no feiraja e o FABIO CARVALHO SILVA disse \"tenho mais 3 interessado, se mandar o sinal hj ela é sua\". paguei 980 reais na agência 0016 conta 0275050-2. o notbook nao veio e o (11) 3090-4412 do site nao resolveu.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "FABIO CARVALHO SILVA",
+        "papel": "golpista",
+        "trecho": "o FABIO CARVALHO SILVA disse",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+        "papel": "golpista",
+        "trecho": "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "980 reais",
+        "papel": "vitima",
+        "trecho": "paguei 980 reais na agência",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "agência 0016 conta 0275050-2",
+        "papel": "golpista",
+        "trecho": "paguei 980 reais na agência 0016 conta 0275050-2",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "o (11) 3090-4412 do site nao resolveu",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

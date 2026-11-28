@@ -1,0 +1,122 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "0b191becc3c22925d6892163753522e3ea464ed32f94e09a51c9abe30f2eb29e",
+  "data": "2026-11-28T16:52:48+00:00",
+  "entrada": {
+    "id": "BO-0140",
+    "texto": "Relata o comunicante q a Juliana do RH da Conecta Talentos disse q \"falta só a última tarefa premium pra liberar tudo\". Ele pagou R$ 180 pra Daniela Lima, chave DANIELA.NEGOCIOS33@CORREIO.EXAMPLE, bc aurora, e nao recebeu nehum valor.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 04/11/2026 09:19\nValor: R$ 180,00\nDestino: DANIELA SOUZA LIMA\nCPF: ***.267.381-**\nInstituição: BANCO AURORA\nChave Pix: daniela.negocios33@correio.example\nID: E99000001202611040919KC899TB4GNF"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Juliana RH: todo mundo do grupo já sacou hoje\nThiago: ok vou pagar\nJuliana RH: manda o comprovante"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta só a última tarefa premium pra liberar tudo",
+        "papel": "golpista",
+        "trecho": "disse q \"falta só a última tarefa premium pra liberar tudo\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 180",
+        "papel": "vitima",
+        "trecho": "Ele pagou R$ 180 pra Daniela Lima",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Daniela Lima",
+        "papel": "golpista",
+        "trecho": "pagou R$ 180 pra Daniela Lima, chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "DANIELA.NEGOCIOS33@CORREIO.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "chave DANIELA.NEGOCIOS33@CORREIO.EXAMPLE, bc aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc aurora",
+        "papel": "golpista",
+        "trecho": "chave DANIELA.NEGOCIOS33@CORREIO.EXAMPLE, bc aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 180,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 180,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "04/11/2026 09:19",
+        "papel": "vitima",
+        "trecho": "Data: 04/11/2026 09:19",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "DANIELA SOUZA LIMA",
+        "papel": "golpista",
+        "trecho": "Destino: DANIELA SOUZA LIMA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.267.381-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.267.381-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "daniela.negocios33@correio.example",
+        "papel": "golpista",
+        "trecho": "Chave Pix: daniela.negocios33@correio.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202611040919KC899TB4GNF",
+        "papel": "vitima",
+        "trecho": "ID: E99000001202611040919KC899TB4GNF",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "todo mundo do grupo já sacou hoje",
+        "papel": "golpista",
+        "trecho": "Juliana RH: todo mundo do grupo já sacou hoje",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "manda o comprovante",
+        "papel": "golpista",
+        "trecho": "Juliana RH: manda o comprovante",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

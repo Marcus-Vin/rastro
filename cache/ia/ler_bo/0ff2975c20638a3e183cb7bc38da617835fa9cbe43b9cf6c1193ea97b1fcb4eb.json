@@ -1,0 +1,111 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "0ff2975c20638a3e183cb7bc38da617835fa9cbe43b9cf6c1193ea97b1fcb4eb",
+  "data": "2026-11-28T16:52:20+00:00",
+  "entrada": {
+    "id": "BO-0060",
+    "texto": "Relata a comunicante que, na manhã de 24 de setembro, uma quinta-feira, recebeu mensagens de um número desconhecido de alguém que se passava por sua sobrinha. A pessoa contou que havia perdido o celular e estava usando um número provisório. Pouco depois, perguntou \"to sem acesso ao banco, paga um boleto pra mim?\", explicando que tinha uma conta vencendo naquele dia. A comunicante transferiu 660 reais via Pix para a chave 7caff66afc866385d0a470eed2ae4a1c, em nome de rosangela vieira almeida, aurora. A pessoa agradeceu e disse \"amanhã cedo eu te devolvo\". No dia seguinte, sem receber o valor, a comunicante ligou para a sobrinha no número antigo e descobriu o golpe. Informa que entrou em contato com o 0800 733 2200 de seu banco. Telefone da comunicante: +55 81 99600-1461.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 660,00\nPara: ROSANGELA VIEIRA ALMEIDA\nBANCO AURORA\nAgência: 0015 Conta: 0930628-3\n24/09/2026 10:51\nID da transação: E990000032026092410515FE395WR02V"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "660 reais",
+        "papel": "vitima",
+        "trecho": "transferiu 660 reais via Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "7caff66afc866385d0a470eed2ae4a1c",
+        "papel": "golpista",
+        "trecho": "para a chave 7caff66afc866385d0a470eed2ae4a1c",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "rosangela vieira almeida, aurora",
+        "papel": "golpista",
+        "trecho": "em nome de rosangela vieira almeida, aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "24 de setembro",
+        "papel": "vitima",
+        "trecho": "na manhã de 24 de setembro",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "to sem acesso ao banco, paga um boleto pra mim?",
+        "papel": "golpista",
+        "trecho": "perguntou \"to sem acesso ao banco, paga um boleto pra mim?\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "amanhã cedo eu te devolvo",
+        "papel": "golpista",
+        "trecho": "disse \"amanhã cedo eu te devolvo\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "+55 81 99600-1461",
+        "papel": "vitima",
+        "trecho": "Telefone da comunicante: +55 81 99600-1461",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 660,00",
+        "papel": "vitima",
+        "trecho": "R$ 660,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ROSANGELA VIEIRA ALMEIDA",
+        "papel": "golpista",
+        "trecho": "Para: ROSANGELA VIEIRA ALMEIDA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "Agência: 0015 Conta: 0930628-3",
+        "papel": "golpista",
+        "trecho": "Agência: 0015 Conta: 0930628-3",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "24/09/2026 10:51",
+        "papel": "vitima",
+        "trecho": "24/09/2026 10:51",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E990000032026092410515FE395WR02V",
+        "papel": "vitima",
+        "trecho": "ID da transação: E990000032026092410515FE395WR02V",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "0ebb46c60e4a17db1c93d315b5972a34da017ac06a1d8f3a7176ace4984a93a2",
+  "data": "2026-11-28T16:52:47+00:00",
+  "entrada": {
+    "id": "BO-0142",
+    "texto": "Paguei 1.690 reais pro Rafael da Vertice Invest, q dizia \"é o último lote do robô de investimento\". Chave gabriela.loja53 @ mail.example, GABRIELA M. LIMA, banco aurora. Perdi tudo.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 1.690,00\nData: 12/11/2026 20:43\nRecebedor: GABRIELA MONTEIRO LIMA\nCPF/CNPJ: ***.939.600-**\nInstituição: Banco Aurora\nChave: gabriela.loja53@mail.example\nE2E: E990000022026111220431UY8PHR6CMA"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "1.690 reais",
+        "papel": "vitima",
+        "trecho": "Paguei 1.690 reais pro Rafael",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é o último lote do robô de investimento",
+        "papel": "golpista",
+        "trecho": "é o último lote do robô de investimento",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "gabriela.loja53 @ mail.example",
+        "papel": "golpista",
+        "trecho": "Chave gabriela.loja53 @ mail.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "GABRIELA M. LIMA",
+        "papel": "golpista",
+        "trecho": "GABRIELA M. LIMA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco aurora",
+        "papel": "golpista",
+        "trecho": "banco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.690,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 1.690,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "12/11/2026 20:43",
+        "papel": "vitima",
+        "trecho": "Data: 12/11/2026 20:43",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "GABRIELA MONTEIRO LIMA",
+        "papel": "golpista",
+        "trecho": "Recebedor: GABRIELA MONTEIRO LIMA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.939.600-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.939.600-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Aurora",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "gabriela.loja53@mail.example",
+        "papel": "golpista",
+        "trecho": "Chave: gabriela.loja53@mail.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E990000022026111220431UY8PHR6CMA",
+        "papel": "vitima",
+        "trecho": "E2E: E990000022026111220431UY8PHR6CMA",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

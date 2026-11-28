@@ -1,0 +1,118 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "3d446637a436a44efb606b2a1f6d502498f6011e01ad92843416af3f7468aa81",
+  "data": "2026-11-28T16:53:06+00:00",
+  "entrada": {
+    "id": "BO-0191",
+    "texto": "na quarta-feira, dia 7 de outubro, recebi convite da juliana, do rh da conecta talentos, para um trabalho de avaliar produtos. ela dizia que \"é só curtir e avaliar produtos, você ganha de 50 a 300 por dia\". fiz as tarefas de manhã e no começo da tarde já tinha um saldo no painel. ela então disse que \"falta só a última tarefa premium pra liberar tudo\", e que para isso eu precisava fazer um depósito. paguei R$ 290,00 por volta das cinco da tarde para FABIANA ROCHA NASCIMENTO, bco litoral. a tarefa nunca liberou, o saldo sumiu do painel e a recrutadora me bloqueou.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 07/10/2026 17:05\nValor: R$ 290,00\nDestino: FABIANA ROCHA NASCIMENTO\nCPF: ***.255.800-**\nInstituição: BANCO LITORAL\nChave Pix: 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b\nID: E99000002202610071705NJ1U2DH8H0S"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia",
+        "papel": "golpista",
+        "trecho": "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta só a última tarefa premium pra liberar tudo",
+        "papel": "golpista",
+        "trecho": "falta só a última tarefa premium pra liberar tudo",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "FABIANA ROCHA NASCIMENTO",
+        "papel": "golpista",
+        "trecho": "Destino: FABIANA ROCHA NASCIMENTO",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "FABIANA ROCHA NASCIMENTO",
+        "papel": "golpista",
+        "trecho": "para FABIANA ROCHA NASCIMENTO, bco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.255.800-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.255.800-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco litoral",
+        "papel": "golpista",
+        "trecho": "FABIANA ROCHA NASCIMENTO, bco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO LITORAL",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO LITORAL",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b",
+        "papel": "golpista",
+        "trecho": "Chave Pix: 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 290,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 290,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 290,00",
+        "papel": "vitima",
+        "trecho": "paguei R$ 290,00 por volta das cinco da tarde",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "07/10/2026 17:05",
+        "papel": "vitima",
+        "trecho": "Data: 07/10/2026 17:05",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "quarta-feira, dia 7 de outubro",
+        "papel": "vitima",
+        "trecho": "na quarta-feira, dia 7 de outubro",
+        "fonte": "texto"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000002202610071705NJ1U2DH8H0S",
+        "papel": "vitima",
+        "trecho": "ID: E99000002202610071705NJ1U2DH8H0S",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "juliana",
+        "papel": "golpista",
+        "trecho": "recebi convite da juliana, do rh da conecta talentos",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

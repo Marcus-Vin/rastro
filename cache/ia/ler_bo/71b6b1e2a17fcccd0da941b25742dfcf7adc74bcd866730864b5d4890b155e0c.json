@@ -1,0 +1,111 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "71b6b1e2a17fcccd0da941b25742dfcf7adc74bcd866730864b5d4890b155e0c",
+  "data": "2026-11-28T16:52:06+00:00",
+  "entrada": {
+    "id": "BO-0023",
+    "texto": "Venho registrar que, por volta das 8 da noite do dia 18 de setembro, fui contatado pela Juliana, do RH da Conecta Talentos, com uma proposta de trabalho em casa. Ela afirmou que \"todo mundo do grupo já sacou hoje\" e pediu uma taxa para liberar meus ganhos. Paguei R$ 390 via Pix para a chave 83984271611, em nome de ROBERTO R BARBOSA, bc aurora. Não recebi nenhum valor.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 390,00\nData: 18/09/2026 19:47\nRecebedor: ROBERTO RIBEIRO BARBOSA\nCPF/CNPJ: ***.218.966-**\nInstituição: Banco Aurora\nChave: 83984271611\nE2E: E99000001202609181947KD94HF1KKV8"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "todo mundo do grupo já sacou hoje",
+        "papel": "golpista",
+        "trecho": "\"todo mundo do grupo já sacou hoje\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 390",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 390 via Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83984271611",
+        "papel": "golpista",
+        "trecho": "para a chave 83984271611",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ROBERTO R BARBOSA",
+        "papel": "golpista",
+        "trecho": "em nome de ROBERTO R BARBOSA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc aurora",
+        "papel": "golpista",
+        "trecho": "bc aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "18 de setembro",
+        "papel": "vitima",
+        "trecho": "por volta das 8 da noite do dia 18 de setembro",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 390,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 390,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "18/09/2026 19:47",
+        "papel": "vitima",
+        "trecho": "Data: 18/09/2026 19:47",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ROBERTO RIBEIRO BARBOSA",
+        "papel": "golpista",
+        "trecho": "Recebedor: ROBERTO RIBEIRO BARBOSA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.218.966-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.218.966-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Aurora",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83984271611",
+        "papel": "golpista",
+        "trecho": "Chave: 83984271611",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202609181947KD94HF1KKV8",
+        "papel": "vitima",
+        "trecho": "E2E: E99000001202609181947KD94HF1KKV8",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}
