@@ -346,6 +346,7 @@ Tudo na `main`. `pytest` passa (103 testes) e `python -m placar.auditoria` passa
 | `gabarito.json` | 6 redes, 160 soltos (89 BOs e 71 contestações), 9 armadilhas e o mapa de 250 vítimas |
 | `lote_novo.json` | 14 BOs que "chegaram hoje", com o `BO-0001` (Ana) |
 | `coaf_comunicacoes.jsonl` | 25 comunicações do histórico do COAF (Bloco 5), cada uma com as `chaves_pix` da conta |
+| `rifs.jsonl` | 25 RIFs prontos, um por conta comunicada, gerados só de `coaf_comunicacoes.jsonl` (`python -m gerador.rifs`) |
 | `exemplo/` | o corpus pequeno das 9h35, com uma armadilha de cada tipo |
 | `ataques/` | 10 BOs de ataque (`ATQ-0001` a `ATQ-0010`) e o resultado esperado em `esperado.json` |
 
