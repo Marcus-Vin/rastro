@@ -1,0 +1,46 @@
+{
+ "exemplo": true,
+ "sistemas": [
+  {
+   "sistema": "busca_exata",
+   "acerto": 1.0,
+   "alcance": 0.06,
+   "fusoes_erradas": 0,
+   "precisao_contas": null,
+   "r1_achadas": 2,
+   "r1_total": 34
+  },
+  {
+   "sistema": "policia",
+   "acerto": 0.97,
+   "alcance": 0.21,
+   "fusoes_erradas": 0,
+   "precisao_contas": null,
+   "r1_achadas": 7,
+   "r1_total": 34
+  },
+  {
+   "sistema": "banco",
+   "acerto": 0.95,
+   "alcance": 0.79,
+   "fusoes_erradas": 0,
+   "precisao_contas": 0.8,
+   "r1_achadas": 27,
+   "r1_total": 34
+  },
+  {
+   "sistema": "cruzado",
+   "acerto": 0.96,
+   "alcance": 1.0,
+   "fusoes_erradas": 0,
+   "precisao_contas": 0.8,
+   "r1_achadas": 34,
+   "r1_total": 34
+  }
+ ],
+ "projecao": {
+  "bos_ano": 2260000,
+  "fracao_em_redes": 0.41,
+  "bos_em_redes": 926600
+ }
+}

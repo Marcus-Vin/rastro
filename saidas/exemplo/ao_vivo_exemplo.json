@@ -1,0 +1,61 @@
+{
+ "texto": "Comprei uma moto no face, o cara pediu 650 de sinal no pix 83-99123-4567, nome Marcos, e disse que se mandar o sinal hj ela é sua.",
+ "resultado": {
+  "dados": [
+   {
+    "campo": "valor",
+    "valor_original": "650",
+    "papel": "golpista",
+    "trecho": "pediu 650 de sinal",
+    "fonte": "texto",
+    "padronizado": "650",
+    "aceito": true,
+    "motivo": ""
+   },
+   {
+    "campo": "chave_pix",
+    "valor_original": "83-99123-4567",
+    "papel": "golpista",
+    "trecho": "no pix 83-99123-4567",
+    "fonte": "texto",
+    "padronizado": "83991234567",
+    "aceito": true,
+    "motivo": ""
+   },
+   {
+    "campo": "nome",
+    "valor_original": "Marcos",
+    "papel": "golpista",
+    "trecho": "nome Marcos",
+    "fonte": "texto",
+    "padronizado": "MARCOS",
+    "aceito": true,
+    "motivo": ""
+   },
+   {
+    "campo": "frase_golpista",
+    "valor_original": "se mandar o sinal hj ela é sua",
+    "papel": "golpista",
+    "trecho": "disse que se mandar o sinal hj ela é sua",
+    "fonte": "texto",
+    "padronizado": "se mandar o sinal hj ela é sua",
+    "aceito": true,
+    "motivo": ""
+   }
+  ],
+  "rede_id": "G-1",
+  "ligacoes": [
+   {
+    "a": "NOVO",
+    "b": "BO-0001",
+    "tipo": "certa",
+    "motivo": "mesma chave Pix 83991234567",
+    "trechos": [
+     "no pix 83-99123-4567",
+     "Chave Pix: 83991234567"
+    ]
+   }
+  ],
+  "motivo": "a chave citada já está na rede da Ana"
+ }
+}

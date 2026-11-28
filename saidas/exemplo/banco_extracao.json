@@ -1,0 +1,39 @@
+{
+ "itens": [
+  {
+   "id": "MED-0007",
+   "dados": [
+    {
+     "campo": "valor",
+     "valor_original": "800 reais",
+     "papel": "golpista",
+     "trecho": "Fiz um pix de 800 reais",
+     "fonte": "contestacao",
+     "padronizado": "800",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "nome",
+     "valor_original": "Marcos",
+     "papel": "golpista",
+     "trecho": "o vendedor Marcos parou de responder",
+     "fonte": "contestacao",
+     "padronizado": "MARCOS",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "frase_golpista",
+     "valor_original": "parou de responder e me bloqueou",
+     "papel": "golpista",
+     "trecho": "parou de responder e me bloqueou no whatsapp",
+     "fonte": "contestacao",
+     "padronizado": "parou de responder e me bloqueou",
+     "aceito": true,
+     "motivo": ""
+    }
+   ]
+  }
+ ]
+}

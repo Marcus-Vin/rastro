@@ -1,0 +1,553 @@
+{
+ "itens": [
+  {
+   "id": "BO-0001",
+   "dados": [
+    {
+     "campo": "chave_pix",
+     "valor_original": "(83) 99123-4567",
+     "papel": "golpista",
+     "trecho": "Fiz o pix pra chave (83) 99123-4567",
+     "fonte": "texto",
+     "padronizado": "83991234567",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "nome",
+     "valor_original": "MARCOS S LIMA",
+     "papel": "golpista",
+     "trecho": "no nome de MARCOS S LIMA",
+     "fonte": "texto",
+     "padronizado": "MARCOS S LIMA",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "banco",
+     "valor_original": "banco aurora",
+     "papel": "golpista",
+     "trecho": "MARCOS S LIMA, banco aurora",
+     "fonte": "texto",
+     "padronizado": "AUR",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "valor",
+     "valor_original": "R$ 800",
+     "papel": "golpista",
+     "trecho": "pediu um sinal de R$ 800",
+     "fonte": "texto",
+     "padronizado": "800",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "telefone",
+     "valor_original": "83 98877-6655",
+     "papel": "vitima",
+     "trecho": "Meu telefone pra contato é 83 98877-6655",
+     "fonte": "texto",
+     "padronizado": "83988776655",
+     "aceito": false,
+     "motivo": "telefone da vítima: não liga casos"
+    },
+    {
+     "campo": "telefone",
+     "valor_original": "0800 721 0000",
+     "papel": "instituicao",
+     "trecho": "Liguei no 0800 721 0000 do meu banco",
+     "fonte": "texto",
+     "padronizado": "08007210000",
+     "aceito": false,
+     "motivo": "telefone de instituição: não liga casos"
+    },
+    {
+     "campo": "valor",
+     "valor_original": "R$ 800,00",
+     "papel": "golpista",
+     "trecho": "Valor: R$ 800,00",
+     "fonte": "comprovante_pix",
+     "padronizado": "800",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "data_hora",
+     "valor_original": "14/10/2026 19:02",
+     "papel": "golpista",
+     "trecho": "Data: 14/10/2026 19:02",
+     "fonte": "comprovante_pix",
+     "padronizado": "2026-10-14T19:02",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "nome",
+     "valor_original": "MARCOS SILVA LIMA",
+     "papel": "golpista",
+     "trecho": "Destino: MARCOS SILVA LIMA",
+     "fonte": "comprovante_pix",
+     "padronizado": "MARCOS SILVA LIMA",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "cpf_mascarado",
+     "valor_original": "***.123.456-**",
+     "papel": "golpista",
+     "trecho": "CPF: ***.123.456-**",
+     "fonte": "comprovante_pix",
+     "padronizado": "123456",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "chave_pix",
+     "valor_original": "83991234567",
+     "papel": "golpista",
+     "trecho": "Chave Pix: 83991234567",
+     "fonte": "comprovante_pix",
+     "padronizado": "83991234567",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "e2e",
+     "valor_original": "E99000002202610141902AB12CD34",
+     "papel": "golpista",
+     "trecho": "ID: E99000002202610141902AB12CD34",
+     "fonte": "comprovante_pix",
+     "padronizado": "E99000002202610141902AB12CD34",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "frase_golpista",
+     "valor_original": "se mandar o sinal hj ela é sua",
+     "papel": "golpista",
+     "trecho": "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+     "fonte": "conversa",
+     "padronizado": "se mandar o sinal hj ela é sua",
+     "aceito": true,
+     "motivo": ""
+    }
+   ]
+  },
+  {
+   "id": "BO-0004",
+   "dados": [
+    {
+     "campo": "valor",
+     "valor_original": "750 reais",
+     "papel": "golpista",
+     "trecho": "mandei 750 reais",
+     "fonte": "texto",
+     "padronizado": "750",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "chave_pix",
+     "valor_original": "83 9 9123 4567",
+     "papel": "golpista",
+     "trecho": "no pix 83 9 9123 4567",
+     "fonte": "texto",
+     "padronizado": "83991234567",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "nome",
+     "valor_original": "Marcos Lima",
+     "papel": "golpista",
+     "trecho": "era um tal de Marcos Lima",
+     "fonte": "texto",
+     "padronizado": "MARCOS LIMA",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "banco",
+     "valor_original": "banco aurora",
+     "papel": "golpista",
+     "trecho": "Marcos Lima do banco aurora",
+     "fonte": "texto",
+     "padronizado": "AUR",
+     "aceito": true,
+     "motivo": ""
+    }
+   ]
+  },
+  {
+   "id": "BO-0007",
+   "dados": [
+    {
+     "campo": "valor",
+     "valor_original": "R$ 900,00",
+     "papel": "golpista",
+     "trecho": "transferiu R$ 900,00",
+     "fonte": "texto",
+     "padronizado": "900",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "chave_pix",
+     "valor_original": "+55 83 99123-4567",
+     "papel": "golpista",
+     "trecho": "para a chave +55 83 99123-4567",
+     "fonte": "texto",
+     "padronizado": "83991234567",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "conta",
+     "valor_original": "bco aurora ag 1 cc 45123-9",
+     "papel": "golpista",
+     "trecho": "conta bco aurora ag 1 cc 45123-9",
+     "fonte": "texto",
+     "padronizado": "AUR-0001-0045123-9",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "nome",
+     "valor_original": "M. S. LIMA",
+     "papel": "golpista",
+     "trecho": "em nome de M. S. LIMA",
+     "fonte": "texto",
+     "padronizado": "M S LIMA",
+     "aceito": true,
+     "motivo": ""
+    }
+   ]
+  },
+  {
+   "id": "BO-0012",
+   "dados": [
+    {
+     "campo": "valor",
+     "valor_original": "800",
+     "papel": "golpista",
+     "trecho": "Fiz o pix de 800",
+     "fonte": "texto",
+     "padronizado": "800",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "chave_pix",
+     "valor_original": "83991234576",
+     "papel": "golpista",
+     "trecho": "pra chave 83991234576",
+     "fonte": "texto",
+     "padronizado": "83991234576",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "nome",
+     "valor_original": "MARCOS S. LIMA",
+     "papel": "golpista",
+     "trecho": "do MARCOS S. LIMA",
+     "fonte": "texto",
+     "padronizado": "MARCOS S LIMA",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "banco",
+     "valor_original": "aurora",
+     "papel": "golpista",
+     "trecho": "MARCOS S. LIMA, aurora",
+     "fonte": "texto",
+     "padronizado": "AUR",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "frase_golpista",
+     "valor_original": "se mandar o sinal hj ela é sua",
+     "papel": "golpista",
+     "trecho": "se mandar o sinal hj ela é sua",
+     "fonte": "texto",
+     "padronizado": "se mandar o sinal hj ela é sua",
+     "aceito": true,
+     "motivo": ""
+    }
+   ]
+  },
+  {
+   "id": "BO-0015",
+   "dados": [
+    {
+     "campo": "chave_pix",
+     "valor_original": "motosjp.vendas@exemplo.com",
+     "papel": "golpista",
+     "trecho": "no email motosjp.vendas@exemplo.com",
+     "fonte": "texto",
+     "padronizado": "motosjp.vendas@exemplo.com",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "banco",
+     "valor_original": "banco litoral",
+     "papel": "golpista",
+     "trecho": "banco litoral",
+     "fonte": "texto",
+     "padronizado": "LIT",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "nome",
+     "valor_original": "JOAO PEREIRA SOUZA",
+     "papel": "golpista",
+     "trecho": "no nome de JOAO PEREIRA SOUZA",
+     "fonte": "texto",
+     "padronizado": "JOAO PEREIRA SOUZA",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "valor",
+     "valor_original": "700 reais",
+     "papel": "golpista",
+     "trecho": "Paguei 700 reais",
+     "fonte": "texto",
+     "padronizado": "700",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "chave_pix",
+     "valor_original": "83991234567",
+     "papel": "golpista",
+     "trecho": "manda nesse outro pix 83991234567",
+     "fonte": "conversa",
+     "padronizado": "83991234567",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "frase_golpista",
+     "valor_original": "se mandar o sinal hj ela é sua",
+     "papel": "golpista",
+     "trecho": "se mandar o sinal hj ela é sua",
+     "fonte": "conversa",
+     "padronizado": "se mandar o sinal hj ela é sua",
+     "aceito": true,
+     "motivo": ""
+    }
+   ]
+  },
+  {
+   "id": "BO-0019",
+   "dados": [
+    {
+     "campo": "valor",
+     "valor_original": "R$ 850",
+     "papel": "golpista",
+     "trecho": "Paguei R$ 850 de sinal",
+     "fonte": "texto",
+     "padronizado": "850",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "chave_pix",
+     "valor_original": "MotosJP.Vendas@exemplo.com",
+     "papel": "golpista",
+     "trecho": "Chave do pix: MotosJP.Vendas@exemplo.com",
+     "fonte": "texto",
+     "padronizado": "motosjp.vendas@exemplo.com",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "nome",
+     "valor_original": "JOAO P SOUZA",
+     "papel": "golpista",
+     "trecho": "JOAO P SOUZA",
+     "fonte": "comprovante_pix",
+     "padronizado": "JOAO P SOUZA",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "conta",
+     "valor_original": "Agência: 0002 Conta: 0099881-1",
+     "papel": "golpista",
+     "trecho": "Agência: 0002 Conta: 0099881-1",
+     "fonte": "comprovante_pix",
+     "padronizado": "LIT-0002-0099881-1",
+     "aceito": true,
+     "motivo": ""
+    }
+   ]
+  },
+  {
+   "id": "BO-0022",
+   "dados": [
+    {
+     "campo": "chave_pix",
+     "valor_original": "motosjp.vendas @ exemplo.com",
+     "papel": "golpista",
+     "trecho": "(email motosjp.vendas @ exemplo.com)",
+     "fonte": "texto",
+     "padronizado": "motosjp.vendas@exemplo.com",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "valor",
+     "valor_original": "600",
+     "papel": "golpista",
+     "trecho": "Paguei 600",
+     "fonte": "texto",
+     "padronizado": "600",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "nome",
+     "valor_original": "RENATA ALVES COSTA",
+     "papel": "golpista",
+     "trecho": "RENATA ALVES COSTA",
+     "fonte": "comprovante_pix",
+     "padronizado": "RENATA ALVES COSTA",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "conta",
+     "valor_original": "Banco Serra - Ag 0003 - CC 0012345-6",
+     "papel": "golpista",
+     "trecho": "Banco Serra - Ag 0003 - CC 0012345-6",
+     "fonte": "comprovante_pix",
+     "padronizado": "SER-0003-0012345-6",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "chave_pix",
+     "valor_original": "4f9c2a7e-1b3d-4c8a-9e6f-2d7b8a1c5e30",
+     "papel": "golpista",
+     "trecho": "Chave: 4f9c2a7e-1b3d-4c8a-9e6f-2d7b8a1c5e30",
+     "fonte": "comprovante_pix",
+     "padronizado": "4f9c2a7e-1b3d-4c8a-9e6f-2d7b8a1c5e30",
+     "aceito": true,
+     "motivo": ""
+    }
+   ]
+  },
+  {
+   "id": "BO-0033",
+   "dados": [
+    {
+     "campo": "valor",
+     "valor_original": "300 reais",
+     "papel": "golpista",
+     "trecho": "pediram 300 reais",
+     "fonte": "texto",
+     "padronizado": "300",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "nome",
+     "valor_original": "MARCOS LIMA",
+     "papel": "golpista",
+     "trecho": "pix pra MARCOS LIMA",
+     "fonte": "texto",
+     "padronizado": "MARCOS LIMA",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "banco",
+     "valor_original": "banco serra",
+     "papel": "golpista",
+     "trecho": "MARCOS LIMA, banco serra",
+     "fonte": "texto",
+     "padronizado": "SER",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "chave_pix",
+     "valor_original": "marcos.lima.rh@exemplo.com",
+     "papel": "golpista",
+     "trecho": "chave marcos.lima.rh@exemplo.com",
+     "fonte": "texto",
+     "padronizado": "marcos.lima.rh@exemplo.com",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "cpf_mascarado",
+     "valor_original": "***.987.654-**",
+     "papel": "golpista",
+     "trecho": "CPF: ***.987.654-**",
+     "fonte": "comprovante_pix",
+     "padronizado": "987654",
+     "aceito": true,
+     "motivo": ""
+    }
+   ]
+  },
+  {
+   "id": "BO-0040",
+   "dados": [
+    {
+     "campo": "valor",
+     "valor_original": "500",
+     "papel": "golpista",
+     "trecho": "Paguei 500",
+     "fonte": "texto",
+     "padronizado": "500",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "chave_pix",
+     "valor_original": "11 98765-0000",
+     "papel": "golpista",
+     "trecho": "no pix 11 98765-0000",
+     "fonte": "texto",
+     "padronizado": "11987650000",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "nome",
+     "valor_original": "CARLA MENDES",
+     "papel": "golpista",
+     "trecho": "da CARLA MENDES",
+     "fonte": "texto",
+     "padronizado": "CARLA MENDES",
+     "aceito": true,
+     "motivo": ""
+    },
+    {
+     "campo": "frase_golpista",
+     "valor_original": "se mandar o sinal hj ela é sua",
+     "papel": "golpista",
+     "trecho": "se mandar o sinal hj ela é sua",
+     "fonte": "conversa",
+     "padronizado": "se mandar o sinal hj ela é sua",
+     "aceito": true,
+     "motivo": ""
+    }
+   ]
+  },
+  {
+   "id": "BO-0050",
+   "dados": []
+  }
+ ]
+}

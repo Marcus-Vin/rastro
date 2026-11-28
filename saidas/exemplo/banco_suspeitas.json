@@ -1,0 +1,209 @@
+{
+ "contas": [
+  {
+   "conta_id": "AUR-0001-0045123-9",
+   "banco": "Banco Aurora",
+   "titular_nome": "MARCOS SILVA LIMA",
+   "nota": 5,
+   "corte": 3,
+   "suspeita": true,
+   "sinais": [
+    {
+     "sinal": "conta_nova",
+     "texto": "aberta há 6 dias",
+     "ativo": true,
+     "peso": 1
+    },
+    {
+     "sinal": "muitos_pagadores",
+     "texto": "41 pagadores distintos em 30 dias",
+     "ativo": true,
+     "peso": 1
+    },
+    {
+     "sinal": "repasse_rapido",
+     "texto": "repassa em 3 min",
+     "ativo": true,
+     "peso": 1
+    },
+    {
+     "sinal": "saldo_zerado",
+     "texto": "saldo R$ 12,40",
+     "ativo": true,
+     "peso": 1
+    },
+    {
+     "sinal": "contestacoes",
+     "texto": "12 contestações no MED",
+     "ativo": true,
+     "peso": 1
+    }
+   ],
+   "contestacoes": 12
+  },
+  {
+   "conta_id": "LIT-0002-0099881-1",
+   "banco": "Banco Litoral",
+   "titular_nome": "JOAO PEREIRA SOUZA",
+   "nota": 5,
+   "corte": 3,
+   "suspeita": true,
+   "sinais": [
+    {
+     "sinal": "conta_nova",
+     "texto": "aberta há 9 dias",
+     "ativo": true,
+     "peso": 1
+    },
+    {
+     "sinal": "muitos_pagadores",
+     "texto": "28 pagadores distintos em 30 dias",
+     "ativo": true,
+     "peso": 1
+    },
+    {
+     "sinal": "repasse_rapido",
+     "texto": "repassa em 4 min",
+     "ativo": true,
+     "peso": 1
+    },
+    {
+     "sinal": "saldo_zerado",
+     "texto": "saldo R$ 3,10",
+     "ativo": true,
+     "peso": 1
+    },
+    {
+     "sinal": "contestacoes",
+     "texto": "9 contestações no MED",
+     "ativo": true,
+     "peso": 1
+    }
+   ],
+   "contestacoes": 9
+  },
+  {
+   "conta_id": "SER-0003-0012345-6",
+   "banco": "Banco Serra",
+   "titular_nome": "RENATA ALVES COSTA",
+   "nota": 4,
+   "corte": 3,
+   "suspeita": true,
+   "sinais": [
+    {
+     "sinal": "conta_nova",
+     "texto": "aberta há 20 dias",
+     "ativo": true,
+     "peso": 1
+    },
+    {
+     "sinal": "muitos_pagadores",
+     "texto": "17 pagadores distintos em 30 dias",
+     "ativo": false,
+     "peso": 1
+    },
+    {
+     "sinal": "repasse_rapido",
+     "texto": "repassa em 6 min",
+     "ativo": true,
+     "peso": 1
+    },
+    {
+     "sinal": "saldo_zerado",
+     "texto": "saldo R$ 0,00",
+     "ativo": true,
+     "peso": 1
+    },
+    {
+     "sinal": "contestacoes",
+     "texto": "6 contestações no MED",
+     "ativo": true,
+     "peso": 1
+    }
+   ],
+   "contestacoes": 6
+  },
+  {
+   "conta_id": "AUR-0001-0067890-3",
+   "banco": "Banco Aurora",
+   "titular_nome": "PAULO R NUNES",
+   "nota": 5,
+   "corte": 3,
+   "suspeita": true,
+   "sinais": [
+    {
+     "sinal": "conta_nova",
+     "texto": "aberta há 4 dias",
+     "ativo": true,
+     "peso": 1
+    },
+    {
+     "sinal": "muitos_pagadores",
+     "texto": "33 pagadores distintos em 30 dias",
+     "ativo": true,
+     "peso": 1
+    },
+    {
+     "sinal": "repasse_rapido",
+     "texto": "repassa em 2 min",
+     "ativo": true,
+     "peso": 1
+    },
+    {
+     "sinal": "saldo_zerado",
+     "texto": "saldo R$ 1,00",
+     "ativo": true,
+     "peso": 1
+    },
+    {
+     "sinal": "contestacoes",
+     "texto": "5 contestações no MED",
+     "ativo": true,
+     "peso": 1
+    }
+   ],
+   "contestacoes": 5
+  },
+  {
+   "conta_id": "LIT-0002-0031415-9",
+   "banco": "Banco Litoral",
+   "titular_nome": "PADARIA BOM PAO LTDA",
+   "nota": 1,
+   "corte": 3,
+   "suspeita": false,
+   "sinais": [
+    {
+     "sinal": "conta_nova",
+     "texto": "aberta há 2400 dias",
+     "ativo": false,
+     "peso": 1
+    },
+    {
+     "sinal": "muitos_pagadores",
+     "texto": "310 pagadores distintos em 30 dias",
+     "ativo": true,
+     "peso": 1
+    },
+    {
+     "sinal": "repasse_rapido",
+     "texto": "repassa em 2880 min",
+     "ativo": false,
+     "peso": 1
+    },
+    {
+     "sinal": "saldo_zerado",
+     "texto": "saldo R$ 8450,00",
+     "ativo": false,
+     "peso": 1
+    },
+    {
+     "sinal": "contestacoes",
+     "texto": "1 contestações no MED",
+     "ativo": false,
+     "peso": 1
+    }
+   ],
+   "contestacoes": 1
+  }
+ ]
+}

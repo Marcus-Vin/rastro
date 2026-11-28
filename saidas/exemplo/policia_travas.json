@@ -1,0 +1,22 @@
+[
+ {
+  "a": "BO-0001",
+  "b": "BO-0033",
+  "tipo": "homonimo",
+  "motivo": "nome compatível (MARCOS LIMA), mas o CPF do meio é diferente: 123.456 × 987.654",
+  "trechos": [
+   "CPF: ***.123.456-**",
+   "CPF: ***.987.654-**"
+  ]
+ },
+ {
+  "a": "BO-0001",
+  "b": "BO-0040",
+  "tipo": "jeito",
+  "motivo": "mesma frase do golpista; é só sugestão ao investigador, não junta a rede sem dado em comum",
+  "trechos": [
+   "se mandar o sinal hj ela é sua",
+   "se mandar o sinal hj ela é sua"
+  ]
+ }
+]

@@ -1,0 +1,84 @@
+{
+ "sistema": "policia",
+ "grupos": [
+  {
+   "grupo_id": "G-1",
+   "itens": [
+    "BO-0001",
+    "BO-0004",
+    "BO-0007",
+    "BO-0012",
+    "BO-0015",
+    "BO-0019",
+    "BO-0022"
+   ],
+   "contas": [
+    "AUR-0001-0045123-9",
+    "LIT-0002-0099881-1",
+    "SER-0003-0012345-6"
+   ],
+   "ligacoes": [
+    {
+     "a": "BO-0001",
+     "b": "BO-0004",
+     "tipo": "certa",
+     "motivo": "mesma chave Pix 83991234567",
+     "trechos": [
+      "Fiz o pix pra chave (83) 99123-4567",
+      "no pix 83 9 9123 4567"
+     ]
+    },
+    {
+     "a": "BO-0001",
+     "b": "BO-0007",
+     "tipo": "certa",
+     "motivo": "mesma chave Pix 83991234567",
+     "trechos": [
+      "Chave Pix: 83991234567",
+      "para a chave +55 83 99123-4567"
+     ]
+    },
+    {
+     "a": "BO-0001",
+     "b": "BO-0012",
+     "tipo": "provavel",
+     "motivo": "chave a 1 dígito (67 × 76, troca de vizinhos), nome e banco compatíveis",
+     "trechos": [
+      "Chave Pix: 83991234567",
+      "pra chave 83991234576"
+     ]
+    },
+    {
+     "a": "BO-0001",
+     "b": "BO-0015",
+     "tipo": "certa",
+     "motivo": "mesma chave Pix 83991234567",
+     "trechos": [
+      "Chave Pix: 83991234567",
+      "manda nesse outro pix 83991234567"
+     ]
+    },
+    {
+     "a": "BO-0015",
+     "b": "BO-0019",
+     "tipo": "certa",
+     "motivo": "mesma chave Pix motosjp.vendas@exemplo.com",
+     "trechos": [
+      "no email motosjp.vendas@exemplo.com",
+      "Chave do pix: MotosJP.Vendas@exemplo.com"
+     ]
+    },
+    {
+     "a": "BO-0015",
+     "b": "BO-0022",
+     "tipo": "certa",
+     "motivo": "mesmo e-mail do golpista motosjp.vendas@exemplo.com",
+     "trechos": [
+      "no email motosjp.vendas@exemplo.com",
+      "(email motosjp.vendas @ exemplo.com)"
+     ]
+    }
+   ]
+  }
+ ]
+}
