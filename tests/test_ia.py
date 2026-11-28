@@ -220,7 +220,17 @@ def test_saida_fora_do_formato_diz_o_campo_e_nao_grava(ambiente, monkeypatch):
     assert not list((ambiente / "cache").rglob("*.json"))
 
 
-@pytest.mark.parametrize("conteudo", ['{"saida": {"dados": [{"campo"', '{"saida": {"dados": [{"campo": "inventado"}]}}', "{}"])
+@pytest.mark.parametrize(
+    "conteudo",
+    [
+        '{"saida": {"dados": [{"campo"',
+        '{"saida": {"dados": [{"campo": "inventado"}]}}',
+        "{}",
+        '{"saida": {"recusa": true}}',
+        '{"saida": {"dados": [], "recusa": "false"}}',
+        '{"saida": {"dados": [{"campo": "inventado"}], "recusa": true}}',
+    ],
+)
 def test_replay_com_cache_invalido_avisa_e_nao_devolve(ambiente, monkeypatch, conteudo):
     sem_api(monkeypatch)
     arquivo = ia.caminho_cache("ler_bo", ia.calcular_hash("ler_bo", BO, Leitura))

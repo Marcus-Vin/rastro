@@ -29,6 +29,9 @@ load_dotenv(RAIZ / ".env")
 log = logging.getLogger(__name__)
 
 
+RECUSA = {"dados": [], "recusa": True}
+
+
 class CacheAusente(LookupError):
     """No replay, a resposta desta entrada ainda não foi gravada."""
 
@@ -120,7 +123,7 @@ def _chamar_api(prompt: str, entrada: dict, schema: type[BaseModel]) -> dict:
     )
     # O motivo da parada vem antes do texto: a recusa pode trazer texto nenhum, vazio ou uma frase.
     if resposta.stop_reason == "refusal":
-        return {"dados": [], "recusa": True}
+        return dict(RECUSA)
     if resposta.stop_reason == "max_tokens":
         raise RespostaInvalida(
             f"A resposta da IA foi cortada no limite de {MAX_TOKENS} tokens (stop_reason='max_tokens')."
@@ -140,8 +143,10 @@ def _chamar_api(prompt: str, entrada: dict, schema: type[BaseModel]) -> dict:
 def _ler_cache(arquivo: Path, tarefa: str, id_entrada: str, schema: type[BaseModel]) -> dict:
     try:
         saida = json.loads(arquivo.read_text(encoding="utf-8"))["saida"]
-        if not saida.get("recusa"):
+        if saida != RECUSA:
             schema.model_validate(saida)
+            if "recusa" in saida:
+                raise ValueError("recusa fora do formato")
     except (ValueError, KeyError, TypeError, AttributeError) as erro:
         raise CacheInvalido(
             f"Cache inválido: a resposta gravada da tarefa '{tarefa}' para a entrada '{id_entrada}' "
