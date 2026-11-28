@@ -127,6 +127,17 @@ def auditar(pasta: Path) -> Relatorio:
         r.checar(not sem_repasse, "extratos: as laranjas da R-1 repassam para a central",
                  f"extratos: laranjas da R-1 sem repasse para a central: {sem_repasse}")
 
+    # 4b. Histórico do COAF: o RIF tem que poder levar da laranja à central, e não só isso
+    coaf = ler_jsonl(pasta / "coaf_comunicacoes.jsonl")
+    if r1 and r1.get("conta_central") and coaf:
+        leva = [c["conta_id"] for c in coaf if c["conta_id"] in r1["contas"]
+                and any(cp["conta_id"] == r1["conta_central"] for cp in c.get("contrapartes", []))]
+        r.checar(bool(leva), f"COAF: {len(leva)} comunicações de laranjas da R-1 apontam a central como contraparte",
+                 "COAF: nenhuma comunicação de laranja da R-1 aponta a central (o RIF não chega nela)")
+        ruido = [c for c in coaf if c["conta_id"] not in laranjas | centrais]
+        r.checar(bool(ruido), f"COAF: {len(ruido)} das {len(coaf)} comunicações são de contas fora das redes (ruído)",
+                 "COAF: todas as comunicações são de contas de rede (comunicar vira o gabarito)", grave=False)
+
     # 5. A busca exata (sem IA) não pode resolver o corpus sozinha
     if bos:
         base = avaliar("busca_exata", busca_exata.agrupar(bos)["grupos"], gab)
