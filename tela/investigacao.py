@@ -16,11 +16,24 @@ from tela.visual import reais, topo
 ETAPAS = ["Ler o lote de hoje", "A rede da Ana", "Pedir o RIF ao COAF", "Pedir o extrato ao juiz", "O juiz decide",
           "Abrir o cofre"]
 
+# a seta avisa que a página continua abaixo do grafo
+SETA = """<style>
+.rs-seta{display:flex;flex-direction:column;align-items:center;gap:0;margin:-.4rem 0 .5rem;color:#5b6472;
+  font-size:.85rem}
+.rs-seta svg{width:28px;height:28px;animation:rs-seta-desce 1.6s ease-in-out infinite}
+@keyframes rs-seta-desce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.rs-seta svg{animation:none}}
+</style>
+<div class="rs-seta" role="note"><span>Role para baixo: a análise do grafo e os passos da investigação</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+ stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>"""
+
 
 def pagina():
     topo("Investigação", "Do lote de hoje ao cofre. O grafo mostra o que o Rastro faz em cada passo.")
     policia.aviso_de_registro()
     grafo_vivo.mostrar(tocar=grafo_vivo.tocar_agora(), altura=600)
+    st.markdown(SETA, unsafe_allow_html=True)
     with st.container(border=True, key="analise_no_grafo"):
         analise.painel()
 
