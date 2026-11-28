@@ -339,3 +339,35 @@ def test_grafo_vivo_nao_junta_bos_so_porque_citam_a_mesma_chave(monkeypatch):
     d = grafo_vivo.montar()
     assert any(len(b["ids"]) for b in d["bos"])
     assert _redes_do_desenho(d) == set()
+
+
+def test_grafo_vivo_mostra_o_rif_e_o_caminho_do_dinheiro_que_aconteceram(monkeypatch):
+    """A pista do RIF e as setas de dinheiro saem da resposta do COAF e dos extratos, não de um roteiro."""
+    from tela import estado, grafo_vivo, policia
+    ss = _sessao_lida(monkeypatch)
+    ss.update(rifs={}, pedidos=[], pedidos_rif=[])
+    g = estado.rede_de(estado.ANA)
+    assert grafo_vivo.tocar_agora() == "lote" and grafo_vivo.tocar_agora() == ""
+
+    policia.pedir_rif(g)
+    d = grafo_vivo.montar()
+    pistas = {f"conta:{p['conta']}" for p in policia.pistas_do_rif(g, ss.rifs[g["grupo_id"]]["rif"])}
+    assert pistas and {p["id"] for p in d["processo"]["rif"]["pistas"]} == pistas
+    citadas = {x for b in d["bos"] for x in b["ids"]}
+    assert not pistas & citadas
+    assert all(i["nova"] for i in d["ids"] if i["id"] in pistas)
+    assert grafo_vivo.tocar_agora() == "rif"
+
+    policia.enviar_ao_juiz(g)
+    p = ss.pedidos[0]
+    p["pedido_assinado"], p["status"] = motor.assinar(p["pedido"]), "assinado"
+    policia.abrir_cofre(p)
+    d = grafo_vivo.montar()
+    esperado = {}
+    for e in p["extratos"]:
+        for l in e["lancamentos"]:
+            if l["tipo"] == "saida":
+                k = (f"conta:{e['conta_id']}", f"conta:{l['contraparte']}")
+                esperado[k] = esperado.get(k, 0) + l["valor"]
+    assert {(x["de"], x["para"]): x["valor"] for x in d["processo"]["dinheiro"]} == esperado
+    assert d["processo"]["pedido"]["aberto"] and grafo_vivo.tocar_agora() == "cofre"

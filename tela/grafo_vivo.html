@@ -68,6 +68,15 @@ svg {display:block; width:100%; height:100%;}
 .no.chega .onda {stroke:var(--tinta); animation:onda .9s ease-out 1;}
 @keyframes onda {0% {transform:scale(.6); opacity:.9;} 100% {transform:scale(2.6); opacity:0;}}
 .no.espera {opacity:.55;}
+.aresta.rif {stroke:var(--tinta); stroke-dasharray:2 4; stroke-width:1.4;}
+.aresta.dinheiro {stroke:var(--grifo-borda); stroke-width:3.2; marker-end:url(#seta);}
+.rot.dinheiro {font-size:11px; font-weight:700; fill:#6b5000;}
+.halo {fill:none; stroke:var(--grifo-borda); stroke-width:2.4;}
+.anel {fill:none; stroke:var(--tinta); stroke-width:1.5; stroke-dasharray:3 3; opacity:0; transition:opacity .4s;}
+.no.pedida .anel {opacity:1;}
+.no.autorizada .anel {opacity:1; stroke-dasharray:none; stroke-width:2;}
+.ent.rif {border-left-color:var(--tinta);}
+.ent.cofre {border-left-color:var(--grifo-borda); background:#fffbe6;}
 @media (max-width:720px) {
   .quadro {grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) 150px;}
   .diario {border-left:0; border-top:1px solid var(--linha);}
@@ -85,6 +94,7 @@ svg {display:block; width:100%; height:100%;}
   </div>
   <div class="palco">
     <svg id="svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Grafo das redes">
+      <defs><marker id="seta" viewBox="0 0 10 10" refX="19" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e0b100"/></marker></defs>
       <g id="c-cascos"></g><g id="c-arestas"></g><g id="c-rotulos"></g><g id="c-nos"></g><g id="c-redes"></g>
     </svg>
     <div class="legenda">
@@ -93,6 +103,8 @@ svg {display:block; width:100%; height:100%;}
       <span><i style="background:#1b1c1f"></i>conta</span>
       <span><i style="border-radius:3px;background:#ecebe4;border-color:#8a877c"></i>chave Pix</span>
       <span style="color:#b42318">- - barrado</span>
+      <span class="leg-rif" hidden>· · · o RIF aponta</span>
+      <span class="leg-dinheiro" hidden style="color:#6b5000">➝ dinheiro (extrato)</span>
     </div>
   </div>
   <div class="diario" id="diario"><h4>O que o Rastro fez</h4><div id="linhas"></div></div>
@@ -125,6 +137,7 @@ let N, presentes, arestas, alpha, vb, alvo, timers, tocando;
 function zerar() {
   (timers || []).forEach(clearTimeout); timers = [];
   for (const k in C) C[k].replaceChildren();
+  document.querySelectorAll(".leg-rif, .leg-dinheiro").forEach(x => { x.hidden = true; });
   N = new Map(); presentes = new Set(); arestas = new Map(); alpha = 1; semente = 7;
 }
 
@@ -157,11 +170,18 @@ function novoNo(id, kind, x, y) {
     const i = IDS.get(id);
     n.r = 8;
     s("circle", {class: "onda", r: 9}, g);
-    if (i.tipo === "conta") s("rect", {class: "forma", x: -8, y: -8, width: 16, height: 16, fill: "#1b1c1f"}, g);
+    if (i.tipo === "conta") {
+      s("circle", {class: "anel", r: 16}, g);
+      if (i.nova) s("rect", {class: "halo", x: -12, y: -12, width: 24, height: 24, rx: 3}, g);
+      s("rect", {class: "forma", x: -8, y: -8, width: 16, height: 16, fill: "#1b1c1f"}, g);
+    } else if (i.tipo === "destino") {
+      s("rect", {class: "halo", x: -12, y: -12, width: 24, height: 24, rx: 12}, g);
+      s("rect", {class: "forma", x: -8, y: -8, width: 16, height: 16, rx: 8, fill: "#fffdf8", stroke: "#1b1c1f", "stroke-width": 2}, g);
+    }
     else s("rect", {class: "forma", x: -7.5, y: -7.5, width: 15, height: 15, rx: 4, fill: "#ecebe4", stroke: "#8a877c", "stroke-width": 1.2}, g);
     n.rot = s("text", {class: "rot id", "text-anchor": "middle", y: 21}, g);
-    n.rot.textContent = (i.tipo === "conta" ? "conta " : "chave ") + i.rotulo;
-    t.textContent = (i.tipo === "conta" ? "Conta " : "Chave Pix ") + id.split(":").slice(1).join(":");
+    n.rot.textContent = i.tipo === "chave" ? "chave " + i.rotulo : nomeId(id);
+    t.textContent = (i.tipo === "conta" ? "Conta " : (i.tipo === "destino" ? "Saiu para " : "Chave Pix ")) + id.split(":").slice(1).join(":");
   }
   n.g = g;
   N.set(id, n);
@@ -172,7 +192,8 @@ function chave(a, b) { return a < b ? a + "|" + b : b + "|" + a; }
 function novaAresta(a, b, tipo, rotulo, animar) {
   const k = chave(a, b) + tipo;
   if (arestas.has(k)) return arestas.get(k);
-  const cls = {id: "aresta", provavel: "aresta provavel", lig: "aresta lig", oculta: "aresta oculta", trava: "aresta trava", sugestao: "aresta sugestao"}[tipo];
+  const cls = {id: "aresta", provavel: "aresta provavel", lig: "aresta lig", oculta: "aresta oculta", trava: "aresta trava",
+    sugestao: "aresta sugestao", rif: "aresta rif", dinheiro: "aresta dinheiro"}[tipo];
   const e = {a, b, tipo, linha: s("line", {class: cls + (animar ? " entra" : "")}, C.arestas)};
   if (rotulo) {
     e.rot = s("text", {class: "rot " + (tipo === "provavel" || tipo === "lig" ? "lig" : tipo), "text-anchor": "middle"}, C.rotulos);
@@ -258,15 +279,18 @@ function passo() {
   }
   for (const e of arestas.values()) {
     const a = N.get(e.a), b = N.get(e.b);
-    const L = e.tipo === "id" ? 46 : (e.tipo === "trava" || e.tipo === "sugestao" ? 150 : 80);
-    const k = e.tipo === "trava" || e.tipo === "sugestao" ? .02 : .12;
+    const longe = e.tipo === "trava" || e.tipo === "sugestao", fluxo = e.tipo === "rif" || e.tipo === "dinheiro";
+    const L = e.tipo === "id" ? 46 : (longe ? 150 : (fluxo ? 125 : 80));
+    const k = longe ? .02 : (fluxo ? .05 : .12);
     const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
     const f = (d - L) / d * k * alpha;
     a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
   }
   const minX = nos.filter(n => !n.fila).reduce((m, n) => Math.min(m, n.x), 0);
+  const fundo = nos.filter(n => !n.fila && !n.prof).reduce((m, n) => Math.max(m, n.y), 0);
   for (const n of nos) {
     if (n.fila) { n.x += (minX - 120 - n.x) * .2; n.y += (n.alvoY - n.y) * .2; n.vx = n.vy = 0; continue; }
+    if (n.prof) { n.vy += (fundo + 95 * n.prof - n.y) * .12; n.vx -= n.x * .004; n.vx *= .58; n.vy *= .5; n.x += n.vx; n.y += n.vy; continue; }
     n.vx -= n.x * .01 * alpha; n.vy -= n.y * .024 * alpha;
     n.vx *= .58; n.vy *= .58;
     n.x += n.vx; n.y += n.vy;
@@ -304,7 +328,11 @@ function desenhar() {
     e.linha.setAttribute("x1", a.x.toFixed(1)); e.linha.setAttribute("y1", a.y.toFixed(1));
     e.linha.setAttribute("x2", b.x.toFixed(1)); e.linha.setAttribute("y2", b.y.toFixed(1));
     if (e.tipo === "id") e.linha.classList.toggle("forte", (grau.get(e.b) || 0) >= 2);
-    if (e.rot) { e.rot.setAttribute("x", ((a.x + b.x) / 2).toFixed(1)); e.rot.setAttribute("y", ((a.y + b.y) / 2 - 5).toFixed(1)); }
+    if (e.rot) {
+      // dinheiro: o valor fica perto de quem recebe quando o fluxo se abre, e de quem paga quando converge
+      const t = e.tipo === "dinheiro" ? ((b.prof || 0) >= 2 ? .66 : .34) : .5;
+      e.rot.setAttribute("x", (a.x + (b.x - a.x) * t).toFixed(1)); e.rot.setAttribute("y", (a.y + (b.y - a.y) * t - 5).toFixed(1));
+    }
   }
   for (const n of N.values()) if (n.rot) n.rot.style.display = (!muitos || (grau.get(n.id) || 0) >= 2) ? "" : "none";
   C.cascos.replaceChildren(); C.redes.replaceChildren();
@@ -351,8 +379,87 @@ function registrar(cls, titulo, sub) {
   linhas.prepend(e);
   return e;
 }
-function nomeId(x) { const i = IDS.get(x); return (i.tipo === "conta" ? "conta " : "chave Pix ") + i.rotulo; }
+function nomeId(x) { const i = IDS.get(x); return i.tipo === "destino" ? i.rotulo : (i.tipo === "conta" ? "conta " : "chave Pix ") + i.rotulo; }
+function paraOnde(x) { return IDS.get(x).tipo === "destino" ? nomeId(x) : "a " + nomeId(x); }
 function compDe(id) { return componentes().find(c => c.membros.includes(id)); }
+
+// ---------- o processo depois da leitura: RIF, pedido, juiz e cofre ----------
+const P = D.processo || {};
+function perto(ids) {
+  const ns = ids.map(x => N.get(x)).filter(Boolean);
+  if (!ns.length) return [(rnd() - .5) * 80, 160];
+  const cx = ns.reduce((t, n) => t + n.x, 0) / ns.length, cy = ns.reduce((t, n) => t + n.y, 0) / ns.length;
+  const d = Math.hypot(cx, cy) || 1;
+  return [cx + cx / d * 140 + (rnd() - .5) * 20, cy + cy / d * 140 + (rnd() - .5) * 20];
+}
+function pulsar(x) { const n = N.get(x); if (!n) return; n.g.classList.remove("bate"); void n.g.getBBox; n.g.classList.add("bate"); }
+function contaNo(x, animar, junto) {
+  if (!IDS.has(x)) return null;
+  let n = N.get(x);
+  if (!n) {
+    const [px, py] = perto(junto || []); n = novoNo(x, "id", px, py);
+    if (IDS.get(x).nova) n.prof = 1 + Math.max(0, ...(junto || []).map(j => (N.get(j) || {}).prof || 0));
+  }
+  if (animar) { n.g.classList.remove("chega"); void n.g.getBBox; n.g.classList.add("chega"); }
+  return n;
+}
+function mostrarLegenda(cls) { document.querySelectorAll("." + cls).forEach(x => { x.hidden = false; }); }
+
+function etapaRif(animar) {
+  const r = P.rif;
+  if (!r) return;
+  if (r.status !== "rif") {
+    registrar("", r.status === "nada_encontrado" ? "O COAF não achou nada" : "O COAF recusou o pedido", r.motivo || "");
+    return;
+  }
+  const e = registrar("rif", `${r.id} chegou do COAF`, `${r.comunicacoes} comunicações dos bancos que estavam paradas`);
+  for (const p of r.pistas) {
+    if (animar) p.de.forEach(pulsar);
+    const n = contaNo(p.id, animar, p.de);
+    if (!n) continue;
+    if (!n.selo) { n.selo = s("text", {class: "rot selo", "text-anchor": "middle", y: -18}, n.g); n.selo.textContent = "veio do RIF"; }
+    for (const d of p.de) if (N.has(d)) novaAresta(d, p.id, "rif", "", animar);
+    e.appendChild(h("p", "res", `Pista nova: ${nomeId(p.id)} recebeu ${brl.format(p.recebido)} das contas da rede` +
+      `${p.titular ? ", titular " + p.titular : ""}. Nenhum BO cita esta conta.`));
+  }
+  if (!r.pistas.length) e.appendChild(h("p", null, "Nenhuma conta nova além das que os BOs já citavam."));
+  mostrarLegenda("leg-rif");
+  alpha = Math.max(alpha, .6);
+}
+function etapaPedido(animar) {
+  const p = P.pedido;
+  if (!p) return;
+  for (const x of p.contas) { const n = contaNo(x, animar, []); if (n) n.g.classList.add("pedida"); }
+  const e = registrar("", `${p.id} enviado ao juiz`, `${p.contas.length} contas, só as da rede e as que o RIF apontou`);
+  e.appendChild(h("p", null, "O extrato continua trancado no cofre."));
+}
+function etapaAssinado(animar) {
+  const p = P.pedido;
+  if (!p || p.status !== "assinado") return;
+  for (const x of p.contas) { const n = N.get(x); if (n) { n.g.classList.add("autorizada"); if (animar) pulsar(x); } }
+  registrar("", `O juiz assinou o ${p.id} (simulado)`, "Assinatura digital: o cofre só abre estas contas e recusa pedido alterado.");
+}
+function etapaCofre(animar) {
+  if (!P.dinheiro || !P.dinheiro.length) return;
+  for (const d of P.dinheiro) {
+    contaNo(d.de, animar, []);
+    contaNo(d.para, animar, [d.de]);
+    if (N.has(d.de) && N.has(d.para)) novaAresta(d.de, d.para, "dinheiro", brl.format(d.valor), animar);
+  }
+  const porDestino = new Map();
+  for (const d of P.dinheiro) porDestino.set(d.para, (porDestino.get(d.para) || 0) + d.valor);
+  const e = registrar("cofre", "Cofre aberto: o caminho do dinheiro", `Extratos das ${P.pedido ? P.pedido.contas.length : ""} contas autorizadas`);
+  for (const [x, v] of [...porDestino].sort((a, b) => b[1] - a[1]).slice(0, 3)) {
+    const de = P.dinheiro.filter(d => d.para === x).length;
+    e.appendChild(h("p", "res", `${brl.format(v)} foram para ${paraOnde(x)}, vindos de ${de} ${de === 1 ? "conta" : "contas"}`));
+  }
+  mostrarLegenda("leg-dinheiro");
+  alpha = Math.max(alpha, .6);
+}
+const ETAPAS = [["rif", etapaRif], ["pedido", etapaPedido], ["assinado", etapaAssinado], ["cofre", etapaCofre]];
+const ATUAL = P.pedido ? (P.pedido.aberto ? "cofre" : (P.pedido.status === "assinado" ? "assinado" : "pedido")) : (P.rif ? "rif" : "");
+const FEITAS = ETAPAS.findIndex(e => e[0] === ATUAL) + 1;
+function aplicar(de, ate, animar) { for (let k = de; k < ate; k++) ETAPAS[k][1](animar); }
 
 // ---------- montagem ----------
 function preparar(lista) {
@@ -422,21 +529,25 @@ function tocar() {
   const ordem = D.ordem.filter(x => BO.has(x) && !base.includes(x));
   if (base.length) registrar("", `${base.filter(x => BO.get(x).lido).length} BOs já estavam no histórico`, "As redes de antes do lote de hoje.");
   if (!ordem.length) { mostrarFim(); return; }
-  if (reduzir) { ordem.forEach(id => { entrar(id, 0, 0, true, false); }); fimResumo(); return; }
+  if (reduzir) { ordem.forEach(id => { entrar(id, 0, 0, true, false); }); fimResumo(); aplicar(0, FEITAS, false); acabou(); return; }
   tocando = true; botao.textContent = "Pular para o fim";
   const dur = Math.max(900, Math.min(2600, 11000 / ordem.length));
   ordem.forEach((id, k) => timers.push(setTimeout(() => lerUm(id, dur), 500 + k * dur)));
-  timers.push(setTimeout(fimResumo, 500 + ordem.length * dur + 300));
+  const fim = 500 + ordem.length * dur + 300;
+  timers.push(setTimeout(fimResumo, fim));
+  for (let k = 0; k < FEITAS; k++) timers.push(setTimeout(() => aplicar(k, k + 1, true), fim + 900 + k * 1900));
+  timers.push(setTimeout(acabou, fim + 900 + FEITAS * 1900));
 }
 
+function acabou() { tocando = false; botao.textContent = D.foco ? "Ver a rede se formando" : "Rever a montagem"; }
+
 function fimResumo() {
-  tocando = false; botao.textContent = D.foco ? "Ver a rede se formando" : "Rever a montagem";
   const r = redesAtuais().sort((a, b) => b.bos.length - a.bos.length);
   const e = registrar("rede", "Pronto", `${[...presentes].filter(x => BO.get(x).lido).length} BOs lidos · ${r.length} ${r.length === 1 ? "rede" : "redes"}`);
   for (const c of r.slice(0, 4)) e.appendChild(h("p", "res", `${c.rede ? "Rede " + c.rede : "Rede nova"}: ${c.bos.length} vítimas, ${brl.format(c.valor)}`));
 }
 
-function mostrarFim() {
+function mostrarFim(semUltima) {
   (timers || []).forEach(clearTimeout); timers = [];
   zerar(); vb = null;
   linhas.replaceChildren();
@@ -457,10 +568,18 @@ function mostrarFim() {
   }
   if (D.foco) registrar("rede", `Rede ${D.foco}`, "Clique em “Ver a rede se formando” para ver os BOs entrando na ordem em que foram registrados.");
   if (!D.ordem.length && !D.pendentes.length && !D.foco) registrar("", "Nada para ler hoje", "");
+  aplicar(0, FEITAS - (semUltima ? 1 : 0), false);
+  for (let i = 0; i < 200; i++) passo();
+  enquadrar(true);
 }
 
-botao.addEventListener("click", () => { if (tocando) { mostrarFim(); fimResumo(); } else tocar(); });
-if (D.tocar && !reduzir) tocar(); else mostrarFim();
+botao.addEventListener("click", () => { if (tocando) mostrarFim(); else tocar(); });
+// D.tocar: "lote" depois de uma leitura nova, o nome da etapa que acabou de acontecer, ou vazio.
+if (D.tocar === "lote" && !reduzir) tocar();
+else if (D.tocar && FEITAS && ETAPAS[FEITAS - 1][0] === D.tocar && !reduzir) {
+  mostrarFim(true);
+  timers.push(setTimeout(() => aplicar(FEITAS - 1, FEITAS, true), 450));
+} else mostrarFim();
 requestAnimationFrame(laco);
 </script>
 </body>

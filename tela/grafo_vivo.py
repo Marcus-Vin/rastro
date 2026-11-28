@@ -6,6 +6,7 @@ O texto dos BOs é dado não confiável: vai como JSON e o JS só usa textConten
 """
 
 import json
+import re
 from pathlib import Path
 
 import streamlit as st
@@ -14,6 +15,7 @@ from tela import estado
 from tela.motor import identificadores
 
 _HTML = Path(__file__).with_name("grafo_vivo.html")
+_CONTA = re.compile(r"^[A-Z]{3}-\d")
 
 
 ROTULO_TRAVA = {
@@ -82,9 +84,76 @@ def montar(foco: str | None = None) -> dict:
     else:  # no dossiê, a rede se forma do zero, na ordem em que os BOs foram registrados
         base = []
         ordem = [b["id"] for b in sorted(bos, key=lambda b: (b["data"], b["id"]))]
+    processo = _processo(foco or _principal(), ids)  # antes de listar os ids: o RIF e o extrato trazem contas novas
     return {"bos": bos, "ids": list(ids.values()), "ligacoes": ligacoes, "travas": travas,
             "base": base, "ordem": ordem, "pendentes": [b for b in ss.lote if b not in ss.lidos],
-            "foco": foco}
+            "foco": foco, "processo": processo}
+
+
+def _principal() -> str | None:
+    g = estado.rede_de(estado.ANA) or next(iter(estado.redes_ordenadas()), None)
+    return g["grupo_id"] if g else None
+
+
+def _etapa() -> str:
+    """Até onde a rede principal chegou depois da leitura."""
+    ss = st.session_state
+    gid = _principal()
+    p = next((x for x in reversed(ss.get("pedidos", [])) if x["rede"] == gid), None)
+    if p and p.get("extratos"):
+        return "cofre"
+    if p:
+        return "assinado" if p["status"] == "assinado" else "pedido"
+    return "rif" if gid in ss.get("rifs", {}) else ""
+
+
+def _processo(gid: str | None, ids: dict) -> dict:
+    """O que aconteceu com a rede depois da leitura: RIF, pedido ao juiz e cofre.
+
+    Tudo sai do estado real da tela: a resposta do COAF, o pedido criado e os extratos que o cofre
+    devolveu. Uma conta que só o RIF ou o extrato mostram entra no grafo como conta nova, fora da rede.
+    """
+    ss = st.session_state
+    g = next((x for x in ss.redes if x["grupo_id"] == gid), None)
+    vazio = {"rede": gid, "rif": None, "pedido": None, "dinheiro": []}
+    if not g:
+        return vazio
+    contas_rede = [c for c in g.get("contas", []) if f"conta:{c}" in ids]
+
+    def conta(c: str, nova: bool) -> str:
+        x = f"conta:{c}"
+        # no extrato, a contraparte pode não ser conta (saque em espécie, corretora): vira "destino"
+        tipo = "conta" if _CONTA.match(c) else "destino"
+        ids.setdefault(x, {"id": x, "tipo": tipo, "rotulo": _curto(c), "nova": nova})
+        return x
+
+    resp = ss.get("rifs", {}).get(gid)
+    rif = None
+    if resp and resp.get("status") == "rif":
+        r = resp["rif"]
+        titulares = {c for e in r.get("envolvidos", []) if e.get("papel") != "contraparte" for c in e.get("contas", [])}
+        quem = {c: e for e in r.get("envolvidos", []) for c in e.get("contas", [])}
+        de = [f"conta:{c}" for c in contas_rede if c in titulares] or [f"conta:{c}" for c in contas_rede]
+        pistas = [{"id": conta(cp["conta_id"], True), "recebido": cp["recebido"], "de": de,
+                   "titular": (quem.get(cp["conta_id"]) or {}).get("nome", "")}
+                  for cp in r.get("contrapartes_principais", []) if cp["conta_id"] not in g.get("contas", [])]
+        rif = {"id": r.get("id", "RIF"), "status": "rif", "comunicacoes": len(r.get("comunicacoes", [])), "pistas": pistas}
+    elif resp:
+        rif = {"id": "", "status": resp.get("status"), "motivo": resp.get("motivo", ""), "pistas": []}
+
+    p = next((x for x in reversed(ss.get("pedidos", [])) if x["rede"] == gid), None)
+    pedido, dinheiro = None, []
+    if p:
+        pedido = {"id": p["id"], "status": p["status"], "contas": [conta(c, True) for c in p["pedido"]["contas"]]}
+        soma: dict[tuple[str, str], float] = {}
+        for e in p.get("extratos") or []:
+            for l in e.get("lancamentos", []):
+                if l.get("tipo") == "saida" and l.get("contraparte") and l["contraparte"] != "pagador":
+                    k = (conta(e["conta_id"], True), conta(l["contraparte"], True))
+                    soma[k] = soma.get(k, 0.0) + float(l.get("valor", 0))
+        dinheiro = [{"de": a, "para": b, "valor": v} for (a, b), v in soma.items()]
+        pedido["aberto"] = bool(p.get("extratos"))
+    return {"rede": gid, "rif": rif, "pedido": pedido, "dinheiro": dinheiro}
 
 
 def mostrar(foco: str | None = None, tocar: bool = False, altura: int = 560):
@@ -96,11 +165,17 @@ def mostrar(foco: str | None = None, tocar: bool = False, altura: int = 560):
     st.iframe(pagina, height=altura)
 
 
-def tocar_agora() -> bool:
-    """Toca a montagem uma vez por leitura nova; depois disso, só pelo botão."""
+def tocar_agora() -> str:
+    """O que animar ao abrir: "lote" depois de uma leitura nova, o nome da etapa quando o processo
+    anda (RIF, pedido, assinatura, cofre) ou "" para mostrar só o fim. Cada coisa anima uma vez."""
     ss = st.session_state
     marca = tuple(ss.lidos_hoje)
+    etapa = _etapa()
     if marca and ss.get("_grafo_tocado") != marca:
         ss._grafo_tocado = marca
-        return True
-    return False
+        ss._grafo_etapa = etapa
+        return "lote"
+    if etapa != ss.get("_grafo_etapa", ""):
+        ss._grafo_etapa = etapa
+        return etapa
+    return ""
