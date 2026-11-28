@@ -182,6 +182,26 @@ def test_telefone_generico_marcado_como_golpista_e_recusado(ia_falsa):
     assert (item["aceito"], item["motivo"]) == (False, "dado genérico: não liga casos")
 
 
+@pytest.mark.parametrize("numero", ["0300 123 4567", "0500 123 4567", "0800 721 0000", "(11) 4004-1234"])
+def test_numero_de_servico_marcado_como_golpista_e_recusado(ia_falsa, numero):
+    bo = {"id": "BO-9008", "texto": f"Ele mandou ligar no {numero} para confirmar."}
+    (item,) = ler(ia_falsa, dado("telefone", numero, f"ligar no {numero}"), bo=bo)
+    assert (item["aceito"], item["motivo"]) == (False, "dado genérico: não liga casos")
+    assert "identificador" not in item
+
+
+def test_anexo_sem_texto_nao_derruba_a_leitura(ia_falsa):
+    bo = {"id": "BO-9009", "texto": "Fiz o pix pra chave (83) 99123-4567.", "anexos": [{"tipo": "comprovante_pix"}]}
+    chamadas = ia_falsa(
+        dado("chave_pix", "(83) 99123-4567", "chave (83) 99123-4567"),
+        dado("chave_pix", "(83) 99123-4567", "Chave: (83) 99123-4567", "comprovante_pix"),
+    )
+    no_texto, no_anexo = ler_bo(bo)["dados"]
+    assert chamadas[0]["entrada"]["anexos"] == [{"tipo": "comprovante_pix", "texto": ""}]
+    assert no_texto["aceito"] is True
+    assert (no_anexo["aceito"], no_anexo["motivo"]) == (False, "trecho não existe na fonte")
+
+
 def test_o_primeiro_motivo_que_falha_e_o_que_fica(ia_falsa):
     # Citação errada e papel de vítima: fica o motivo da citação.
     (item,) = ler(ia_falsa, dado("telefone", "83 90000-0000", "contato é 83 90000-0000", papel="vitima"))
