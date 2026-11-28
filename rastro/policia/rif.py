@@ -183,9 +183,11 @@ def solicitar_rif(grupo: dict, ids: dict[str, list[str]], itens: list[dict], *,
     retorno = (consultar or pedir_rif)(pedido)
     status = retorno["status"]
     resposta = {"status": status, "motivo": retorno["motivo"]}
-    resumo, grafo = None, None
+    rif_salvo = resumo = grafo = None
     if status == "rif":
-        resumo, grafo = ligar_rif(retorno["rif"], grupo, itens)
+        bruto = {**retorno["rif"], "pedido_id": pedido["id"]}
+        resumo, grafo = ligar_rif(bruto, grupo, itens)
+        rif_salvo = {**bruto, **resumo, "pedido_por": resumo["rede"]}
         resposta["rif_id"] = resumo["rif_id"]
     elif status not in {"nada_encontrado", "recusado"}:
         raise ValueError("Status inesperado na resposta do COAF.")
@@ -195,10 +197,10 @@ def solicitar_rif(grupo: dict, ids: dict[str, list[str]], itens: list[dict], *,
     arquivo_pedidos = pasta_saida / "coaf_pedidos.json"
     rifs = _ler_lista(arquivo_rifs)
     pedidos = _ler_lista(arquivo_pedidos)
-    if resumo is not None:
-        rifs.append(resumo)
+    if rif_salvo is not None:
+        rifs.append(rif_salvo)
     registro = {"pedido": pedido, "resposta": resposta}
-    pedidos.append(registro)
+    pedidos.append({**pedido, "resposta": resposta})
     arquivo_rifs.write_text(json.dumps(rifs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     arquivo_pedidos.write_text(json.dumps(pedidos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {**registro, "rif": resumo, "grafo": grafo}

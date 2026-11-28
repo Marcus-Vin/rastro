@@ -76,9 +76,12 @@ def test_pedido_e_rif_gravam_apenas_saidas_sigiliosas(rede, tmp_path):
     assert r["resposta"] == {"status": "rif", "motivo": "", "rif_id": rif["rif_id"]}
     assert {arq.name for arq in tmp_path.iterdir()} == {"rifs.json", "coaf_pedidos.json"}
     assert json.loads((tmp_path / "coaf_pedidos.json").read_text(encoding="utf-8")) == [
-        {"pedido": pedido, "resposta": r["resposta"]},
+        {**pedido, "resposta": r["resposta"]},
     ]
-    assert json.loads((tmp_path / "rifs.json").read_text(encoding="utf-8")) == [rif]
+    bruto = pedir_rif(pedido)["rif"]
+    assert json.loads((tmp_path / "rifs.json").read_text(encoding="utf-8")) == [
+        {**bruto, **rif, "pedido_por": grupo["grupo_id"]},
+    ]
     assert set(rif) == {"rif_id", "pedido_id", "rede", "bos", "aviso", "nos", "titulares", "fluxos", "travas"}
     assert rif["pedido_id"] == pedido["id"]
     assert rif["rede"] == "G-1"
@@ -98,6 +101,21 @@ def test_pedido_e_rif_gravam_apenas_saidas_sigiliosas(rede, tmp_path):
     assert grafo["BO-0004"]["telefone:83997654321"]["cita"]["tipo"] == "cita"
     assert grafo[rif["rif_id"]][central]["contraparte"]["achado"] == "pista_nova"
     assert grafo[rif["rif_id"]]["BO-0001"]["sobre"]["tipo"] == "sobre"
+
+
+def test_placar_le_contas_e_rede_dos_arquivos(rede, tmp_path):
+    placar = pytest.importorskip("placar.placar")
+    grupo, ids, itens = rede
+    solicitar_rif(grupo, ids, itens, delegacia=DELEGACIA, procedimento=PROCEDIMENTO,
+                  pasta_saida=tmp_path, consultar=pedir_rif)
+
+    [rif] = placar.ler_rifs(tmp_path)
+    pedidos = placar.ler_pedidos(tmp_path)
+    assert placar.contas_do_rif(rif) == {CONTA, CONTA_CENTRAL}
+    assert rif["pedido_por"] == grupo["grupo_id"]
+    rif_sem_rede = {chave: valor for chave, valor in rif.items() if chave != "pedido_por"}
+    [religado] = placar.ligar_rifs_aos_pedidos([rif_sem_rede], pedidos, [grupo], ids)
+    assert religado["pedido_por"] == grupo["grupo_id"]
 
 
 def test_homonimo_nao_liga_por_nome_nem_se_funde(rede):
@@ -143,6 +161,7 @@ def test_nada_encontrado_e_recusado_mantem_rifs_anteriores(rede, tmp_path):
     grupo, ids, itens = rede
     inicial = solicitar_rif(grupo, ids, itens, delegacia=DELEGACIA, procedimento=PROCEDIMENTO,
                             pasta_saida=tmp_path, consultar=pedir_rif)
+    rifs_antes = (tmp_path / "rifs.json").read_text(encoding="utf-8")
     sem_alvo_conhecido = {grupo["grupo_id"]: ["chave:sem-comunicacao@exemplo.com"]}
     nada = solicitar_rif(grupo, sem_alvo_conhecido, itens, delegacia=DELEGACIA, procedimento=PROCEDIMENTO,
                          pasta_saida=tmp_path, consultar=pedir_rif)
@@ -151,6 +170,7 @@ def test_nada_encontrado_e_recusado_mantem_rifs_anteriores(rede, tmp_path):
     assert nada["resposta"]["status"] == "nada_encontrado"
     assert recusado["resposta"] == {"status": "recusado", "motivo": "Informe o procedimento e o motivo."}
     assert nada["rif"] is recusado["rif"] is nada["grafo"] is recusado["grafo"] is None
-    assert json.loads((tmp_path / "rifs.json").read_text(encoding="utf-8")) == [inicial["rif"]]
+    assert (tmp_path / "rifs.json").read_text(encoding="utf-8") == rifs_antes
     enviados = json.loads((tmp_path / "coaf_pedidos.json").read_text(encoding="utf-8"))
+    assert [entrada["id"] for entrada in enviados] == [r["pedido"]["id"] for r in (inicial, nada, recusado)]
     assert [entrada["resposta"]["status"] for entrada in enviados] == ["rif", "nada_encontrado", "recusado"]
