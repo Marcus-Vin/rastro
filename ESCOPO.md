@@ -358,7 +358,7 @@ Tudo na `main`. `pytest` passa (103 testes) e `python -m placar.auditoria` passa
 | `contestacoes.jsonl` | 175 contestações no formato do MED 2.0 |
 | `contas.jsonl` | 121 contas, com `chaves_pix` e os sinais de comportamento |
 | `extratos.jsonl` | 121 extratos (zona vermelha: só o cofre lê); 6 contas só aparecem aqui, entre elas as centrais |
-| `gabarito.json` | 6 redes, 160 soltos (89 BOs e 71 contestações), 9 armadilhas e o mapa de 250 vítimas |
+| `gabarito.json` | 6 redes, 160 soltos (89 BOs e 71 contestações), 11 armadilhas e o mapa de 250 vítimas |
 | `lote_novo.json` | 14 BOs que "chegaram hoje", com o `BO-0001` (Ana) |
 | `coaf_comunicacoes.jsonl` | 25 comunicações do histórico do COAF (Bloco 5), cada uma com as `chaves_pix` da conta |
 | `rifs.jsonl` | 25 RIFs prontos, um por conta comunicada, gerados só de `coaf_comunicacoes.jsonl` (`python -m gerador.rifs`) |
@@ -376,7 +376,13 @@ Tudo na `main`. `pytest` passa (103 testes) e `python -m placar.auditoria` passa
 | R-5 | 13 | 11 | 1 |
 | R-6 | 18 | 13 | 3 |
 
-Cada rede tem a sua conta central, que só aparece nos extratos. Os soltos são 44% dos BOs (o texto original sugeria ~25%), e 50% das vítimas têm BO e contestação. As 8 armadilhas da tabela acima estão no gabarito (o comerciante honesto aparece 2 vezes).
+Cada rede tem a sua conta central, que só aparece nos extratos. Os soltos são 44% dos BOs (o texto original sugeria ~25%), e 50% das vítimas têm BO e contestação. As 8 armadilhas da tabela acima estão no gabarito (o comerciante honesto aparece 2 vezes; o homônimo, 3: o planejado e 2 que o sorteio criou).
+
+**Auditoria da qualidade do corpus (28/11/2026, tarde):** `python -m placar.auditoria` passou a conferir a justiça do gabarito, as 8 armadilhas no texto, cada sinal da conta em todos os limiares, o teto de cada sistema, a coerência entre os arquivos e as saídas dos outros blocos (lista em `placar/README.md`). O que ela achou e o que mudou:
+- **`contas.jsonl` e `extratos.jsonl` (afeta o P3):** um sinal sozinho quase entregava as laranjas (`notificacoes_recebidas >= 2` achava as 19, com 1 conta de fora). Agora 16 contas de golpe solto têm notificações e marcações vindas de fora do corpus (o DICT conta o Brasil inteiro) ou repassam em poucos minutos. Nenhum sinal sozinho passa de F1 0,87. **O Rastro Banco precisa rodar de novo.** BOs, contestações, fichas, comunicações ao COAF e RIFs não mudaram, então o cache da IA continua valendo.
+- **`gabarito.json`:** declara 2 homônimos que o sorteio criou sem querer: DANIELA LIMA (R-4 × solto) e MARIANA MONTEIRO (R-1 × solto).
+- **Placar:** o BO e a contestação da mesma vítima solta não contam mais no acerto. Juntar os dois é certo, mas não é rede; antes, contava como erro.
+- **Teto:** lendo o texto sem erro, a polícia sozinha chega a 7% de alcance e a 26 das 52 vítimas da R-1; com o RIF, a 38% e a 51 das 52.
 
 **O que mudou em relação ao texto original:**
 - **Os textos não saíram da API.** As fichas saem do mundo (`gerador/fichas/`), e os textos foram escritos a partir delas em `gerador/textos/`. O `python -m gerador.montar` junta tudo e recusa texto que não traz literalmente as formas obrigatórias da ficha ou que cita identificador fora dos permitidos. O gabarito continua nascendo em código, antes do texto. Por isso, a linha "Gerar o corpus" de "A IA na prática" (Parte 3) e a estimativa de custo do gerador não se aplicam.
