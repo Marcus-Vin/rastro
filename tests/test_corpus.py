@@ -3,6 +3,7 @@
 import json
 import re
 from datetime import date, datetime, timedelta
+from statistics import median
 from pathlib import Path
 
 import pytest
@@ -21,6 +22,8 @@ BANCOS_REAIS = re.compile(
 )
 PROIBIDAS = re.compile(r"quadrilha|brecha|golpes resolvidos|mapa de crime|proteger o idoso", re.IGNORECASE)
 E2E = re.compile(r"^E(\d{8})(\d{12})[A-Z0-9]{11}$")
+E2E_NO_TEXTO = re.compile(r"\bE\d{20}[A-Z0-9]{11}\b")
+EMAIL = re.compile(r"[\w.+-]+@[\w.-]+")
 
 
 def ler_jsonl(caminho: Path) -> list[dict]:
@@ -47,6 +50,7 @@ def corpus(request):
         "extratos": ler_jsonl(pasta / "extratos.jsonl"),
         "gabarito": json.loads((pasta / "gabarito.json").read_text(encoding="utf-8")),
         "lote": json.loads((pasta / "lote_novo.json").read_text(encoding="utf-8")),
+        "coaf": ler_jsonl(pasta / "coaf_comunicacoes.jsonl"),
     }
 
 
@@ -57,6 +61,23 @@ def textos(c) -> list[str]:
         saida.extend(a["texto"] for a in b["anexos"])
     saida.extend(m["texto"] for m in c["meds"])
     return saida
+
+
+def saldo_liquido(lancamentos) -> float:
+    return round(sum(l["valor"] if l["tipo"] == "entrada" else -l["valor"] for l in lancamentos), 2)
+
+
+def repasse_mediano(lancamentos) -> float | None:
+    saidas = [datetime.fromisoformat(l["em"]) for l in lancamentos if l["tipo"] == "saida"]
+    esperas = []
+    for l in lancamentos:
+        if l["tipo"] != "entrada":
+            continue
+        t = datetime.fromisoformat(l["em"])
+        depois = [s for s in saidas if s > t]
+        if depois:
+            esperas.append((min(depois) - t).total_seconds() / 60)
+    return median(esperas) if esperas else None
 
 
 def test_registros_validam_nos_modelos(corpus):
@@ -163,12 +184,73 @@ def test_laranjas_repassam_rapido(corpus):
     for r in corpus["gabarito"]["redes"]:
         for c in r["contas"]:
             ls = por_conta[c]
-            for i, l in enumerate(ls):
+            assert all(l["contraparte"] == r["conta_central"] for l in ls if l["tipo"] == "saida"), c
+            for l in ls:
                 if l["tipo"] != "entrada":
                     continue
                 t = datetime.fromisoformat(l["em"])
                 saidas = [datetime.fromisoformat(s["em"]) for s in ls if s["tipo"] == "saida"]
                 assert any(0 < (s - t).total_seconds() / 60 <= 10 for s in saidas), (c, l)
+
+
+def test_contas_batem_com_os_extratos(corpus):
+    por_conta = {e["conta_id"]: e["lancamentos"] for e in corpus["extratos"]}
+    inicio_30d = datetime.combine(DATA_REFERENCIA - timedelta(days=30), datetime.min.time())
+    for c in corpus["contas"]:
+        ls = por_conta[c["conta_id"]]
+        entradas_30d = [l for l in ls if l["tipo"] == "entrada" and datetime.fromisoformat(l["em"]) >= inicio_30d]
+        assert c["pagadores_distintos_30d"] == len(entradas_30d), c["conta_id"]
+        assert c["repasse_mediano_min"] == pytest.approx(repasse_mediano(ls), abs=0.5), c["conta_id"]
+        assert all(l["em"][:10] >= c["aberta_em"] for l in ls), c["conta_id"]
+        if date.fromisoformat(c["aberta_em"]) > DATA_REFERENCIA - timedelta(days=730):
+            # conta com menos de 2 anos: o extrato cobre a vida toda dela
+            assert c["saldo_atual"] == pytest.approx(saldo_liquido(ls)), c["conta_id"]
+
+
+def test_e2e_dos_comprovantes_no_extrato(corpus):
+    entradas = {l["e2e"] for e in corpus["extratos"] for l in e["lancamentos"] if l["tipo"] == "entrada"}
+    for b in corpus["bos"]:
+        for a in b["anexos"]:
+            for e2e in E2E_NO_TEXTO.findall(a["texto"]):
+                assert e2e in entradas, (b["id"], e2e)
+
+
+def test_bo_registrado_ate_10_dias_do_pagamento(corpus):
+    pago_med = {m["id"]: datetime.fromisoformat(m["pago_em"]).date() for m in corpus["meds"]}
+    vitima_de = {i: itens for itens in corpus["gabarito"]["vitimas"].values() for i in itens}
+    for b in corpus["bos"]:
+        datas = [datetime.strptime(e[9:17], "%Y%m%d").date() for a in b["anexos"] for e in E2E_NO_TEXTO.findall(a["texto"])]
+        datas += [pago_med[i] for i in vitima_de[b["id"]] if i in pago_med]
+        for pago in datas:
+            assert 0 <= (date.fromisoformat(b["registrado_em"]) - pago).days <= 10, b["id"]
+
+
+def test_comunicacoes_ao_coaf(corpus):
+    coms = corpus["coaf"]
+    if not coms:
+        pytest.skip("sem coaf_comunicacoes.jsonl nesta pasta")
+    assert len({c["id"] for c in coms}) == len(coms)
+    assert "e2e" not in json.dumps(coms), "a comunicação traz a movimentação agregada, sem E2E"
+    por_conta = {e["conta_id"]: e["lancamentos"] for e in corpus["extratos"]}
+    for c in coms:
+        assert re.fullmatch(rf"COM-{c['banco']}-\d{{4}}", c["id"]) and c["conta_id"].startswith(c["banco"] + "-"), c["id"]
+        ini, fim = c["movimentacao"]["periodo"]
+        assert ini <= fim <= c["comunicada_em"] <= DATA_REFERENCIA.isoformat(), c["id"]
+        if c["conta_id"] not in por_conta:
+            continue
+        ls = [l for l in por_conta[c["conta_id"]] if ini <= l["em"][:10] <= fim]
+        mov = c["movimentacao"]
+        assert mov["creditos"] == pytest.approx(sum(l["valor"] for l in ls if l["tipo"] == "entrada")), c["id"]
+        assert mov["debitos"] == pytest.approx(sum(l["valor"] for l in ls if l["tipo"] == "saida")), c["id"]
+        assert mov["pagadores_distintos"] == sum(l["tipo"] == "entrada" for l in ls), c["id"]
+        for cp in c["contrapartes"]:
+            enviado = sum(l["valor"] for l in ls if l["tipo"] == "saida" and l["contraparte"] == cp["conta_id"])
+            assert cp["enviado"] == pytest.approx(enviado), (c["id"], cp["conta_id"])
+    r1 = next(r for r in corpus["gabarito"]["redes"] if r["rede_id"] == "R-1")
+    apontam_central = [
+        c for c in coms if c["conta_id"] in r1["contas"] and r1["conta_central"] in {cp["conta_id"] for cp in c["contrapartes"]}
+    ]
+    assert apontam_central, "o RIF da rede da Ana tem que poder chegar à conta central"
 
 
 def test_marcacoes_sozinhas_nao_acham_a_r1(corpus):
@@ -199,10 +281,13 @@ def test_lote_novo(corpus):
 def test_sem_banco_real_nem_palavra_proibida(corpus):
     tudo = list(textos(corpus))
     tudo += [json.dumps(c, ensure_ascii=False) for c in corpus["contas"]]
+    tudo += [json.dumps(c, ensure_ascii=False) for c in corpus["coaf"]]
     tudo.append(json.dumps(corpus["gabarito"], ensure_ascii=False))
     for t in tudo:
         assert not BANCOS_REAIS.search(t), t
         assert not PROIBIDAS.search(t), t
+        for email in EMAIL.findall(t):
+            assert email.endswith(".example"), f"e-mail fora do domínio reservado: {email}"
     nomes = {b["nome"] for b in BANCOS.values()}
     assert {c["banco"] for c in corpus["contas"]} <= nomes
 
