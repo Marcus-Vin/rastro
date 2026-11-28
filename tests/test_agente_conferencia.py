@@ -122,6 +122,46 @@ def test_mesma_rede_sem_identificador_da_rede():
     assert nao_citado["aceito"] is False
 
 
+FATOS_TELEFONE_E_E2E = {
+    **FATOS,
+    "redes": {**FATOS["redes"], "G-3": {"bos": ["BO-0050", "BO-0051"], "identificadores": ["chave:a@exemplo.com"]}},
+    "citacoes": {**FATOS["citacoes"],
+                 "BO-0050": ["chave:a@exemplo.com", "telefone:83977776666", "e2e:E12345678202610141902ABCDEF"],
+                 "BO-0051": ["chave:a@exemplo.com"]},
+}
+
+
+def _bo_novo(*ids):
+    return {"tipo": "bo", "valor": "BO-novo", "identificador": ids[0], "bo_id": "BO-novo", "identificadores": list(ids)}
+
+
+def test_bo_novo_que_so_compartilha_telefone_ou_e2e_com_a_rede_e_aceito():
+    resultados = [resultado("G-3", "BO-0050", ferramenta="buscar_identificador")]
+    for ponte in ("telefone:83977776666", "e2e:E12345678202610141902ABCDEF"):
+        saida = um(_bo_novo(ponte), achado("mesma_rede", "G-3", ponte, "BO-novo", "BO-0050"), resultados,
+                   FATOS_TELEFONE_E_E2E)
+        assert (saida["aceito"], saida["motivo"]) == (True, ""), ponte
+    # a chave Pix do BO novo que é o telefone citado na rede é o mesmo dado
+    como_chave = um(_bo_novo("chave:83977776666"), achado("mesma_rede", "G-3", "chave:83977776666", "BO-novo"),
+                    resultados, FATOS_TELEFONE_E_E2E)
+    assert como_chave["aceito"] is True
+
+
+def test_telefone_que_a_rede_nao_cita_ou_que_e_generico_continua_recusado():
+    resultados = [resultado("G-3", "G-1", "BO-0050", "BO-0001")]
+    outro = um(_bo_novo("telefone:83900000000"), achado("mesma_rede", "G-3", "telefone:83900000000", "BO-novo"),
+               resultados, FATOS_TELEFONE_E_E2E)
+    assert outro["aceito"] is False and "identificador" in outro["motivo"]
+    # o 0800 é citado por um BO da G-1, mas é dado genérico: não liga
+    central = um(_bo_novo(GENERICO), achado("mesma_rede", "G-1", GENERICO, "BO-novo", "BO-0001"), resultados,
+                 FATOS_TELEFONE_E_E2E)
+    assert central["aceito"] is False and central["motivo"] == agente_conferencia.MOTIVO_GENERICO
+    # e o mesmo valor do 0800 escrito como chave também não
+    como_chave = um(_bo_novo("chave:08001234567"), achado("mesma_rede", "G-1", "chave:08001234567", "BO-novo"),
+                    resultados, FATOS_TELEFONE_E_E2E)
+    assert como_chave["aceito"] is False
+
+
 def test_mesma_rede_sem_rede_nas_evidencias():
     saida = um(ENTRADA_CHAVE, achado("mesma_rede", CHAVE, "BO-0001"), [resultado(CHAVE, "BO-0001")])
     assert saida["aceito"] is False and "rede" in saida["motivo"]
@@ -208,9 +248,11 @@ def test_citado_em_para_cpf():
 def test_nomes_incompativeis_com_o_mesmo_cpf_do_meio():
     resultados = [resultado("BO-0040", "BO-0041", ferramenta="buscar_cpf")]
     citado = um(ENTRADA_CPF, achado("citado_em", "BO-0040", "BO-0041", mesma_pessoa=True), resultados)
-    assert citado["aceito"] is True
-    assert citado["motivo"] == agente_conferencia.MOTIVO_SEM_MESMA_PESSOA
-    # em qualquer outro tipo, a afirmação de mesma pessoa derruba o achado
+    assert citado["aceito"] is False and citado["motivo"] == agente_conferencia.MOTIVO_NOMES
+    # sem a afirmação de mesma pessoa, a mesma citação é aceita
+    so_citado = um(ENTRADA_CPF, achado("citado_em", "BO-0040", "BO-0041"), resultados)
+    assert so_citado["aceito"] is True and so_citado["motivo"] == ""
+    # e a afirmação derruba qualquer outro tipo também
     fatos = {**FATOS, "travas": [{"a": "BO-0040", "b": "BO-0041", "tipo": "vizinho", "mesma_rede": False,
                                   "motivo": "..."}]}
     trava = um(ENTRADA_CPF, achado("trava", "BO-0040", "BO-0041", mesma_pessoa=True), resultados, fatos)

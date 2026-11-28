@@ -35,7 +35,6 @@ MOTIVO_BO_FORA_DA_REDE = "BO citado não está na rede da evidência"
 MOTIVO_BO_NAO_CITA = "BO citado não traz o identificador nem o CPF da evidência"
 MOTIVO_CPF_NAO_LIGA = "CPF não sustenta ligação; o tipo para CPF é citado_em"
 MOTIVO_NOMES = "nomes incompatíveis: não dá para afirmar que é a mesma pessoa"
-MOTIVO_SEM_MESMA_PESSOA = "aceito sem a afirmação de mesma pessoa: nomes incompatíveis"
 MOTIVO_SEM_SCORE = "par sem score de semelhança nesta conversa"
 MOTIVO_SEM_TRAVA = "trava não consta no grafo"
 MOTIVO_NAO_GENERICO = "o dado não consta como genérico no grafo"
@@ -129,6 +128,13 @@ class _Fatos:
             par = frozenset((a, b))
             self.scores[par] = max(float(score), self.scores.get(par, float(score)))
 
+    def pontes_da_rede(self, rede: str) -> set[str]:
+        """Os dados (pelo valor de contato) citados pelos BOs da rede, mais os identificadores dela."""
+        ids = set(self.ids_da_rede.get(rede, ()))
+        for bo in self.bos_da_rede.get(rede, ()):
+            ids |= self.citacoes.get(bo, set())
+        return {_valor_de_contato(i) for i in ids}
+
     def na_mesma_rede(self, a: str, b: str) -> bool:
         return any(a in bos and b in bos for bos in self.bos_da_rede.values())
 
@@ -182,9 +188,12 @@ def _conferir_mesma_rede(evidencias: list[str], f: _Fatos) -> str:
     if not redes:
         return MOTIVO_SEM_REDE
     citados = set(evidencias) & f.ids_entrada
+    genericos = {_valor_de_contato(i) for i in f.genericos}
     for rede in redes:
-        da_rede = citados & f.ids_da_rede[rede]
-        if da_rede - f.genericos:
+        # A ponte é um dado que o motor usa para ligar (chave, conta, telefone ou E2E) e que algum BO
+        # da rede cita. Chave e telefone de mesmo valor são o mesmo dado, como em `redes.py`.
+        da_rede = {i for i in citados if _valor_de_contato(i) in f.pontes_da_rede(rede)}
+        if any(_valor_de_contato(i) not in genericos for i in da_rede):
             continue
         if da_rede or set(evidencias) & f.genericos:
             return MOTIVO_GENERICO
@@ -282,8 +291,6 @@ def _conferir_achado(achado, f: _Fatos) -> dict:
     # Só `True` afirma; qualquer outro valor que não seja `False` ou ausente é conferido também.
     if achado.get("mesma_pessoa") not in (None, False):
         motivo = _conferir_pessoa(evidencias, f)
-        if motivo == MOTIVO_NOMES and tipo == "citado_em":
-            return {**saida, "aceito": True, "motivo": MOTIVO_SEM_MESMA_PESSOA}
         if motivo:
             return recusar(motivo)
     return {**saida, "aceito": True, "motivo": ""}
