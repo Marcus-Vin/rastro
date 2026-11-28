@@ -35,18 +35,18 @@ Ver `ESCOPO.md`.
 
 ## A plataforma do investigador
 
-No topo de toda página, um guia mostra o passo atual e o botão que faz o passo. Do lote ao cofre são 8 cliques:
+O processo inteiro acontece numa página só, a **Investigação**. Em cima fica o grafo, que mostra cada passo com os dados reais: os BOs entrando e as redes que o motor montou, a conta que o RIF aponta, as contas do pedido ao juiz e, depois do cofre, o caminho do dinheiro tirado dos extratos. Embaixo ficam as etapas: a atual aberta, as feitas resumidas numa linha. No topo, um guia mostra o passo atual e o botão que faz o passo:
 
-1. **Caixa de entrada:** rodar o Rastro no lote do dia. A IA lê cada BO, e o código confere os trechos.
-2. **Redes:** o BO da Ana, de R$ 800, entra numa rede de 7 vítimas (exemplo).
-3. **Dossiê da rede:** o grafo, cada ligação com o motivo e os trechos, e as travas (homônimo e CPF diferente barrados; chave genérica não liga).
-4. **Pedido de RIF ao COAF:** o pedido sai pronto da rede, pelo SEI-C simulado. O RIF aponta a conta central que nenhum BO cita. Cada abertura do RIF fica na auditoria.
-5. **Pedido ao juiz:** a fundamentação vem conta por conta, só com as contas da rede ou do RIF.
-6. **Assinatura do juiz (simulada):** Ed25519 de verdade, feita pelo guia.
-7. **Pedidos e cofre:** o cofre abre só as contas autorizadas e mostra o caminho do dinheiro até a conta central. Se o pedido for alterado depois da assinatura, o cofre recusa.
-8. **Auditoria** e **Como medimos:** a cadeia de registros por hash e o placar contra o gabarito.
+1. **Ler o lote de hoje:** a IA lê cada BO, e o código confere os trechos.
+2. **A rede da Ana:** o BO da Ana, de R$ 800, entra numa rede de 7 vítimas (exemplo). Cada ligação tem o motivo e os trechos, e as travas ficam à mostra (homônimo e CPF diferente barrados; chave genérica não liga).
+3. **Pedir o RIF ao COAF:** o pedido sai pronto da rede, pelo SEI-C simulado. O RIF aponta a conta central que nenhum BO cita. Cada abertura do RIF fica na auditoria.
+4. **Pedir o extrato ao juiz:** a fundamentação vem conta por conta, só com as contas da rede ou do RIF.
+5. **O juiz decide:** a assinatura é simulada, mas a Ed25519 é de verdade.
+6. **Abrir o cofre:** só as contas autorizadas saem, e o grafo desenha o caminho do dinheiro até a conta central. Se o pedido for alterado depois da assinatura, o cofre recusa.
 
-**Testar com um BO seu:** na Caixa de entrada, escreva um relato e rode o Rastro. Com a `ANTHROPIC_API_KEY` no `.env`, a IA lê esse BO na hora (uma chamada à API) e a tela mostra se ele entra numa rede. Sem a chave, só o relato de exemplo é lido.
+As outras páginas servem para consultar: **BOs do dia**, **Redes**, **Dossiê da rede**, **Pedidos e cofre**, **Auditoria** (a cadeia de registros por hash) e **Como medimos** (o placar contra o gabarito).
+
+**Testar com um BO seu:** na Investigação, depois de ler o lote (ou em BOs do dia), escreva um relato e rode o Rastro. Com a `ANTHROPIC_API_KEY` no `.env`, a IA lê esse BO na hora (uma chamada à API) e a tela mostra se ele entra numa rede. Sem a chave, só o relato de exemplo é lido.
 
 ## Iniciar a plataforma
 
