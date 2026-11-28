@@ -7,11 +7,6 @@ import unicodedata
 _EMENDA = "@._-"
 # Dígito da conta escrito com espaço depois do hífen: `0161436- 9`.
 _DIGITO_SOLTO = re.compile(r"-\s\d(?!\d)")
-_NUMERO_NO_FIM = re.compile(r"\d[\d.]*$")
-_REAIS_ANTES = re.compile(r"r\$\s*$")
-_MARCA_CONTA_ANTES = re.compile(
-    r"\b(?:c\s*/\s*c|cc|ct|conta(?:\s+corrente)?|corrente|poupan[cç]a)\b[\s.:]*(?:n[roº°]?(?!\w)[\s.:]*)?$"
-)
 
 
 def _preparar(texto: str) -> str:
@@ -36,25 +31,6 @@ def _colado(borda: str, vizinho: str, depois: str) -> bool:
     return vizinho == "," and borda.isdigit() and depois.isdigit()
 
 
-def _falta_o_digito(fonte: str, fim: int) -> bool:
-    """O número que termina em `fim` é conta e o dígito dela ficou de fora.
-
-    É conta quando vem depois de `conta`, `cc` etc. ou tem 5 algarismos ou mais.
-    Número depois de `R$` é valor: `R$ 500- 3 parcelas` está inteiro.
-    """
-    if not _DIGITO_SOLTO.match(fonte, fim):
-        return False
-    janela = fonte[max(fim - 80, 0):fim]
-    numero = _NUMERO_NO_FIM.search(janela)
-    if not numero:
-        return False
-    antes = janela[: numero.start()].lower()
-    if _REAIS_ANTES.search(antes):
-        return False
-    algarismos = sum(c.isdigit() for c in numero.group())
-    return algarismos >= 5 or bool(_MARCA_CONTA_ANTES.search(antes))
-
-
 def _posicoes(parte: str, todo: str):
     inicio = todo.find(parte)
     while inicio != -1:
@@ -62,12 +38,15 @@ def _posicoes(parte: str, todo: str):
         inicio = todo.find(parte, inicio + 1)
 
 
-def _inteiro(valor: str, trecho: str, fonte: str) -> bool:
+def _inteiro(valor: str, trecho: str, fonte: str, campo: str | None) -> bool:
     """O valor aparece ao menos uma vez sem ser pedaço de um dado maior.
 
     A vizinhança é olhada na fonte, não no trecho: um trecho que começa ou
     termina no meio de um dado não transforma o pedaço em dado inteiro.
+    Só na conta um número seguido de `- 9` está sem o dígito; em valor ou
+    telefone (`R$ 500- 3 parcelas`) o número está inteiro.
     """
+    conta = campo == "conta" and valor[-1].isdigit()
     for base in _posicoes(trecho, fonte):
         for dentro in _posicoes(valor, trecho):
             inicio = base + dentro
@@ -77,15 +56,20 @@ def _inteiro(valor: str, trecho: str, fonte: str) -> bool:
             solto_antes = not _colado(valor[0], antes[0], antes[1])
             solto_depois = not (
                 _colado(valor[-1], depois[0], depois[1])
-                or _falta_o_digito(fonte, fim)
+                or (conta and _DIGITO_SOLTO.match(fonte, fim))
             )
             if solto_antes and solto_depois:
                 return True
     return False
 
 
-def conferir(trecho: str, valor_original: str, fonte: str) -> tuple[bool, str]:
-    """Devolve (True, "") ou (False, motivo). A comparação é literal: caixa e pontuação contam."""
+def conferir(
+    trecho: str, valor_original: str, fonte: str, campo: str | None = None
+) -> tuple[bool, str]:
+    """Devolve (True, "") ou (False, motivo). A comparação é literal: caixa e pontuação contam.
+
+    `campo` é o de modelos.Campo; com `conta`, a conta sem o dígito é recusada.
+    """
     trecho = _preparar(trecho)
     if not trecho:
         return False, "sem trecho"
@@ -95,6 +79,6 @@ def conferir(trecho: str, valor_original: str, fonte: str) -> tuple[bool, str]:
     valor = _preparar(valor_original)
     if not valor or valor not in trecho:
         return False, "valor não está no trecho"
-    if not _inteiro(valor, trecho, fonte):
+    if not _inteiro(valor, trecho, fonte, campo):
         return False, "valor é pedaço de um dado maior"
     return True, ""

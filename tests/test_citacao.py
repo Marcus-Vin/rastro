@@ -131,36 +131,35 @@ def test_sinal_solto_na_borda_do_valor_aceito():
 
 def test_conta_sem_o_digito_depois_de_hifen_e_espaco_recusada():
     cortado = (False, "valor é pedaço de um dado maior")
-    fonte = "ag 0011 conta 0161436- 9 do banco aurora, valor 500 - 3 parcelas, tel 99085- 0593"
-    assert conferir(fonte, "0161436", fonte) == cortado
-    assert conferir(fonte, "0161436- 9", fonte) == (True, "")
-    assert conferir(fonte, "500", fonte) == (True, "")
-    assert conferir(fonte, "99085- 0593", fonte) == (True, "")
-    parcelado = "pagou R$ 500- 3 parcelas"
-    assert conferir(parcelado, "R$ 500", parcelado) == (True, "")
-
-
-def test_conta_curta_ou_com_ponto_sem_o_digito_recusada():
-    cortado = (False, "valor é pedaço de um dado maior")
     for fonte, numero in [
+        ("ag 0011 conta 0161436- 9 do banco aurora", "0161436"),
         ("banco serra ag 0001 conta 1234- 9 em nome dele", "1234"),
         ("banco serra ag 0001 cc: 123- 9.", "123"),
-        ("banco serra ag 0001 c/c nº 1234- 9", "1234"),
         ("banco serra ag 0001, 16.143- 9 foi o destino", "16.143"),
+        ("banco serra ag 0001 1234- 9", "banco serra ag 0001 1234"),
     ]:
-        assert conferir(fonte, numero, fonte) == cortado, fonte
-        assert conferir(fonte, numero + "- 9", fonte) == (True, ""), fonte
+        assert conferir(fonte, numero, fonte, "conta") == cortado, fonte
+        assert conferir(fonte, numero + "- 9", fonte, "conta") == (True, ""), fonte
 
 
-def test_numero_que_nao_e_conta_antes_de_hifen_e_numero_aceito():
+def test_conta_inteira_antes_de_hifen_solto_ou_numero_comprido_aceita():
     for fonte, valor in [
-        ("pagou R$ 500- 3 parcelas", "500"),
-        ("pagou R$ 16.143- 3 parcelas", "R$ 16.143"),
-        ("pagou R$ 16.143- 3 parcelas", "16.143"),
-        ("pagou R$15000- 2 vezes", "15000"),
-        ("pix de 200- 2 dias depois", "200"),
-        ("na conta caiu R$ 1234- 9 dias depois", "1234"),
-        ("tel 99085- 0593", "99085"),
-        ("conta 1234 - 9 pessoas viram", "1234"),
+        ("banco serra ag 0001 conta 1234-9 - 3 parcelas", "conta 1234-9"),
+        ("banco serra ag 0001 conta 12345 - 9 pessoas viram", "12345"),
+        ("banco serra conta 1234-9 ag 0001- 0593 ramal", "ag 0001"),
+        ("banco serra ag 0001 conta 1234-x- 9", "1234-x"),
     ]:
-        assert conferir(fonte, valor, fonte) == (True, ""), fonte
+        assert conferir(fonte, valor, fonte, "conta") == (True, ""), fonte
+
+
+def test_hifen_espaco_e_numero_so_corta_a_conta():
+    for fonte, valor, campo in [
+        ("pagou R$ 500- 3 parcelas", "R$ 500", "valor"),
+        ("pagou 12.500- 3 parcelas", "12.500", "valor"),
+        ("caiu na conta: 500- 3 parcelas", "500", "valor"),
+        ("pix de 200- 2 dias depois", "200", "valor"),
+        ("ligou do 81.99085.0593- 2 dias depois", "81.99085.0593", "telefone"),
+        ("tel 99085- 0593", "99085- 0593", "telefone"),
+        ("conta 0161436- 9", "0161436", None),
+    ]:
+        assert conferir(fonte, valor, fonte, campo) == (True, ""), fonte
