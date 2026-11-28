@@ -55,8 +55,10 @@ _VOCABULARIO = re.compile(r"quadrilha|golpes?\s+resolvidos?|brecha|mapa\s+d[eo]\
 MOTIVO_VOCABULARIO = "vocabulário fora do combinado"
 # O texto de BO não fecha nem abre <fonte> ou <parte> por conta própria.
 _MARCA = re.compile(r"<(/?)\s*(fonte|parte)\b", re.IGNORECASE)
-_CAMPO_DO_TIPO = {"chave": ("chave_pix", "telefone"), "telefone": ("telefone", "chave_pix"), "conta": ("conta",)}
-_PADRONIZAR = {"chave": normalizar.chave_pix, "telefone": normalizar.telefone, "conta": normalizar.conta}
+_CAMPO_DO_TIPO = {"chave": ("chave_pix", "telefone"), "telefone": ("telefone", "chave_pix"), "conta": ("conta",),
+                  "e2e": ("e2e",)}
+_PADRONIZAR = {"chave": normalizar.chave_pix, "telefone": normalizar.telefone, "conta": normalizar.conta,
+               "e2e": normalizar.e2e}
 
 
 class EntradaInvalida(ValueError):
@@ -267,7 +269,7 @@ class Ferramentas:
     def ids_de(self, tipo: str, valor) -> tuple[str, list[str]]:
         """(valor padronizado, nós que podem guardá-lo): chave que é telefone também está em `telefone:X`."""
         if tipo not in _CAMPO_DO_TIPO:
-            raise ValueError(f"tipo desconhecido: {tipo!r}; use chave, telefone ou conta")
+            raise ValueError(f"tipo desconhecido: {tipo!r}; use chave, telefone, conta ou e2e")
         padronizado = _PADRONIZAR[tipo](str(valor))
         if not padronizado:
             raise ValueError(f"{tipo} em formato não reconhecido")
@@ -440,7 +442,7 @@ _Texto = Field(max_length=200)
 
 
 class _BuscarIdentificador(_Entrada):
-    tipo: Literal["chave", "telefone", "conta"]
+    tipo: Literal["chave", "telefone", "conta", "e2e"]
     valor: str = _Texto
 
 
@@ -482,10 +484,10 @@ def _ferramenta(nome: str, descricao: str, propriedades: dict) -> dict:
 _TEXTO = {"type": "string"}
 FERRAMENTAS = [
     _ferramenta("buscar_identificador",
-                "Quais BOs citam uma chave Pix, um telefone ou uma conta, e em que rede cada um está. "
+                "Quais BOs citam uma chave Pix, um telefone, uma conta ou um E2E, e em que rede cada um está. "
                 "Diz se o identificador é genérico e se aparece só como dado de vítima ou de instituição "
                 "(nos dois casos, não liga casos).",
-                {"tipo": {"type": "string", "enum": ["chave", "telefone", "conta"]}, "valor": _TEXTO}),
+                {"tipo": {"type": "string", "enum": ["chave", "telefone", "conta", "e2e"]}, "valor": _TEXTO}),
     _ferramenta("buscar_cpf",
                 "BOs que citam um CPF do meio (os 6 dígitos visíveis do CPF mascarado), agrupados por nome "
                 "compatível, e os homônimos travados. CPF não liga casos.",
@@ -575,6 +577,9 @@ def preparar_entrada(entrada: dict, ferramentas: Ferramentas, fatos: dict,
         if bo_id in ferramentas.textos:
             aviso, bo_id = AVISO_ID_REPETIDO.format(bo_id), ID_BO_NOVO
         ferramentas.bo_novo = {"id": bo_id, "texto": valor["texto"]}
+        # O vetor do relato novo sai antes de qualquer turno: sem ele (replay sem vetor gravado, ou ao
+        # vivo sem o fastembed) a consulta para aqui, e não no meio de uma conversa já gravada.
+        embeddings.vetor(valor["texto"], calcular=ferramentas.calcular_vetor)
         fatos["citacoes"][bo_id] = sorted(_id_do_no(campo, v) for campo in redes._CAMPOS_QUE_LIGAM
                                           for v in do_golpista.get(campo, []))
         fatos["cpf_meio"][bo_id] = do_golpista.get("cpf_mascarado", [])
