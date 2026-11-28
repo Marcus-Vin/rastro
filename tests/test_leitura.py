@@ -397,3 +397,15 @@ def test_chave_de_outro_tipo_no_comprovante_nao_corrige_a_do_texto(ia_falsa):
         "chave:motosjp.vendas@exemplo.com",
         "chave:4f9c2a7e-1b3d-4c8a-9e6f-2d7b8a1c5e30",
     ]
+
+
+def test_hora_com_por_volta_so_no_trecho_fica_aproximada(ia_falsa):
+    bo = {"id": "BO-9004", "texto": "Paguei por volta das 19:00 e ele sumiu. O comprovante saiu às 19:02."}
+    so_a_hora, exata = ler(
+        ia_falsa,
+        dado("data_hora", "19:00", "Paguei por volta das 19:00"),
+        dado("data_hora", "19:02", "O comprovante saiu às 19:02"),
+        bo=bo,
+    )
+    assert (so_a_hora["padronizado"], so_a_hora["aproximada"]) == ("19:00", True)
+    assert (exata["padronizado"], exata["aproximada"]) == ("19:02", False)

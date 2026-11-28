@@ -30,6 +30,7 @@ _NOME_DO_CAMPO = {
     "frase_golpista": "frase",
 }
 _DONO = {"vitima": "da vítima", "instituicao": "de instituição"}
+_JANELA_APROXIMADA = 25  # caracteres do trecho, antes do valor, onde se procura "por volta das"
 _CHAVES_DA_IA = ("campo", "valor_original", "papel", "trecho", "fonte")
 
 
@@ -72,6 +73,14 @@ def _em_texto(campo: str, padronizado) -> tuple[str, bool | None]:
     return str(padronizado), None
 
 
+def _aproximada_no_trecho(dado: Dado) -> bool:
+    """A IA pode copiar só a hora e deixar o "por volta das" no trecho, logo antes do valor."""
+    trecho, valor = " ".join(dado.trecho.split()), " ".join(dado.valor_original.split())
+    antes = trecho[: trecho.find(valor)][-_JANELA_APROXIMADA:]
+    com_contexto = normalizar.data_hora(f"{antes}{valor}")
+    return bool(com_contexto and com_contexto[1])
+
+
 def _conferir(dado: Dado, bo: dict) -> DadoConferido:
     conferido = DadoConferido(**dado.model_dump())
     if not dado.valor_original.strip():
@@ -85,6 +94,8 @@ def _conferir(dado: Dado, bo: dict) -> DadoConferido:
         conferido.motivo = "formato inválido"
         return conferido
     conferido.padronizado, conferido.aproximada = _em_texto(dado.campo, padronizado)
+    if dado.campo == "data_hora" and not conferido.aproximada:
+        conferido.aproximada = _aproximada_no_trecho(dado)
     if dado.papel != "golpista":
         conferido.motivo = f"{_NOME_DO_CAMPO[dado.campo]} {_DONO[dado.papel]}: não liga casos"
         return conferido
