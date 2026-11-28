@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "90b3ddcdb38e0acf2907755240db6fc4ae3b6454d6b5afdd5a8ee54be83cc10c",
+  "data": "2026-11-28T17:33:48+00:00",
+  "entrada": {
+    "id": "BO-0094",
+    "texto": "Relata o comunicante que, no domingo, dia 1º, negociou uma moto 160 cilindradas anunciada no FeiraJá. O anunciante garantiu \"faz o pix que amanhã cedo eu te entrego\". O comunicante transferiu R$ 780,00 para a chave 17b3f6f8-b137-ddda-52a7-6d045cc89778. No dia seguinte, ninguém apareceu. Informa que o telefone (11) 3090-4412, do FeiraJá, apenas registrou reclamação.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "faz o pix que amanhã cedo eu te entrego",
+        "papel": "golpista",
+        "trecho": "O anunciante garantiu \"faz o pix que amanhã cedo eu te entrego\".",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 780,00",
+        "papel": "vitima",
+        "trecho": "transferiu R$ 780,00 para a chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "17b3f6f8-b137-ddda-52a7-6d045cc89778",
+        "papel": "golpista",
+        "trecho": "para a chave 17b3f6f8-b137-ddda-52a7-6d045cc89778.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "domingo, dia 1º",
+        "papel": "vitima",
+        "trecho": "no domingo, dia 1º, negociou",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "o telefone (11) 3090-4412, do FeiraJá, apenas registrou reclamação.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

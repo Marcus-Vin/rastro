@@ -1,0 +1,23 @@
+# Neo4j do Rastro Polícia (P2): guarda os BOs, os identificadores, as ligações e as redes,
+# para o Neo4j Browser (http://localhost:7474) e as consultas de rastro/policia/consultas.cypher.
+# É opcional: sem NEO4J_URI no .env, tudo roda sem Docker.
+# Subir:  docker compose --env-file .env -f rastro/policia/docker-compose.neo4j.yml up -d
+# A senha vem de NEO4J_PASSWORD (do .env ou do ambiente); nunca fica neste arquivo.
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?defina NEO4J_PASSWORD no .env}"
+    volumes:
+      - rastro_neo4j_dados:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#neo4j/}\" 'RETURN 1' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  rastro_neo4j_dados:

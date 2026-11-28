@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "277d9f4b10c66c4f4cec79a4a12a8b5ec3075e4742355a4cb5956a076657fe72",
+  "data": "2026-11-28T16:59:45+00:00",
+  "entrada": {
+    "id": "MED-0054",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "pô, faz umas duas semanas que paguei 170 reais de taxa de um trampo online. só agora caiu a ficha que não vai cair nada. quero contestar"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "170 reais",
+        "papel": "vitima",
+        "trecho": "paguei 170 reais de taxa de um trampo online",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "duas semanas",
+        "papel": "vitima",
+        "trecho": "faz umas duas semanas que paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "87cddbe32d4122bf38f9e3d9caecf818626a7c9eee767164947713987b1fc270",
+  "data": "2026-11-28T16:59:48+00:00",
+  "entrada": {
+    "id": "MED-0065",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei R$ 570,00 de reserva na chave 81 99931-5060 há três semanas. A casa não existia."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 570,00",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 570,00 de reserva",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "81 99931-5060",
+        "papel": "golpista",
+        "trecho": "na chave 81 99931-5060 há três semanas",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "há três semanas",
+        "papel": "vitima",
+        "trecho": "há três semanas",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "abd1a9d80a1cff8f2ba5aab9c64d1a7b8a7787323fd4c857f7ca5bcd971929bf",
+  "data": "2026-11-28T17:32:30+00:00",
+  "entrada": {
+    "id": "MED-0091",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Acabei de pagar 890 reais num investimento falso."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "890 reais",
+        "papel": "vitima",
+        "trecho": "Acabei de pagar 890 reais num investimento falso.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

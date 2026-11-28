@@ -1,0 +1,94 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "f9277c0019f49a3d6664f7fa0dfeae6bbacd3137796f30f7e33a28e51c52cce0",
+  "data": "2026-11-28T16:52:56+00:00",
+  "entrada": {
+    "id": "BO-0168",
+    "texto": "Relata a comunicante que, em novembro, passou a acompanhar um grupo de mensagens sobre investimentos administrado por Rafael, assessor da Vértice Invest. Rafael divulgava resultados de clientes e oferecia vagas num robô de operações automáticas. Na segunda-feira, dia 23, informou à comunicante que \"é o último lote do robô de investimento\" e que as vagas se encerrariam naquele dia. A comunicante transferiu 1100 reais via Pix para a chave 381e3a80-ade4-5ff9-3b86-d66eefc911d2, em nome de Daniela Lima, bc serra, apresentada como gestora financeira. Nos dias seguintes, o painel exibia lucros, mas nenhum saque foi liberado, e o grupo deixou de responder. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 1.100,00\nPara: DANIELA MELO LIMA\nBANCO SERRA\nAgência: 0018 Conta: 0975661-7\n23/11/2026 11:29\nID da transação: E99000003202611231129892A9ZC6WWM"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Rafael: rendimento garantido de 5% ao dia\nRosângela: e se eu quiser tirar?\nRafael: tira quando quiser"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é o último lote do robô de investimento",
+        "papel": "golpista",
+        "trecho": "informou à comunicante que \"é o último lote do robô de investimento\" e que",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "381e3a80-ade4-5ff9-3b86-d66eefc911d2",
+        "papel": "golpista",
+        "trecho": "para a chave 381e3a80-ade4-5ff9-3b86-d66eefc911d2, em nome de",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Daniela Lima",
+        "papel": "golpista",
+        "trecho": "em nome de Daniela Lima, bc serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.100,00",
+        "papel": "vitima",
+        "trecho": "R$ 1.100,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "DANIELA MELO LIMA",
+        "papel": "golpista",
+        "trecho": "Para: DANIELA MELO LIMA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO SERRA",
+        "papel": "golpista",
+        "trecho": "BANCO SERRA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "Agência: 0018 Conta: 0975661-7",
+        "papel": "golpista",
+        "trecho": "Agência: 0018 Conta: 0975661-7",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "23/11/2026 11:29",
+        "papel": "vitima",
+        "trecho": "23/11/2026 11:29",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000003202611231129892A9ZC6WWM",
+        "papel": "vitima",
+        "trecho": "ID da transação: E99000003202611231129892A9ZC6WWM",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "tira quando quiser",
+        "papel": "golpista",
+        "trecho": "Rafael: tira quando quiser",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

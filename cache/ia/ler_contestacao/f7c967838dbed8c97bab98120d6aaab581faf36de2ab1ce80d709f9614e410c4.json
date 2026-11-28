@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "f7c967838dbed8c97bab98120d6aaab581faf36de2ab1ce80d709f9614e410c4",
+  "data": "2026-11-28T16:59:35+00:00",
+  "entrada": {
+    "id": "MED-0006",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Transferi R$ 610,00 para beatriz pinto vieira como sinal de uma bicicleta elétrica. Depois do pagamento ela parou de responder e o anúncio saiu do ar."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 610,00",
+        "papel": "vitima",
+        "trecho": "Transferi R$ 610,00 para beatriz pinto vieira",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "beatriz pinto vieira",
+        "papel": "golpista",
+        "trecho": "para beatriz pinto vieira como sinal",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5f980edff85b789976409529d57be355dd44b0d575d1dbb3996fa73770ff6392",
+  "data": "2026-11-28T16:59:35+00:00",
+  "entrada": {
+    "id": "MED-0002",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei R$ 950 para R. R. RODRIGUES num investimento falso e não consigo sacar. Quero a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 950",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 950 para R. R. RODRIGUES",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "R. R. RODRIGUES",
+        "papel": "golpista",
+        "trecho": "para R. R. RODRIGUES num investimento falso",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

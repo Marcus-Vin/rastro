@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "a97195646ae05d3633ffbe3c4a1d0ca4b74afe6bce2e0814baba8b4cbc7d71ee",
+  "data": "2026-11-28T17:32:33+00:00",
+  "entrada": {
+    "id": "MED-0106",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "mano, ontem à noite paguei R$ 490,00 de reserva pra Ana, chave ANA.6812@MAIL.EXAMPLE, que ela me mandou. a casa não existe"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 490,00",
+        "papel": "vitima",
+        "trecho": "paguei R$ 490,00 de reserva",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Ana",
+        "papel": "golpista",
+        "trecho": "reserva pra Ana, chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "ANA.6812@MAIL.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "chave ANA.6812@MAIL.EXAMPLE, que ela",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "ontem à noite",
+        "papel": "vitima",
+        "trecho": "ontem à noite paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

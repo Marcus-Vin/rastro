@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "94f2ad751fe802acbaeaf9dea2837a4367ccab9f528c3a64357959471e5f652f",
+  "data": "2026-11-28T17:32:25+00:00",
+  "entrada": {
+    "id": "MED-0063",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Há quase três semanas mandei 770 reais pra luiz dias brito, chave 83 98815-1153, achando que era meu filho. Só agora descobri o golpe."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "770 reais",
+        "papel": "vitima",
+        "trecho": "mandei 770 reais pra luiz dias brito",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "luiz dias brito",
+        "papel": "golpista",
+        "trecho": "mandei 770 reais pra luiz dias brito",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83 98815-1153",
+        "papel": "golpista",
+        "trecho": "chave 83 98815-1153",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "achando que era meu filho",
+        "papel": "vitima",
+        "trecho": "achando que era meu filho",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

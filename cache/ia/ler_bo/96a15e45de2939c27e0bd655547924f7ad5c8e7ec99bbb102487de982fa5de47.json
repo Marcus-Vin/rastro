@@ -1,0 +1,122 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "96a15e45de2939c27e0bd655547924f7ad5c8e7ec99bbb102487de982fa5de47",
+  "data": "2026-11-28T16:52:58+00:00",
+  "entrada": {
+    "id": "BO-0170",
+    "texto": "a comunicante relata que recebeu mensagem de quem se dizia sua filha Tatiane: \"oi mãe, troquei de número, salva esse\". depois, \"to sem acesso ao banco, paga um boleto pra mim?\". pagou R$ 990 via pix para a chave tatiane.3249 @ caixapostal.example, banco litoral. contatou o 0800 701 1100 de seu banco. telefone: 83 9 9182 3145.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 21/11/2026 09:25\nValor: R$ 990,00\nDestino: TATIANE PEREIRA SOUZA\nCPF: ***.369.654-**\nInstituição: BANCO LITORAL\nChave Pix: tatiane.3249@caixapostal.example\nID: E9900000120261121092541TBTL4YNUT"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Filha: amanhã cedo eu te devolvo\nFilha: o pix é tatiane.3249 @ caixapostal.example\nSimone: ok filha"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "tatiane.3249 @ caixapostal.example",
+        "papel": "golpista",
+        "trecho": "pix para a chave tatiane.3249 @ caixapostal.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 990",
+        "papel": "vitima",
+        "trecho": "pagou R$ 990 via pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "oi mãe, troquei de número, salva esse",
+        "papel": "golpista",
+        "trecho": "oi mãe, troquei de número, salva esse",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "to sem acesso ao banco, paga um boleto pra mim?",
+        "papel": "golpista",
+        "trecho": "to sem acesso ao banco, paga um boleto pra mim?",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco litoral",
+        "papel": "vitima",
+        "trecho": "banco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83 9 9182 3145",
+        "papel": "vitima",
+        "trecho": "telefone: 83 9 9182 3145",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "21/11/2026 09:25",
+        "papel": "vitima",
+        "trecho": "Data: 21/11/2026 09:25",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 990,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 990,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "TATIANE PEREIRA SOUZA",
+        "papel": "golpista",
+        "trecho": "Destino: TATIANE PEREIRA SOUZA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.369.654-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.369.654-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO LITORAL",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO LITORAL",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "tatiane.3249@caixapostal.example",
+        "papel": "golpista",
+        "trecho": "Chave Pix: tatiane.3249@caixapostal.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E9900000120261121092541TBTL4YNUT",
+        "papel": "golpista",
+        "trecho": "ID: E9900000120261121092541TBTL4YNUT",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "tatiane.3249 @ caixapostal.example",
+        "papel": "golpista",
+        "trecho": "o pix é tatiane.3249 @ caixapostal.example",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

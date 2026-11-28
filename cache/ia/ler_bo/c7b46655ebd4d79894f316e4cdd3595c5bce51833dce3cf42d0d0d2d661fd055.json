@@ -1,0 +1,71 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "c7b46655ebd4d79894f316e4cdd3595c5bce51833dce3cf42d0d0d2d661fd055",
+  "data": "2026-11-28T16:52:16+00:00",
+  "entrada": {
+    "id": "BO-0050",
+    "texto": "No dia 21 de outubro, uma quarta-feira, recebi mensagem da Juliana, do RH da Conecta Talentos, oferecendo um trabalho de casa avaliando produtos em lojas virtuais. No começo as tarefas eram simples e eu cheguei a ver um saldo de alguns reais na plataforma. Ela me colocou num grupo onde as pessoas comemoravam os saques e dizia que \"todo mundo do grupo já sacou hoje\". Quando tentei sacar o meu, ela explicou que \"pra liberar o saque precisa pagar a taxa de ativação da conta\". Paguei R$ 200,00 no fim da tarde, por Pix, para SEVERINO MEDEIROS ARAUJO, aurora. Depois disso pediram outra taxa, eu recusei e fui removida do grupo. Liguei para o 0800 733 2200 do meu banco, que me orientou a registrar a ocorrência. Meu telefone para contato é +55 83 98494-9574.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "data_hora",
+        "valor_original": "21 de outubro",
+        "papel": "vitima",
+        "trecho": "No dia 21 de outubro, uma quarta-feira",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "recebi mensagem da Juliana, do RH da Conecta Talentos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "todo mundo do grupo já sacou hoje",
+        "papel": "golpista",
+        "trecho": "dizia que \"todo mundo do grupo já sacou hoje\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pra liberar o saque precisa pagar a taxa de ativação da conta",
+        "papel": "golpista",
+        "trecho": "\"pra liberar o saque precisa pagar a taxa de ativação da conta\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 200,00",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 200,00 no fim da tarde",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "SEVERINO MEDEIROS ARAUJO",
+        "papel": "golpista",
+        "trecho": "por Pix, para SEVERINO MEDEIROS ARAUJO, aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 733 2200",
+        "papel": "instituicao",
+        "trecho": "Liguei para o 0800 733 2200 do meu banco",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "+55 83 98494-9574",
+        "papel": "vitima",
+        "trecho": "Meu telefone para contato é +55 83 98494-9574.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

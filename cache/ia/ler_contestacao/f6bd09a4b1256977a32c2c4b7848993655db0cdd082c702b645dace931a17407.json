@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "f6bd09a4b1256977a32c2c4b7848993655db0cdd082c702b645dace931a17407",
+  "data": "2026-11-28T16:59:51+00:00",
+  "entrada": {
+    "id": "MED-0081",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "mano, mandei R$ 1970 hoje de noite num robô de investimento e o cara já sumiu. bloqueia"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1970",
+        "papel": "vitima",
+        "trecho": "mandei R$ 1970 hoje de noite",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje de noite",
+        "papel": "vitima",
+        "trecho": "hoje de noite num robô",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

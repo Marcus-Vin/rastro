@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5b9cbca8a0941c21aa593eafdc33d7d39233d51edb80f02cb336ef96a721671d",
+  "data": "2026-11-28T16:59:53+00:00",
+  "entrada": {
+    "id": "MED-0078",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa noite. Há poucas horas, por volta das dez da noite, fiz um Pix de R$ 1.000 para a chave B9A75E78-CB4D-5E00-1ACA-1E3162A070D2 como sinal de uma moto 160 anunciada na internet. O vendedor disse que precisava vender rápido e que eu podia buscar a moto no dia seguinte. Logo depois do pagamento ele parou de responder e o anúncio sumiu. Estou abrindo esta contestação de madrugada porque tenho medo de que o dinheiro seja sacado. Peço o bloqueio e a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "B9A75E78-CB4D-5E00-1ACA-1E3162A070D2",
+        "papel": "golpista",
+        "trecho": "para a chave B9A75E78-CB4D-5E00-1ACA-1E3162A070D2",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.000",
+        "papel": "vitima",
+        "trecho": "fiz um Pix de R$ 1.000 para a chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "por volta das dez da noite",
+        "papel": "vitima",
+        "trecho": "por volta das dez da noite",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "precisava vender rápido",
+        "papel": "golpista",
+        "trecho": "precisava vender rápido",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

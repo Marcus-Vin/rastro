@@ -1,0 +1,118 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "f54cd7f0fae619d5d7c5e373834665deb79e98db9f8b58a1bbff6c899c174e3a",
+  "data": "2026-11-28T16:52:21+00:00",
+  "entrada": {
+    "id": "BO-0061",
+    "texto": "a comunicante relata que nelson rocha, que se dizia sócio do rafael da vértice invest, avisou que \"é o último lote do robô de investimento\". ela pagou R$ 1230 na Banco Serra ag 15 cc 980784-8, no nome de Nelson Rocha. nunca conseguiu sacar. ligou no 0800 721 0000 do banco dela. telefone: 83988145784.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 11/11/2026 20:17\nValor: R$ 1.230,00\nDestino: NELSON MEDEIROS ROCHA\nCPF: ***.649.222-**\nInstituição: BANCO SERRA\nChave Pix: 84985847400\nID: E99000002202611112017QLU5J4CD1WH"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "nelson rocha",
+        "papel": "golpista",
+        "trecho": "nelson rocha, que se dizia sócio",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é o último lote do robô de investimento",
+        "papel": "golpista",
+        "trecho": "\"é o último lote do robô de investimento\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1230",
+        "papel": "vitima",
+        "trecho": "pagou R$ 1230 na Banco Serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Serra",
+        "papel": "golpista",
+        "trecho": "pagou R$ 1230 na Banco Serra ag 15",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "ag 15 cc 980784-8",
+        "papel": "golpista",
+        "trecho": "Banco Serra ag 15 cc 980784-8",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Nelson Rocha",
+        "papel": "golpista",
+        "trecho": "no nome de Nelson Rocha",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83988145784",
+        "papel": "golpista",
+        "trecho": "telefone: 83988145784",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "11/11/2026 20:17",
+        "papel": "vitima",
+        "trecho": "Data: 11/11/2026 20:17",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.230,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 1.230,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "NELSON MEDEIROS ROCHA",
+        "papel": "golpista",
+        "trecho": "Destino: NELSON MEDEIROS ROCHA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.649.222-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.649.222-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO SERRA",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO SERRA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "84985847400",
+        "papel": "golpista",
+        "trecho": "Chave Pix: 84985847400",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000002202611112017QLU5J4CD1WH",
+        "papel": "vitima",
+        "trecho": "ID: E99000002202611112017QLU5J4CD1WH",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

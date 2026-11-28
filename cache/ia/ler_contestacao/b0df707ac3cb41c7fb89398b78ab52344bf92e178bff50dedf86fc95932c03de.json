@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "b0df707ac3cb41c7fb89398b78ab52344bf92e178bff50dedf86fc95932c03de",
+  "data": "2026-11-28T17:00:02+00:00",
+  "entrada": {
+    "id": "MED-0136",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a contestação de um Pix de R$ 860,00 feito hoje para diego silva pinto, chave 83 99090-7902, como sinal de uma bicicleta elétrica."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 860,00",
+        "papel": "vitima",
+        "trecho": "Pix de R$ 860,00 feito hoje",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje",
+        "papel": "vitima",
+        "trecho": "feito hoje para diego silva pinto",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "diego silva pinto",
+        "papel": "golpista",
+        "trecho": "para diego silva pinto, chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83 99090-7902",
+        "papel": "golpista",
+        "trecho": "chave 83 99090-7902, como sinal",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

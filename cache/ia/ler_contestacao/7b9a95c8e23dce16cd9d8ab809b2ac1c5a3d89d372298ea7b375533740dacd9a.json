@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "7b9a95c8e23dce16cd9d8ab809b2ac1c5a3d89d372298ea7b375533740dacd9a",
+  "data": "2026-11-28T16:59:49+00:00",
+  "entrada": {
+    "id": "MED-0074",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "pô, semana passada mandei 610 reais de sinal duma moto e a mina sumiu. quero de volta"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "610 reais",
+        "papel": "vitima",
+        "trecho": "mandei 610 reais de sinal duma moto",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "semana passada",
+        "papel": "vitima",
+        "trecho": "semana passada mandei 610 reais",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

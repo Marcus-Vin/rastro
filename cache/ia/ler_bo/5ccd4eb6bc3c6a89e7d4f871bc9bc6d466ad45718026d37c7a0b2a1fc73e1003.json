@@ -1,0 +1,69 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5ccd4eb6bc3c6a89e7d4f871bc9bc6d466ad45718026d37c7a0b2a1fc73e1003",
+  "data": "2026-11-28T16:52:21+00:00",
+  "entrada": {
+    "id": "BO-0064",
+    "texto": "Relata a comunicante que, na noite de sexta-feira, dia 20, viu no FeiraJá uma moto 150 cilindradas 2018 anunciada por R$ 3.200,00. A vendedora, BEATRIZ PINTO VIEIRA, disse que era \"preço baixo pq preciso vender rapido\" e que já tinha outras propostas. A comunicante pediu para ver a moto no sábado e a vendedora respondeu \"manda o sinal que eu seguro pra vc\". A comunicante pagou 860 reais via Pix na chave 7366CDCF-1BA1-CDE1-1DF5-1CF198D4AF11, banco litoral. No dia seguinte, foi ao endereço combinado e ninguém apareceu. Tentou ligar várias vezes, sem resposta, e percebeu que tinha sido bloqueada. Esperou alguns dias achando que poderia ser um atraso e, sem retorno, veio registrar a ocorrência.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Beatriz: oi, a moto ta inteira, so tem um arranhão\nBeatriz: só consigo mostrar depois do sinal, to viajando\nAline: certo, vou fazer o pix"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "BEATRIZ PINTO VIEIRA",
+        "papel": "golpista",
+        "trecho": "A vendedora, BEATRIZ PINTO VIEIRA, disse que era",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "860 reais",
+        "papel": "vitima",
+        "trecho": "A comunicante pagou 860 reais via Pix na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "7366CDCF-1BA1-CDE1-1DF5-1CF198D4AF11",
+        "papel": "golpista",
+        "trecho": "na chave 7366CDCF-1BA1-CDE1-1DF5-1CF198D4AF11, banco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco litoral",
+        "papel": "golpista",
+        "trecho": "na chave 7366CDCF-1BA1-CDE1-1DF5-1CF198D4AF11, banco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "preço baixo pq preciso vender rapido",
+        "papel": "golpista",
+        "trecho": "disse que era \"preço baixo pq preciso vender rapido\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "manda o sinal que eu seguro pra vc",
+        "papel": "golpista",
+        "trecho": "a vendedora respondeu \"manda o sinal que eu seguro pra vc\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "noite de sexta-feira, dia 20",
+        "papel": "vitima",
+        "trecho": "na noite de sexta-feira, dia 20, viu no FeiraJá",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

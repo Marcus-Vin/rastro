@@ -1,0 +1,97 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5782018de7e60c7e0ce62ae9627f95cd053046deaff2d2756a0c7de058fe3fb4",
+  "data": "2026-11-28T17:33:34+00:00",
+  "entrada": {
+    "id": "BO-0053",
+    "texto": "investi 2.450 reais com o rafael da vértice invest, ele dizia \"quanto mais você coloca, mais o robô rende\". depositei na agência 15, conta 980784-8. nunca vi o dinheiro.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 30/09/2026 11:49\nValor: R$ 2.450,00\nDestino: NELSON MEDEIROS ROCHA\nCPF: ***.649.222-**\nInstituição: BANCO SERRA\nChave Pix: 84985847400\nID: E9900000120260930114921X5ZH288HX"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "2.450",
+        "papel": "vitima",
+        "trecho": "investi 2.450 reais com o rafael",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "rafael",
+        "papel": "golpista",
+        "trecho": "com o rafael da vértice invest",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "quanto mais você coloca, mais o robô rende",
+        "papel": "golpista",
+        "trecho": "\"quanto mais você coloca, mais o robô rende\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "agência 15, conta 980784-8",
+        "papel": "golpista",
+        "trecho": "depositei na agência 15, conta 980784-8.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "30/09/2026 11:49",
+        "papel": "vitima",
+        "trecho": "Data: 30/09/2026 11:49",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.450,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 2.450,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "NELSON MEDEIROS ROCHA",
+        "papel": "golpista",
+        "trecho": "Destino: NELSON MEDEIROS ROCHA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.649.222-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.649.222-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO SERRA",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO SERRA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "84985847400",
+        "papel": "golpista",
+        "trecho": "Chave Pix: 84985847400",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E9900000120260930114921X5ZH288HX",
+        "papel": "vitima",
+        "trecho": "ID: E9900000120260930114921X5ZH288HX",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

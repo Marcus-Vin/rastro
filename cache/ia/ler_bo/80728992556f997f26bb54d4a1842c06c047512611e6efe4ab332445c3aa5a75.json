@@ -1,0 +1,43 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "80728992556f997f26bb54d4a1842c06c047512611e6efe4ab332445c3aa5a75",
+  "data": "2026-11-28T16:52:01+00:00",
+  "entrada": {
+    "id": "BO-0011",
+    "texto": "Comunicante relata q recebeu ligação da \"central\" do banco dizendo q \"detectamos uma compra suspeita no seu cartão\". Fez pix de R$ 2.910 pra Aline.ofertas19@caixapostal.example, ALINE SANTOS OLIVEIRA.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "Aline.ofertas19@caixapostal.example",
+        "papel": "golpista",
+        "trecho": "Fez pix de R$ 2.910 pra Aline.ofertas19@caixapostal.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ALINE SANTOS OLIVEIRA",
+        "papel": "golpista",
+        "trecho": "ALINE SANTOS OLIVEIRA.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.910",
+        "papel": "vitima",
+        "trecho": "Fez pix de R$ 2.910 pra Aline",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "detectamos uma compra suspeita no seu cartão",
+        "papel": "golpista",
+        "trecho": "detectamos uma compra suspeita no seu cartão",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

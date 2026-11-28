@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "4663c8e2e34665ec7f4ba6965f4c316864fac6d646c3bc5f46ccb5674dfc25f7",
+  "data": "2026-11-28T17:32:20+00:00",
+  "entrada": {
+    "id": "MED-0031",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "na sexta passada paguei 840 reais de um notebook pra Mariana, chave 83994536202. ela disse que ia mandar e até hoje nada. quero contestar"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "840 reais",
+        "papel": "vitima",
+        "trecho": "paguei 840 reais de um notebook",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Mariana",
+        "papel": "golpista",
+        "trecho": "pra Mariana, chave 83994536202",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83994536202",
+        "papel": "golpista",
+        "trecho": "chave 83994536202",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "na sexta passada",
+        "papel": "vitima",
+        "trecho": "na sexta passada paguei",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "ela disse que ia mandar",
+        "papel": "golpista",
+        "trecho": "ela disse que ia mandar e até hoje nada",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

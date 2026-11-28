@@ -1,0 +1,85 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "624878ee243ab1666ea392df546f699b538ed41108436f20cfe1f60384543781",
+  "data": "2026-11-28T16:53:03+00:00",
+  "entrada": {
+    "id": "BO-0182",
+    "texto": "Velho, isso foi no dia 1º de setembro, uma terça, lá pelas sete da noite. Me ligou uma moça dizendo que era da segurança do meu banco, com aquela musiquinha de espera e tudo. Ela falou que tinham bloqueado uma compra estranha e que \"é um procedimento padrão de segurança\" a gente mexer no saldo. Depois passou pra um supervisor que disse \"precisamos transferir seu saldo para uma conta segura\". Eu tava no meio do trânsito, nervoso, e fiz o Pix de R$ 3.930,00 pro ALINE.OFERTAS19@CAIXAPOSTAL.EXAMPLE, que deu no nome de ALINE SANTOS OLIVEIRA, bco litoral. Eles disseram que era a conta da auditora. Quando cheguei em casa liguei no 0800 701 1100 do meu banco e falaram que ninguém tinha me ligado. Meu número é 83 9 9823 0244.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "data_hora",
+        "valor_original": "1º de setembro",
+        "papel": "vitima",
+        "trecho": "isso foi no dia 1º de setembro, uma terça",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é um procedimento padrão de segurança",
+        "papel": "golpista",
+        "trecho": "\"é um procedimento padrão de segurança\" a gente mexer no saldo",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "precisamos transferir seu saldo para uma conta segura",
+        "papel": "golpista",
+        "trecho": "\"precisamos transferir seu saldo para uma conta segura\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 3.930,00",
+        "papel": "vitima",
+        "trecho": "fiz o Pix de R$ 3.930,00 pro ALINE",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "ALINE.OFERTAS19@CAIXAPOSTAL.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "pro ALINE.OFERTAS19@CAIXAPOSTAL.EXAMPLE, que deu",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ALINE SANTOS OLIVEIRA",
+        "papel": "golpista",
+        "trecho": "que deu no nome de ALINE SANTOS OLIVEIRA, bco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco litoral",
+        "papel": "golpista",
+        "trecho": "ALINE SANTOS OLIVEIRA, bco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "era a conta da auditora",
+        "papel": "golpista",
+        "trecho": "Eles disseram que era a conta da auditora.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 701 1100",
+        "papel": "instituicao",
+        "trecho": "liguei no 0800 701 1100 do meu banco",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83 9 9823 0244",
+        "papel": "vitima",
+        "trecho": "Meu número é 83 9 9823 0244.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "bd9a412562b247ba3eeb558120950380a8fbf9e0b881ff461c81203fc05c0ff5",
+  "data": "2026-11-28T17:32:26+00:00",
+  "entrada": {
+    "id": "MED-0069",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "mano, paguei R$ 850 de reserva duma casa hoje na chave PRISCILA.OFERTAS23@CAIXAPOSTAL.EXAMPLE e a dona já me bloqueou"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "PRISCILA.OFERTAS23@CAIXAPOSTAL.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "na chave PRISCILA.OFERTAS23@CAIXAPOSTAL.EXAMPLE e a dona",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 850",
+        "papel": "vitima",
+        "trecho": "paguei R$ 850 de reserva",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje",
+        "papel": "vitima",
+        "trecho": "paguei R$ 850 de reserva duma casa hoje",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

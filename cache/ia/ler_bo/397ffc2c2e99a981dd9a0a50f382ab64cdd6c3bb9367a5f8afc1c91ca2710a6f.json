@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "397ffc2c2e99a981dd9a0a50f382ab64cdd6c3bb9367a5f8afc1c91ca2710a6f",
+  "data": "2026-11-28T16:53:01+00:00",
+  "entrada": {
+    "id": "BO-0181",
+    "texto": "Relata a comunicante que recebeu mensagem informando que \"sua encomenda está retida, pague a taxa de liberação\". Efetuou pagamento de R$ 151,83 para a chave (83)995010004, em nome de Mariana Medeiros Ribeiro, Banco Serra. Não havia encomenda.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "sua encomenda está retida, pague a taxa de liberação",
+        "papel": "golpista",
+        "trecho": "sua encomenda está retida, pague a taxa de liberação",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 151,83",
+        "papel": "vitima",
+        "trecho": "Efetuou pagamento de R$ 151,83 para a chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83)995010004",
+        "papel": "golpista",
+        "trecho": "para a chave (83)995010004, em nome",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Mariana Medeiros Ribeiro",
+        "papel": "golpista",
+        "trecho": "em nome de Mariana Medeiros Ribeiro, Banco Serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Serra",
+        "papel": "golpista",
+        "trecho": "Mariana Medeiros Ribeiro, Banco Serra.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

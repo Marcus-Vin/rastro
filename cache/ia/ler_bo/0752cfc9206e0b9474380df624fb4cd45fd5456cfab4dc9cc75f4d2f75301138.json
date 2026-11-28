@@ -1,0 +1,57 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "0752cfc9206e0b9474380df624fb4cd45fd5456cfab4dc9cc75f4d2f75301138",
+  "data": "2026-11-28T16:52:22+00:00",
+  "entrada": {
+    "id": "BO-0068",
+    "texto": "Relata o comunicante que a Juliana, do RH da Conecta Talentos, chamou ele pra uma parada de \"é só curtir e avaliar produtos, você ganha de 50 a 300 por dia\". Lá pelas 7 da noite ela disse que \"falta só a última tarefa premium pra liberar tudo\" e ele mandou R$ 230 pro SEVERINO M ARAUJO, bco aurora. Ficou na mão. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia",
+        "papel": "golpista",
+        "trecho": "\"é só curtir e avaliar produtos, você ganha de 50 a 300 por dia\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta só a última tarefa premium pra liberar tudo",
+        "papel": "golpista",
+        "trecho": "\"falta só a última tarefa premium pra liberar tudo\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 230",
+        "papel": "vitima",
+        "trecho": "ele mandou R$ 230 pro SEVERINO M ARAUJO",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "SEVERINO M ARAUJO",
+        "papel": "golpista",
+        "trecho": "mandou R$ 230 pro SEVERINO M ARAUJO, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco aurora",
+        "papel": "golpista",
+        "trecho": "SEVERINO M ARAUJO, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "a Juliana, do RH da Conecta Talentos",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

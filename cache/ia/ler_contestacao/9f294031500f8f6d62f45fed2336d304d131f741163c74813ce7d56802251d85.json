@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "9f294031500f8f6d62f45fed2336d304d131f741163c74813ce7d56802251d85",
+  "data": "2026-11-28T17:00:08+00:00",
+  "entrada": {
+    "id": "MED-0171",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa noite. Hoje, por volta das oito e meia, paguei 640 reais por Pix como sinal de um notebook gamer anunciado num site de vendas. A vendedora disse que mandaria o produto amanhã por transportadora e me enviou um código de rastreio. Pesquisei o código e ele não existe. Desde então ela não responde mais. Peço o bloqueio e a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "640 reais",
+        "papel": "vitima",
+        "trecho": "paguei 640 reais por Pix",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje, por volta das oito e meia",
+        "papel": "vitima",
+        "trecho": "Hoje, por volta das oito e meia, paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "6ba753fc240209704698ffd8bad8cf1f279c168c968bb57d4b5ce265d180247f",
+  "data": "2026-11-28T17:00:00+00:00",
+  "entrada": {
+    "id": "MED-0127",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "faz quase duas semanas que paguei R$ 950 de sinal duma moto na chave f1476fde-3c2a-7aeb-a84b-18d24c6099ac. o cara sumiu"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "f1476fde-3c2a-7aeb-a84b-18d24c6099ac",
+        "papel": "golpista",
+        "trecho": "na chave f1476fde-3c2a-7aeb-a84b-18d24c6099ac",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 950",
+        "papel": "vitima",
+        "trecho": "paguei R$ 950 de sinal",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "faz quase duas semanas",
+        "papel": "vitima",
+        "trecho": "faz quase duas semanas que paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

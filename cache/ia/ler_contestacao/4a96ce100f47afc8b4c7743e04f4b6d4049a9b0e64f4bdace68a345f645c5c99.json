@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "4a96ce100f47afc8b4c7743e04f4b6d4049a9b0e64f4bdace68a345f645c5c99",
+  "data": "2026-11-28T17:32:20+00:00",
+  "entrada": {
+    "id": "MED-0036",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Fiz um Pix de R$ 1280 para Mariana num investimento e já percebi que é golpe. Peço o bloqueio."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1280",
+        "papel": "vitima",
+        "trecho": "Fiz um Pix de R$ 1280 para Mariana",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Mariana",
+        "papel": "golpista",
+        "trecho": "para Mariana num investimento",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

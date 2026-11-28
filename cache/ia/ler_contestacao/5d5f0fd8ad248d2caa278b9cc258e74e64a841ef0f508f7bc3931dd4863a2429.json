@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5d5f0fd8ad248d2caa278b9cc258e74e64a841ef0f508f7bc3931dd4863a2429",
+  "data": "2026-11-28T16:59:36+00:00",
+  "entrada": {
+    "id": "MED-0013",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei R$ 620,00 de sinal de uma moto hoje à noite e a vendedora já sumiu. quero contestar"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 620,00",
+        "papel": "vitima",
+        "trecho": "paguei R$ 620,00 de sinal de uma moto",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje à noite",
+        "papel": "vitima",
+        "trecho": "paguei R$ 620,00 de sinal de uma moto hoje à noite",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

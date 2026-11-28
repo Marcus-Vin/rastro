@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "878cfa6d1b4e7694306328c37d1132fa30e24944d304fef332ea2c3b794f7b33",
+  "data": "2026-11-28T17:00:06+00:00",
+  "entrada": {
+    "id": "MED-0158",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa noite. Hoje, por volta das oito e meia, paguei R$ 600 na chave 83 99123-4567 como sinal de uma moto 150 anunciada num site de vendas. O vendedor dizia que precisava vender rápido e que só mostraria a moto depois do sinal. Logo depois do pagamento ele parou de responder e o anúncio sumiu. Estou abrindo esta contestação poucas horas depois, na esperança de bloquear o valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 600",
+        "papel": "vitima",
+        "trecho": "paguei R$ 600 na chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83 99123-4567",
+        "papel": "golpista",
+        "trecho": "na chave 83 99123-4567 como sinal",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje, por volta das oito e meia",
+        "papel": "vitima",
+        "trecho": "Hoje, por volta das oito e meia, paguei",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "O vendedor dizia que precisava vender rápido e que só mostraria a moto depois do sinal.",
+        "papel": "golpista",
+        "trecho": "O vendedor dizia que precisava vender rápido e que só mostraria a moto depois do sinal.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

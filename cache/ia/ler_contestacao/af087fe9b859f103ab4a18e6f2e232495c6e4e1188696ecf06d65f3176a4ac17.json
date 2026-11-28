@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "af087fe9b859f103ab4a18e6f2e232495c6e4e1188696ecf06d65f3176a4ac17",
+  "data": "2026-11-28T17:32:23+00:00",
+  "entrada": {
+    "id": "MED-0049",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a contestação de uma transferência de 2.850 reais realizada há pouco, após ligação de falso gerente do banco."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "2.850 reais",
+        "papel": "vitima",
+        "trecho": "transferência de 2.850 reais realizada há pouco",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "há pouco",
+        "papel": "vitima",
+        "trecho": "transferência de 2.850 reais realizada há pouco",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

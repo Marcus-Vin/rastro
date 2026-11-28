@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "262d2cf0209e1a8157596f3be470f47609be77887e07569fa46adaafbd87b428",
+  "data": "2026-11-28T16:52:14+00:00",
+  "entrada": {
+    "id": "BO-0045",
+    "texto": "Investi R$ 1050 com o Rafael da Vértice Invest na chave (83) 98518-1849, banco serra, e não recebi nada. Liguei no 0800 701 1100 do meu banco. Meu telefone: (83) 99459-5533.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Rafael",
+        "papel": "golpista",
+        "trecho": "Investi R$ 1050 com o Rafael da Vértice Invest",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1050",
+        "papel": "vitima",
+        "trecho": "Investi R$ 1050 com o Rafael",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83) 98518-1849",
+        "papel": "golpista",
+        "trecho": "na chave (83) 98518-1849, banco serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco serra",
+        "papel": "golpista",
+        "trecho": "na chave (83) 98518-1849, banco serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(83) 99459-5533",
+        "papel": "vitima",
+        "trecho": "Meu telefone: (83) 99459-5533.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

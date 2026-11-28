@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "306aeb80b59eeb62045d0c55f0e07be8c7f93410a6c3b057853861f0155dc503",
+  "data": "2026-11-28T17:32:30+00:00",
+  "entrada": {
+    "id": "MED-0090",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito o bloqueio de 2.270 reais transferidos hoje à noite para Fabio Lima Teixeira, chave fabio.3752@mail.example, após ligação de falsa central."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "2.270 reais",
+        "papel": "vitima",
+        "trecho": "bloqueio de 2.270 reais transferidos hoje",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje à noite",
+        "papel": "vitima",
+        "trecho": "transferidos hoje à noite",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Fabio Lima Teixeira",
+        "papel": "golpista",
+        "trecho": "para Fabio Lima Teixeira, chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "fabio.3752@mail.example",
+        "papel": "golpista",
+        "trecho": "chave fabio.3752@mail.example, após",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "falsa central",
+        "papel": "instituicao",
+        "trecho": "após ligação de falsa central.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

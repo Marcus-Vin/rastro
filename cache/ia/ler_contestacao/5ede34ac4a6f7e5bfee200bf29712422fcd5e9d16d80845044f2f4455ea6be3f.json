@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5ede34ac4a6f7e5bfee200bf29712422fcd5e9d16d80845044f2f4455ea6be3f",
+  "data": "2026-11-28T17:00:00+00:00",
+  "entrada": {
+    "id": "MED-0124",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "pô, no domingo paguei 350 reais pro severino.pix7 @ correio.example, taxa de trampo online. nada caiu"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "severino.pix7 @ correio.example",
+        "papel": "golpista",
+        "trecho": "paguei 350 reais pro severino.pix7 @ correio.example",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "350 reais",
+        "papel": "vitima",
+        "trecho": "paguei 350 reais pro",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "no domingo",
+        "papel": "vitima",
+        "trecho": "no domingo paguei",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "severino",
+        "papel": "golpista",
+        "trecho": "pro severino.pix7",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "taxa de trampo online",
+        "papel": "golpista",
+        "trecho": "taxa de trampo online",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

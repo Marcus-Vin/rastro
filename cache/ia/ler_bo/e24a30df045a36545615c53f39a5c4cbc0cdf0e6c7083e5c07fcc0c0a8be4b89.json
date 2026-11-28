@@ -1,0 +1,83 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "e24a30df045a36545615c53f39a5c4cbc0cdf0e6c7083e5c07fcc0c0a8be4b89",
+  "data": "2026-11-28T16:52:34+00:00",
+  "entrada": {
+    "id": "BO-0104",
+    "texto": "Na segunda-feira, dia 5 de outubro, eu vi no FeiraJá dois ingressos para o show que eu queria muito ir. A vendedora, SANDRA RIBEIRO GOMES, disse que \"os ingressos são originais, comprei e não vou poder ir\" e mandou foto dos ingressos impressos e do comprovante de compra. Perguntei se podia pagar depois de receber e ela falou que \"tem outro rapaz querendo, preciso confirmar agora\". Fiquei com medo de perder e paguei R$ 530 no fim da manhã, pelo Pix, na chave sandra.negocios84 @ mail.example, bco serra. Ela disse que ia mandar os ingressos por e-mail à tarde. À noite eu ainda não tinha recebido nada. Mandei mensagem e ela não respondia mais. Ainda à noite vi no grupo do show que outras pessoas tinham comprado da mesma vendedora e também não receberam.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Sandra: os ingressos são originais, comprei e não vou poder ir\nSandra: pix sandra.negocios84 @ mail.example\nMariana: mandei agora"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "SANDRA RIBEIRO GOMES",
+        "papel": "golpista",
+        "trecho": "A vendedora, SANDRA RIBEIRO GOMES, disse",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "os ingressos são originais, comprei e não vou poder ir",
+        "papel": "golpista",
+        "trecho": "os ingressos são originais, comprei e não vou poder ir",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "tem outro rapaz querendo, preciso confirmar agora",
+        "papel": "golpista",
+        "trecho": "tem outro rapaz querendo, preciso confirmar agora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 530",
+        "papel": "vitima",
+        "trecho": "paguei R$ 530 no fim da manhã",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "segunda-feira, dia 5 de outubro",
+        "papel": "vitima",
+        "trecho": "Na segunda-feira, dia 5 de outubro",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "sandra.negocios84 @ mail.example",
+        "papel": "golpista",
+        "trecho": "na chave sandra.negocios84 @ mail.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco serra",
+        "papel": "golpista",
+        "trecho": "bco serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "sandra.negocios84 @ mail.example",
+        "papel": "golpista",
+        "trecho": "pix sandra.negocios84 @ mail.example",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "os ingressos são originais, comprei e não vou poder ir",
+        "papel": "golpista",
+        "trecho": "os ingressos são originais, comprei e não vou poder ir",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

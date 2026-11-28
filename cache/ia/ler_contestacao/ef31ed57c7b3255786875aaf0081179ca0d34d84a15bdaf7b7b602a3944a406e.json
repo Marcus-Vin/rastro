@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "ef31ed57c7b3255786875aaf0081179ca0d34d84a15bdaf7b7b602a3944a406e",
+  "data": "2026-11-28T17:32:34+00:00",
+  "entrada": {
+    "id": "MED-0111",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Olá. Na quinta-feira, dia 5, recebi uma ligação de alguém que dizia ser do setor de fraudes do meu banco. A pessoa me orientou a instalar um aplicativo de suporte para proteger a conta. Pouco depois, saiu da minha conta um Pix de 3.400 reais para Renata Almeida Silva, que eu não fiz. Só percebi no dia seguinte, ao conferir o extrato. Fui à agência na sexta e me orientaram a abrir esta contestação. Peço a análise e a devolução do valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "3.400 reais",
+        "papel": "vitima",
+        "trecho": "saiu da minha conta um Pix de 3.400 reais para Renata Almeida Silva",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Renata Almeida Silva",
+        "papel": "golpista",
+        "trecho": "um Pix de 3.400 reais para Renata Almeida Silva, que eu não fiz",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "quinta-feira, dia 5",
+        "papel": "vitima",
+        "trecho": "Na quinta-feira, dia 5, recebi uma ligação",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "instalar um aplicativo de suporte para proteger a conta",
+        "papel": "golpista",
+        "trecho": "A pessoa me orientou a instalar um aplicativo de suporte para proteger a conta.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

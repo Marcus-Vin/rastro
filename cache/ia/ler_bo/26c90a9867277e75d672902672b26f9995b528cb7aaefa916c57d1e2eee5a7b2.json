@@ -1,0 +1,57 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "26c90a9867277e75d672902672b26f9995b528cb7aaefa916c57d1e2eee5a7b2",
+  "data": "2026-11-28T16:52:14+00:00",
+  "entrada": {
+    "id": "BO-0046",
+    "texto": "mano, o rafael da vertice invest disse que \"pra sacar precisa pagar o imposto da operação antes\". mandei R$ 820 na chave 83 99020-1614, da BEATRIZ R. OLIVEIRA, banco serra. o saque nunca caiu e o grupo foi apagdo.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pra sacar precisa pagar o imposto da operação antes",
+        "papel": "golpista",
+        "trecho": "pra sacar precisa pagar o imposto da operação antes",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "rafael",
+        "papel": "golpista",
+        "trecho": "o rafael da vertice invest disse",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 820",
+        "papel": "vitima",
+        "trecho": "mandei R$ 820 na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83 99020-1614",
+        "papel": "golpista",
+        "trecho": "na chave 83 99020-1614, da BEATRIZ",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "BEATRIZ R. OLIVEIRA",
+        "papel": "golpista",
+        "trecho": "da BEATRIZ R. OLIVEIRA, banco serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco serra",
+        "papel": "golpista",
+        "trecho": "BEATRIZ R. OLIVEIRA, banco serra",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

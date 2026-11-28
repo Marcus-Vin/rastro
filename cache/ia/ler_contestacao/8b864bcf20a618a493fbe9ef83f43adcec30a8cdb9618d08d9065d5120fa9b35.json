@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "8b864bcf20a618a493fbe9ef83f43adcec30a8cdb9618d08d9065d5120fa9b35",
+  "data": "2026-11-28T17:00:05+00:00",
+  "entrada": {
+    "id": "MED-0153",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Olá. No domingo à tarde recebi mensagem de um número desconhecido. A pessoa dizia ser meu filho, que tinha trocado de celular e precisava pagar uma conta urgente. Fiz um Pix de 930 reais. Na segunda, quando falei com meu filho pelo número antigo, ele não sabia de nada. Hoje fui à agência e me orientaram a abrir esta contestação. Peço a devolução do valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "930 reais",
+        "papel": "vitima",
+        "trecho": "Fiz um Pix de 930 reais.",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "domingo à tarde",
+        "papel": "vitima",
+        "trecho": "No domingo à tarde recebi mensagem de um número desconhecido.",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "A pessoa dizia ser meu filho, que tinha trocado de celular e precisava pagar uma conta urgente.",
+        "papel": "golpista",
+        "trecho": "A pessoa dizia ser meu filho, que tinha trocado de celular e precisava pagar uma conta urgente.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

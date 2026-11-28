@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5dd104c9ba172120cff1b16fea88db88d757629e4c7835ba1100298e1326b09f",
+  "data": "2026-11-28T17:32:36+00:00",
+  "entrada": {
+    "id": "MED-0115",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "faz duas semanas que paguei 99,52 de taxa de encomenda pro Jose Silva Almeida. era golpe"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "99,52",
+        "papel": "vitima",
+        "trecho": "paguei 99,52 de taxa de encomenda",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Jose Silva Almeida",
+        "papel": "golpista",
+        "trecho": "pro Jose Silva Almeida",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "faz duas semanas",
+        "papel": "vitima",
+        "trecho": "faz duas semanas que paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

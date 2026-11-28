@@ -1,0 +1,118 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "f7b60c4cf09852408797db8be6cf518317b05fb93259cd248eda426e5d41c377",
+  "data": "2026-11-28T17:33:26+00:00",
+  "entrada": {
+    "id": "BO-0028",
+    "texto": "Relata o comunicante que tava atrás de uma moto barata e viu no FeiraJá uma 160 cilindradas 2019 por R$ 3.500,00. A vendedora, BEATRIZ L. SOUZA, disse que era \"preço baixo pq preciso vender rapido\" e pediu um sinal pra separar. O comunicante pagou 780 reais via Pix na chave BEATRIZ.NEGOCIOS67@CORREIO.EXAMPLE, Banco Aurora, no fim da manhã. Depois disso a vendedora começou a enrolar, dizendo que a moto tava na casa da mãe, e no fim do dia bloqueou o comunicante. Ele ligou pro atendimento do FeiraJá, no (11) 3090-4412, que só abriu uma reclamação, e depois pro 0800 733 2200 do banco dele, que orientou a fazer o boletim. Telefone do comunicante: 83 98848-9486.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 08/09/2026 11:07\nValor: R$ 780,00\nDestino: BEATRIZ LIMA SOUZA\nCPF: ***.612.253-**\nInstituição: BANCO AURORA\nChave Pix: beatriz.negocios67@correio.example\nID: E99000003202609081107ES7QMZ5ET0N"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "BEATRIZ L. SOUZA",
+        "papel": "golpista",
+        "trecho": "A vendedora, BEATRIZ L. SOUZA, disse",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "780 reais",
+        "papel": "vitima",
+        "trecho": "O comunicante pagou 780 reais via Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "BEATRIZ.NEGOCIOS67@CORREIO.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "na chave BEATRIZ.NEGOCIOS67@CORREIO.EXAMPLE, Banco Aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "BEATRIZ.NEGOCIOS67@CORREIO.EXAMPLE, Banco Aurora, no fim",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "preço baixo pq preciso vender rapido",
+        "papel": "golpista",
+        "trecho": "\"preço baixo pq preciso vender rapido\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "Ele ligou pro atendimento do FeiraJá, no (11) 3090-4412",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83 98848-9486",
+        "papel": "vitima",
+        "trecho": "Telefone do comunicante: 83 98848-9486.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "08/09/2026 11:07",
+        "papel": "vitima",
+        "trecho": "Data: 08/09/2026 11:07",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 780,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 780,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "BEATRIZ LIMA SOUZA",
+        "papel": "golpista",
+        "trecho": "Destino: BEATRIZ LIMA SOUZA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.612.253-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.612.253-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "beatriz.negocios67@correio.example",
+        "papel": "golpista",
+        "trecho": "Chave Pix: beatriz.negocios67@correio.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000003202609081107ES7QMZ5ET0N",
+        "papel": "golpista",
+        "trecho": "ID: E99000003202609081107ES7QMZ5ET0N",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

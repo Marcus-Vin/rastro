@@ -1,0 +1,115 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "70db7b28ef25d46fe71ee6b8ee7c1df9e28329df52cbd137ad48f201da458861",
+  "data": "2026-11-28T16:52:42+00:00",
+  "entrada": {
+    "id": "BO-0130",
+    "texto": "Venho registrar que, por volta das 6 da tarde, a recrutadora Daniela, que trabalha com a Juliana do RH da Conecta Talentos, disse que \"todo mundo do grupo já sacou hoje\". Efetuei pagamento de R$ 380 na chave daniela.negocios33@correio.example, aurora. Contatei o 0800 721 0000. Telefone: 83986466431.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 380,00\nData: 07/11/2026 17:59\nRecebedor: DANIELA SOUZA LIMA\nCPF/CNPJ: ***.267.381-**\nInstituição: Banco Aurora\nChave: daniela.negocios33@correio.example\nE2E: E99000002202611071759VM8A22UJ1ZY"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Daniela: falta só a última tarefa premium pra liberar tudo\nDaniela: pix daniela.negocios33@correio.example\nHenrique: pago"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Daniela",
+        "papel": "golpista",
+        "trecho": "a recrutadora Daniela, que trabalha",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "daniela.negocios33@correio.example",
+        "papel": "golpista",
+        "trecho": "na chave daniela.negocios33@correio.example, aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 380",
+        "papel": "vitima",
+        "trecho": "Efetuei pagamento de R$ 380 na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83986466431",
+        "papel": "vitima",
+        "trecho": "Telefone: 83986466431.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 380,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 380,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "07/11/2026 17:59",
+        "papel": "vitima",
+        "trecho": "Data: 07/11/2026 17:59",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "DANIELA SOUZA LIMA",
+        "papel": "golpista",
+        "trecho": "Recebedor: DANIELA SOUZA LIMA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.267.381-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.267.381-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Aurora",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "daniela.negocios33@correio.example",
+        "papel": "golpista",
+        "trecho": "Chave: daniela.negocios33@correio.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000002202611071759VM8A22UJ1ZY",
+        "papel": "golpista",
+        "trecho": "E2E: E99000002202611071759VM8A22UJ1ZY",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta só a última tarefa premium pra liberar tudo",
+        "papel": "golpista",
+        "trecho": "falta só a última tarefa premium pra liberar tudo",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "daniela.negocios33@correio.example",
+        "papel": "golpista",
+        "trecho": "pix daniela.negocios33@correio.example",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

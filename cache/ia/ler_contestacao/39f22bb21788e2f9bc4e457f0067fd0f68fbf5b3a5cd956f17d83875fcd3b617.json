@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "39f22bb21788e2f9bc4e457f0067fd0f68fbf5b3a5cd956f17d83875fcd3b617",
+  "data": "2026-11-28T17:32:22+00:00",
+  "entrada": {
+    "id": "MED-0045",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei R$ 840,00 ontem pra Priscila Souza, chave 520e8d1d-899c-a06c-0cb5-01c93f7867e5, num robô de investimento furado. devolve aí"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 840,00",
+        "papel": "vitima",
+        "trecho": "paguei R$ 840,00 ontem",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "ontem",
+        "papel": "vitima",
+        "trecho": "paguei R$ 840,00 ontem",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Priscila Souza",
+        "papel": "golpista",
+        "trecho": "pra Priscila Souza, chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "520e8d1d-899c-a06c-0cb5-01c93f7867e5",
+        "papel": "golpista",
+        "trecho": "chave 520e8d1d-899c-a06c-0cb5-01c93f7867e5, num robô",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

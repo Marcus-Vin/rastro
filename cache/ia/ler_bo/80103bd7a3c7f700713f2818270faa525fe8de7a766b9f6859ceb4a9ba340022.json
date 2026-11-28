@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "80103bd7a3c7f700713f2818270faa525fe8de7a766b9f6859ceb4a9ba340022",
+  "data": "2026-11-28T16:52:38+00:00",
+  "entrada": {
+    "id": "BO-0115",
+    "texto": "A vítima pagou R$ 950,00 de reserva de casa de praia na chave larissa.oficial27@correio.example, serra. Ligou no 0800 733 2200. Telefone: 83 9 9685 8439.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Anfitriã: metade agora e metade na entrega das chaves\nAnfitriã: pix larissa.oficial27@correio.example\nGabriela: ok"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 950,00",
+        "papel": "vitima",
+        "trecho": "pagou R$ 950,00 de reserva",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "larissa.oficial27@correio.example",
+        "papel": "golpista",
+        "trecho": "na chave larissa.oficial27@correio.example, serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 733 2200",
+        "papel": "instituicao",
+        "trecho": "Ligou no 0800 733 2200",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "larissa.oficial27@correio.example",
+        "papel": "golpista",
+        "trecho": "pix larissa.oficial27@correio.example",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "metade agora e metade na entrega das chaves",
+        "papel": "golpista",
+        "trecho": "metade agora e metade na entrega das chaves",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

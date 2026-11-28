@@ -1,0 +1,97 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "436bff18c48e9ad423e75f266a21057581c23e285273ecf592efb8aa6aa5a42f",
+  "data": "2026-11-28T17:33:26+00:00",
+  "entrada": {
+    "id": "BO-0031",
+    "texto": "a vítima comprou um celular top de linha de O. M. BARBOSA e pagou R$ 820,00 no pix otavio.negocios77@mail.example, Banco Litoral. o cara falou \"tenho mais 3 interessado, se mandar o sinal hj ela é sua\" e depois sumiu.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 820,00\nData: 11/10/2026 19:10\nRecebedor: OTAVIO MONTEIRO BARBOSA\nCPF/CNPJ: ***.839.892-**\nInstituição: Banco Litoral\nChave: otavio.negocios77@mail.example\nE2E: E99000001202610111910H6TP6WDZS17"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "otavio.negocios77@mail.example",
+        "papel": "golpista",
+        "trecho": "pagou R$ 820,00 no pix otavio.negocios77@mail.example, Banco Litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Litoral",
+        "papel": "golpista",
+        "trecho": "pix otavio.negocios77@mail.example, Banco Litoral.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 820,00",
+        "papel": "vitima",
+        "trecho": "pagou R$ 820,00 no pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+        "papel": "golpista",
+        "trecho": "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "OTAVIO MONTEIRO BARBOSA",
+        "papel": "golpista",
+        "trecho": "Recebedor: OTAVIO MONTEIRO BARBOSA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.839.892-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.839.892-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Litoral",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Litoral",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "otavio.negocios77@mail.example",
+        "papel": "golpista",
+        "trecho": "Chave: otavio.negocios77@mail.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 820,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 820,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "11/10/2026 19:10",
+        "papel": "vitima",
+        "trecho": "Data: 11/10/2026 19:10",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202610111910H6TP6WDZS17",
+        "papel": "vitima",
+        "trecho": "E2E: E99000001202610111910H6TP6WDZS17",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}
