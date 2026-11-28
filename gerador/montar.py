@@ -45,7 +45,9 @@ def digitos(s: str) -> str:
 
 def contem(texto: str, forma: str) -> bool:
     """A forma aparece inteira: 'R$ 800' não vale dentro de 'R$ 8000', nem uma chave dentro de outra maior."""
-    return re.search(r"(?<![\w.@])" + re.escape(forma) + r"(?![\w@]|[.,]\d)", texto) is not None
+    antes = r"(?<![\w.@])" if forma[:1].isalnum() else ""
+    depois = r"(?![\w@]|[.,]\d)" if forma[-1:].isalnum() else ""
+    return re.search(antes + re.escape(forma) + depois, texto) is not None
 
 
 def problemas(texto: str, obrigatorias: list[str], permitidos: dict) -> list[str]:

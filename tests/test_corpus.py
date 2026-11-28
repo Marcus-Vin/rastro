@@ -234,4 +234,5 @@ def test_montar_recusa_identificador_fora_da_ficha():
     assert problemas("paguei R$ 8000", ["R$ 800"], permitidos)
     assert problemas("paguei R$ 800,50", ["R$ 800"], permitidos)
     assert problemas("paguei R$ 800.", ["R$ 800"], permitidos) == []
+    assert problemas("chave(83) 99123-4567", ["(83) 99123-4567"], permitidos) == []
     assert problemas("central +55 (11) 3090-4412", [], dict(permitidos, central_feiraja=["(11) 3090-4412"])) == []
