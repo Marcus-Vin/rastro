@@ -174,6 +174,8 @@ def test_banco(texto, esperado):
     ("Banco Aurora ag 1 cc 0045123:9", None),
     ("banco aurora ag 1 cc 45123-9/titular", "AUR-0001-0045123-9"),
     ("banco aurora ag 1 cc 451239 1.500 reais", None),
+    ("Pode ser Banco Aurora ag 1 cc 45123-9", "AUR-0001-0045123-9"),
+    ("Banco Aurora (ag 1, cc 451239)", "AUR-0001-0045123-9"),
     ("Banco Aurora ag 1 conta 0045123 dígito 9", "AUR-0001-0045123-9"),
     ("Banco Aurora ag 1 conta 0045123 dv 9", "AUR-0001-0045123-9"),
     ("Banco Aurora ag 1 conta 0045123, digito 9", "AUR-0001-0045123-9"),

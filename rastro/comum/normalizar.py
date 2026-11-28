@@ -139,9 +139,14 @@ def banco(texto: str) -> str | None:
     return None
 
 
-def _banco_no_texto(texto: str) -> tuple[str, str] | None:
-    """Acha o banco dentro de um texto maior; devolve (código, texto sem o banco)."""
+def _banco_no_texto(texto: str, so_composto: bool = False) -> tuple[str, str] | None:
+    """Acha o banco dentro de um texto maior; devolve (código, texto sem o banco).
+
+    `so_composto` ignora apelido de uma palavra só (`ser`, `litoral`), que também é palavra comum.
+    """
     for apelido, codigo in _apelidos():
+        if so_composto and " " not in apelido:
+            continue
         padrao = r"\b" + r"[\s.]+".join(map(re.escape, apelido.split())) + r"\b\.?"
         achado = re.search(padrao, texto)
         if achado:
@@ -167,7 +172,7 @@ def conta(texto: str) -> str | None:
     if not achado:
         return None
     codigo, resto = achado
-    outro = _banco_no_texto(resto)
+    outro = _banco_no_texto(resto, so_composto=True)
     if outro and outro[0] != codigo:
         return None
 
@@ -191,7 +196,7 @@ def conta(texto: str) -> str | None:
     digito = next((g for g in numero.groups()[1:] if g), None)
     if digito is None:
         depois = resto[numero.end() :]
-        if re.match(r"[^\s,;.]", depois) or re.search(r"\d", re.split("[,;]", depois)[0]):
+        if re.match(r"[^\s,;.)\]]", depois) or re.search(r"\d", re.split("[,;]", depois)[0]):
             return None
         corpo, digito = corpo[:-1], corpo[-1]
     if not corpo or len(corpo) > 7:
