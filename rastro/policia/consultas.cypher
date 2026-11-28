@@ -6,6 +6,7 @@
 // 1. A rede da Ana inteira: os BOs da rede do BO-0001, as ligações, as travas e o que cada BO cita.
 MATCH (a:BO {id: "BO-0001"})
 MATCH (b:BO {rede: a.rede})-[r]-(x)
+WHERE coalesce(r.fonte, "bo") <> "rif" AND NOT x:Sigiloso
 RETURN b, r, x;
 
 // 2. Que BOs citam esta conta (com o trecho de onde o dado saiu).
@@ -41,3 +42,42 @@ ORDER BY bos DESC, rede, valor;
 MATCH (a:BO)-[l:LIGADO {comprovada: false}]->(b:BO)
 RETURN a.id AS bo_a, b.id AS bo_b, l.tipo AS tipo, l.motivo AS motivo
 ORDER BY bo_a, bo_b;
+
+// As consultas 8 a 13 são para uso restrito na instalação da polícia.
+// Após montar as redes dos BOs, grave o RIF com:
+// RASTRO_NEO4J_RIF=1 python -m rastro.policia.grafo_rif saidas/rifs.json
+
+// 8. O caminho da Ana: BO → conta laranja → RIF → conta central, uma pista nova.
+MATCH p = (:BO {id: "BO-0001"})-[:CITA]->(:Conta)<-[:CONTA_DO_RIF]-(:RIF:Sigiloso)
+          -[:CONTRAPARTE {achado: "pista_nova"}]->(:Conta)
+RETURN p;
+
+// 9. O caminho pelas arestas de fluxo do mesmo RIF, até 3 saltos.
+MATCH p = (:BO {id: "BO-0001"})-[:CITA]->(:Conta)-[:ENVIOU_PARA*1..3]->(central:Conta)
+WITH p, central, relationships(p)[1..] AS f
+WHERE NOT (central)<-[:CITA]-(:BO) AND all(a IN f WHERE a.rif = head(f).rif)
+RETURN p, any(a IN f WHERE a.hipotese) AS hipotese;
+
+// 10. Contas centrais que recebem de várias laranjas na mesma rede, no mesmo RIF.
+MATCH (b:BO)-[:CITA]->(l:Conta)<-[:CONTA_DO_RIF]-(r:RIF)-[:CONTRAPARTE]->(central:Conta)
+MATCH (l)-[f:ENVIOU_PARA]->(central)
+WHERE b.rede IS NOT NULL AND f.rif = r.id
+RETURN b.rede AS rede, r.id AS rif, central.id AS conta_central,
+       count(DISTINCT l) AS laranjas, count(DISTINCT CASE WHEN f.hipotese THEN l END) AS hipoteticas
+ORDER BY laranjas DESC, rede, rif, conta_central;
+
+// 11. Pistas novas e reforços para os BOs da rede atual da Ana.
+MATCH (a:BO {id: "BO-0001"}), (r:RIF)-[:SOBRE]->(b:BO)
+WHERE b = a OR b.rede = a.rede
+MATCH (r)-[x]->(n) WHERE x.achado IS NOT NULL
+RETURN DISTINCT r.id AS rif, x.achado AS achado, type(x) AS relacao, n.id AS alvo
+ORDER BY achado, alvo;
+
+// 12. A trava do homônimo: o nome não liga a pessoa do RIF ao BO.
+MATCH p = (:RIF)-[:TRAVA {tipo: "homonimo"}]->(:BO)
+RETURN p;
+
+// 13. A visão sem RIF: a rede da Ana só mostra o que os BOs citam.
+MATCH (a:BO {id: "BO-0001"}), (b:BO)-[r]-(x)
+WHERE (b = a OR b.rede = a.rede) AND coalesce(r.fonte, "bo") <> "rif" AND NOT x:Sigiloso
+RETURN b, r, x;

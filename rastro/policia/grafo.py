@@ -15,17 +15,25 @@ ou se atualizam, e só as arestas dos BOs que vieram na chamada são refeitas.
 A `rede` gravada nos BOs é sempre a da última chamada (os ids `G-n` são dela).
 
 Variáveis (no `.env`): NEO4J_URI, NEO4J_USER e NEO4J_PASSWORD.
+O RIF só é gravado com RASTRO_NEO4J_RIF=1 na instalação da polícia.
 """
 
-import os
+from __future__ import annotations
 
-from neo4j import Driver, GraphDatabase
+import os
+import re
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from neo4j import Driver
 
 ROTULOS_DO_P2 = ("BO", "Identificador")
 _TEMPO_DE_CONEXAO = 5  # segundos; com o banco fora do ar, a tela não fica esperando
 
 
 def conectar() -> Driver:
+    from neo4j import GraphDatabase
+
     driver = GraphDatabase.driver(
         os.environ["NEO4J_URI"].strip(),
         auth=(os.environ.get("NEO4J_USER", "neo4j"), os.environ.get("NEO4J_PASSWORD", "")),
@@ -47,7 +55,8 @@ def _ingerir(tx, bos: list[str], citacoes: list[dict], ligacoes: list[dict], tra
     # os ids G-n são da chamada: rede de BO que não veio nela poderia repetir um nome
     tx.run("MATCH (b:BO) WHERE b.rede IS NOT NULL REMOVE b.rede")
     tx.run(
-        "UNWIND $bos AS id MATCH (b:BO {id: id})-[r:CITA|LIGADO|TRAVA]-() DELETE r",
+        "UNWIND $bos AS id MATCH (b:BO {id: id})-[r:CITA|LIGADO|TRAVA]-() "
+        "WHERE coalesce(r.fonte, '') <> 'rif' DELETE r",
         bos=bos,
     )
     tx.run("UNWIND $pares AS p MATCH (b:BO {id: p.bo}) SET b.rede = p.rede", pares=rede_de)
@@ -55,6 +64,7 @@ def _ingerir(tx, bos: list[str], citacoes: list[dict], ligacoes: list[dict], tra
         "UNWIND $citacoes AS c "
         "MATCH (b:BO {id: c.bo}) "
         "MERGE (i:Identificador {id: c.id}) SET i.campo = c.campo, i.valor = c.valor, i.generico = c.generico "
+        "FOREACH (_ IN CASE WHEN c.campo = 'conta' THEN [1] ELSE [] END | SET i:Conta) "
         "MERGE (b)-[r:CITA]->(i) SET r.trecho = c.trecho, r.fonte = c.fonte, r.comprovado = c.comprovado",
         citacoes=citacoes,
     )
@@ -72,7 +82,15 @@ def _ingerir(tx, bos: list[str], citacoes: list[dict], ligacoes: list[dict], tra
         travas=travas,
     )
     # identificador que nenhum BO cita mais (o BO foi relido sem ele)
-    tx.run("MATCH (i:Identificador) WHERE NOT (i)--() DELETE i")
+    tx.run("MATCH (i:Identificador) WHERE NOT i:Sigiloso AND NOT (i)--() DELETE i")
+
+
+def _garantir_ids(sessao, rotulos: tuple[str, ...]) -> None:
+    for rotulo in rotulos:
+        sessao.run(
+            f"CREATE CONSTRAINT rastro_p2_{rotulo.lower()}_id IF NOT EXISTS "
+            f"FOR (n:{rotulo}) REQUIRE n.id IS UNIQUE"
+        ).consume()
 
 
 def gravar(driver: Driver, bos: list[str], citacoes: list[dict], ligacoes: list[dict], travas: list[dict],
@@ -84,12 +102,110 @@ def gravar(driver: Driver, bos: list[str], citacoes: list[dict], ligacoes: list[
     Rodar duas vezes com a mesma entrada deixa o banco igual.
     """
     with driver.session() as sessao:
-        for rotulo in ROTULOS_DO_P2:
-            sessao.run(
-                f"CREATE CONSTRAINT rastro_p2_{rotulo.lower()}_id IF NOT EXISTS "
-                f"FOR (n:{rotulo}) REQUIRE n.id IS UNIQUE"
-            ).consume()
+        _garantir_ids(sessao, ROTULOS_DO_P2)
         sessao.execute_write(_ingerir, bos, citacoes, ligacoes, travas, redes)
+
+
+def rif_habilitado() -> bool:
+    return bool(os.environ.get("NEO4J_URI", "").strip()) and os.environ.get("RASTRO_NEO4J_RIF") == "1"
+
+
+def _ingerir_rif(tx, rif: dict) -> None:
+    rif_id = rif["rif_id"]
+    pessoas = []
+    identificadores = []
+    homonimos = {trava["pessoa"] for trava in rif["travas"] if trava["tipo"] == "homonimo"}
+    achados = {no["id"]: no["achado"] for no in rif["nos"]}
+    for no in rif["nos"]:
+        prefixo, _, valor = no["id"].partition(":")
+        if no["tipo"] == "pessoa":
+            nome, _, cpf = valor.rpartition("|")
+            if prefixo != "pessoa" or not nome or not re.fullmatch(r"[0-9]{6}|\?", cpf):
+                raise ValueError("Identificador de pessoa do RIF fora do contrato")
+            pessoas.append({**no, "nome": nome, "cpf_meio": None if cpf == "?" else cpf,
+                            "achado": None if no["id"] in homonimos else no["achado"]})
+        else:
+            conta = no["tipo"] == "conta"
+            identificadores.append({**no, "campo": "conta" if conta else "chave_pix", "valor": valor,
+                                    "banco": valor.split("-", 1)[0] if conta else None})
+
+    tx.run(
+        "MERGE (r:RIF {id: $id}) "
+        "SET r:Sigiloso, r.fonte = 'rif', r.rifs = [$id], r.pedido_id = $pedido, r.aviso = $aviso",
+        id=rif_id, pedido=rif["pedido_id"], aviso=rif["aviso"],
+    )
+    tx.run(
+        "MATCH ()-[a:SOBRE|ENVOLVE|TITULAR|CONTA_DO_RIF|CONTRAPARTE|ENVIOU_PARA|TRAVA]->() "
+        "WHERE a.fonte = 'rif' AND a.rif = $id DELETE a",
+        id=rif_id,
+    )
+    tx.run(
+        "MATCH (n:Sigiloso) WHERE $id IN n.rifs AND NOT n:RIF AND NOT n.id IN $nos "
+        "SET n.rifs = [id IN n.rifs WHERE id <> $id]",
+        id=rif_id, nos=list(achados),
+    )
+    tx.run(
+        "MATCH (r:RIF {id: $id}) UNWIND $bos AS bo "
+        "MATCH (b:BO {id: bo}) "
+        "MERGE (r)-[:SOBRE {fonte: 'rif', rif: $id}]->(b)",
+        id=rif_id, bos=rif["bos"],
+    )
+    tx.run(
+        "MATCH (r:RIF {id: $id}) UNWIND $pessoas AS p "
+        "MERGE (n:Pessoa {id: p.id}) "
+        "SET n:Sigiloso, n.nome = p.nome, n.cpf_meio = p.cpf_meio, n.sem_cpf = p.cpf_meio IS NULL, "
+        "n.fonte = 'rif' "
+        "FOREACH (_ IN CASE WHEN NOT $id IN coalesce(n.rifs, []) THEN [1] ELSE [] END | "
+        "SET n.rifs = coalesce(n.rifs, []) + $id) "
+        "MERGE (r)-[a:ENVOLVE {fonte: 'rif', rif: $id}]->(n) "
+        "SET a.papel = p.papel, a.achado = p.achado, a.origem = p.origem",
+        id=rif_id, pessoas=pessoas,
+    )
+    tx.run(
+        "MATCH (r:RIF {id: $id}) UNWIND $identificadores AS i "
+        "MERGE (n:Identificador {id: i.id}) "
+        "ON CREATE SET n:Sigiloso, n.fonte = 'rif', n.campo = i.campo, n.valor = i.valor "
+        "FOREACH (_ IN CASE WHEN n:Sigiloso AND NOT $id IN coalesce(n.rifs, []) THEN [1] ELSE [] END | "
+        "SET n.rifs = coalesce(n.rifs, []) + $id) "
+        "FOREACH (_ IN CASE WHEN i.tipo = 'conta' THEN [1] ELSE [] END | SET n:Conta, n.banco = i.banco) "
+        "FOREACH (_ IN CASE WHEN i.papel = 'contraparte' THEN [1] ELSE [] END | "
+        "MERGE (r)-[a:CONTRAPARTE {fonte: 'rif', rif: $id}]->(n) "
+        "SET a.achado = i.achado, a.origem = i.origem) "
+        "FOREACH (_ IN CASE WHEN i.papel = 'titular' THEN [1] ELSE [] END | "
+        "MERGE (r)-[a:CONTA_DO_RIF {fonte: 'rif', rif: $id}]->(n) "
+        "SET a.achado = i.achado, a.origem = i.origem)",
+        id=rif_id, identificadores=identificadores,
+    )
+    tx.run(
+        "UNWIND $titulares AS t "
+        "MATCH (p:Pessoa {id: t.pessoa}), (c:Conta:Identificador {id: t.conta}) "
+        "MERGE (p)-[a:TITULAR {fonte: 'rif', rif: $id}]->(c) SET a.achado = t.achado",
+        id=rif_id, titulares=[{**t, "achado": achados.get(t["conta"])} for t in rif["titulares"]],
+    )
+    tx.run(
+        "UNWIND $fluxos AS f "
+        "MATCH (o:Conta:Identificador {id: f.de}), (d:Conta:Identificador {id: f.para}) "
+        "MERGE (o)-[a:ENVIOU_PARA {fonte: 'rif', rif: $id}]->(d) "
+        "SET a.hipotese = f.hipotese, a.valor = CASE WHEN f.hipotese THEN null ELSE f.valor END, a.achado = f.achado",
+        id=rif_id, fluxos=[{**f, "achado": achados.get(f["para"])} for f in rif["fluxos"]],
+    )
+    tx.run(
+        "MATCH (r:RIF {id: $id}) UNWIND $travas AS t "
+        "MATCH (b:BO {id: t.bo}) "
+        "MERGE (r)-[a:TRAVA {tipo: t.tipo, pessoa: t.pessoa, fonte: 'rif', rif: $id}]->(b) "
+        "SET a.motivo = t.motivo",
+        id=rif_id, travas=rif["travas"],
+    )
+
+
+def gravar_rifs(driver: Driver, rifs: list[dict]) -> None:
+    """Espelha `saidas/rifs.json` no Neo4j da polícia, sem recalcular as ligações."""
+    if not rif_habilitado() or not rifs:
+        return
+    with driver.session() as sessao:
+        _garantir_ids(sessao, (*ROTULOS_DO_P2, "RIF", "Pessoa"))
+        for rif in rifs:
+            sessao.execute_write(_ingerir_rif, rif)
 
 
 def ler_redes(driver: Driver) -> dict[str, list[str]]:
