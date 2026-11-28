@@ -720,7 +720,8 @@ def gabarito(m: Mundo) -> dict:
         armadilhas.append(dict(tipo="comerciante_honesto", itens=[cid, med], nao_pode_juntar=True,
                                nota="Conta antiga, muitos pagadores, repasse lento e 1 contestação de desacordo comercial: não é suspeita."))
     das_redes = {c for r in redes for c in r["contas"]}
-    return dict(redes=redes, soltos=soltos, armadilhas=armadilhas,
+    vitimas = {f"V-{v['vid'] + 1:04d}": item_ids(v) for v in sorted(m.vitimas, key=lambda v: v["vid"])}
+    return dict(vitimas=vitimas, redes=redes, soltos=soltos, armadilhas=armadilhas,
                 contas_honestas=sorted(c for c in m.contas if c not in das_redes))
 
 
