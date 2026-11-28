@@ -489,12 +489,15 @@ class Mundo:
         for v in self.vitimas:
             if v["tem_med"]:
                 recente = ref - v["aberta_em"] < timedelta(days=7)
+                # o MED só devolve o que ainda está na conta quando a contestação é aberta
+                saldo = sum(l["valor"] if l["tipo"] == "entrada" else -l["valor"]
+                            for l in self.lancamentos[v["conta"]] if l["em"] <= v["aberta_em"])
                 if recente:
                     v["status"] = "em_analise"
-                elif v["golpe"] == "desacordo_comercial":
+                elif v["golpe"] == "desacordo_comercial" or saldo < v["valor"]:
                     v["status"] = "rejeitada"
                 else:
-                    v["status"] = "rejeitada" if self.r.random() < 0.65 else "aprovada"
+                    v["status"] = "aprovada"
                 v["aceita_como_fraude"] = (not recente) and v["golpe"] != "desacordo_comercial" and self.r.random() < 0.8
         for cid, conta in self.contas.items():
             ls = self.lancamentos[cid]
