@@ -30,6 +30,8 @@ from rastro.comum import genericos, ia, ia_conversa, normalizar
 from rastro.policia import agente_conferencia, consultas, embeddings, redes
 
 TAREFA = "analisar_grafo"
+# Só o agente usa este modelo; a leitura de BO e de contestação segue no `ia.MODELO`.
+MODELO = "claude-sonnet-5-5"
 MAX_TURNOS = 8
 MAX_SALTOS = 2
 MAX_PARECIDOS = 10
@@ -635,7 +637,7 @@ def analisar(entrada: dict, forcar_ao_vivo: bool = False, memoria: GrafoMemoria 
 
     for turno in range(1, MAX_TURNOS + 1):
         resposta = ia_conversa.conversar_turno(TAREFA, sistema, FERRAMENTAS, mensagens,
-                                              forcar_ao_vivo=forcar_ao_vivo)
+                                              forcar_ao_vivo=forcar_ao_vivo, modelo=MODELO)
         motivo_parada = resposta.get("stop_reason")
         if motivo_parada == "refusal":  # antes de qualquer ferramenta deste turno
             return _resultado(saida_entrada, turno, [*avisos, AVISO_RECUSA])

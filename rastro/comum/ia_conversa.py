@@ -16,10 +16,11 @@ from rastro.comum.ia import CacheAusente
 
 MAX_TOKENS = 16000
 EFFORT = "medium"
-def calcular_hash_conversa(tarefa: str, sistema: str, ferramentas: list[dict], mensagens: list[dict]) -> str:
+def calcular_hash_conversa(tarefa: str, sistema: str, ferramentas: list[dict], mensagens: list[dict],
+                           modelo: str | None = None) -> str:
     """sha256 de modelo, tarefa, texto do prompt, definição das ferramentas e mensagens até aqui."""
     partes = {
-        "modelo": ia.MODELO,
+        "modelo": modelo or ia.MODELO,
         "tarefa": tarefa,
         "prompt": sistema,
         "ferramentas": ferramentas,
@@ -36,9 +37,10 @@ def _bloco_em_dict(bloco) -> dict:
     return bloco.model_dump(mode="json", exclude_unset=True)
 
 
-def _conversar_api(sistema: str, ferramentas: list[dict], mensagens: list[dict]) -> dict:
+def _conversar_api(sistema: str, ferramentas: list[dict], mensagens: list[dict], modelo: str | None = None) -> dict:
+    modelo = modelo or ia.MODELO
     resposta = ia.criar_cliente().messages.create(
-        model=ia.MODELO,
+        model=modelo,
         max_tokens=MAX_TOKENS,
         thinking={"type": "adaptive"},
         output_config={"effort": EFFORT},
@@ -50,12 +52,12 @@ def _conversar_api(sistema: str, ferramentas: list[dict], mensagens: list[dict])
     return {
         "content": [_bloco_em_dict(bloco) for bloco in resposta.content],
         "stop_reason": resposta.stop_reason,
-        "modelo": getattr(resposta, "model", None) or ia.MODELO,
+        "modelo": getattr(resposta, "model", None) or modelo,
     }
 
 
 def conversar_turno(tarefa: str, sistema: str, ferramentas: list[dict], mensagens: list[dict],
-                    forcar_ao_vivo: bool = False) -> dict:
+                    forcar_ao_vivo: bool = False, modelo: str | None = None) -> dict:
     """Um turno da IA numa conversa com ferramentas: `{"content", "stop_reason", "modelo"}`.
 
     `content` é o conteúdo inteiro da resposta (com os blocos de thinking), para
@@ -64,7 +66,8 @@ def conversar_turno(tarefa: str, sistema: str, ferramentas: list[dict], mensagen
     altera `ia.chamar`: o cache das outras tarefas não muda.
     """
     sistema, ferramentas, mensagens = ia._lf(sistema), ia._lf(ferramentas), ia._lf(mensagens)
-    hash_chamada = calcular_hash_conversa(tarefa, sistema, ferramentas, mensagens)
+    modelo = modelo or ia.MODELO  # a tarefa pode usar outro modelo; o de `ia.chamar` não muda
+    hash_chamada = calcular_hash_conversa(tarefa, sistema, ferramentas, mensagens, modelo)
     arquivo = ia.caminho_cache(tarefa, hash_chamada)
     turno = 1 + sum(1 for mensagem in mensagens if mensagem.get("role") == "assistant")
 
@@ -77,10 +80,10 @@ def conversar_turno(tarefa: str, sistema: str, ferramentas: list[dict], mensagen
             )
         return json.loads(arquivo.read_text(encoding="utf-8"))["saida"]
 
-    saida = _conversar_api(sistema, ferramentas, mensagens)
+    saida = _conversar_api(sistema, ferramentas, mensagens, modelo)
     registro = {
         "tarefa": tarefa,
-        "modelo": ia.MODELO,
+        "modelo": modelo,
         "hash": hash_chamada,
         "data": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "turno": turno,

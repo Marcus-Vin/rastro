@@ -167,7 +167,7 @@ def test_chave_de_uma_rede_vira_achado_aceito(ambiente, monkeypatch):
 def test_parametros_da_api(ambiente, monkeypatch):
     _, cliente = gravar(monkeypatch, ENTRADA_CHAVE, *ROTEIRO_CHAVE)
     p = cliente.chamadas[0]
-    assert p["model"] == "claude-haiku-5-5" and p["max_tokens"] == 16000
+    assert p["model"] == agente.MODELO and p["max_tokens"] == 16000
     assert p["thinking"] == {"type": "adaptive"} and p["output_config"] == {"effort": "medium"}
     assert p["tool_choice"] == {"type": "auto"}
     assert "temperature" not in p and "budget_tokens" not in json.dumps(p)

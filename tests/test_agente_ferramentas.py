@@ -84,7 +84,7 @@ class IAFalsa:
     def __init__(self, *roteiro, repetir=None):
         self.roteiro, self.repetir, self.recebidas = list(roteiro), repetir, []
 
-    def __call__(self, tarefa, sistema, ferramentas, mensagens, forcar_ao_vivo=False):
+    def __call__(self, tarefa, sistema, ferramentas, mensagens, forcar_ao_vivo=False, modelo=None):
         self.recebidas.append(json.loads(json.dumps(mensagens)))
         return self.roteiro.pop(0) if self.roteiro else self.repetir
 
@@ -375,8 +375,9 @@ def test_chamada_a_api_usa_os_parametros_combinados(monkeypatch):
             return type("R", (), {"content": [], "stop_reason": "end_turn", "model": ia.MODELO})()
 
     monkeypatch.setattr(ia, "criar_cliente", lambda: type("C", (), {"messages": Mensagens()})())
-    ia_conversa._conversar_api("prompt", agente.FERRAMENTAS, [{"role": "user", "content": "oi"}])
-    assert recebido["model"] == "claude-haiku-5-5" and recebido["max_tokens"] == 16000
+    ia_conversa._conversar_api("prompt", agente.FERRAMENTAS, [{"role": "user", "content": "oi"}], agente.MODELO)
+    assert recebido["model"] == agente.MODELO == "claude-sonnet-5-5" and recebido["max_tokens"] == 16000
+    assert ia.MODELO == "claude-haiku-5-5"  # a leitura de BO e de contestação não mudou de modelo
     assert recebido["thinking"] == {"type": "adaptive"} and recebido["output_config"] == {"effort": "medium"}
     assert "temperature" not in recebido and "budget_tokens" not in json.dumps(recebido["thinking"])
 
