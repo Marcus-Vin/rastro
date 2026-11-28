@@ -21,6 +21,7 @@ _AGENCIA = re.compile(r"\bag(?:encia)?\b[\s.:]*(?:n[ro]?\b[\s.:]*)?(\d{1,4})(?:\
 _MARCA_CONTA = r"\b(?:c\s*/\s*c|cc|ct|conta(?:\s+corrente)?|corrente)\b[\s.:]*(?:n[ro]?\b[\s.:]*)?"
 _CONTA_MARCADA = re.compile(_MARCA_CONTA + r"(\d[\d.]*)(?:\s*-\s*([\dx]))?(?![\d-])")
 _CONTA_COM_DIGITO = re.compile(r"(?<![\d-])(\d[\d.]*)\s*-\s*([\dx])(?![\d-])")
+_FORMATO_CPF = re.compile(r"\d{3}\.\d{3}\.\d{3}\s*[-/\u2010-\u2015]\s*\d{2}(?!\d)")
 _NUMERO = re.compile(r"\d[\d.,]*")
 _HORA_MINUTO = re.compile(r"(?<!\d)(\d{1,2})\s*(?::|h(?:oras?|rs?|s)?)\s*(\d{2})(?!\d)")
 _HORA_CHEIA = re.compile(
@@ -44,6 +45,8 @@ def _sem_espaco(texto: str) -> str:
 
 def telefone(texto: str) -> str | None:
     """Só dígitos, com DDD, sem +55. `(83) 99123-4567` -> `83991234567`."""
+    if _FORMATO_CPF.search(texto):
+        return None
     digitos = re.sub(r"\D", "", texto)
     if re.match(r"\s*\+\s*55", texto):
         digitos = digitos[2:]
@@ -84,9 +87,15 @@ def chave_aleatoria(texto: str) -> str | None:
 
 
 def chave_pix(texto: str) -> str | None:
-    """Descobre se é e-mail, aleatória ou telefone. Nunca trata como CPF."""
+    """Descobre se é e-mail, aleatória ou telefone. Nunca trata como CPF.
+
+    Texto escrito como CPF (`123.456.789-09` ou com a palavra "CPF") devolve
+    None. Onze dígitos sem pontuação são ambíguos e seguem a regra do telefone.
+    """
     if "@" in texto:
         return email(texto)
+    if _FORMATO_CPF.search(texto) or re.search(r"\bcpf\b", texto, re.IGNORECASE):
+        return None
     return chave_aleatoria(texto) or telefone(texto)
 
 
