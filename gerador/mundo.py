@@ -711,7 +711,7 @@ def gabarito(m: Mundo) -> dict:
     roteiro = [min(v["bo_id"] for v in com_bo if v["rede"] == rid) for rid in emprego]
     homo, viz = por_arm["homonimo"][0], por_arm["vizinho_1_digito"][0]
     armadilhas = [
-        dict(tipo="homonimo", itens=[ana["bo_id"], homo["bo_id"]] + ([homo["med_id"]] if homo.get("med_id") else []),
+        dict(tipo="homonimo", itens=[ana["bo_id"], homo["bo_id"]],
              nao_pode_juntar=True,
              nota="MARCOS LIMA do homônimo é MARCOS FERREIRA LIMA (Banco Serra, CPF ***.987.654-**); o da R-1 é ***.123.456-**."),
         dict(tipo="chave_digitada_errada", itens=[ana["bo_id"]] + sorted(v["bo_id"] for v in por_arm["chave_digitada_errada"]),
