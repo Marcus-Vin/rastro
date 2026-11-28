@@ -104,15 +104,17 @@ GOLPES_FEIRAJA = {"anuncio_falso", "falso_aluguel", "falso_ingresso"}
 
 # (rede, golpe, nº de vítimas, (ambos, só BO, só contestação), nº de contas, janela)
 REDES_MENORES = [
-    ("R-2", "falsa_central", 16, 2, (datetime(2026, 9, 1), datetime(2026, 10, 20))),
-    ("R-3", "falso_emprego", 14, 1, (datetime(2026, 9, 10), datetime(2026, 10, 15))),
-    ("R-4", "falso_emprego", 12, 2, (datetime(2026, 10, 1), datetime(2026, 11, 10))),
-    ("R-5", "falso_emprego", 10, 1, (datetime(2026, 10, 20), datetime(2026, 11, 25))),
-    ("R-6", "falso_investimento", 18, 3, (datetime(2026, 9, 15), datetime(2026, 11, 20))),
+    ("R-2", "falsa_central", 20, 2, (datetime(2026, 9, 1), datetime(2026, 10, 20))),
+    ("R-3", "falso_emprego", 20, 2, (datetime(2026, 9, 10), datetime(2026, 10, 15))),
+    ("R-4", "falso_emprego", 18, 2, (datetime(2026, 10, 1), datetime(2026, 11, 10))),
+    ("R-5", "falso_emprego", 18, 1, (datetime(2026, 10, 20), datetime(2026, 11, 25))),
+    ("R-6", "falso_investimento", 20, 3, (datetime(2026, 9, 15), datetime(2026, 11, 20))),
 ]
-GOLPES_SOLTOS = ["anuncio_falso"] * 8 + ["falso_parente"] * 6 + ["falso_aluguel"] * 7 + ["falso_ingresso"] * 6 + \
-                ["falsa_central"] * 6 + ["encomenda"] * 5 + ["falso_investimento"] * 4
-N_SOLTOS = 42
+GOLPES_SOLTOS = ["anuncio_falso"] * 18 + ["falso_parente"] * 14 + ["falso_aluguel"] * 16 + ["falso_ingresso"] * 14 + \
+                ["falsa_central"] * 14 + ["encomenda"] * 12 + ["falso_investimento"] * 10
+N_SOLTOS = 98
+# Sobreposição do corpus inteiro (issue #1): 50% com BO e contestação, 30% só BO e 20% só contestação.
+TOTAL_VITIMAS = 250
 
 
 class Mundo:
@@ -203,6 +205,7 @@ class Mundo:
         for rede_id, golpe, n, n_contas, janela in REDES_MENORES:
             self.montar_rede_menor(rede_id, golpe, n, n_contas, janela)
         self.montar_soltos()
+        self.atribuir_lados()
         self.montar_comerciantes()
         self.distribuir_lados()
         self.numerar()
@@ -292,18 +295,13 @@ class Mundo:
                 ab = date(2023, self.r.randint(1, 12), self.r.randint(1, 28))
             contas.append(self.nova_conta(self.r.choice(COD_BANCOS), "laranja", rede_id, ab))
         self.redes[rede_id] = dict(rede_id=rede_id, golpe=golpe, contas=contas, conta_central=central)
-        lados = ["ambos"] * round(n * 0.5) + ["bo"] * round(n * 0.3)
-        lados += ["med"] * (n - len(lados))
-        self.r.shuffle(lados)
-        for i, lado in enumerate(lados):
-            self.nova_vitima(rede_id, golpe, contas[i % n_contas], self.momento(ini, fim), lado)
+        for i in range(n):
+            self.nova_vitima(rede_id, golpe, contas[i % n_contas], self.momento(ini, fim), None)
 
     def montar_soltos(self):
         golpes = list(GOLPES_SOLTOS)
         self.r.shuffle(golpes)
         golpes = golpes[:N_SOLTOS]
-        lados = ["ambos"] * 15 + ["bo"] * 20 + ["med"] * (N_SOLTOS - 35)
-        self.r.shuffle(lados)
         # armadilhas de conta: homônimo e vizinho a 1 dígito (sempre com BO)
         especiais = [
             dict(armadilha="homonimo", golpe="falso_ingresso", cod="SER", cid="SER-0002-0054410-6",
@@ -318,7 +316,7 @@ class Mundo:
             ab = datetime.fromisoformat(self.contas[cid]["aberta_em"]) + timedelta(days=3)
             v = self.nova_vitima(None, e["golpe"], cid, self.momento(max(ab, INICIO), FIM - timedelta(days=2)), e["lado"])
             v["armadilha"] = e["armadilha"]
-        for golpe, lado in zip(golpes, lados):
+        for golpe in golpes:
             quando = self.momento(INICIO, FIM)
             if self.r.random() < 0.6:
                 ab = (quando - timedelta(days=self.r.randint(3, 40))).date()
@@ -326,8 +324,23 @@ class Mundo:
                 ab = date(self.r.randint(2019, 2025), self.r.randint(1, 12), self.r.randint(1, 28))
             situacao = "fraudulent_access" if golpe == "falsa_central" and self.r.random() < 0.5 else "scam"
             cid = self.nova_conta(self.r.choice(COD_BANCOS), "solto", None, ab)
-            v = self.nova_vitima(None, golpe, cid, quando, lado)
+            v = self.nova_vitima(None, golpe, cid, quando, None)
             v["situacao_tipo"] = situacao
+
+    def atribuir_lados(self):
+        """Sorteia os lados das redes menores e dos soltos para o corpus inteiro bater 50/30/20 (a R-1 é fixa)."""
+        meta = {"ambos": TOTAL_VITIMAS // 2, "bo": TOTAL_VITIMAS * 3 // 10}
+        meta["med"] = TOTAL_VITIMAS - meta["ambos"] - meta["bo"]
+        for v in self.vitimas:
+            if v["lado"] is not None:
+                meta[v["lado"]] -= 1
+        meta["med"] -= 2  # as contestações dos comerciantes honestos
+        livres = [v for v in self.vitimas if v["lado"] is None]
+        assert sum(meta.values()) == len(livres) and min(meta.values()) >= 0, (meta, len(livres))
+        lados = [lado for lado, n in meta.items() for _ in range(n)]
+        self.r.shuffle(lados)
+        for v, lado in zip(livres, lados):
+            v["lado"] = lado
 
     def montar_comerciantes(self):
         # dois comerciantes honestos: contas antigas, muitos pagadores, repasse lento, 1 contestação de desacordo cada
@@ -379,7 +392,7 @@ class Mundo:
         else:
             atraso = timedelta(days=self.r.randint(6, 30))
         t = v["pago_em"] + atraso
-        limite = datetime(2026, 11, 28, 9, 0)
+        limite = datetime(2026, 11, 27, 23, 30)
         return min(t, limite)
 
     def datas_de_registro(self):
@@ -408,7 +421,7 @@ class Mundo:
         # parágrafo de escrivão em ~15% dos BOs, de redes diferentes
         for v in com_bo:
             v["escrivao"] = self.r.random() < 0.15
-            v["central_feiraja"] = v["golpe"] in GOLPES_FEIRAJA and self.r.random() < 0.5
+            v["central_feiraja"] = v["golpe"] in GOLPES_FEIRAJA and self.r.random() < 0.55
             v["dado_vitima"] = self.r.random() < 0.2
         ana = next(v for v in com_bo if v.get("fixa") == "ana")
         ana.update(escrivao=False, central_feiraja=False, dado_vitima=True)
@@ -473,7 +486,7 @@ class Mundo:
                 meds_por_conta.setdefault(v["conta"], []).append(v)
         for v in self.vitimas:
             if v["tem_med"]:
-                recente = (DATA_REFERENCIA - v["aberta_em"].date()).days < 7
+                recente = ref - v["aberta_em"] < timedelta(days=7)
                 if recente:
                     v["status"] = "em_analise"
                 elif v["golpe"] == "desacordo_comercial":
