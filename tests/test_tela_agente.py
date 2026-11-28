@@ -191,3 +191,10 @@ def test_prejuizo_conta_o_valor_que_o_motor_leu_mas_nao_usa_para_ligar():
     }
     assert estado.valor_do_bo("BO-A") == 800.0
     assert estado.valor_do_bo("BO-B") == 0.0
+    pago = {**dado, "motivo": "valor da vítima: não liga casos"}
+    st.session_state.lidos = {
+        "BO-C": {"dados": [{**pago, "padronizado": "3200"}, {**pago, "padronizado": "900"}]},
+        "BO-D": {"dados": [{**pago, "padronizado": "930"}, {**pago, "padronizado": "980", "fonte": "comprovante_pix"}]},
+    }
+    assert estado.valor_do_bo("BO-C") == 900.0  # preço anunciado antes do sinal pago
+    assert estado.valor_do_bo("BO-D") == 980.0  # o comprovante vale mais que o relato

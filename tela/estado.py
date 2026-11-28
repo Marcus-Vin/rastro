@@ -42,13 +42,15 @@ def valor_do_bo(bid: str) -> float:
     # conferido, só não serve de ligação. Para somar o prejuízo ele vale; o de trecho recusado, não.
     candidatos = [d for d in item["dados"] if d["campo"] == "valor"
                   and (d.get("aceito", True) or str(d.get("motivo", "")).startswith("valor da vítima"))]
-    candidatos.sort(key=lambda d: d["fonte"] != "comprovante_pix")
+    # Vale o comprovante; sem ele, o menor valor do relato: o preço anunciado ("moto por R$ 3.200")
+    # também é lido como valor, e o que a vítima pagou de sinal nunca passa dele.
+    valores = []
     for d in candidatos:
         try:
-            return float(str(d["padronizado"]).replace(",", "."))
+            valores.append((d["fonte"] != "comprovante_pix", float(str(d["padronizado"]).replace(",", "."))))
         except ValueError:
             continue
-    return 0.0
+    return min(valores)[1] if valores else 0.0
 
 
 def resumo(g: dict) -> dict:
