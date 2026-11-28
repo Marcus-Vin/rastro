@@ -3,6 +3,7 @@
 import json
 from types import SimpleNamespace
 
+import anthropic
 import pytest
 
 from placar import prompt_unico as pu
@@ -14,14 +15,22 @@ def _bo(n: int, texto: str = "relato") -> dict:
 
 
 class ClienteFalso:
-    def __init__(self, grupos=None, stop_reason="end_turn"):
+    def __init__(self, grupos=None, stop_reason="end_turn", erro=None):
         self.chamadas = []
+        self.erro = erro
         parsed = None if grupos is None else pu.RespostaPromptUnico(grupos=grupos)
-        self._resposta = SimpleNamespace(stop_reason=stop_reason, parsed_output=parsed)
+        texto = "" if parsed is None else parsed.model_dump_json()
+        self._resposta = SimpleNamespace(
+            stop_reason=stop_reason,
+            parsed_output=parsed,
+            content=[SimpleNamespace(type="text", text=texto)],
+        )
         self.beta = SimpleNamespace(messages=SimpleNamespace(parse=self._parse))
 
     def _parse(self, **kwargs):
         self.chamadas.append(kwargs)
+        if self.erro:
+            raise self.erro
         return self._resposta
 
 
@@ -104,7 +113,8 @@ def test_ao_vivo_grava_cache_e_replay_reusa(ambiente):
     with open(arquivos[0], encoding="utf-8") as f:
         registro = json.load(f)
     assert registro["modelo"] == "claude-opus-5-5"
-    assert set(registro) >= {"entrada", "saida", "modelo", "data"}
+    assert set(registro) >= {"entrada", "saida", "saida_bruta", "modelo", "data"}
+    assert json.loads(registro["saida_bruta"])["grupos"][0]["itens"] == ["BO-0001", "BO-0003"]
 
     (ambiente / "saidas" / "grupos_prompt_unico.json").unlink()
     pu.rodar(modo="replay")
@@ -144,3 +154,22 @@ def test_formato_da_saida_gravada(ambiente):
     assert grupo["grupo_id"] == "G-1" and grupo["contas"] == []
     assert [(l["a"], l["b"]) for l in grupo["ligacoes"]] == [("BO-0001", "BO-0002"), ("BO-0001", "BO-0003")]
     assert all(l["tipo"] == "certa" and l["motivo"] == "mesma chave (83) 99123-4567" for l in grupo["ligacoes"])
+
+
+def test_bo_sozinho_que_entra_depois_nao_fica_nos_descartes(ambiente):
+    cliente = ClienteFalso([_grupo("BO-0001", "BO-9999"), _grupo("BO-0001", "BO-0002"), _grupo("BO-0003")])
+    pu.rodar(cliente=cliente, modo="ao_vivo")
+    saida = _ler_saida(ambiente)
+    assert [g["itens"] for g in saida["grupos"]] == [["BO-0001", "BO-0002"]]
+    sozinhos = [d["item"] for d in saida["descartes"] if d["motivo"] == "grupo ficou com 1 BO"]
+    assert sozinhos == ["BO-0003"]
+
+
+def test_erro_da_api_vira_erro_claro(ambiente):
+    erro = anthropic.APIConnectionError(request=None)
+    with pytest.raises(pu.ErroPromptUnico, match="APIConnectionError"):
+        pu.rodar(cliente=ClienteFalso(erro=erro), modo="ao_vivo")
+
+
+def test_max_tokens_cabe_sem_streaming():
+    assert 3600 * pu.MAX_TOKENS / 128000 <= 600

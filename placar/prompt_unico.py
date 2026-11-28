@@ -14,6 +14,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+import anthropic
 from pydantic import BaseModel
 
 from rastro.comum.modelos import BO
@@ -21,7 +22,8 @@ from rastro.comum.modelos import BO
 RAIZ = Path(__file__).resolve().parent.parent
 TAREFA = "prompt_unico"
 MODELO = "claude-opus-5-5"
-MAX_TOKENS = 32000
+# Sem streaming, o SDK recusa max_tokens acima de ~21333 (estima 3600 s × max_tokens / 128000 > 600 s).
+MAX_TOKENS = 16000
 CAMINHO_PROMPT = Path(__file__).resolve().parent / "prompts" / "prompt_unico.md"
 
 
@@ -112,21 +114,26 @@ def _cliente_real():
     return Anthropic(max_retries=5)
 
 
-def chamar_modelo(cliente, prompt: str, entrada: str) -> dict:
-    resposta = cliente.beta.messages.parse(
-        model=MODELO,
-        max_tokens=MAX_TOKENS,
-        system=prompt,
-        messages=[{"role": "user", "content": entrada}],
-        output_format=RespostaPromptUnico,
-    )
+def chamar_modelo(cliente, prompt: str, entrada: str) -> tuple[dict, str]:
+    """Devolve a saída validada e o texto bruto da resposta."""
+    try:
+        resposta = cliente.beta.messages.parse(
+            model=MODELO,
+            max_tokens=MAX_TOKENS,
+            system=prompt,
+            messages=[{"role": "user", "content": entrada}],
+            output_format=RespostaPromptUnico,
+        )
+    except anthropic.APIError as erro:
+        raise ErroPromptUnico(f"erro da API ({type(erro).__name__}): {erro}") from erro
     if resposta.stop_reason == "refusal":
         raise ErroPromptUnico(f"o modelo {MODELO} recusou a tarefa (stop_reason=refusal)")
     if resposta.stop_reason == "max_tokens":
         raise ErroPromptUnico(f"a resposta passou de max_tokens={MAX_TOKENS} e veio cortada")
     if resposta.parsed_output is None:
         raise ErroPromptUnico(f"a resposta não veio no formato pedido (stop_reason={resposta.stop_reason})")
-    return resposta.parsed_output.model_dump()
+    bruta = "".join(bloco.text for bloco in resposta.content if bloco.type == "text")
+    return resposta.parsed_output.model_dump(), bruta
 
 
 def obter_resposta(prompt: str, entrada: str, cliente=None, modo: str | None = None) -> RespostaPromptUnico:
@@ -142,7 +149,7 @@ def obter_resposta(prompt: str, entrada: str, cliente=None, modo: str | None = N
             f"(modelo {MODELO}, {entrada.count('<fonte id=')} BOs). "
             "Rode uma vez com RASTRO_MODO=ao_vivo para gravar."
         )
-    saida = chamar_modelo(cliente or _cliente_real(), prompt, entrada)
+    saida, saida_bruta = chamar_modelo(cliente or _cliente_real(), prompt, entrada)
     arquivo.parent.mkdir(parents=True, exist_ok=True)
     registro = {
         "tarefa": TAREFA,
@@ -150,6 +157,7 @@ def obter_resposta(prompt: str, entrada: str, cliente=None, modo: str | None = N
         "data": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "entrada": {"prompt": _sem_crlf(prompt), "entrada": _sem_crlf(entrada)},
         "saida": saida,
+        "saida_bruta": saida_bruta,
     }
     with open(arquivo, "w", encoding="utf-8") as f:
         json.dump(registro, f, ensure_ascii=False, indent=1)
@@ -162,6 +170,7 @@ def obter_resposta(prompt: str, entrada: str, cliente=None, modo: str | None = N
 def conferir(resposta: RespostaPromptUnico, ids_validos: set[str]) -> tuple[list[dict], list[dict]]:
     """Descarta ids inexistentes e repetidos; mantém só grupos com 2 ou mais BOs."""
     vistos: set[str] = set()
+    sozinhos: list[str] = []
     grupos: list[dict] = []
     descartes: list[dict] = []
     for proposto in resposta.grupos:
@@ -178,7 +187,10 @@ def conferir(resposta: RespostaPromptUnico, ids_validos: set[str]) -> tuple[list
             grupos.append({"itens": itens, "motivo": proposto.motivo})
         elif itens:
             vistos.discard(itens[0])
-            descartes.append({"item": itens[0], "motivo": "grupo ficou com 1 BO"})
+            sozinhos.append(itens[0])
+    for item in dict.fromkeys(sozinhos):
+        if item not in vistos:
+            descartes.append({"item": item, "motivo": "grupo ficou com 1 BO"})
     return grupos, descartes
 
 
