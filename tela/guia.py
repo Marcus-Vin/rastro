@@ -1,8 +1,7 @@
 """A barra "próximo passo", no topo de toda página.
 
 Quem abre a plataforma pela primeira vez (um jurado) vê em que passo está e tem um botão
-que leva até ele. A demonstração mostra o Rastro trabalhando: a assinatura do juiz é simulada
-ali mesmo, sem trocar de perfil (o perfil Juiz continua no menu).
+que leva até ele. A plataforma é só da polícia: a assinatura do juiz é simulada ali mesmo.
 """
 
 import html
@@ -68,7 +67,7 @@ def _assinar_simulado():
     p["status"] = "assinado"
     motor.registrar("juiz", "pedido_assinado", f"{p['id']}: {len(p['pedido']['contas'])} contas")
     estado.avisar(f"{p['id']} assinado pelo juiz (simulado).")
-    nav.ir_depois("pedidos", "Polícia", None)
+    nav.ir_depois("pedidos")
 
 
 def _botao_do_passo(n: int, g: dict | None) -> str:
@@ -95,18 +94,18 @@ def faixa(pagina_atual: str):
         titulo = f"A Ana não está sozinha: {r['vitimas']} vítimas"
         texto = (f"O BO da Ana não está sozinho: {r['vitimas']} vítimas e {reais(r['prejuizo'])}, "
                  "ligadas pelas mesmas contas.")
-        botao, acao = "Abrir a rede da Ana", ("dossie", None, "Mapa")
+        botao, acao = "Abrir a rede da Ana", ("dossie", "Mapa")
     elif n == 2:
         titulo = "Pedir o RIF ao COAF"
         texto = "O banco já avisou o COAF sobre essas contas. O pedido sai pronto da rede."
-        botao, acao = "Ir para o pedido de RIF", ("dossie", None, ABA_RIF)
+        botao, acao = "Ir para o pedido de RIF", ("dossie", ABA_RIF)
     elif n == 3:
         rif = ss.rifs[g["grupo_id"]].get("rif")
         novas = [c for c in rif["contrapartes_principais"] if c["conta_id"] not in g.get("contas", [])] if rif else []
         titulo = "Pedir o extrato ao juiz"
         texto = (f"O RIF apontou {len(novas)} conta que nenhum BO citava." if novas
                  else "O pedido ao juiz sai com as contas da rede.")
-        botao, acao = "Preparar o pedido ao juiz", ("dossie", None, ABA_PEDIDO)
+        botao, acao = "Preparar o pedido ao juiz", ("dossie", ABA_PEDIDO)
     elif n == 4:
         titulo = "O juiz decide"
         texto = "O extrato fica trancado até o juiz assinar."
@@ -114,11 +113,11 @@ def faixa(pagina_atual: str):
     elif n == 5:
         titulo = "Abrir o cofre"
         texto = "O juiz assinou. Só saem as contas autorizadas."
-        botao, acao = "Ir para o cofre", ("pedidos", "Polícia", None)
+        botao, acao = "Ir para o cofre", ("pedidos", None)
     else:
         titulo = "Pronto"
         texto = "Do BO de R$ 800 até a conta central que nenhum BO citava. Tudo ficou registrado."
-        botao, acao = "Ver a auditoria", ("auditoria", None, None)
+        botao, acao = "Ver a auditoria", ("auditoria", None)
 
     total = len(PASSOS)
     feito = min(n, total)
@@ -138,10 +137,10 @@ def faixa(pagina_atual: str):
         if acao == "juiz":
             dir_.button(botao, type="primary", key="guia_botao", width="stretch", on_click=_assinar_simulado)
             return
-        destino, perfil, aba = acao
+        destino, aba = acao
         ja_aqui = destino == pagina_atual and (aba is None or ss.get("aba_dossie") == aba)
         if ja_aqui:
             dir_.markdown('<p class="rs-prox-aqui">Logo abaixo <i>↓</i></p>', unsafe_allow_html=True)
         else:
             dir_.button(botao, type="primary", key="guia_botao", width="stretch",
-                        on_click=nav.ir_depois, args=(destino, perfil, aba))
+                        on_click=nav.ir_depois, args=(destino, aba))
