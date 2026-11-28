@@ -20,9 +20,11 @@ _CONTA_ID = re.compile(r"([A-Za-z]{3})\s*-\s*(\d{1,4})\s*-\s*(\d{1,7})\s*-\s*([\
 _AGENCIA = re.compile(r"\bag(?:encia)?\b[\s.:]*(?:n[ro]?\b[\s.:]*)?(\d{1,4})(?:\s*-\s*[\dx](?![\d.-]))?(?!\d)")
 _MARCA_CONTA = r"\b(?:c\s*/\s*c|cc|ct|conta(?:\s+corrente)?|corrente)\b[\s.:]*(?:n[ro]?\b[\s.:]*)?"
 _CONTA_MARCADA = re.compile(
-    _MARCA_CONTA + r"(\d[\d.]*)(?:\s*[-/]\s*([\dx])(?![\w-]|/\d)|\s+([\dx])(?![\w/-]|[.,]\d))?(?![\d-])"
+    _MARCA_CONTA + r"(\d[\d.]*)(?:\s*[-/]\s*([\dx])(?![\w-]|/\d)|\s+([\dx])(?![\w/-]|[.,]\d)"
+    r"|[\s,]*\b(?:digito|dig|dv)\b[\s.:]*([\dx])(?![\w/-]|[.,]\d))?(?![\d-])"
 )
 _CONTA_COM_DIGITO = re.compile(r"(?<![\d-])(\d[\d.]*)\s*-\s*([\dx])(?![\w-]|/\d)")
+_AGENCIA_SOLTA = re.compile(r"(?<![\d.-])(?<!r\$)(?<!r\$ )(\d{1,4})(?![\d.-])(?!\s*(?:reais|mil)\b)")
 _FORMATO_CPF = re.compile(r"\d{3}\.\d{3}\.\d{3}\s*[-/\u2010-\u2015]")
 _CPF = re.compile(r"(?<!\d)\d{3}[.\s]?\d{3}[.\s]?\d{3}\s*[-/\u2010-\u2015]?\s*\d{2}(?!\d)")
 _NUMERO = re.compile(r"\d[\d.,]*")
@@ -165,13 +167,16 @@ def conta(texto: str) -> str | None:
     if not achado:
         return None
     codigo, resto = achado
+    outro = _banco_no_texto(resto)
+    if outro and outro[0] != codigo:
+        return None
 
     agencia = _AGENCIA.search(resto)
     if agencia:
         resto = resto[: agencia.start()] + " " + resto[agencia.end() :]
         numero_agencia = agencia.group(1)
     else:
-        solta = re.search(r"(?<![\d.-])(\d{1,4})(?![\d.-])", resto)
+        solta = _AGENCIA_SOLTA.search(resto)
         if not solta:
             return None
         resto = resto[: solta.start()] + " " + resto[solta.end() :]
@@ -180,10 +185,13 @@ def conta(texto: str) -> str | None:
     numero = _CONTA_MARCADA.search(resto) or _CONTA_COM_DIGITO.search(resto)
     if not numero:
         return None
+    if not agencia and _AGENCIA_SOLTA.search(resto[: numero.start()]):
+        return None
     corpo = numero.group(1).replace(".", "")
     digito = next((g for g in numero.groups()[1:] if g), None)
     if digito is None:
-        if re.match(r"\s*[^\w\s,;]?\s*\d", resto[numero.end() :]):
+        depois = resto[numero.end() :]
+        if re.match(r"[^\s,;.]", depois) or re.search(r"\d", re.split("[,;]", depois)[0]):
             return None
         corpo, digito = corpo[:-1], corpo[-1]
     if not corpo or len(corpo) > 7:
