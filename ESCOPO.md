@@ -3,7 +3,7 @@
 > Sugestão do Nícolas para o time, 28/11/2026, manhã. **Nada aqui está fechado até o time aprovar.** Os pontos a alinhar estão no fim.
 
 > ⚠️ **Mudança de 28/11/2026: o RIF substitui o hub cego.** A ponte entre o banco e a polícia deixa de ser o PSI e passa a ser o canal que a lei já prevê: banco → comunicação ao COAF → pedido da polícia pelo SEI-C → RIF. Na demo, o COAF e o SEI-C são simulados. Detalhe no **Bloco 5**; a pesquisa jurídica com as fontes está em `docs/RIF.md`. O que muda para cada um:
-> - **P2:** a rede montada vira a base do pedido de RIF; o consumidor do RIF fica do lado da polícia (dono a definir).
+> - **P2:** a rede montada vira a base do pedido de RIF; o consumidor do RIF fica do lado da polícia (dono a definir; issue #18).
 > - **P3:** o PSI cai. O Rastro Banco passa a mandar as contas suspeitas ao COAF simulado. O cofre (extrato só com o juiz) e o log continuam.
 > - **P4:** os passos 4 a 6 da plataforma mudam: "consultar o banco pelo hub" vira "pedir RIF ao COAF".
 > - **P1:** o placar troca "cruzado no hub" por "polícia + RIF". O corpus ganha o histórico de comunicações que o COAF já tem (Bloco 5).
@@ -554,6 +554,8 @@ Rastro Polícia: rede montada ──pedido pelo SEI-C──┘
 - o **histórico** (P1): `dados/coaf_comunicacoes.jsonl`, com o que os bancos já tinham comunicado antes, inclusive de bancos e contas que o Rastro Banco não vê. É o que torna o mock não circular;
 - as **comunicações novas** do Rastro Banco (P3), das contas que ele marcou como suspeitas.
 
+**O placar já simula o COAF.** Enquanto não existe `saidas/rifs.json`, o `placar/placar.py` monta os RIFs sozinho (`rifs_simulados`), com as mesmas regras deste bloco. **O `rastro.coaf.pedir_rif` tem que dar o mesmo resultado**: os mesmos alvos casados (conta pelo `conta_id`, chave pelas `chaves_pix`, issue #28) e as mesmas contas no RIF (alvos mais contrapartes diretas). Senão o placar mede uma coisa e a tela mostra outra. Mudou a regra num lado? Mude no outro, e avise o P1. Quando o `rastro/coaf/` existir, o placar passa a ler o `saidas/rifs.json`.
+
 ### Os formatos (a entrar no `modelos.py` depois do ok do time)
 
 **Comunicação** (`dados/coaf_comunicacoes.jsonl` e o que o Rastro Banco envia):
@@ -598,6 +600,8 @@ Rastro Polícia: rede montada ──pedido pelo SEI-C──┘
 - **A história da Ana muda um passo:** o RIF aponta a conta central como a principal contraparte das laranjas; o extrato, depois do juiz, confirma o caminho do dinheiro. Isso ajusta o item 8 de "A alinhar".
 
 ### O consumidor do RIF (lado da polícia; dono a definir, provavelmente P2)
+
+> Especificado na issue #18, que espera o ok do P5 para ficar com o P2. Depende do `rastro.coaf.pedir_rif`.
 
 - **Monta o pedido a partir da rede:** os alvos são os identificadores da rede; `medidas_anteriores`, os BOs; o motivo é escrito pelo código, com os números da rede.
 - **Liga o RIF à rede:** as contas e pessoas do RIF que já estão na rede reforçam a ligação; as que não estão (ex.: a conta central) viram **pistas novas**, marcadas como "veio do RIF".
@@ -797,6 +801,24 @@ Usar `Literal` do Python nos campos com lista fechada, para o schema travar os v
 - **É opcional para rodar a demo:** sem `NEO4J_URI` no `.env`, tudo funciona sem Docker, como antes. Com o banco fora do ar, cai no networkx com um aviso.
 - **Grafo:** `(:BO {id, rede})`, `(:Identificador {id, campo, valor})`, `(:BO)-[:CITA]->(:Identificador)`, `(:BO)-[:LIGADO]->(:BO)` e `(:BO)-[:TRAVA]->(:BO)`. Rótulo novo de outro bloco se combina antes. Depois, o RIF pode entrar como `:Conta`, `:Pessoa` e `ENVIOU_PARA` (#18).
 - **Nunca entra extrato no Neo4j:** o extrato continua só no cofre, com juiz.
+- **BO registrado na tela:** a tela dá ids `BO-N001`, `BO-N002`… a cada sessão. Com o grafo persistindo, o `BO-N001` de uma sessão sobrescreve o da anterior. A tela precisa de um id único por sessão, ou de limpar esses BOs ao começar.
+- **Para mostrar no pitch (P4):** um botão "abrir no Neo4j Browser" no dossiê da rede, com a consulta da rede já preenchida. Sem isso, o grafo vira uma aba solta.
+- **Na máquina da apresentação:**
+  - Docker instalado e a imagem `neo4j:5.26-community` já baixada, sem depender do Wi-Fi do evento;
+  - `NEO4J_URI` e `NEO4J_PASSWORD` no `.env` só dessa máquina;
+  - o corpus já carregado no grafo antes de começar. Hoje o grafo só é gravado quando a tela roda o lote, e o `rodar.py` não chama o Neo4j;
+  - o login do Browser à mão;
+  - ensaiar uma vez com o Docker parado, para ver a tela cair no networkx sem travar.
+
+**Ingestão contínua (produto real; fora de hoje).** Na demo, as redes são recalculadas do zero a cada lote, o que basta para 200 BOs. Com BOs chegando sem parar:
+- **o BO não nasce no Rastro:** ele é registrado no sistema da polícia, e o Rastro recebe por lote ou por API, numa fila, com o id de origem para não ler duas vezes. O "Registrar BO" da plataforma é um recurso da demo;
+- **a leitura (IA)** é a mesma de hoje, BO a BO, com o resultado guardado;
+- **a ligação é incremental:** o BO novo só é comparado com os candidatos (o mesmo identificador, por índice, ou um identificador a 1 dígito, por um índice próprio). O difícil é a ligação provável, não o cálculo das redes, e o Neo4j sozinho não resolve isso;
+- **a rede ganha um id fixo:** quando um BO une duas redes, a fusão fica registrada (quem uniu e por qual ligação) e pode ser desfeita;
+- **o investigador recebe só o que mudou**, por exemplo "a rede R-17 ganhou 3 vítimas e uma conta nova";
+- **LGPD:** guardar todos os BOs esbarra no limite da totalidade (art. 4º, §4º). A retenção e o recorte (por delegacia, por período) se decidem antes.
+
+No pitch, se perguntarem sobre escala: "em produção, o grafo é persistente e a ingestão é incremental: cada BO novo só é comparado com os candidatos indexados e só mexe na rede que toca".
 
 **(Substituído pelo RIF) PSI** (substitui a sugestão do grupo MODP):
 - usa o X25519 da própria `cryptography`;
