@@ -2,7 +2,6 @@
 
 from pathlib import Path
 
-import pytest
 from streamlit.testing.v1 import AppTest
 
 from tela import motor
@@ -20,10 +19,6 @@ def _clicar(app, chave):
     _sem_excecao(app)
 
 
-@pytest.mark.skipif(
-    not hasattr(motor, "pedir_rif"),
-    reason="A jornada RIF depende da atualização da plataforma do P4.",
-)
 def test_do_lote_ao_cofre_com_rif_juiz_e_auditoria(monkeypatch):
     monkeypatch.setenv("RASTRO_TELA", "exemplo")
     monkeypatch.setenv("RASTRO_MODO", "replay")
