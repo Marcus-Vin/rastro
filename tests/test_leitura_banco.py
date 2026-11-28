@@ -76,6 +76,20 @@ def test_citacao_inexistente_descartada(ia_falsa):
     assert item["aceito"] is False and item["motivo"] == "trecho não existe na fonte"
 
 
+def test_conta_do_relato_sem_o_digito_depois_de_hifen_e_espaco_recusada(ia_falsa):
+    relato = "Mandei para banco aurora ag 0001 conta 45123- 9 e paguei 800- 2 dias depois ele sumiu."
+    cortada, inteira, valor = do_relato(
+        ia_falsa,
+        dado("conta", "banco aurora ag 0001 conta 45123", "banco aurora ag 0001 conta 45123- 9"),
+        dado("conta", "banco aurora ag 0001 conta 45123- 9", "banco aurora ag 0001 conta 45123- 9"),
+        dado("valor", "800", "paguei 800- 2 dias depois"),
+        med={**MED, "texto": relato},
+    )
+    assert cortada["aceito"] is False and cortada["motivo"] == "valor é pedaço de um dado maior"
+    assert inteira["aceito"] is True and inteira["identificador"] == "conta:AUR-0001-0045123-9"
+    assert valor["aceito"] is True and valor["padronizado"] == "800"
+
+
 def test_valor_vazio_recusado(ia_falsa):
     (item,) = do_relato(ia_falsa, dado("nome", " ", "do vendedor Marcos"))
     assert item["aceito"] is False and item["motivo"] == "valor vazio"
