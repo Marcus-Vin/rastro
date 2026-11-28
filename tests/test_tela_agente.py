@@ -235,3 +235,8 @@ def test_sem_saidas_a_tela_roda_a_esteira_em_replay_uma_vez(monkeypatch, tmp_pat
     monkeypatch.setenv("RASTRO_TELA", "exemplo")
     dados.preparar()
     assert len(rodadas) == len(rodar.ETAPAS)
+
+
+def test_investigacao_tem_seta_avisando_que_a_pagina_continua(monkeypatch):
+    app = _abrir(monkeypatch, "entrada")
+    assert any("rs-seta" in m.value and "Role para baixo" in m.value for m in app.markdown)
