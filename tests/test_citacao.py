@@ -55,3 +55,32 @@ def test_pontuacao_diferente_recusado():
 def test_acento_decomposto_aceito():
     trecho = unicodedata.normalize("NFD", "em nome de João da Silva")
     assert conferir(trecho, "João da Silva", FONTE) == (True, "")
+
+
+def test_pedaco_de_dado_maior_recusado():
+    cortado = (False, "valor é pedaço de um dado maior")
+    assert conferir("chave fulano@mail.com", "ano@mail.com", "pix na chave fulano@mail.com hoje") == cortado
+    assert conferir("chave fulano@mail.com", "fulano@mail", "pix na chave fulano@mail.com hoje") == cortado
+    assert conferir("chave fulano@mail.com", "mail.com", "pix na chave fulano@mail.com hoje") == cortado
+    assert conferir("paguei 500 reais", "5", "paguei 500 reais") == cortado
+    assert conferir("Pix de R$ 1.850,00", "850,00", FONTE) == cortado
+    assert conferir("conta 0161436-9", "0161436", "Agência: 0011 conta 0161436-9") == cortado
+    assert conferir("fone 83 99123-4567", "4567", "fone 83 99123-4567") == cortado
+
+
+def test_valor_inteiro_com_pontuacao_em_volta_aceito():
+    assert conferir("joao.silva@email.com,", "joao.silva@email.com", FONTE) == (True, "")
+    assert conferir("chave fulano@mail.com.", "fulano@mail.com", "pix na chave fulano@mail.com. Depois sumiu") == (True, "")
+    assert conferir("(83) 99123-4567", "(83) 99123-4567", "ligou do (83) 99123-4567") == (True, "")
+    assert conferir("tel:83991234567;", "83991234567", "contato tel:83991234567; sem resposta") == (True, "")
+    assert conferir("Pix de R$ 1.850,00", "R$ 1.850,00", FONTE) == (True, "")
+    assert conferir("Pix de R$ 1.850,00", "1.850,00", FONTE) == (True, "")
+
+
+def test_valor_repetido_vale_se_uma_ocorrencia_esta_inteira():
+    fonte = "chave xfulano@mail.com ou fulano@mail.com"
+    assert conferir(fonte, "fulano@mail.com", fonte) == (True, "")
+
+
+def test_valor_vazio_recusado():
+    assert conferir("em nome de João da Silva", "", FONTE) == (False, "valor não está no trecho")
