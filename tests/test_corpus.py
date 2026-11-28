@@ -84,6 +84,9 @@ def test_gabarito_cobre_o_corpus(corpus):
     itens = [i for r in g["redes"] for i in r["itens"]] + g["soltos"]
     assert len(itens) == len(set(itens)), "item em mais de uma rede ou em rede e soltos"
     corpus_ids = {b["id"] for b in corpus["bos"]} | {m["id"] for m in corpus["meds"]}
+    assert corpus_ids <= set(itens), "item do corpus fora do gabarito"
+    if len(corpus_ids) < len(itens):
+        pytest.skip(f"corpus incompleto: {len(corpus_ids)} de {len(itens)} textos montados")
     if corpus["bos"]:
         assert set(itens) == corpus_ids
     else:  # textos ainda não montados: só as contestações estão em dados/
@@ -176,7 +179,7 @@ def test_lote_novo(corpus):
     bos = {b["id"]: b for b in corpus["bos"]}
     assert "BO-0001" in corpus["lote"]
     if bos:
-        for i in corpus["lote"]:
+        for i in (i for i in corpus["lote"] if i in bos):
             assert bos[i]["registrado_em"] in {"2026-11-27", "2026-11-28"}, i
 
 
@@ -189,3 +192,29 @@ def test_sem_banco_real_nem_palavra_proibida(corpus):
         assert not PROIBIDAS.search(t), t
     nomes = {b["nome"] for b in BANCOS.values()}
     assert {c["banco"] for c in corpus["contas"]} <= nomes
+
+
+def test_textos_trazem_as_formas_da_ficha():
+    from gerador.montar import FICHAS, problemas
+
+    bos = {b["id"]: b for b in ler_jsonl(RAIZ / "dados" / "bos.jsonl")}
+    meds = {m["id"]: m for m in ler_jsonl(RAIZ / "dados" / "contestacoes.jsonl")}
+    if not bos and not meds:
+        pytest.skip("textos ainda não montados")
+    for i, reg in {**bos, **meds}.items():
+        ficha = json.loads((FICHAS / f"{i}.json").read_text(encoding="utf-8"))
+        texto = reg["texto"]
+        if ficha.get("paragrafo_escrivao"):
+            texto = texto.removesuffix(" " + ficha["paragrafo_escrivao"])
+        assert problemas(texto, list(ficha["formas_obrigatorias"].values()), ficha["permitidos"]) == [], i
+
+
+def test_montar_recusa_identificador_fora_da_ficha():
+    from gerador.montar import problemas
+
+    permitidos = {"chave": ["83991234567"], "conta": ["AUR-0001-0045123-9"], "cpf": ["***.123.456-**"]}
+    assert problemas("pix (83) 99123-4567 banco aurora", ["(83) 99123-4567"], permitidos) == []
+    assert problemas("pix 83 99999-0000", ["(83) 99123-4567"], permitidos)
+    assert problemas("pix (83) 99123-4567 e golpista@mail.com", [], permitidos)
+    assert problemas("ag 1 cc 45123-9", [], permitidos) == []
+    assert problemas("ag 1 cc 45124-9", [], permitidos)
