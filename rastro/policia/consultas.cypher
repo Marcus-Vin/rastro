@@ -28,12 +28,14 @@ MATCH (a:BO)-[l:LIGADO {tipo: "provavel"}]->(b:BO)
 RETURN a.id AS bo_a, b.id AS bo_b, l.motivo AS motivo, l.trechos AS trechos
 ORDER BY bo_a, bo_b;
 
-// 6. Os identificadores que mais ligam BOs (as chaves e contas centrais de cada rede).
+// 6. Os identificadores que mais ligam BOs dentro de cada rede (as chaves e contas centrais).
+//    Dado genérico (telefone ou e-mail de muitos BOs) não liga e fica de fora.
 MATCH (b:BO)-[:CITA]->(i:Identificador)
-WITH i, count(b) AS bos
+WHERE b.rede IS NOT NULL AND NOT coalesce(i.generico, false)
+WITH b.rede AS rede, i, count(b) AS bos
 WHERE bos >= 2
-RETURN i.campo AS campo, i.valor AS valor, bos
-ORDER BY bos DESC, valor;
+RETURN rede, i.campo AS campo, i.valor AS valor, bos
+ORDER BY bos DESC, rede, valor;
 
 // 7. Ligações só no relato (sem comprovante nos dois BOs).
 MATCH (a:BO)-[l:LIGADO {comprovada: false}]->(b:BO)

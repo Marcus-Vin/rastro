@@ -4,6 +4,7 @@ Atenção: estes testes apagam os nós :BO e :Identificador do banco apontado an
 """
 
 import os
+from pathlib import Path
 
 import pytest
 
@@ -100,6 +101,17 @@ def test_grafo_gravado_tem_os_nos_e_as_arestas(driver):
     assert rede_de["BO-0007"] is None and rede_de["BO-0013"] is None
     assert lig["tipo"] == "provavel" and len(lig["trechos"]) == 2 and "1 dígito" in lig["motivo"]
     assert lig["comprovada"] is False
+
+
+def test_dado_generico_fica_marcado_e_fora_dos_centrais(driver):
+    montar_redes(ITENS)
+    assert _contar(driver, "MATCH (i:Identificador {id:'telefone:08007210000'}) WHERE i.generico RETURN count(i)") == 1
+    assert _contar(driver, f"MATCH (i:Identificador {{id:'chave_pix:{CHAVE}'}}) WHERE NOT i.generico RETURN count(i)") == 1
+    consulta = (Path(__file__).resolve().parents[1] / "rastro/policia/consultas.cypher").read_text(encoding="utf-8")
+    centrais = [q for q in consulta.split(";") if "// 6." in q][0]
+    with driver.session() as sessao:
+        valores = {l["valor"] for l in sessao.run(centrais)}
+    assert CHAVE in valores and "08007210000" not in valores
 
 
 def test_aviso_cpf_divergente_vai_para_o_grafo_como_trava(driver):

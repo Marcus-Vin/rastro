@@ -410,6 +410,7 @@ def nomear_redes(componentes: list[list[str]]) -> dict[str, list[str]]:
 
 def _citacoes(bos: dict[str, _BO]) -> list[dict]:
     """O que cada BO cita e pode ligar: vira (:BO)-[:CITA]->(:Identificador)."""
+    genericos = _genericos(bos)
     citacoes = []
     for bo in bos.values():
         for campo in _CAMPOS_QUE_LIGAM:
@@ -417,7 +418,8 @@ def _citacoes(bos: dict[str, _BO]) -> list[dict]:
                 dado = bo.valores[campo][valor]
                 citacoes.append({"bo": bo.id, "id": f"{campo}:{valor}", "campo": campo, "valor": valor,
                                  "trecho": dado.get("trecho", ""), "fonte": dado.get("fonte", ""),
-                                 "comprovado": bo.comprovado(valor, campo)})
+                                 "comprovado": bo.comprovado(valor, campo),
+                                 "generico": (campo, valor) in genericos})
     return citacoes
 
 

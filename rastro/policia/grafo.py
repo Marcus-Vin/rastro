@@ -5,7 +5,7 @@ Aqui não há regra de ligação nem conta de rede: quem decide o que liga é o
 para a visualização no Browser e as consultas Cypher (`consultas.cypher`).
 
     (:BO {id, rede})
-    (:Identificador {id, campo, valor})
+    (:Identificador {id, campo, valor, generico})
     (:BO)-[:CITA {trecho, fonte, comprovado}]->(:Identificador)
     (:BO)-[:LIGADO {tipo, motivo, trechos, comprovada}]->(:BO)
     (:BO)-[:TRAVA {tipo, motivo}]->(:BO)
@@ -54,7 +54,7 @@ def _ingerir(tx, bos: list[str], citacoes: list[dict], ligacoes: list[dict], tra
     tx.run(
         "UNWIND $citacoes AS c "
         "MATCH (b:BO {id: c.bo}) "
-        "MERGE (i:Identificador {id: c.id}) SET i.campo = c.campo, i.valor = c.valor "
+        "MERGE (i:Identificador {id: c.id}) SET i.campo = c.campo, i.valor = c.valor, i.generico = c.generico "
         "MERGE (b)-[r:CITA]->(i) SET r.trecho = c.trecho, r.fonte = c.fonte, r.comprovado = c.comprovado",
         citacoes=citacoes,
     )
