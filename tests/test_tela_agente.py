@@ -86,18 +86,30 @@ def test_consulta_sem_gravacao_vira_aviso_e_nao_excecao(grafo):
         motor.analisar_no_grafo({"tipo": "chave", "valor": "83900000000"}, *grafo)
 
 
-def test_achado_recusado_sai_riscado_com_o_motivo():
+def test_achado_recusado_sai_marcado_com_o_motivo():
     recusado = {"tipo": "mesma_rede", "aceito": False, "afirmacao": "<b>mesma rede</b>", "motivo": "CPF não liga",
                 "evidencias": ["BO-0001"]}
     marcado = analise._achado(recusado)
     assert 'class="rs-achado recusado"' in marcado
     assert "CPF não liga" in marcado
     assert "<b>mesma rede</b>" not in marcado  # o texto da IA entra como texto, nunca como HTML
+    assert "não confirmado" in marcado and "line-through" not in analise.ESTILO
     assert "recusado" not in analise._achado({**recusado, "aceito": True, "motivo": ""})
 
 
-def test_pagina_de_analise_abre_e_avisa_quando_nao_ha_gravacao(monkeypatch):
-    app = _abrir(monkeypatch, "analise")
+def test_motivo_da_conferencia_aparece_em_frase_clara():
+    from rastro.policia import agente_conferencia as conf
+
+    motivos = {v for k, v in vars(conf).items() if k.startswith("MOTIVO_")}
+    assert motivos == set(analise.MOTIVO_CLARO)  # motivo novo no P2 pede a frase dele aqui
+    marcado = analise._achado({"tipo": "mesma_rede", "aceito": False, "afirmacao": "x", "evidencias": [],
+                               "motivo": conf.MOTIVO_SEM_IDENTIFICADOR})
+    assert "Nome igual não basta para dizer que é da mesma rede." in marcado
+    assert conf.MOTIVO_SEM_IDENTIFICADOR in marcado
+
+
+def test_analise_fica_na_investigacao_e_avisa_quando_nao_ha_gravacao(monkeypatch):
+    app = _abrir(monkeypatch, "entrada")
     rotulos = [b.label for b in app.button]
     assert "Analisar" in rotulos
     assert any(r.startswith("Chave 83991234567") for r in rotulos)
@@ -135,10 +147,10 @@ def test_o_grafo_vivo_destaca_o_citado_sem_criar_ligacao(monkeypatch):
         "turnos": 1, "avisos": []}, "erro": "", "sem_gravacao": False, "ao_vivo": False}
     ligacoes = json.dumps(ss["redes"], sort_keys=True, ensure_ascii=False)
     ss["analise"] = resultado
-    ss["_ir"] = "analise"
+    ss["_ir"] = "entrada"
     app.run()
     _sem_excecao(app)
-    assert len(app.get("iframe")) == 1
+    assert len(app.get("iframe")) == 2  # o grafo da investigação e o da análise, com o citado em destaque
     assert json.dumps(app.session_state["redes"], sort_keys=True, ensure_ascii=False) == ligacoes
 
 
@@ -230,3 +242,28 @@ def test_repasse_a_central_conta_mesmo_sem_extrato_dela(monkeypatch):
                                   "extratos": [extrato]})
     assert vistos["Contas laranja"] == 1
     assert vistos["Repassado à conta central"] == policia.reais(480.0)
+
+
+def test_nao_ha_mais_pagina_separada_de_analise(monkeypatch):
+    from tela import nav
+
+    _abrir(monkeypatch, "entrada")
+    assert "analise" not in nav.PAGINAS and "entrada" in nav.PAGINAS
+
+
+def test_sem_saidas_a_tela_roda_a_esteira_em_replay_uma_vez(monkeypatch, tmp_path):
+    import rodar
+    from tela import dados
+
+    rodadas = []
+    monkeypatch.delenv("RASTRO_TELA", raising=False)
+    monkeypatch.setattr(dados, "SAIDAS", tmp_path)
+    monkeypatch.setattr(dados, "_TENTOU", False)
+    monkeypatch.setattr(rodar, "executar_etapa", lambda modulo, ambiente: rodadas.append((modulo, ambiente["RASTRO_MODO"])))
+    dados.preparar()
+    dados.preparar()
+    assert rodadas == [(m, "replay") for m in rodar.ETAPAS]
+    monkeypatch.setattr(dados, "_TENTOU", False)
+    monkeypatch.setenv("RASTRO_TELA", "exemplo")
+    dados.preparar()
+    assert len(rodadas) == len(rodar.ETAPAS)

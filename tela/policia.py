@@ -42,6 +42,7 @@ def caixa_entrada():
     if any(b in ss.lidos for b in ss.lote):
         with st.expander("Ver o que a IA leu e o código conferiu em cada BO"):
             leitura_dos_bos()
+    resultado_bos_seus()
     with st.expander("Testar com um BO seu"):
         testar_bo_seu()
 
@@ -108,8 +109,47 @@ def leitura_dos_bos():
         mostrar_leitura(fontes_do_bo(ss.bos[escolhido]), ss.lidos[escolhido])
 
 
+def resultado_bos_seus():
+    """Depois da leitura, diz em uma caixa se cada BO escrito na hora entrou numa rede, e por quê."""
+    ss = st.session_state
+    for bid in [b for b in ss.lote if b.startswith("BO-N")]:
+        if bid in ss.erros:
+            st.error(f"{bid}: não deu para ler ({ss.erros[bid]})")
+            continue
+        item = ss.lidos.get(bid)
+        if not item:
+            continue
+        g = estado.rede_de(bid)
+        with st.container(border=True):
+            if g:
+                r = estado.resumo(g)
+                st.markdown(f"**{bid} entrou na Rede {g['grupo_id']}**, que agora tem **{r['vitimas']} vítimas** "
+                            f"e {reais(r['prejuizo'])} de prejuízo somado. Por quê:")
+                linhas = []
+                for lig in g.get("ligacoes", []):
+                    if bid not in (lig["a"], lig["b"]):
+                        continue
+                    outro = lig["b"] if lig["a"] == bid else lig["a"]
+                    forca = "ligação certa" if lig.get("tipo") == "certa" else "ligação provável, para o investigador conferir"
+                    linhas.append(f"- {lig['motivo']}, igual ao {outro} ({forca})")
+                st.markdown("\n".join(linhas))
+                st.button("Abrir o dossiê da rede", key=f"dossie_seu_{bid}", type="primary",
+                          on_click=_abrir_rede, args=(g["grupo_id"],))
+            else:
+                destinos = sorted(motor.identificadores(item))
+                st.markdown(f"**{bid} ficou fora de rede:** nenhum destino em comum com os {len(ss.lidos) - 1} BOs já lidos.")
+                if destinos:
+                    st.caption("Destinos que a IA tirou do relato e o código conferiu: "
+                               + ", ".join(d.split(":", 1)[1] for d in destinos))
+                else:
+                    st.caption("A IA não achou no relato chave Pix nem conta do golpista que o código pudesse conferir.")
+
+
 def testar_bo_seu():
     ss = st.session_state
+    st.caption("Escreva um relato com a chave Pix ou a conta para onde o dinheiro foi. Se o destino aparecer em outro BO, "
+               "o Rastro liga o seu à rede e mostra o motivo. A rede da Ana usa, por exemplo, o Pix (83) 99123-4567 "
+               "e o e-mail motosjp.vendas@exemplo.com.")
     st.text_area("Relato da vítima", key="novo_texto", height=120, label_visibility="collapsed",
                  placeholder="Ex.: comprei uma moto pela internet e mandei o Pix para a chave ...")
     cols = st.columns([2, 2, 3], vertical_alignment="bottom")

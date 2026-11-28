@@ -11,6 +11,7 @@ st.set_page_config(page_title="Rastro", page_icon=str(Path(__file__).parent / "t
 from tela import analise, dados, estado, guia, investigacao, motor, nav, outros, policia, visual  # noqa: E402
 
 visual.estilo()
+dados.preparar()
 estado.iniciar()
 ss = st.session_state
 PAGINAS = [
@@ -21,7 +22,6 @@ CONSULTA = [
     (policia.redes, "Redes", ":material/hub:", "redes"),
     (policia.dossie, "Dossiê da rede", ":material/folder_open:", "dossie"),
     (policia.pedidos, "Pedidos e cofre", ":material/lock:", "pedidos"),
-    (analise.pagina, "Analisar no grafo", ":material/travel_explore:", "analise"),
     (analise.bo, "Ver um BO", ":material/description:", "bo"),
 ]
 COMUNS = [

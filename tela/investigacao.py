@@ -1,6 +1,7 @@
 """Investigação: o processo inteiro numa página só.
 
 O grafo fica em cima e reage a cada passo (a leitura, o RIF, o pedido, a assinatura e o cofre).
+Logo abaixo dele fica a análise do grafo: uma chave Pix, uma conta, um CPF ou um BO.
 Embaixo, as etapas: a que está acontecendo fica aberta, as feitas encolhem para uma linha e
 as próximas aparecem apagadas. As outras páginas da barra lateral servem para consultar.
 """
@@ -9,7 +10,7 @@ import html
 
 import streamlit as st
 
-from tela import estado, grafo_vivo, guia, policia
+from tela import analise, estado, grafo_vivo, guia, policia
 from tela.visual import reais, topo
 
 ETAPAS = ["Ler o lote de hoje", "A rede da Ana", "Pedir o RIF ao COAF", "Pedir o extrato ao juiz", "O juiz decide",
@@ -20,6 +21,8 @@ def pagina():
     topo("Investigação", "Do lote de hoje ao cofre. O grafo mostra o que o Rastro faz em cada passo.")
     policia.aviso_de_registro()
     grafo_vivo.mostrar(tocar=grafo_vivo.tocar_agora(), altura=600)
+    with st.container(border=True, key="analise_no_grafo"):
+        analise.painel()
 
     n = guia.atual()
     g = guia._rede_principal()
@@ -73,6 +76,7 @@ def _lote_resumo(g) -> str:
 
 def _lote_detalhe(g):
     policia.botao_rodar()
+    policia.resultado_bos_seus()
     esq, dir_ = st.columns(2)
     with esq.expander("O que a IA leu em cada BO"):
         policia.leitura_dos_bos()
