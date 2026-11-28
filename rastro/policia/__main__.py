@@ -35,20 +35,29 @@ class EsteiraParada(Exception):
     """A rodada não tem como continuar; a mensagem vai para o usuário."""
 
 
-def carregar_bos(caminho: Path) -> tuple[list[dict], list[tuple[str, str]]]:
-    """Devolve (BOs na ordem do arquivo, falhas de leitura do arquivo)."""
+def carregar_bos(caminho: Path, limite: int | None = None) -> tuple[list[dict], list[tuple[str, str]]]:
+    """Devolve (BOs na ordem do arquivo, falhas de leitura do arquivo).
+
+    Com `limite`, para depois de N BOs válidos: o que vem depois não é lido.
+    """
     if not caminho.is_file():
         raise EsteiraParada(
             f"entrada não encontrada: {caminho}. Use --entrada <caminho> "
             "(ex.: rastro/policia/teste/bos.jsonl)."
         )
     bos, falhas, vistos = [], [], set()
-    for numero, linha in enumerate(caminho.read_text(encoding="utf-8").splitlines(), start=1):
-        if not linha.strip():
+    # Só "\n" separa os BOs: o texto de um BO pode trazer U+2028 e outros separadores.
+    for numero, bruta in enumerate(caminho.read_bytes().split(b"\n"), start=1):
+        if limite is not None and len(bos) >= limite:
+            break
+        if not bruta.strip():
             continue
         onde = f"linha {numero}"
         try:
-            bo = json.loads(linha)
+            bo = json.loads(bruta.decode("utf-8"))
+        except UnicodeDecodeError:
+            falhas.append((onde, "não está em UTF-8"))
+            continue
         except json.JSONDecodeError as erro:
             falhas.append((onde, f"JSON inválido: {erro.msg}"))
             continue
@@ -191,9 +200,7 @@ def _listar(titulo: str, linhas: list[str]) -> None:
 
 def executar(argv=None) -> int:
     argumentos = _argumentos(argv)
-    bos, falhas = carregar_bos(argumentos.entrada)
-    if argumentos.limite is not None:
-        bos = bos[: argumentos.limite]
+    bos, falhas = carregar_bos(argumentos.entrada, argumentos.limite)
     print(f"rastro.policia: {len(bos)} BOs de {argumentos.entrada}, {argumentos.workers} em paralelo", flush=True)
 
     itens, sem_cache, falhas_leitura = ler_todos(bos, argumentos.workers)

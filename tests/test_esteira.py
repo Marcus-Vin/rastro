@@ -226,6 +226,31 @@ def test_linha_invalida_vai_para_o_resumo(ambiente, capsys):
     assert "linha 3" in erro and "id repetido" in erro
 
 
+def test_separador_unicode_no_texto_nao_quebra_o_bo(ambiente):
+    bo = _bo(1)
+    bo["texto"] += "\u2028segundo parágrafo\x0ccom quebra de página"
+    assert _rodar(ambiente, [bo, _bo(3)]) == 0
+    assert len(_saida(ambiente, "policia_extracao.json")["itens"]) == 2
+
+
+def test_linha_fora_do_utf8_nao_derruba_as_outras(ambiente, capsys):
+    caminho = _entrada(ambiente, [_bo(1), _bo(3)])
+    with caminho.open("ab") as arquivo:
+        arquivo.write(b'{"id": "BO-0005", "texto": "n\xe3o"}\r\n')
+    assert esteira.main(["--entrada", str(caminho), "--saidas", str(ambiente / "saidas")]) == esteira.COM_FALHA
+    assert len(_saida(ambiente, "policia_extracao.json")["itens"]) == 2
+    erro = capsys.readouterr().err
+    assert "linha 3" in erro and "UTF-8" in erro and "Traceback" not in erro
+
+
+def test_limite_ignora_linha_invalida_depois_do_corte(ambiente):
+    caminho = _entrada(ambiente, [_bo(1), _bo(3)])
+    with caminho.open("a", encoding="utf-8") as arquivo:
+        arquivo.write("{isto não é json\n")
+    argumentos = ["--entrada", str(caminho), "--saidas", str(ambiente / "saidas"), "--limite", "2"]
+    assert esteira.main(argumentos) == 0
+
+
 def test_entrada_inexistente_falha_com_mensagem_clara(ambiente, capsys):
     codigo = esteira.main(["--entrada", str(ambiente / "nao_existe.jsonl"), "--saidas", str(ambiente / "saidas")])
     assert codigo == esteira.NAO_GRAVOU
