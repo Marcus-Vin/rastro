@@ -1,0 +1,46 @@
+{
+ "id": "MED-0089",
+ "tipo": "contestacao",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Luciana Rodrigues Costa",
+  "genero": "F"
+ },
+ "valor": 1690.0,
+ "pago_em": "2026-11-12T20:43",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 1690",
+  "nome": "Gabriela Monteiro Lima"
+ },
+ "permitidos": {
+  "chave": [
+   "gabriela.loja53@mail.com"
+  ],
+  "conta": [
+   "AUR-0006-0041498-8"
+  ],
+  "telefone_vitima": [
+   "83992738304"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.939.600-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

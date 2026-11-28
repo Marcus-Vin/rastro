@@ -1,0 +1,62 @@
+{
+ "id": "BO-0143",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Severino Rodrigues Nascimento",
+  "genero": "M"
+ },
+ "valor": 470.0,
+ "pago_em": "2026-09-08T09:43",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Cabedelo",
+ "registrado_em": "2026-09-09",
+ "estilo": [
+  "curto",
+  "longo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "luiz.negocios32@mail.com",
+  "banco": "banco litoral",
+  "valor": "470 reais",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "a casa tem vista pro mar, só mais uma data livre",
+  "faz a reserva hoje que eu bloqueio a data"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "luiz.negocios32@mail.com"
+  ],
+  "conta": [
+   "LIT-0008-0675257-2"
+  ],
+  "cpf": [
+   "***.154.703-**"
+  ],
+  "telefone_vitima": [
+   "84990151885"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 08/09/2026 09:43\nValor: R$ 470,00\nDestino: LUIZ TEIXEIRA SILVA\nCPF: ***.154.703-**\nInstituição: BANCO LITORAL\nChave Pix: luiz.negocios32@mail.com\nID: E9900000120260908094371U6XLBZK5M"
+  }
+ ]
+}

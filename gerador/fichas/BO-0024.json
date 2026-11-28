@@ -1,0 +1,55 @@
+{
+ "id": "BO-0024",
+ "tipo": "bo",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Luciana Barbosa Santos",
+  "genero": "F"
+ },
+ "valor": 510.0,
+ "pago_em": "2026-11-15T20:35",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-11-25",
+ "estilo": [
+  "longo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "conta": "agência 0005 conta 0791224-5",
+  "nome": "carlos pinto teixeira",
+  "valor": "510 reais",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "tem outro rapaz querendo, preciso confirmar agora"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "carlos.ofertas58@mail.com"
+  ],
+  "conta": [
+   "LIT-0005-0791224-5"
+  ],
+  "cpf": [
+   "***.491.267-**"
+  ],
+  "telefone_vitima": [
+   "83997097311"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

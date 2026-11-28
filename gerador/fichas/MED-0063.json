@@ -1,0 +1,47 @@
+{
+ "id": "MED-0063",
+ "tipo": "contestacao",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Otávio Farias Rodrigues",
+  "genero": "M"
+ },
+ "valor": 770.0,
+ "pago_em": "2026-11-09T09:52",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "770 reais",
+  "nome": "luiz dias brito",
+  "chave": "83 98815-1153"
+ },
+ "permitidos": {
+  "chave": [
+   "83988151153"
+  ],
+  "conta": [
+   "SER-0016-0963926-9"
+  ],
+  "telefone_vitima": [
+   "83982195483"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.448.787-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

@@ -1,0 +1,59 @@
+{
+ "id": "BO-0099",
+ "tipo": "bo",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "André Rocha Carvalho",
+  "genero": "M"
+ },
+ "valor": 107.04,
+ "pago_em": "2026-11-02T10:47",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-11-09",
+ "estilo": [
+  "minusculo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "nome": "ISABELA R COSTA",
+  "banco": "Banco Serra",
+  "valor": "R$ 107,04"
+ },
+ "frases_golpista": [
+  "o prazo para pagamento vence hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "0c7e0c2b-837f-a04d-f4db-5240dec540b3"
+  ],
+  "conta": [
+   "SER-0020-0265225-8"
+  ],
+  "cpf": [
+   "***.334.545-**"
+  ],
+  "telefone_vitima": [
+   "84992844438"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 02/11/2026 10:47\nValor: R$ 107,04\nDestino: ISABELA RIBEIRO COSTA\nCPF: ***.334.545-**\nInstituição: BANCO SERRA\nChave Pix: 0c7e0c2b-837f-a04d-f4db-5240dec540b3\nID: E990000022026110210470ZXC9H091DE"
+  }
+ ]
+}

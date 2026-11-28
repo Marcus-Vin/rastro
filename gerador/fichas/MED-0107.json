@@ -1,0 +1,46 @@
+{
+ "id": "MED-0107",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Vanessa Barbosa Dias",
+  "genero": "F"
+ },
+ "valor": 2090.0,
+ "pago_em": "2026-11-25T19:23",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 2.090",
+  "nome": "antonio moura rodrigues"
+ },
+ "permitidos": {
+  "chave": [
+   "21b2c119-e45f-f2f6-1394-8d5d1b077587"
+  ],
+  "conta": [
+   "LIT-0003-0800479-8"
+  ],
+  "telefone_vitima": [
+   "83984830488"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.393.609-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

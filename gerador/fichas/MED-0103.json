@@ -1,0 +1,48 @@
+{
+ "id": "MED-0103",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Rafael Ribeiro Farias",
+  "genero": "M"
+ },
+ "valor": 700.0,
+ "pago_em": "2026-11-18T20:13",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "700 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "83991234567"
+  ],
+  "conta": [
+   "AUR-0001-0045123-9"
+  ],
+  "telefone_vitima": [
+   "81990850593"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.123.456-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

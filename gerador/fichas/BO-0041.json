@@ -1,0 +1,54 @@
+{
+ "id": "BO-0041",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": null,
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Thiago Barbosa Teixeira",
+  "genero": "M"
+ },
+ "valor": 2900.0,
+ "pago_em": "2026-10-21T11:49",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-10-22",
+ "estilo": [
+  "giria"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "sandra.1127@correio.net",
+  "nome": "S. P. MEDEIROS",
+  "valor": "R$ 2.900"
+ },
+ "frases_golpista": [
+  "rendimento garantido de 5% ao dia"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "sandra.1127@correio.net"
+  ],
+  "conta": [
+   "AUR-0023-0030031-0"
+  ],
+  "cpf": [
+   "***.203.804-**"
+  ],
+  "telefone_vitima": [
+   "81991178445"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

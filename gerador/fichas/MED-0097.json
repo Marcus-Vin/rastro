@@ -1,0 +1,49 @@
+{
+ "id": "MED-0097",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Larissa Batista Santos",
+  "genero": "F"
+ },
+ "valor": 860.0,
+ "pago_em": "2026-11-18T10:47",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "860 reais",
+  "nome": "Juliana"
+ },
+ "permitidos": {
+  "chave": [
+   "c7ec02e5-f2a2-5212-efce-f3c4647d7e4a"
+  ],
+  "conta": [
+   "SER-0012-0763615-2"
+  ],
+  "telefone_vitima": [
+   "83993913610"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.403.822-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

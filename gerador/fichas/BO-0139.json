@@ -1,0 +1,64 @@
+{
+ "id": "BO-0139",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Diego Araújo Monteiro",
+  "genero": "M"
+ },
+ "valor": 240.0,
+ "pago_em": "2026-10-03T18:01",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-10-10",
+ "estilo": [
+  "hora_aproximada",
+  "longo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "83 9 8427 1611",
+  "nome": "Roberto Barbosa",
+  "valor": "R$ 240",
+  "hora": "19:01"
+ },
+ "frases_golpista": [
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": {
+  "campo": "hora",
+  "escrito_no_texto": "19:01"
+ },
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83984271611"
+  ],
+  "conta": [
+   "AUR-0006-0866602-4"
+  ],
+  "cpf": [
+   "***.218.966-**"
+  ],
+  "telefone_vitima": [
+   "84994939048"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 03/10/2026 18:01\nValor: R$ 240,00\nDestino: ROBERTO RIBEIRO BARBOSA\nCPF: ***.218.966-**\nInstituição: BANCO AURORA\nChave Pix: 83984271611\nID: E99000003202610031801AEUCP0U699W"
+  }
+ ]
+}

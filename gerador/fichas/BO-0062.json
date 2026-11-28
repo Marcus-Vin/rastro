@@ -1,0 +1,62 @@
+{
+ "id": "BO-0062",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Simone Melo Nascimento",
+  "genero": "F"
+ },
+ "valor": 370.0,
+ "pago_em": "2026-10-29T21:29",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-11-03",
+ "estilo": [
+  "hora_aproximada"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "SEVERINO.PIX7@CORREIO.NET",
+  "nome": "severino medeiros araujo",
+  "banco": "aurora",
+  "valor": "370 reais",
+  "telefone_vitima": "84984496937",
+  "sac_banco_vitima": "0800 733 2200"
+ },
+ "frases_golpista": [
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "severino.pix7@correio.net"
+  ],
+  "conta": [
+   "AUR-0030-0730826-5"
+  ],
+  "cpf": [
+   "***.225.541-**"
+  ],
+  "telefone_vitima": [
+   "84984496937"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 370,00\nData: 29/10/2026 21:29\nRecebedor: SEVERINO MEDEIROS ARAUJO\nCPF/CNPJ: ***.225.541-**\nInstituição: Banco Aurora\nChave: severino.pix7@correio.net\nE2E: E99000003202610292129TUYJFQ9J4U0"
+  }
+ ]
+}

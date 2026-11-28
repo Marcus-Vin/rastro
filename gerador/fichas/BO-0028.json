@@ -1,0 +1,67 @@
+{
+ "id": "BO-0028",
+ "tipo": "bo",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Carlos Pereira Almeida",
+  "genero": "M"
+ },
+ "valor": 780.0,
+ "pago_em": "2026-09-08T11:07",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-09-11",
+ "estilo": [
+  "giria",
+  "longo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "BEATRIZ.NEGOCIOS67@CORREIO.NET",
+  "nome": "BEATRIZ L. SOUZA",
+  "banco": "Banco Aurora",
+  "valor": "780 reais",
+  "telefone_vitima": "83 98848-9486",
+  "sac_banco_vitima": "0800 733 2200",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "preço baixo pq preciso vender rapido"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "beatriz.negocios67@correio.net"
+  ],
+  "conta": [
+   "AUR-0014-0428456-7"
+  ],
+  "cpf": [
+   "***.612.253-**"
+  ],
+  "telefone_vitima": [
+   "83988489486"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 08/09/2026 11:07\nValor: R$ 780,00\nDestino: BEATRIZ LIMA SOUZA\nCPF: ***.612.253-**\nInstituição: BANCO AURORA\nChave Pix: beatriz.negocios67@correio.net\nID: E99000003202609081107ES7QMZ5ET0N"
+  }
+ ]
+}

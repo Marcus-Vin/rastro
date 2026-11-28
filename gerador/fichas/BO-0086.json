@@ -1,0 +1,61 @@
+{
+ "id": "BO-0086",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Vanessa Souza Melo",
+  "genero": "F"
+ },
+ "valor": 180.0,
+ "pago_em": "2026-11-05T17:04",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-11-06",
+ "estilo": [
+  "minusculo",
+  "longo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "Severino.pix7@correio.net",
+  "nome": "Severino Araujo",
+  "banco": "bco aurora",
+  "valor": "R$ 180"
+ },
+ "frases_golpista": [
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "severino.pix7@correio.net"
+  ],
+  "conta": [
+   "AUR-0030-0730826-5"
+  ],
+  "cpf": [
+   "***.225.541-**"
+  ],
+  "telefone_vitima": [
+   "83985202291"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 180,00\nData: 05/11/2026 17:04\nRecebedor: SEVERINO MEDEIROS ARAUJO\nCPF/CNPJ: ***.225.541-**\nInstituição: Banco Aurora\nChave: severino.pix7@correio.net\nE2E: E99000002202611051704H0A2E6MFDMN"
+  }
+ ]
+}

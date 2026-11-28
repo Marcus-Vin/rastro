@@ -1,0 +1,47 @@
+{
+ "id": "MED-0059",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "André Silva Moura",
+  "genero": "M"
+ },
+ "valor": 130.0,
+ "pago_em": "2026-10-08T15:31",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 130",
+  "nome": "felipe correia vieira",
+  "chave": "83 9 8702 4856"
+ },
+ "permitidos": {
+  "chave": [
+   "83987024856"
+  ],
+  "conta": [
+   "SER-0022-0974425-4"
+  ],
+  "telefone_vitima": [
+   "81983700669"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.877.320-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

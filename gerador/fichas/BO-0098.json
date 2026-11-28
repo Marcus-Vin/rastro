@@ -1,0 +1,61 @@
+{
+ "id": "BO-0098",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Edson Ribeiro Correia",
+  "genero": "M"
+ },
+ "valor": 850.0,
+ "pago_em": "2026-10-04T21:19",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "Delegacia de Crimes Cibernéticos",
+ "registrado_em": "2026-10-06",
+ "estilo": [
+  "minusculo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "conta": "litoral ag 6 cc 409175-9",
+  "valor": "R$ 850"
+ },
+ "frases_golpista": [
+  "metade agora e metade na entrega das chaves"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "priscila.ofertas23@caixapostal.com"
+  ],
+  "conta": [
+   "LIT-0006-0409175-9"
+  ],
+  "cpf": [
+   "***.661.204-**"
+  ],
+  "telefone_vitima": [
+   "83989135353"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "faz a reserva hoje que eu bloqueio a data"
+   ]
+  }
+ ]
+}

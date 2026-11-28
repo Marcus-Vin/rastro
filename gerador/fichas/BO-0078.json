@@ -1,0 +1,59 @@
+{
+ "id": "BO-0078",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Felipe Araújo Carvalho",
+  "genero": "M"
+ },
+ "valor": 460.0,
+ "pago_em": "2026-09-06T22:29",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-09-07",
+ "estilo": [
+  "erros_digitacao",
+  "hora_aproximada"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "83 99375-1532",
+  "valor": "460 reais"
+ },
+ "frases_golpista": [
+  "faz a reserva hoje que eu bloqueio a data"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "83993751532"
+  ],
+  "conta": [
+   "AUR-0013-0594638-7"
+  ],
+  "cpf": [
+   "***.803.749-**"
+  ],
+  "telefone_vitima": [
+   "83999713832"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 460,00\nData: 06/09/2026 22:29\nRecebedor: CAMILA GOMES PINTO\nCPF/CNPJ: ***.803.749-**\nInstituição: Banco Aurora\nChave: 83993751532\nE2E: E99000001202609062229NKTJHDXYGAM"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "MED-0112",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Gustavo Souza Almeida",
+  "genero": "M"
+ },
+ "valor": 230.0,
+ "pago_em": "2026-11-05T16:16",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "230 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "severino.pix7@correio.net"
+  ],
+  "conta": [
+   "AUR-0030-0730826-5"
+  ],
+  "telefone_vitima": [
+   "81988159237"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.225.541-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

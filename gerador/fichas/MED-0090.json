@@ -1,0 +1,47 @@
+{
+ "id": "MED-0090",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Severino Farias Medeiros",
+  "genero": "M"
+ },
+ "valor": 2270.0,
+ "pago_em": "2026-10-22T19:25",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "2.270 reais",
+  "nome": "Fabio Lima Teixeira",
+  "chave": "fabio.3752@mail.com"
+ },
+ "permitidos": {
+  "chave": [
+   "fabio.3752@mail.com"
+  ],
+  "conta": [
+   "SER-0017-0359738-9"
+  ],
+  "telefone_vitima": [
+   "83999521615"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.596.317-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

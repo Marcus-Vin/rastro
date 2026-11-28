@@ -1,0 +1,55 @@
+{
+ "id": "BO-0162",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Fábio Farias Costa",
+  "genero": "M"
+ },
+ "valor": 110.0,
+ "pago_em": "2026-11-03T10:52",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Cristo Redentor",
+ "registrado_em": "2026-11-10",
+ "estilo": [
+  "formal",
+  "minusculo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "880DDB67-4F91-9F5C-2B30-7EBFB0BEFF0B",
+  "nome": "Fabiana Nascimento",
+  "valor": "R$ 110,00"
+ },
+ "frases_golpista": [
+  "falta só a última tarefa premium pra liberar tudo"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b"
+  ],
+  "conta": [
+   "LIT-0005-0496881-9"
+  ],
+  "cpf": [
+   "***.255.800-**"
+  ],
+  "telefone_vitima": [
+   "81982990797"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

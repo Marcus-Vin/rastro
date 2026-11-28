@@ -1,0 +1,50 @@
+{
+ "id": "MED-0125",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "celular top de linha",
+  "preco_anunciado": 1900
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Jorge Lima Medeiros",
+  "genero": "M"
+ },
+ "valor": 960.0,
+ "pago_em": "2026-09-19T20:56",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 960",
+  "nome": "Karina",
+  "chave": "KARINA.VENDAS20@MAIL.COM"
+ },
+ "permitidos": {
+  "chave": [
+   "karina.vendas20@mail.com"
+  ],
+  "conta": [
+   "SER-0028-0973387-9"
+  ],
+  "telefone_vitima": [
+   "83985828525"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.911.495-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

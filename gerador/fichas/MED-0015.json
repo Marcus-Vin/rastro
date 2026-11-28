@@ -1,0 +1,46 @@
+{
+ "id": "MED-0015",
+ "tipo": "contestacao",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Paulo Ribeiro Nascimento",
+  "genero": "M"
+ },
+ "valor": 700.0,
+ "pago_em": "2026-11-26T16:51",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "700 reais",
+  "nome": "Roberto Araujo Melo"
+ },
+ "permitidos": {
+  "chave": [
+   "roberto.8049@caixapostal.com"
+  ],
+  "conta": [
+   "AUR-0004-0661861-0"
+  ],
+  "telefone_vitima": [
+   "83991546237"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.464.207-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

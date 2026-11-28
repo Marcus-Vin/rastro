@@ -1,0 +1,46 @@
+{
+ "id": "MED-0162",
+ "tipo": "contestacao",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Patrícia Silva Correia",
+  "genero": "F"
+ },
+ "valor": 700.0,
+ "pago_em": "2026-09-21T20:30",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 700",
+  "chave": "(83)993187343"
+ },
+ "permitidos": {
+  "chave": [
+   "83993187343"
+  ],
+  "conta": [
+   "AUR-0002-0468517-7"
+  ],
+  "telefone_vitima": [
+   "83991926159"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.507.916-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

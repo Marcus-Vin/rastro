@@ -1,0 +1,46 @@
+{
+ "id": "MED-0030",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Thiago Araújo Cavalcanti",
+  "genero": "M"
+ },
+ "valor": 4090.0,
+ "pago_em": "2026-09-19T09:55",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 4.090,00",
+  "nome": "Aline Oliveira"
+ },
+ "permitidos": {
+  "chave": [
+   "aline.ofertas19@caixapostal.com"
+  ],
+  "conta": [
+   "LIT-0026-0032464-7"
+  ],
+  "telefone_vitima": [
+   "83997687022"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.449.261-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

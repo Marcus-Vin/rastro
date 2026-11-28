@@ -1,0 +1,59 @@
+{
+ "id": "BO-0053",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Luciana Silva Dias",
+  "genero": "F"
+ },
+ "valor": 2450.0,
+ "pago_em": "2026-09-30T11:49",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Cristo Redentor",
+ "registrado_em": "2026-10-05",
+ "estilo": [
+  "minusculo",
+  "curto"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "conta": "agência 15, conta 980784-8",
+  "valor": "2.450 reais"
+ },
+ "frases_golpista": [
+  "quanto mais você coloca, mais o robô rende"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "84985847400"
+  ],
+  "conta": [
+   "SER-0015-0980784-8"
+  ],
+  "cpf": [
+   "***.649.222-**"
+  ],
+  "telefone_vitima": [
+   "81984533539"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 30/09/2026 11:49\nValor: R$ 2.450,00\nDestino: NELSON MEDEIROS ROCHA\nCPF: ***.649.222-**\nInstituição: BANCO SERRA\nChave Pix: 84985847400\nID: E9900000120260930114921X5ZH288HX"
+  }
+ ]
+}

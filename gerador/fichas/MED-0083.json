@@ -1,0 +1,48 @@
+{
+ "id": "MED-0083",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "bicicleta elétrica",
+  "preco_anunciado": 2100
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Vanessa Carvalho Farias",
+  "genero": "F"
+ },
+ "valor": 940.0,
+ "pago_em": "2026-09-24T20:05",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "940 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "ce88653b-39cb-c5bd-589e-e8f0f9d43147"
+  ],
+  "conta": [
+   "SER-0010-0479835-7"
+  ],
+  "telefone_vitima": [
+   "83990071148"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.270.984-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

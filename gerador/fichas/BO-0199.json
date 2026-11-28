@@ -1,0 +1,65 @@
+{
+ "id": "BO-0199",
+ "tipo": "bo",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Helena Santos Souza",
+  "genero": "F"
+ },
+ "valor": 950.0,
+ "pago_em": "2026-11-27T19:41",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-11-28",
+ "estilo": [
+  "formal"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "banco": "bc serra",
+  "nome": "DIEGO SILVA PINTO",
+  "valor": "R$ 950,00"
+ },
+ "frases_golpista": [
+  "preço baixo pq preciso vender rapido"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83990907902"
+  ],
+  "conta": [
+   "SER-0026-0951163-2"
+  ],
+  "cpf": [
+   "***.456.597-**"
+  ],
+  "telefone_vitima": [
+   "83986716115"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "preço baixo pq preciso vender rapido"
+   ]
+  }
+ ]
+}

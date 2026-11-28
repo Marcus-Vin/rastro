@@ -1,0 +1,66 @@
+{
+ "id": "BO-0089",
+ "tipo": "bo",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Vanessa Medeiros Cavalcanti",
+  "genero": "F"
+ },
+ "valor": 125.01,
+ "pago_em": "2026-10-20T10:28",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-10-22",
+ "estilo": [
+  "formal"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "83 9 9107 0592",
+  "nome": "Francisco Pereira Ribeiro",
+  "banco": "bco litoral",
+  "valor": "125,01",
+  "telefone_vitima": "+55 81 99188-2052",
+  "sac_banco_vitima": "0800 701 1100"
+ },
+ "frases_golpista": [
+  "após o pagamento a entrega é feita em 24 horas"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83991070592"
+  ],
+  "conta": [
+   "LIT-0024-0224015-8"
+  ],
+  "cpf": [
+   "***.157.531-**"
+  ],
+  "telefone_vitima": [
+   "81991882052"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "após o pagamento a entrega é feita em 24 horas",
+    "83 9 9107 0592"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "BO-0122",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Simone Brito Pereira",
+  "genero": "F"
+ },
+ "valor": 290.0,
+ "pago_em": "2026-09-11T18:15",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "Delegacia de Crimes Cibernéticos",
+ "registrado_em": "2026-09-12",
+ "estilo": [
+  "curto"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "83 98427-1611",
+  "nome": "roberto ribeiro barbosa",
+  "banco": "aurora",
+  "valor": "R$ 290"
+ },
+ "frases_golpista": [
+  "falta só a última tarefa premium pra liberar tudo"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83984271611"
+  ],
+  "conta": [
+   "AUR-0006-0866602-4"
+  ],
+  "cpf": [
+   "***.218.966-**"
+  ],
+  "telefone_vitima": [
+   "83981775911"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

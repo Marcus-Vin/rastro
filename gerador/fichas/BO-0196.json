@@ -1,0 +1,55 @@
+{
+ "id": "BO-0196",
+ "tipo": "bo",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Sandra Medeiros Monteiro",
+  "genero": "F"
+ },
+ "valor": 40.99,
+ "pago_em": "2026-10-13T12:02",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-10-14",
+ "estilo": [
+  "longo",
+  "formal"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "(83)988163268",
+  "banco": "Banco Litoral",
+  "valor": "40,99"
+ },
+ "frases_golpista": [
+  "sua encomenda está retida, pague a taxa de liberação"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "83988163268"
+  ],
+  "conta": [
+   "LIT-0017-0955640-8"
+  ],
+  "cpf": [
+   "***.636.686-**"
+  ],
+  "telefone_vitima": [
+   "83984753668"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

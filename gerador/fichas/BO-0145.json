@@ -1,0 +1,55 @@
+{
+ "id": "BO-0145",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Felipe Almeida Correia",
+  "genero": "M"
+ },
+ "valor": 2850.0,
+ "pago_em": "2026-09-20T18:04",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-09-30",
+ "estilo": [
+  "longo",
+  "formal"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "nome": "EDUARDO GOMES ALMEIDA",
+  "banco": "banco serra",
+  "valor": "R$ 2.850,00"
+ },
+ "frases_golpista": [
+  "precisamos transferir seu saldo para uma conta segura"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83989063148"
+  ],
+  "conta": [
+   "SER-0023-0729205-6"
+  ],
+  "cpf": [
+   "***.777.637-**"
+  ],
+  "telefone_vitima": [
+   "84982237342"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

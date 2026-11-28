@@ -1,0 +1,47 @@
+{
+ "id": "MED-0045",
+ "tipo": "contestacao",
+ "golpe": "falso_investimento",
+ "rede": null,
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Karina Monteiro Freitas",
+  "genero": "F"
+ },
+ "valor": 840.0,
+ "pago_em": "2026-10-06T14:18",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 840,00",
+  "nome": "Priscila Souza",
+  "chave": "520e8d1d-899c-a06c-0cb5-01c93f7867e5"
+ },
+ "permitidos": {
+  "chave": [
+   "520e8d1d-899c-a06c-0cb5-01c93f7867e5"
+  ],
+  "conta": [
+   "SER-0013-0237878-2"
+  ],
+  "telefone_vitima": [
+   "83985651775"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.747.647-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

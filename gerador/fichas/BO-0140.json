@@ -1,0 +1,68 @@
+{
+ "id": "BO-0140",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Thiago Almeida Rocha",
+  "genero": "M"
+ },
+ "valor": 180.0,
+ "pago_em": "2026-11-04T09:19",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-11-07",
+ "estilo": [
+  "erros_digitacao"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "DANIELA.NEGOCIOS33@CORREIO.NET",
+  "nome": "Daniela Lima",
+  "banco": "bc aurora",
+  "valor": "R$ 180"
+ },
+ "frases_golpista": [
+  "falta só a última tarefa premium pra liberar tudo",
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "daniela.negocios33@correio.net"
+  ],
+  "conta": [
+   "AUR-0030-0499488-3"
+  ],
+  "cpf": [
+   "***.267.381-**"
+  ],
+  "telefone_vitima": [
+   "83995318607"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 04/11/2026 09:19\nValor: R$ 180,00\nDestino: DANIELA SOUZA LIMA\nCPF: ***.267.381-**\nInstituição: BANCO AURORA\nChave Pix: daniela.negocios33@correio.net\nID: E99000001202611040919KC899TB4GNF"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "todo mundo do grupo já sacou hoje"
+   ]
+  }
+ ]
+}

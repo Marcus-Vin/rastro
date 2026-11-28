@@ -1,0 +1,64 @@
+{
+ "id": "BO-0093",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Diego Cavalcanti Dias",
+  "genero": "M"
+ },
+ "valor": 1970.0,
+ "pago_em": "2026-09-06T22:00",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Cristo Redentor",
+ "registrado_em": "2026-09-07",
+ "estilo": [
+  "curto",
+  "formal"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "81 99684-0244",
+  "nome": "Rosangela Oliveira Brito",
+  "banco": "bco aurora",
+  "valor": "R$ 1.970"
+ },
+ "frases_golpista": [
+  "não desligue, estou com o setor de fraudes na linha"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "81996840244"
+  ],
+  "conta": [
+   "AUR-0010-0389020-8"
+  ],
+  "cpf": [
+   "***.404.876-**"
+  ],
+  "telefone_vitima": [
+   "83984478267"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "precisamos transferir seu saldo para uma conta segura"
+   ]
+  }
+ ]
+}

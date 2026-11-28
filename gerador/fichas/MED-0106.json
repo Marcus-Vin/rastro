@@ -1,0 +1,47 @@
+{
+ "id": "MED-0106",
+ "tipo": "contestacao",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Sérgio Pinto Rocha",
+  "genero": "M"
+ },
+ "valor": 490.0,
+ "pago_em": "2026-10-17T22:51",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 490,00",
+  "nome": "Ana",
+  "chave": "ANA.6812@MAIL.COM"
+ },
+ "permitidos": {
+  "chave": [
+   "ana.6812@mail.com"
+  ],
+  "conta": [
+   "LIT-0006-0539206-9"
+  ],
+  "telefone_vitima": [
+   "83987513932"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.635.838-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

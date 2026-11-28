@@ -1,0 +1,45 @@
+{
+ "id": "MED-0086",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Fabiana Ribeiro Carvalho",
+  "genero": "F"
+ },
+ "valor": 1670.0,
+ "pago_em": "2026-10-20T14:03",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 1670"
+ },
+ "permitidos": {
+  "chave": [
+   "bruno.oficial5@caixapostal.com"
+  ],
+  "conta": [
+   "LIT-0015-0191722-0"
+  ],
+  "telefone_vitima": [
+   "83986084866"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.474.198-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

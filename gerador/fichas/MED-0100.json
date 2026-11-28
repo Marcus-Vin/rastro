@@ -1,0 +1,49 @@
+{
+ "id": "MED-0100",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "videogame com dois controles",
+  "preco_anunciado": 1500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Francisco Brito Carvalho",
+  "genero": "M"
+ },
+ "valor": 600.0,
+ "pago_em": "2026-10-17T15:21",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 600",
+  "chave": "77b57bb1b93b7275725e08cbbe515017"
+ },
+ "permitidos": {
+  "chave": [
+   "77b57bb1-b93b-7275-725e-08cbbe515017"
+  ],
+  "conta": [
+   "SER-0023-0263557-8"
+  ],
+  "telefone_vitima": [
+   "83992024949"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.729.393-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

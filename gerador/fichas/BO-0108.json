@@ -1,0 +1,64 @@
+{
+ "id": "BO-0108",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Otávio Nascimento Cavalcanti",
+  "genero": "M"
+ },
+ "valor": 2950.0,
+ "pago_em": "2026-10-10T22:54",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-10-10",
+ "estilo": [
+  "formal",
+  "erros_digitacao"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "08f0ec3b-611c-e71d-a182-46f850271622",
+  "nome": "ROBERTO N. LIMA",
+  "banco": "banco aurora",
+  "valor": "2950 reais"
+ },
+ "frases_golpista": [
+  "é um procedimento padrão de segurança"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "08f0ec3b-611c-e71d-a182-46f850271622"
+  ],
+  "conta": [
+   "AUR-0022-0959032-5"
+  ],
+  "cpf": [
+   "***.169.764-**"
+  ],
+  "telefone_vitima": [
+   "83986276042"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "precisamos transferir seu saldo para uma conta segura"
+   ]
+  }
+ ]
+}

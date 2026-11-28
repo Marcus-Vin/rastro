@@ -1,0 +1,60 @@
+{
+ "id": "BO-0180",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Wagner Santos Oliveira",
+  "genero": "M"
+ },
+ "valor": 310.0,
+ "pago_em": "2026-09-12T14:46",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-09-22",
+ "estilo": [
+  "curto"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "(83)987024856",
+  "nome": "felipe correia vieira",
+  "valor": "310 reais"
+ },
+ "frases_golpista": [
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia",
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83987024856"
+  ],
+  "conta": [
+   "SER-0022-0974425-4"
+  ],
+  "cpf": [
+   "***.877.320-**"
+  ],
+  "telefone_vitima": [
+   "83995998499"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 12/09/2026 14:46\nValor: R$ 310,00\nDestino: FELIPE CORREIA VIEIRA\nCPF: ***.877.320-**\nInstituição: BANCO SERRA\nChave Pix: 83987024856\nID: E99000001202609121446LQQUD5XGFUR"
+  }
+ ]
+}

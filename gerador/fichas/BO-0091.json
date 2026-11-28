@@ -1,0 +1,56 @@
+{
+ "id": "BO-0091",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Thiago Araújo Moura",
+  "genero": "M"
+ },
+ "valor": 110.0,
+ "pago_em": "2026-11-04T12:10",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-11-04",
+ "estilo": [
+  "longo",
+  "minusculo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "severino.pix7@correio.net",
+  "nome": "Severino Medeiros Araujo",
+  "banco": "bco aurora",
+  "valor": "R$ 110"
+ },
+ "frases_golpista": [
+  "falta só a última tarefa premium pra liberar tudo"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "severino.pix7@correio.net"
+  ],
+  "conta": [
+   "AUR-0030-0730826-5"
+  ],
+  "cpf": [
+   "***.225.541-**"
+  ],
+  "telefone_vitima": [
+   "81985482374"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

@@ -1,0 +1,61 @@
+{
+ "id": "BO-0039",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Daniela Rocha Souza",
+  "genero": "F"
+ },
+ "valor": 190.0,
+ "pago_em": "2026-11-08T22:52",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-09",
+ "estilo": [
+  "minusculo",
+  "hora_aproximada"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "daniela.negocios33@correio.net",
+  "nome": "daniela souza lima",
+  "banco": "aurora",
+  "valor": "R$ 190"
+ },
+ "frases_golpista": [
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "daniela.negocios33@correio.net"
+  ],
+  "conta": [
+   "AUR-0030-0499488-3"
+  ],
+  "cpf": [
+   "***.267.381-**"
+  ],
+  "telefone_vitima": [
+   "83991577075"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 190,00\nData: 08/11/2026 22:52\nRecebedor: DANIELA SOUZA LIMA\nCPF/CNPJ: ***.267.381-**\nInstituição: Banco Aurora\nChave: daniela.negocios33@correio.net\nE2E: E99000003202611082252BZE0ZD7C1N1"
+  }
+ ]
+}

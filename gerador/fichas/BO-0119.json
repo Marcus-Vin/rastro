@@ -1,0 +1,62 @@
+{
+ "id": "BO-0119",
+ "tipo": "bo",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Henrique Rodrigues Cavalcanti",
+  "genero": "M"
+ },
+ "valor": 165.99,
+ "pago_em": "2026-09-05T09:36",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "Delegacia de Crimes Cibernéticos",
+ "registrado_em": "2026-09-08",
+ "estilo": [
+  "formal"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "706ACBB1-1222-F4DD-AA07-3115A3D4706E",
+  "nome": "Luciana Correia",
+  "banco": "banco aurora",
+  "valor": "R$ 165,99",
+  "telefone_vitima": "+55 83 98390-3811",
+  "sac_banco_vitima": "0800 721 0000"
+ },
+ "frases_golpista": [
+  "sua encomenda está retida, pague a taxa de liberação"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "706acbb1-1222-f4dd-aa07-3115a3d4706e"
+  ],
+  "conta": [
+   "AUR-0020-0658543-8"
+  ],
+  "cpf": [
+   "***.978.412-**"
+  ],
+  "telefone_vitima": [
+   "83983903811"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 165,99\nData: 05/09/2026 09:36\nRecebedor: LUCIANA FARIAS CORREIA\nCPF/CNPJ: ***.978.412-**\nInstituição: Banco Aurora\nChave: 706acbb1-1222-f4dd-aa07-3115a3d4706e\nE2E: E99000002202609050936T9XNTCU5KGK"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "BO-0027",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Leonardo Brito Silva",
+  "genero": "M"
+ },
+ "valor": 2110.0,
+ "pago_em": "2026-10-20T18:08",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-10-30",
+ "estilo": [
+  "formal"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "Gabriela.loja53@mail.com",
+  "nome": "G. M. LIMA",
+  "valor": "2110 reais"
+ },
+ "frases_golpista": [
+  "rendimento garantido de 5% ao dia"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "gabriela.loja53@mail.com"
+  ],
+  "conta": [
+   "AUR-0006-0041498-8"
+  ],
+  "cpf": [
+   "***.939.600-**"
+  ],
+  "telefone_vitima": [
+   "84999338803"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

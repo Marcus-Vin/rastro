@@ -1,0 +1,45 @@
+{
+ "id": "MED-0129",
+ "tipo": "contestacao",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Roberto Araújo Almeida",
+  "genero": "M"
+ },
+ "valor": 210.0,
+ "pago_em": "2026-11-01T16:39",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 210,00"
+ },
+ "permitidos": {
+  "chave": [
+   "yasmin.vendas85@caixapostal.com"
+  ],
+  "conta": [
+   "AUR-0024-0146339-8"
+  ],
+  "telefone_vitima": [
+   "83985877905"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.779.163-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

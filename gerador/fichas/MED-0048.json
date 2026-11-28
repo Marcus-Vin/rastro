@@ -1,0 +1,45 @@
+{
+ "id": "MED-0048",
+ "tipo": "contestacao",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Rafael Ribeiro Teixeira",
+  "genero": "M"
+ },
+ "valor": 135.73,
+ "pago_em": "2026-09-03T18:03",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "135,73"
+ },
+ "permitidos": {
+  "chave": [
+   "otavio.loja21@mail.com"
+  ],
+  "conta": [
+   "AUR-0002-0300788-3"
+  ],
+  "telefone_vitima": [
+   "84981059033"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.607.641-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

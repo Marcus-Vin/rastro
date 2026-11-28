@@ -1,0 +1,54 @@
+{
+ "id": "BO-0102",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "André Silva Moura",
+  "genero": "M"
+ },
+ "valor": 130.0,
+ "pago_em": "2026-10-08T15:31",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "Delegacia de Crimes Cibernéticos",
+ "registrado_em": "2026-10-09",
+ "estilo": [
+  "erros_digitacao"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "conta": "agência 22, conta 974425-4",
+  "nome": "felipe correia vieira",
+  "valor": "R$ 130"
+ },
+ "frases_golpista": [
+  "falta só a última tarefa premium pra liberar tudo"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83987024856"
+  ],
+  "conta": [
+   "SER-0022-0974425-4"
+  ],
+  "cpf": [
+   "***.877.320-**"
+  ],
+  "telefone_vitima": [
+   "81983700669"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

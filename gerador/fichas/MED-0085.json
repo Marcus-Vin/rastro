@@ -1,0 +1,46 @@
+{
+ "id": "MED-0085",
+ "tipo": "contestacao",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Luciana Barbosa Santos",
+  "genero": "F"
+ },
+ "valor": 510.0,
+ "pago_em": "2026-11-15T20:35",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "510 reais",
+  "nome": "Carlos Teixeira"
+ },
+ "permitidos": {
+  "chave": [
+   "carlos.ofertas58@mail.com"
+  ],
+  "conta": [
+   "LIT-0005-0791224-5"
+  ],
+  "telefone_vitima": [
+   "83997097311"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.491.267-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

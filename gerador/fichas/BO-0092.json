@@ -1,0 +1,67 @@
+{
+ "id": "BO-0092",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Joana Souza Almeida",
+  "genero": "F"
+ },
+ "valor": 1810.0,
+ "pago_em": "2026-10-31T12:42",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-05",
+ "estilo": [
+  "giria"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "conta": "banco aurora ag 1 cc 154116-4",
+  "nome": "fernanda freitas pereira",
+  "valor": "R$ 1810"
+ },
+ "frases_golpista": [
+  "precisamos transferir seu saldo para uma conta segura",
+  "é um procedimento padrão de segurança"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83983429912"
+  ],
+  "conta": [
+   "AUR-0001-0154116-4"
+  ],
+  "cpf": [
+   "***.461.835-**"
+  ],
+  "telefone_vitima": [
+   "83997315851"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 1.810,00\nPara: FERNANDA FREITAS PEREIRA\nBANCO AURORA\nAgência: 0001 Conta: 0154116-4\n31/10/2026 12:42\nID da transação: E99000003202610311242C3QK66MS7D2"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "detectamos uma compra suspeita no seu cartão"
+   ]
+  }
+ ]
+}

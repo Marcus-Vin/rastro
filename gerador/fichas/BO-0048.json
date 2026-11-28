@@ -1,0 +1,65 @@
+{
+ "id": "BO-0048",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Gabriela Monteiro Nascimento",
+  "genero": "F"
+ },
+ "valor": 130.0,
+ "pago_em": "2026-09-14T10:42",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-09-17",
+ "estilo": [
+  "hora_aproximada",
+  "giria"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "83.98427.1611",
+  "nome": "R. R. BARBOSA",
+  "banco": "Banco Aurora",
+  "valor": "R$ 130"
+ },
+ "frases_golpista": [
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83984271611"
+  ],
+  "conta": [
+   "AUR-0006-0866602-4"
+  ],
+  "cpf": [
+   "***.218.966-**"
+  ],
+  "telefone_vitima": [
+   "83994305761"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "todo mundo do grupo já sacou hoje",
+    "83.98427.1611"
+   ]
+  }
+ ]
+}

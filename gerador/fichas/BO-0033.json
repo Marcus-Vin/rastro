@@ -1,0 +1,56 @@
+{
+ "id": "BO-0033",
+ "tipo": "bo",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Sandra Rocha Pinto",
+  "genero": "F"
+ },
+ "valor": 670.0,
+ "pago_em": "2026-10-13T19:09",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-10-14",
+ "estilo": [
+  "longo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "fabio.oficial64@correio.net",
+  "nome": "Fabio",
+  "banco": "bc aurora",
+  "valor": "R$ 670"
+ },
+ "frases_golpista": [
+  "amanhã cedo eu te devolvo",
+  "oi mãe, troquei de número, salva esse"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "fabio.oficial64@correio.net"
+  ],
+  "conta": [
+   "AUR-0008-0102395-0"
+  ],
+  "cpf": [
+   "***.545.814-**"
+  ],
+  "telefone_vitima": [
+   "84998101136"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}
