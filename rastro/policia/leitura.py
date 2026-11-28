@@ -4,6 +4,9 @@ ESCOPO.md, Bloco 2, passos 1 a 4. O dado recusado não some: fica na saída com
 `aceito=False` e o `motivo`, porque a tela mostra o que foi descartado.
 """
 
+import re
+import unicodedata
+
 from pydantic import ValidationError
 
 from rastro.comum import citacao, genericos, ia, normalizar
@@ -30,7 +33,12 @@ _NOME_DO_CAMPO = {
     "frase_golpista": "frase",
 }
 _DONO = {"vitima": "da vítima", "instituicao": "de instituição"}
-_JANELA_APROXIMADA = 25  # caracteres do trecho, antes do valor, onde se procura "por volta das"
+# O qualificador só vale se estiver colado na hora: entre os dois, só preposição e artigo.
+# Em "cerca de R$ 800 às 19:02", o "cerca de" é do valor e não da hora.
+_APROXIMADA_ANTES = re.compile(
+    r"(?:\bpor\s+volta|\bcerca|\baproximadamente|\bmais\s+ou\s+menos|\bumas?|\bpelas?"
+    r"|\bperto|\bquase|\bem\s+torno|\+\s*-|~)(?:\s+(?:de|das?|as|a))*\s*$"
+)
 _CHAVES_DA_IA = ("campo", "valor_original", "papel", "trecho", "fonte")
 
 
@@ -74,11 +82,11 @@ def _em_texto(campo: str, padronizado) -> tuple[str, bool | None]:
 
 
 def _aproximada_no_trecho(dado: Dado) -> bool:
-    """A IA pode copiar só a hora e deixar o "por volta das" no trecho, logo antes do valor."""
+    """A IA pode copiar só a hora e deixar o "por volta das" no trecho, colado antes do valor."""
     trecho, valor = " ".join(dado.trecho.split()), " ".join(dado.valor_original.split())
-    antes = trecho[: trecho.find(valor)][-_JANELA_APROXIMADA:]
-    com_contexto = normalizar.data_hora(f"{antes}{valor}")
-    return bool(com_contexto and com_contexto[1])
+    antes = unicodedata.normalize("NFKD", trecho[: trecho.find(valor)].lower())
+    antes = "".join(c for c in antes if not unicodedata.combining(c))
+    return bool(_APROXIMADA_ANTES.search(antes))
 
 
 def _conferir(dado: Dado, bo: dict) -> DadoConferido:
