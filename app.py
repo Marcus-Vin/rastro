@@ -8,7 +8,7 @@ import streamlit as st
 st.set_page_config(page_title="Rastro", page_icon=str(Path(__file__).parent / "tela" / "logo.png"), layout="wide",
                    initial_sidebar_state="auto")
 
-from tela import analise, dados, estado, guia, investigacao, motor, nav, outros, policia, visual  # noqa: E402
+from tela import analise, banco_grafo, dados, estado, guia, investigacao, motor, nav, outros, policia, visual  # noqa: E402
 
 visual.estilo()
 dados.preparar()
@@ -61,6 +61,11 @@ with st.sidebar:
               icon=":material/restart_alt:")
     with st.expander("O que está ligado"):
         st.caption(f"Dados: modo {dados.modo()}")
+        if banco_grafo.ligado():
+            st.caption(f"BOs: {banco_grafo.FONTE['bos']}. Leitura: {banco_grafo.FONTE['leitura']}. "
+                       f"Redes: {banco_grafo.FONTE['redes']}.")
+            if banco_grafo.FONTE["aviso"]:
+                st.caption(banco_grafo.FONTE["aviso"])
         for rotulo, mod, fn in (("Leitor de BOs", "rastro.policia", "ler_bo"), ("Redes", "rastro.policia", "montar_redes"),
                                 ("Agente do grafo", "rastro.policia.agente", "analisar"),
                                 ("COAF simulado", "rastro.coaf", "pedir_rif"), ("Cofre", "rastro.hub.cofre", "abrir"),
