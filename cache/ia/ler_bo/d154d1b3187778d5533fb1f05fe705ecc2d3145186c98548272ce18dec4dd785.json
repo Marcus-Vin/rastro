@@ -1,0 +1,90 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "d154d1b3187778d5533fb1f05fe705ecc2d3145186c98548272ce18dec4dd785",
+  "data": "2026-11-28T16:52:41+00:00",
+  "entrada": {
+    "id": "BO-0127",
+    "texto": "mano, um cara ligou dizendo \"detectamos uma compra suspeita no seu cartão\" e que \"precisamos transferir seu saldo para uma conta segura\". mandei 2270 reais pra Fabio.3752@mail.example, serra. tomei um golpe daqueles.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 22/10/2026 19:25\nValor: R$ 2.270,00\nDestino: FABIO LIMA TEIXEIRA\nCPF: ***.596.317-**\nInstituição: BANCO SERRA\nChave Pix: fabio.3752@mail.example\nID: E99000003202610221925P2HKGQPCXX5"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "detectamos uma compra suspeita no seu cartão",
+        "papel": "golpista",
+        "trecho": "detectamos uma compra suspeita no seu cartão",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "precisamos transferir seu saldo para uma conta segura",
+        "papel": "golpista",
+        "trecho": "precisamos transferir seu saldo para uma conta segura",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "2270 reais",
+        "papel": "vitima",
+        "trecho": "mandei 2270 reais pra Fabio.3752@mail.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.270,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 2.270,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "22/10/2026 19:25",
+        "papel": "vitima",
+        "trecho": "Data: 22/10/2026 19:25",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "FABIO LIMA TEIXEIRA",
+        "papel": "golpista",
+        "trecho": "Destino: FABIO LIMA TEIXEIRA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.596.317-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.596.317-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO SERRA",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO SERRA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "fabio.3752@mail.example",
+        "papel": "golpista",
+        "trecho": "Chave Pix: fabio.3752@mail.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000003202610221925P2HKGQPCXX5",
+        "papel": "vitima",
+        "trecho": "ID: E99000003202610221925P2HKGQPCXX5",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

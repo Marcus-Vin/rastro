@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "7c6b895a156458d7f3f401c00a139b1eab3f6fb0e305db509111da0e529d5205",
+  "data": "2026-11-28T16:59:52+00:00",
+  "entrada": {
+    "id": "MED-0085",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Olá. No domingo, dia 15, comprei ingressos para um show de Carlos Teixeira e paguei 510 reais por Pix. Ele disse que mandaria os ingressos por e-mail na mesma noite. Durante a semana ele deu várias desculpas, e na semana seguinte parou de responder. Fui ao local do show e não havia nenhum ingresso no meu nome. Peço a análise e a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Carlos Teixeira",
+        "papel": "golpista",
+        "trecho": "ingressos para um show de Carlos Teixeira",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "510 reais",
+        "papel": "vitima",
+        "trecho": "paguei 510 reais por Pix",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "domingo, dia 15",
+        "papel": "vitima",
+        "trecho": "No domingo, dia 15, comprei ingressos",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

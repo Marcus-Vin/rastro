@@ -1,0 +1,57 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "f4471e7bcbd0e69792ebd045bf54d15a848b0e4de67f4ca85a8cf4d78c864214",
+  "data": "2026-11-28T16:52:05+00:00",
+  "entrada": {
+    "id": "BO-0021",
+    "texto": "Relata a comunicante que recebeu ligação de pessoa que se apresentou como atendente do setor de fraudes do seu banco, afirmando que \"é um procedimento padrão de segurança\" transferir o saldo. Durante a ligação, o interlocutor dizia \"não desligue, estou com o setor de fraudes na linha\". A comunicante realizou Pix de R$ 2470 para a chave aline.ofertas19 @ caixapostal.example, em nome de ALINE SANTOS OLIVEIRA, bc litoral.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é um procedimento padrão de segurança",
+        "papel": "golpista",
+        "trecho": "afirmando que \"é um procedimento padrão de segurança\" transferir o saldo",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "não desligue, estou com o setor de fraudes na linha",
+        "papel": "golpista",
+        "trecho": "o interlocutor dizia \"não desligue, estou com o setor de fraudes na linha\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2470",
+        "papel": "vitima",
+        "trecho": "realizou Pix de R$ 2470 para a chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "aline.ofertas19 @ caixapostal.example",
+        "papel": "golpista",
+        "trecho": "para a chave aline.ofertas19 @ caixapostal.example, em nome",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ALINE SANTOS OLIVEIRA",
+        "papel": "golpista",
+        "trecho": "em nome de ALINE SANTOS OLIVEIRA, bc litoral.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc litoral",
+        "papel": "golpista",
+        "trecho": "ALINE SANTOS OLIVEIRA, bc litoral.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

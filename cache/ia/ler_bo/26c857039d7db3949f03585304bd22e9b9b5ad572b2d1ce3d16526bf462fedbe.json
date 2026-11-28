@@ -1,0 +1,118 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "26c857039d7db3949f03585304bd22e9b9b5ad572b2d1ce3d16526bf462fedbe",
+  "data": "2026-11-28T16:53:00+00:00",
+  "entrada": {
+    "id": "BO-0176",
+    "texto": "Relata o comunicante que, no início de outubro, foi abordado por mensagem pela Juliana, do RH da Conecta Talentos, que oferecia trabalho remoto de avaliação de produtos. Ele foi incluído num grupo em que outros participantes publicavam comprovantes de saque, e a recrutadora repetia que \"todo mundo do grupo já sacou hoje\". Na segunda-feira, dia 12, ao solicitar o resgate do saldo acumulado, foi informado de que \"pra liberar o saque precisa pagar a taxa de ativação da conta\". O comunicante transferiu 400 reais via Pix para a chave (83) 98702-4856, em nome de felipe correia vieira, serra, no fim da manhã. Após o pagamento, foi cobrada uma segunda taxa. O comunicante recusou-se a pagar e foi removido do grupo, sem receber qualquer valor.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 400,00\nData: 12/10/2026 11:02\nRecebedor: FELIPE CORREIA VIEIRA\nCPF/CNPJ: ***.877.320-**\nInstituição: Banco Serra\nChave: 83987024856\nE2E: E990000032026101211022FQPRNPPY9A"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "todo mundo do grupo já sacou hoje",
+        "papel": "golpista",
+        "trecho": "\"todo mundo do grupo já sacou hoje\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pra liberar o saque precisa pagar a taxa de ativação da conta",
+        "papel": "golpista",
+        "trecho": "\"pra liberar o saque precisa pagar a taxa de ativação da conta\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "400 reais",
+        "papel": "vitima",
+        "trecho": "transferiu 400 reais via Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83) 98702-4856",
+        "papel": "golpista",
+        "trecho": "para a chave (83) 98702-4856",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "felipe correia vieira",
+        "papel": "golpista",
+        "trecho": "em nome de felipe correia vieira, serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "segunda-feira, dia 12",
+        "papel": "vitima",
+        "trecho": "Na segunda-feira, dia 12",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "pela Juliana, do RH da Conecta Talentos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 400,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 400,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "12/10/2026 11:02",
+        "papel": "vitima",
+        "trecho": "Data: 12/10/2026 11:02",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "FELIPE CORREIA VIEIRA",
+        "papel": "golpista",
+        "trecho": "Recebedor: FELIPE CORREIA VIEIRA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.877.320-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.877.320-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Serra",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Serra",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83987024856",
+        "papel": "golpista",
+        "trecho": "Chave: 83987024856",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E990000032026101211022FQPRNPPY9A",
+        "papel": "golpista",
+        "trecho": "E2E: E990000032026101211022FQPRNPPY9A",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

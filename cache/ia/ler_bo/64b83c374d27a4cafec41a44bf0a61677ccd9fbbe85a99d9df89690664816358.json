@@ -1,0 +1,64 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "64b83c374d27a4cafec41a44bf0a61677ccd9fbbe85a99d9df89690664816358",
+  "data": "2026-11-28T16:52:23+00:00",
+  "entrada": {
+    "id": "BO-0071",
+    "texto": "Lá pelas 6 da tarde paguei R$ 980 de sinal numa bicicleta elétrica de C. M. ROCHA, na chave 6757b1b6-a87c-67a6-a0dd-9e52b7a0dc74, Banco Serra. Ela disse \"manda o sinal que eu seguro pra vc\" e sumiu. Liguei no 0800 721 0000. Meu número: 84 99077-8294.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 980",
+        "papel": "vitima",
+        "trecho": "paguei R$ 980 de sinal",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "6 da tarde",
+        "papel": "vitima",
+        "trecho": "Lá pelas 6 da tarde paguei",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "C. M. ROCHA",
+        "papel": "golpista",
+        "trecho": "bicicleta elétrica de C. M. ROCHA, na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "6757b1b6-a87c-67a6-a0dd-9e52b7a0dc74",
+        "papel": "golpista",
+        "trecho": "na chave 6757b1b6-a87c-67a6-a0dd-9e52b7a0dc74, Banco Serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Serra",
+        "papel": "golpista",
+        "trecho": "na chave 6757b1b6-a87c-67a6-a0dd-9e52b7a0dc74, Banco Serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "manda o sinal que eu seguro pra vc",
+        "papel": "golpista",
+        "trecho": "manda o sinal que eu seguro pra vc",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "84 99077-8294",
+        "papel": "vitima",
+        "trecho": "Meu número: 84 99077-8294.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

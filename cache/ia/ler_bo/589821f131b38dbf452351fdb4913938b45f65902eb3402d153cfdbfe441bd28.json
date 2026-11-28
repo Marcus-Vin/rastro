@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "589821f131b38dbf452351fdb4913938b45f65902eb3402d153cfdbfe441bd28",
+  "data": "2026-11-28T16:52:13+00:00",
+  "entrada": {
+    "id": "BO-0042",
+    "texto": "Coloquei dinheiro numa plataforma do Rafael, da Vértice Invest. Na hora de tirar ele disse \"pra sacar precisa pagar o imposto da operação antes\". Paguei 840 reais na chave (84)985847400, de N. M. ROCHA. Nunca recebi o saque e ele parou de responder as mensagems.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pra sacar precisa pagar o imposto da operação antes",
+        "papel": "golpista",
+        "trecho": "pra sacar precisa pagar o imposto da operação antes",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "840 reais",
+        "papel": "vitima",
+        "trecho": "Paguei 840 reais na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(84)985847400",
+        "papel": "golpista",
+        "trecho": "na chave (84)985847400, de N. M. ROCHA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "N. M. ROCHA",
+        "papel": "golpista",
+        "trecho": "de N. M. ROCHA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Rafael",
+        "papel": "golpista",
+        "trecho": "do Rafael, da Vértice Invest",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

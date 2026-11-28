@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "ab3fcd545d4f2895de078a114c06b459b5deceaf8246d01f40c929cab9f455ed",
+  "data": "2026-11-28T16:59:38+00:00",
+  "entrada": {
+    "id": "MED-0019",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "na quinta passada mandei 660 reais pra rosangela vieira almeida achando que era minha sobrinha pedindo ajuda. só agora descobri que era golpe. quero o dinheiro de volta"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "660 reais",
+        "papel": "vitima",
+        "trecho": "mandei 660 reais pra rosangela",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "rosangela vieira almeida",
+        "papel": "golpista",
+        "trecho": "pra rosangela vieira almeida achando",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "na quinta passada",
+        "papel": "vitima",
+        "trecho": "na quinta passada mandei",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pedindo ajuda",
+        "papel": "golpista",
+        "trecho": "que era minha sobrinha pedindo ajuda",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

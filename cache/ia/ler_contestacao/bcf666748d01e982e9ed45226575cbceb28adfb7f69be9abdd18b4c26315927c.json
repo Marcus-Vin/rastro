@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "bcf666748d01e982e9ed45226575cbceb28adfb7f69be9abdd18b4c26315927c",
+  "data": "2026-11-28T16:59:49+00:00",
+  "entrada": {
+    "id": "MED-0073",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a contestação de um Pix de 750 reais realizado em 9 de novembro como pagamento de um videogame que não foi entregue."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "750 reais",
+        "papel": "vitima",
+        "trecho": "Pix de 750 reais realizado em 9 de novembro",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "9 de novembro",
+        "papel": "vitima",
+        "trecho": "realizado em 9 de novembro",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

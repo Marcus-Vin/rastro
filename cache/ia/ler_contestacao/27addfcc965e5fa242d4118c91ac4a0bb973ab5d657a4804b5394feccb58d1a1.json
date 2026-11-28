@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "27addfcc965e5fa242d4118c91ac4a0bb973ab5d657a4804b5394feccb58d1a1",
+  "data": "2026-11-28T17:00:08+00:00",
+  "entrada": {
+    "id": "MED-0167",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a devolução de R$ 170 pagos em 25 de outubro a Severino Medeiros Araujo, como taxa de trabalho online."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 170",
+        "papel": "vitima",
+        "trecho": "devolução de R$ 170 pagos em 25 de outubro",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "25 de outubro",
+        "papel": "vitima",
+        "trecho": "pagos em 25 de outubro a Severino",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Severino Medeiros Araujo",
+        "papel": "golpista",
+        "trecho": "a Severino Medeiros Araujo, como taxa",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "taxa de trabalho online",
+        "papel": "golpista",
+        "trecho": "como taxa de trabalho online.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

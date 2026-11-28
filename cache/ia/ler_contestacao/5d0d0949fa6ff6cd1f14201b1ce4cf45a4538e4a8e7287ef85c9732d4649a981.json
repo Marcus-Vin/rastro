@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5d0d0949fa6ff6cd1f14201b1ce4cf45a4538e4a8e7287ef85c9732d4649a981",
+  "data": "2026-11-28T16:59:54+00:00",
+  "entrada": {
+    "id": "MED-0095",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a devolução de R$ 3.440 transferidos hoje à tarde a Roberto, após ligação de falsa central de atendimento."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 3.440",
+        "papel": "vitima",
+        "trecho": "Solicito a devolução de R$ 3.440 transferidos hoje à tarde",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje à tarde",
+        "papel": "vitima",
+        "trecho": "transferidos hoje à tarde a Roberto",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Roberto",
+        "papel": "golpista",
+        "trecho": "transferidos hoje à tarde a Roberto",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "falsa central de atendimento",
+        "papel": "instituicao",
+        "trecho": "após ligação de falsa central de atendimento",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

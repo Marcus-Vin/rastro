@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "07cb4a4786b7713d8de0dcc09d38c7b514694faa47fcb3e78838861e8866576c",
+  "data": "2026-11-28T16:59:58+00:00",
+  "entrada": {
+    "id": "MED-0114",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "anteontem paguei 390 reais de taxa de trabalho online pra Fabiana e não recebi nada"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "390 reais",
+        "papel": "vitima",
+        "trecho": "paguei 390 reais de taxa",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Fabiana",
+        "papel": "golpista",
+        "trecho": "pra Fabiana e não recebi nada",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "anteontem",
+        "papel": "vitima",
+        "trecho": "anteontem paguei 390 reais",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

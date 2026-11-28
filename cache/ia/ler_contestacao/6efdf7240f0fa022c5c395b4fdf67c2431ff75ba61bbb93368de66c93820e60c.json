@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "6efdf7240f0fa022c5c395b4fdf67c2431ff75ba61bbb93368de66c93820e60c",
+  "data": "2026-11-28T17:00:06+00:00",
+  "entrada": {
+    "id": "MED-0157",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei 860 reais de sinal duma moto ontem à noite pra Beatriz Pinto Vieira. Sumiu."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "860 reais",
+        "papel": "vitima",
+        "trecho": "Paguei 860 reais de sinal duma moto",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "ontem à noite",
+        "papel": "vitima",
+        "trecho": "ontem à noite pra Beatriz Pinto Vieira",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Beatriz Pinto Vieira",
+        "papel": "golpista",
+        "trecho": "pra Beatriz Pinto Vieira. Sumiu.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

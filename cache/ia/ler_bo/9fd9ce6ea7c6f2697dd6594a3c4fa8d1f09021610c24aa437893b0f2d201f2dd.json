@@ -1,0 +1,118 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "9fd9ce6ea7c6f2697dd6594a3c4fa8d1f09021610c24aa437893b0f2d201f2dd",
+  "data": "2026-11-28T16:52:05+00:00",
+  "entrada": {
+    "id": "BO-0017",
+    "texto": "o cara entrou num grupo de tarefa da juliana do rh da conecta talentos, ela falava \"todo mundo do grupo já sacou hoje\" e depois \"falta só a última tarefa premium pra liberar tudo\". ele mandou R$ 120 no pix SEVERINO.PIX7@CORREIO.EXAMPLE, do Severino Araujo, Banco Aurora, e ficou no prejuizo. tel dele 83 9 8224 2227, ja ligou no 0800 721 0000 do banco. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 120,00\nData: 08/11/2026 21:40\nRecebedor: SEVERINO MEDEIROS ARAUJO\nCPF/CNPJ: ***.225.541-**\nInstituição: Banco Aurora\nChave: severino.pix7@correio.example\nE2E: E99000002202611082140JGJLK5XLH5H"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 120",
+        "papel": "vitima",
+        "trecho": "ele mandou R$ 120 no pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "SEVERINO.PIX7@CORREIO.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "no pix SEVERINO.PIX7@CORREIO.EXAMPLE, do Severino Araujo",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Severino Araujo",
+        "papel": "golpista",
+        "trecho": "do Severino Araujo, Banco Aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "do Severino Araujo, Banco Aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83 9 8224 2227",
+        "papel": "golpista",
+        "trecho": "tel dele 83 9 8224 2227",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "todo mundo do grupo já sacou hoje",
+        "papel": "golpista",
+        "trecho": "ela falava \"todo mundo do grupo já sacou hoje\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta só a última tarefa premium pra liberar tudo",
+        "papel": "golpista",
+        "trecho": "depois \"falta só a última tarefa premium pra liberar tudo\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Aurora",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 120,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 120,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "08/11/2026 21:40",
+        "papel": "vitima",
+        "trecho": "Data: 08/11/2026 21:40",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "SEVERINO MEDEIROS ARAUJO",
+        "papel": "golpista",
+        "trecho": "Recebedor: SEVERINO MEDEIROS ARAUJO",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.225.541-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.225.541-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "severino.pix7@correio.example",
+        "papel": "golpista",
+        "trecho": "Chave: severino.pix7@correio.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000002202611082140JGJLK5XLH5H",
+        "papel": "vitima",
+        "trecho": "E2E: E99000002202611082140JGJLK5XLH5H",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

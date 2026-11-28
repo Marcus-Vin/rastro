@@ -1,0 +1,104 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5c3a204649edb9667598ed6e62798f1998ad1ca98617b1f00e4e3cda70024ecb",
+  "data": "2026-11-28T16:52:42+00:00",
+  "entrada": {
+    "id": "BO-0125",
+    "texto": "Relata a vitima que fez investimento com o Rafael, da Vértice Invest, que dizia que \"é o último lote do robô de investimento\". Ao tentar o resgate, informou que \"pra sacar precisa pagar o imposto da operação antes\". A vitima pagou R$ 2900 para a chave (83)987073792, Banco Aurora, e não recebeu nenhum valor.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 2.900,00\nData: 26/09/2026 17:06\nRecebedor: FERNANDA LIMA DIAS\nCPF/CNPJ: ***.697.706-**\nInstituição: Banco Aurora\nChave: 83987073792\nE2E: E99000002202609261706XHGF2KP85FE"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é o último lote do robô de investimento",
+        "papel": "golpista",
+        "trecho": "dizia que \"é o último lote do robô de investimento\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pra sacar precisa pagar o imposto da operação antes",
+        "papel": "golpista",
+        "trecho": "informou que \"pra sacar precisa pagar o imposto da operação antes\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2900",
+        "papel": "vitima",
+        "trecho": "A vitima pagou R$ 2900 para a chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83)987073792",
+        "papel": "golpista",
+        "trecho": "para a chave (83)987073792, Banco Aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "(83)987073792, Banco Aurora, e não recebeu",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.900,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 2.900,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "26/09/2026 17:06",
+        "papel": "vitima",
+        "trecho": "Data: 26/09/2026 17:06",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "FERNANDA LIMA DIAS",
+        "papel": "golpista",
+        "trecho": "Recebedor: FERNANDA LIMA DIAS",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.697.706-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.697.706-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Aurora",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83987073792",
+        "papel": "golpista",
+        "trecho": "Chave: 83987073792",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000002202609261706XHGF2KP85FE",
+        "papel": "vitima",
+        "trecho": "E2E: E99000002202609261706XHGF2KP85FE",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

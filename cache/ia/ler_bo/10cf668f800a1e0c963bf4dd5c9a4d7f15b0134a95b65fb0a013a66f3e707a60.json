@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "10cf668f800a1e0c963bf4dd5c9a4d7f15b0134a95b65fb0a013a66f3e707a60",
+  "data": "2026-11-28T16:52:23+00:00",
+  "entrada": {
+    "id": "BO-0072",
+    "texto": "Relata o comunicante que caiu num golpe na compra de uma moto. Pagou R$ 700 de sinal no pix 83991234576, de MARCOS SILVA LIMA, bco aurora. A central do FeiraJá, (11) 3090-4412, e o 0800 721 0000 do banco dele não resolveram. Contato: +55 81 99085-0593.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 700",
+        "papel": "vitima",
+        "trecho": "Pagou R$ 700 de sinal no pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83991234576",
+        "papel": "golpista",
+        "trecho": "no pix 83991234576, de MARCOS",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "MARCOS SILVA LIMA",
+        "papel": "golpista",
+        "trecho": "de MARCOS SILVA LIMA, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco aurora",
+        "papel": "golpista",
+        "trecho": "MARCOS SILVA LIMA, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "+55 81 99085-0593",
+        "papel": "golpista",
+        "trecho": "Contato: +55 81 99085-0593.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "acb3d5b49a1c8d6175c94b05b665a2710c52af93db6a1d0a01a65d7b75d239c4",
+  "data": "2026-11-28T16:52:50+00:00",
+  "entrada": {
+    "id": "BO-0148",
+    "texto": "Relata a vítima que, por volta das 5 e meia da tarde, pagou 180 reais à Juliana, do RH da Conecta Talentos, que afirmava que \"falta só a última tarefa premium pra liberar tudo\". O Pix foi para a chave severino.pix7@correio.example, em nome de severino medeiros araujo, Banco Aurora. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 180,00\nPara: SEVERINO MEDEIROS ARAUJO\nBANCO AURORA\nAgência: 0030 Conta: 0730826-5\n21/10/2026 17:26\nID da transação: E99000002202610211726BZY9C7ETDEW"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "180 reais",
+        "papel": "vitima",
+        "trecho": "pagou 180 reais à Juliana",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta só a última tarefa premium pra liberar tudo",
+        "papel": "golpista",
+        "trecho": "falta só a última tarefa premium pra liberar tudo",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "severino.pix7@correio.example",
+        "papel": "golpista",
+        "trecho": "O Pix foi para a chave severino.pix7@correio.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "severino medeiros araujo",
+        "papel": "golpista",
+        "trecho": "em nome de severino medeiros araujo",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Banco Aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "por volta das 5 e meia da tarde",
+        "papel": "vitima",
+        "trecho": "por volta das 5 e meia da tarde",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 180,00",
+        "papel": "vitima",
+        "trecho": "R$ 180,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "SEVERINO MEDEIROS ARAUJO",
+        "papel": "golpista",
+        "trecho": "Para: SEVERINO MEDEIROS ARAUJO",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "Agência: 0030 Conta: 0730826-5",
+        "papel": "golpista",
+        "trecho": "Agência: 0030 Conta: 0730826-5",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "21/10/2026 17:26",
+        "papel": "vitima",
+        "trecho": "21/10/2026 17:26",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000002202610211726BZY9C7ETDEW",
+        "papel": "vitima",
+        "trecho": "ID da transação: E99000002202610211726BZY9C7ETDEW",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

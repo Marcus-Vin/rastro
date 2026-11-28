@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "97eb0505605c7fe40eee6952a8271f592d7edb111fba045dbaa060a594607b8a",
+  "data": "2026-11-28T16:59:56+00:00",
+  "entrada": {
+    "id": "MED-0108",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "pô, anteontem um falso atendente me fez mandar R$ 1.610 pra 83.99906.2685. devolve aí"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.610",
+        "papel": "vitima",
+        "trecho": "me fez mandar R$ 1.610 pra",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83.99906.2685",
+        "papel": "golpista",
+        "trecho": "pra 83.99906.2685. devolve aí",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "anteontem",
+        "papel": "vitima",
+        "trecho": "anteontem um falso atendente",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falso atendente",
+        "papel": "golpista",
+        "trecho": "um falso atendente me fez mandar",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

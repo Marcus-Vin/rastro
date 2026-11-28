@@ -1,0 +1,71 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "882bc99fd9667e5973ad166dd0121b4d11188caf532778710319d53cd3b3b0a2",
+  "data": "2026-11-28T16:52:25+00:00",
+  "entrada": {
+    "id": "BO-0077",
+    "texto": "Mano, deixa eu contar direito. Na sexta-feira, dia 13, eu tava de olho numa moto 150 cilindradas 2018 que apareceu no FeiraJá por R$ 3.200,00, preço de banana. Chamei a vendedora, BEATRIZ PINTO VIEIRA, e ela disse que era \"preço baixo pq preciso vender rapido\" porque ia se mudar. Pedi o documento e ela mandou foto de um documento que parecia certinho. Ela queria o sinal pra tirar o anúncio e eu, na empolgação, mandei 900 reais pelo Pix, bc litoral, umas 9 da noite. No sábado de manhã ela parou de responder e o perfil dela no FeiraJá foi apagado. Fui atrás do contato do site que aparece na página de ajuda, (11) 3090-4412, e me deram um número de protocolo e só. Esperei uns dias pra ver se ela aparecia e nada, então vim fazer o BO.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "BEATRIZ PINTO VIEIRA",
+        "papel": "golpista",
+        "trecho": "BEATRIZ PINTO VIEIRA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 3.200,00",
+        "papel": "vitima",
+        "trecho": "por R$ 3.200,00",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "900 reais",
+        "papel": "vitima",
+        "trecho": "mandei 900 reais pelo Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc litoral",
+        "papel": "golpista",
+        "trecho": "pelo Pix, bc litoral, umas 9 da noite",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "sexta-feira, dia 13",
+        "papel": "vitima",
+        "trecho": "Na sexta-feira, dia 13",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "umas 9 da noite",
+        "papel": "vitima",
+        "trecho": "umas 9 da noite",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "preço baixo pq preciso vender rapido",
+        "papel": "golpista",
+        "trecho": "\"preço baixo pq preciso vender rapido\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "o contato do site que aparece na página de ajuda, (11) 3090-4412",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

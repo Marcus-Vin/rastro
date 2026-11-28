@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5a23dc90315edeb11d0535701c96074a0026b6b670bbd91128b2742d6b749bde",
+  "data": "2026-11-28T16:59:41+00:00",
+  "entrada": {
+    "id": "MED-0030",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a contestação de uma transferência de R$ 4.090,00 realizada em 19 de setembro para Aline Oliveira, após ligação de falsa central de atendimento. Apenas agora consegui reunir os documentos para registrar o pedido."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 4.090,00",
+        "papel": "vitima",
+        "trecho": "transferência de R$ 4.090,00 realizada em 19 de setembro",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "19 de setembro",
+        "papel": "vitima",
+        "trecho": "realizada em 19 de setembro",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Aline Oliveira",
+        "papel": "golpista",
+        "trecho": "para Aline Oliveira, após ligação",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "falsa central de atendimento",
+        "papel": "instituicao",
+        "trecho": "após ligação de falsa central de atendimento",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

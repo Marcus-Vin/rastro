@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "0690f7118b649e6e78e02fbb967faf552e8b0e25019ecbe3885bac48c522df77",
+  "data": "2026-11-28T17:00:04+00:00",
+  "entrada": {
+    "id": "MED-0148",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Olá, boa noite. Quero abrir uma contestação de um Pix que fiz hoje, no começo da noite, no valor de R$ 100,00, para uma loja de eletrodomésticos do bairro. Fui até a loja comprar um ventilador de coluna, paguei pelo Pix no balcão, como o vendedor pediu, e levei o produto na hora. Quando cheguei em casa e montei o ventilador, ele não ligava de jeito nenhum. Testei em mais de uma tomada e chamei meu vizinho, que entende de elétrica, e ele disse que o motor parecia queimado. Liguei para a loja logo em seguida e mandei fotos e vídeo pelo zap. Primeiro disseram que não fazem troca depois que o produto sai da loja, depois que o defeito era por mau uso, o que não é verdade, porque o ventilador nem chegou a funcionar. Como a loja se recusou a resolver, peço a análise e a devolução do valor. Se precisarem, envio as fotos, o vídeo e as mensagens trocadas com o vendedor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 100,00",
+        "papel": "vitima",
+        "trecho": "no valor de R$ 100,00, para uma loja de eletrodomésticos do bairro",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje, no começo da noite",
+        "papel": "vitima",
+        "trecho": "um Pix que fiz hoje, no começo da noite,",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

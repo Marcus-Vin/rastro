@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "015ccff3b3c5a017bdb2843f6c479347ed5c0dc7863d1b990e86a9ce474782e1",
+  "data": "2026-11-28T16:59:54+00:00",
+  "entrada": {
+    "id": "MED-0092",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei R$ 112,39 de taxa a S. O. ROCHA hoje. Era golpe."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 112,39",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 112,39 de taxa",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "S. O. ROCHA",
+        "papel": "golpista",
+        "trecho": "a S. O. ROCHA hoje",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje",
+        "papel": "vitima",
+        "trecho": "a S. O. ROCHA hoje",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

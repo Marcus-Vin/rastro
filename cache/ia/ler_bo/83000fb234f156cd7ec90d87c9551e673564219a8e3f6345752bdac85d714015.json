@@ -1,0 +1,57 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "83000fb234f156cd7ec90d87c9551e673564219a8e3f6345752bdac85d714015",
+  "data": "2026-11-28T16:52:14+00:00",
+  "entrada": {
+    "id": "BO-0044",
+    "texto": "Por volta das 3 da tarde recebi uma ligação dizendo \"detectamos uma compra suspeita no seu cartão\". A pessoa repetia \"não desligue, estou com o setor de fraudes na linha\" e me fez instalar um aplicativo de suporte. Enquanto eu estava na linha, saiu da minha conta um Pix de R$ 3.400,00 para a chave 83 98387-6656, em nome de RENATA ALMEIDA SILVA, Banco Serra. Só depois percebi que era golpe.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "não desligue, estou com o setor de fraudes na linha",
+        "papel": "golpista",
+        "trecho": "A pessoa repetia \"não desligue, estou com o setor de fraudes na linha\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 3.400,00",
+        "papel": "vitima",
+        "trecho": "saiu da minha conta um Pix de R$ 3.400,00 para a chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83 98387-6656",
+        "papel": "golpista",
+        "trecho": "para a chave 83 98387-6656, em nome de",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "RENATA ALMEIDA SILVA",
+        "papel": "golpista",
+        "trecho": "em nome de RENATA ALMEIDA SILVA, Banco Serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Serra",
+        "papel": "golpista",
+        "trecho": "RENATA ALMEIDA SILVA, Banco Serra. Só depois",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "3 da tarde",
+        "papel": "vitima",
+        "trecho": "Por volta das 3 da tarde recebi uma ligação",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

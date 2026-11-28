@@ -1,0 +1,64 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "fc65701dea13a3a24879e3bd15dcfa561cd97ed4ae991639ea8274859d02f624",
+  "data": "2026-11-28T16:52:25+00:00",
+  "entrada": {
+    "id": "BO-0075",
+    "texto": "Comprei moto 150 da MARIANA P. MONTEIRO, ela disse \"preço baixo pq preciso vender rapido\". Mandei R$ 840 no pix 83 99453-6202, banco litoral. Sumiu. Liguei no 0800 733 2200. Meu tel 83 98193-7135.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "MARIANA P. MONTEIRO",
+        "papel": "golpista",
+        "trecho": "Comprei moto 150 da MARIANA P. MONTEIRO",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "preço baixo pq preciso vender rapido",
+        "papel": "golpista",
+        "trecho": "\"preço baixo pq preciso vender rapido\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 840",
+        "papel": "vitima",
+        "trecho": "Mandei R$ 840 no pix 83 99453-6202",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83 99453-6202",
+        "papel": "golpista",
+        "trecho": "no pix 83 99453-6202",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco litoral",
+        "papel": "golpista",
+        "trecho": "banco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83 98193-7135",
+        "papel": "vitima",
+        "trecho": "Meu tel 83 98193-7135",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 733 2200",
+        "papel": "instituicao",
+        "trecho": "Liguei no 0800 733 2200",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

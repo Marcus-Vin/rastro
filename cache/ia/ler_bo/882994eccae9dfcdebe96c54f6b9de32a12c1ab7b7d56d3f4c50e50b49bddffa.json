@@ -1,0 +1,111 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "882994eccae9dfcdebe96c54f6b9de32a12c1ab7b7d56d3f4c50e50b49bddffa",
+  "data": "2026-11-28T16:52:43+00:00",
+  "entrada": {
+    "id": "BO-0129",
+    "texto": "Rapaz, tô até agora sem acreditar. Na quinta, dia 24, lá pras sete da noite, me ligou um cara dizendo que era do meu banco. Ele sabia meu nome, meu CPF e até o meu endereço. Falou que tinha um problema na minha conta e que \"é um procedimento padrão de segurança\" mover o saldo. Ele ficava repetindo \"não desligue, estou com o setor de fraudes na linha\", e eu fiquei com medo de perder tudo. Fiz um Pix de R$ 3260 pra chave 08f0ec3b-611c-e71d-a182-46f850271622, que deu no nome de ROBERTO N LIMA, bc aurora. Ele disse que era uma conta interna do banco. Depois que eu fiz, ele desligou. No outro dia fui na agência e o gerente me disse que o banco nunca pede isso. Perdi um dinheiro que era da reforma da casa.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 24/09/2026 19:13\nValor: R$ 3.260,00\nDestino: ROBERTO NASCIMENTO LIMA\nCPF: ***.169.764-**\nInstituição: BANCO AURORA\nChave Pix: 08f0ec3b-611c-e71d-a182-46f850271622\nID: E99000001202609241913VQW5M19TKA0"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 3260",
+        "papel": "vitima",
+        "trecho": "Fiz um Pix de R$ 3260 pra chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "08f0ec3b-611c-e71d-a182-46f850271622",
+        "papel": "golpista",
+        "trecho": "pra chave 08f0ec3b-611c-e71d-a182-46f850271622, que deu",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ROBERTO N LIMA",
+        "papel": "golpista",
+        "trecho": "que deu no nome de ROBERTO N LIMA, bc aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc aurora",
+        "papel": "golpista",
+        "trecho": "ROBERTO N LIMA, bc aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "quinta, dia 24",
+        "papel": "vitima",
+        "trecho": "Na quinta, dia 24, lá pras sete da noite",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 3.260,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 3.260,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ROBERTO NASCIMENTO LIMA",
+        "papel": "golpista",
+        "trecho": "Destino: ROBERTO NASCIMENTO LIMA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.169.764-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.169.764-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "08f0ec3b-611c-e71d-a182-46f850271622",
+        "papel": "golpista",
+        "trecho": "Chave Pix: 08f0ec3b-611c-e71d-a182-46f850271622",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202609241913VQW5M19TKA0",
+        "papel": "vitima",
+        "trecho": "ID: E99000001202609241913VQW5M19TKA0",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "24/09/2026 19:13",
+        "papel": "vitima",
+        "trecho": "Data: 24/09/2026 19:13",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "não desligue, estou com o setor de fraudes na linha",
+        "papel": "golpista",
+        "trecho": "Ele ficava repetindo \"não desligue, estou com o setor de fraudes na linha\"",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

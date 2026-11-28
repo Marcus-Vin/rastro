@@ -1,0 +1,57 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "9bca4720e3a13ea2303983bd2d990c2810ffa710c39315e46fd3e76f4dc91345",
+  "data": "2026-11-28T16:52:33+00:00",
+  "entrada": {
+    "id": "BO-0100",
+    "texto": "o comunicante relata que a juliana do rh da conecta talentos dizia \"é só curtir e avaliar produtos, você ganha de 50 a 300 por dia\" e que \"todo mundo do grupo já sacou hoje\". pagou R$ 190 de taxa na chave (83)987024856, de felipe correia vieira, serra. não recebeu.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "juliana",
+        "papel": "golpista",
+        "trecho": "a juliana do rh da conecta talentos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia",
+        "papel": "golpista",
+        "trecho": "\"é só curtir e avaliar produtos, você ganha de 50 a 300 por dia\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "todo mundo do grupo já sacou hoje",
+        "papel": "golpista",
+        "trecho": "\"todo mundo do grupo já sacou hoje\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 190",
+        "papel": "vitima",
+        "trecho": "pagou R$ 190 de taxa",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83)987024856",
+        "papel": "golpista",
+        "trecho": "na chave (83)987024856, de felipe correia vieira",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "felipe correia vieira",
+        "papel": "golpista",
+        "trecho": "de felipe correia vieira, serra",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

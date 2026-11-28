@@ -1,0 +1,27 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5d4267373e34ecda9a58da688dd2e2bf6c9414c13f6635f17ae2d7d7bc2e3f79",
+  "data": "2026-11-28T17:00:05+00:00",
+  "entrada": {
+    "id": "MED-0155",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "faz quase duas semanas que um falso atendente me fez mandar 3.260 reais. quero contestar"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "3.260 reais",
+        "papel": "vitima",
+        "trecho": "me fez mandar 3.260 reais",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "8ddd154b7e2ce75a5c39dfd6b76488a343ddf28829169b510dda35b83426ff08",
+  "data": "2026-11-28T17:00:04+00:00",
+  "entrada": {
+    "id": "MED-0150",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "faz quase duas semanas que paguei 110 reais na chave daniela.negocios33 @ correio.example, taxa de trabalho online. não recebi nada"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "daniela.negocios33 @ correio.example",
+        "papel": "golpista",
+        "trecho": "paguei 110 reais na chave daniela.negocios33 @ correio.example",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "110 reais",
+        "papel": "vitima",
+        "trecho": "paguei 110 reais na chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "faz quase duas semanas",
+        "papel": "vitima",
+        "trecho": "faz quase duas semanas que paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

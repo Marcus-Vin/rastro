@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "08a7a19f0a72b0049b48e4a70d59a0e2bee85e437694ddbd7ad44aa1c5649025",
+  "data": "2026-11-28T16:59:39+00:00",
+  "entrada": {
+    "id": "MED-0024",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "pô, paguei 190 reais pra Fabiana na chave 880DDB67-4F91-9F5C-2B30-7EBFB0BEFF0B, taxa de um trampo online furado. faz uns dias e nada. devolve aí"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "190 reais",
+        "papel": "vitima",
+        "trecho": "paguei 190 reais pra Fabiana",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Fabiana",
+        "papel": "golpista",
+        "trecho": "paguei 190 reais pra Fabiana na chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "880DDB67-4F91-9F5C-2B30-7EBFB0BEFF0B",
+        "papel": "golpista",
+        "trecho": "na chave 880DDB67-4F91-9F5C-2B30-7EBFB0BEFF0B, taxa",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "taxa de um trampo online furado",
+        "papel": "vitima",
+        "trecho": "taxa de um trampo online furado",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

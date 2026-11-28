@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "a1f4e542cf00a57be5beda451b6fcc7a8ac42f2a3ff3f44c99c65850db11a20f",
+  "data": "2026-11-28T16:59:47+00:00",
+  "entrada": {
+    "id": "MED-0061",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei R$ 200,00 hoje de tarde pra Fabiana Nascimento, chave 880DDB67-4F91-9F5C-2B30-7EBFB0BEFF0B, taxa de trampo furado. devolve"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 200,00",
+        "papel": "vitima",
+        "trecho": "paguei R$ 200,00 hoje de tarde",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje de tarde",
+        "papel": "vitima",
+        "trecho": "paguei R$ 200,00 hoje de tarde",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Fabiana Nascimento",
+        "papel": "golpista",
+        "trecho": "pra Fabiana Nascimento, chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "880DDB67-4F91-9F5C-2B30-7EBFB0BEFF0B",
+        "papel": "golpista",
+        "trecho": "chave 880DDB67-4F91-9F5C-2B30-7EBFB0BEFF0B, taxa",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "taxa de trampo furado",
+        "papel": "golpista",
+        "trecho": "taxa de trampo furado. devolve",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

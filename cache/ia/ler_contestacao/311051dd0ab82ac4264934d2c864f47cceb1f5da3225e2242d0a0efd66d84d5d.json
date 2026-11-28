@@ -1,0 +1,27 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "311051dd0ab82ac4264934d2c864f47cceb1f5da3225e2242d0a0efd66d84d5d",
+  "data": "2026-11-28T16:59:42+00:00",
+  "entrada": {
+    "id": "MED-0042",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Bom dia. Paguei 380 reais por um kit de panelas que chegou amassado. A vendedora se recusou a trocar o produto. Solicito o estorno."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "380 reais",
+        "papel": "vitima",
+        "trecho": "Paguei 380 reais por um kit de panelas",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

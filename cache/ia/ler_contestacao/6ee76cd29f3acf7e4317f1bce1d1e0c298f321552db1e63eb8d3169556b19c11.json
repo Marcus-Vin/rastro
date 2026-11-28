@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "6ee76cd29f3acf7e4317f1bce1d1e0c298f321552db1e63eb8d3169556b19c11",
+  "data": "2026-11-28T17:00:07+00:00",
+  "entrada": {
+    "id": "MED-0163",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a devolução de 700 reais pagos hoje à tarde como reserva de uma casa de temporada que não existe."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "700 reais",
+        "papel": "vitima",
+        "trecho": "devolução de 700 reais pagos hoje à tarde",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje à tarde",
+        "papel": "vitima",
+        "trecho": "pagos hoje à tarde como reserva",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

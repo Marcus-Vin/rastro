@@ -1,0 +1,104 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "4d38174ab1865669397712ce01628cf856622f7be368a914878e0095d79bd0b6",
+  "data": "2026-11-28T16:52:53+00:00",
+  "entrada": {
+    "id": "BO-0156",
+    "texto": "Comprei ingreço de show da Yasmin Teixeira Freitas, que falou \"mando o ingresso por email assim que cair o pix\". Mandei 210 reais na chave YASMIN.VENDAS85@CAIXAPOSTAL.EXAMPLE, bc aurora. O ingresso nao chegou e o (11) 3090-4412 do FeiraJá nao ajudou.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 01/11/2026 16:39\nValor: R$ 210,00\nDestino: YASMIN TEIXEIRA FREITAS\nCPF: ***.779.163-**\nInstituição: BANCO AURORA\nChave Pix: yasmin.vendas85@caixapostal.example\nID: E99000001202611011639VQ8W762341S"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "mando o ingresso por email assim que cair o pix",
+        "papel": "golpista",
+        "trecho": "falou \"mando o ingresso por email assim que cair o pix\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "YASMIN.VENDAS85@CAIXAPOSTAL.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "Mandei 210 reais na chave YASMIN.VENDAS85@CAIXAPOSTAL.EXAMPLE",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "210 reais",
+        "papel": "vitima",
+        "trecho": "Mandei 210 reais na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc aurora",
+        "papel": "golpista",
+        "trecho": "bc aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "o (11) 3090-4412 do FeiraJá nao ajudou",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 210,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 210,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "YASMIN TEIXEIRA FREITAS",
+        "papel": "golpista",
+        "trecho": "Destino: YASMIN TEIXEIRA FREITAS",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.779.163-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.779.163-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "yasmin.vendas85@caixapostal.example",
+        "papel": "golpista",
+        "trecho": "Chave Pix: yasmin.vendas85@caixapostal.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "01/11/2026 16:39",
+        "papel": "vitima",
+        "trecho": "Data: 01/11/2026 16:39",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202611011639VQ8W762341S",
+        "papel": "vitima",
+        "trecho": "ID: E99000001202611011639VQ8W762341S",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

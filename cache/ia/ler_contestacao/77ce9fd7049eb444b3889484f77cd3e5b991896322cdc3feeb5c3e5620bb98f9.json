@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "77ce9fd7049eb444b3889484f77cd3e5b991896322cdc3feeb5c3e5620bb98f9",
+  "data": "2026-11-28T16:59:48+00:00",
+  "entrada": {
+    "id": "MED-0063",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Há quase três semanas mandei 770 reais pra luiz dias brito, chave 83 98815-1153, achando que era meu filho. Só agora descobri o golpe."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "770 reais",
+        "papel": "vitima",
+        "trecho": "mandei 770 reais pra luiz dias brito",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "luiz dias brito",
+        "papel": "golpista",
+        "trecho": "mandei 770 reais pra luiz dias brito",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83 98815-1153",
+        "papel": "golpista",
+        "trecho": "chave 83 98815-1153",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "achando que era meu filho",
+        "papel": "vitima",
+        "trecho": "achando que era meu filho",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "Há quase três semanas",
+        "papel": "vitima",
+        "trecho": "Há quase três semanas mandei 770 reais",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

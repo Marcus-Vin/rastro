@@ -1,0 +1,122 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "edef98e3e7230b7f03eaf24795fcb0ba9283e829d984faae0c3db15578ed74cd",
+  "data": "2026-11-28T16:52:32+00:00",
+  "entrada": {
+    "id": "BO-0092",
+    "texto": "Relata a comunicante que um sujeito ligou dizendo ser do banco, falando que \"precisamos transferir seu saldo para uma conta segura\" e que \"é um procedimento padrão de segurança\". Na pressão, ela mandou R$ 1810 pra banco aurora ag 1 cc 154116-4, no nome de fernanda freitas pereira. Depois caiu a ficha que era golpe.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 1.810,00\nPara: FERNANDA FREITAS PEREIRA\nBANCO AURORA\nAgência: 0001 Conta: 0154116-4\n31/10/2026 12:42\nID da transação: E99000003202610311242C3QK66MS7D2"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Central: detectamos uma compra suspeita no seu cartão\nCentral: vou te passar os dados da conta segura\nJoana: ta bom"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1810",
+        "papel": "vitima",
+        "trecho": "ela mandou R$ 1810 pra banco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "fernanda freitas pereira",
+        "papel": "golpista",
+        "trecho": "no nome de fernanda freitas pereira",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "precisamos transferir seu saldo para uma conta segura",
+        "papel": "golpista",
+        "trecho": "precisamos transferir seu saldo para uma conta segura",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é um procedimento padrão de segurança",
+        "papel": "golpista",
+        "trecho": "é um procedimento padrão de segurança",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "banco aurora ag 1 cc 154116-4",
+        "papel": "golpista",
+        "trecho": "banco aurora ag 1 cc 154116-4",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco aurora",
+        "papel": "golpista",
+        "trecho": "pra banco aurora ag 1",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.810,00",
+        "papel": "vitima",
+        "trecho": "R$ 1.810,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "FERNANDA FREITAS PEREIRA",
+        "papel": "golpista",
+        "trecho": "Para: FERNANDA FREITAS PEREIRA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "Agência: 0001 Conta: 0154116-4",
+        "papel": "golpista",
+        "trecho": "Agência: 0001 Conta: 0154116-4",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "31/10/2026 12:42",
+        "papel": "vitima",
+        "trecho": "31/10/2026 12:42",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000003202610311242C3QK66MS7D2",
+        "papel": "vitima",
+        "trecho": "ID da transação: E99000003202610311242C3QK66MS7D2",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "detectamos uma compra suspeita no seu cartão",
+        "papel": "golpista",
+        "trecho": "Central: detectamos uma compra suspeita no seu cartão",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "vou te passar os dados da conta segura",
+        "papel": "golpista",
+        "trecho": "Central: vou te passar os dados da conta segura",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}
