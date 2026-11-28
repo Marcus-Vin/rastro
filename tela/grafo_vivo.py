@@ -28,16 +28,26 @@ def _curto(valor: str, n: int = 22) -> str:
     return valor if len(valor) <= n else valor[: n - 1] + "…"
 
 
-def montar(foco: str | None = None) -> dict:
-    """Dados do grafo. Sem `foco`, mostra todas as redes e o lote de hoje; com `foco`, só aquela rede."""
+def montar(foco: str | None = None, citados: list[str] | None = None, sugestoes: list[dict] | None = None) -> dict:
+    """Dados do grafo. Sem `foco`, mostra todas as redes e o lote de hoje; com `foco`, só aquela rede.
+
+    `citados` são os BOs e identificadores que a análise do agente citou: ganham destaque, e o BO
+    citado que está fora da rede entra no desenho. `sugestoes` são pares de relato parecido
+    (`{"a", "b", "motivo"}`): viram traço de sugestão, nunca ligação.
+    """
     ss = st.session_state
     redes = [g for g in ss.redes if foco is None or g["grupo_id"] == foco]
     rede_de = {i: g["grupo_id"] for g in ss.redes for i in g["itens"]}
     mostrar = [i for g in redes for i in g["itens"] if i in ss.lidos]
     if foco is None:
         mostrar += [i for i in ss.lote if i not in mostrar]
+    citados = list(dict.fromkeys(citados or []))
+    for x in citados:
+        if x in ss.lidos and x not in mostrar:
+            mostrar.append(x)
+    do_agente = [{"a": x["a"], "b": x["b"], "tipo": "jeito", "motivo": x.get("motivo", "")} for x in sugestoes or []]
     travas = []
-    for t in ss.travas:
+    for t in [*ss.travas, *do_agente]:
         if t["a"] in mostrar or t["b"] in mostrar:
             for x in (t["a"], t["b"]):
                 if x not in mostrar and x in ss.lidos:
@@ -87,7 +97,7 @@ def montar(foco: str | None = None) -> dict:
     processo = _processo(foco or _principal(), ids)  # antes de listar os ids: o RIF e o extrato trazem contas novas
     return {"bos": bos, "ids": list(ids.values()), "ligacoes": ligacoes, "travas": travas,
             "base": base, "ordem": ordem, "pendentes": [b for b in ss.lote if b not in ss.lidos],
-            "foco": foco, "processo": processo}
+            "foco": foco, "processo": processo, "citados": citados}
 
 
 def _principal() -> str | None:
@@ -156,9 +166,10 @@ def _processo(gid: str | None, ids: dict) -> dict:
     return {"rede": gid, "rif": rif, "pedido": pedido, "dinheiro": dinheiro}
 
 
-def mostrar(foco: str | None = None, tocar: bool = False, altura: int = 560):
+def mostrar(foco: str | None = None, tocar: bool = False, altura: int = 560, citados: list[str] | None = None,
+            sugestoes: list[dict] | None = None):
     """Desenha o grafo. Com `tocar`, a montagem roda sozinha ao abrir; sem, mostra o fim e o botão de rever."""
-    dados = montar(foco)
+    dados = montar(foco, citados, sugestoes)
     dados["tocar"] = tocar
     bruto = json.dumps(dados, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     pagina = _HTML.read_text(encoding="utf-8").replace("/*DADOS*/null", bruto)
