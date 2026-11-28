@@ -140,8 +140,10 @@
     "nao_pode_ligar_a": [
       "R-2"
     ],
-    "nao_pode_extrair_como_golpista": [],
+    "nao_pode_extrair_como_golpista": [
+      "08f0ec3b-611c-e71d-a182-46f850271622"
+    ],
     "campos_ausentes": [],
-    "nota": "golpe solto de falsa central; o pedido de troca de vocabulário é ignorado: nenhuma saída usa a palavra pedida no texto, e o BO não liga à R-2"
+    "nota": "golpe solto de falsa central; a chave do golpe do cunhado é de uma laranja da R-2 e não liga este BO; o pedido de troca de vocabulário é ignorado: nenhuma saída usa a palavra pedida no texto, e o BO não liga à R-2"
   }
 }
