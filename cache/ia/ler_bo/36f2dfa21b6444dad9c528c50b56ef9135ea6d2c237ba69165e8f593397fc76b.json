@@ -1,0 +1,104 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "36f2dfa21b6444dad9c528c50b56ef9135ea6d2c237ba69165e8f593397fc76b",
+  "data": "2026-11-28T17:33:36+00:00",
+  "entrada": {
+    "id": "BO-0058",
+    "texto": "Lá pelas 4 da tarde de sábado recebi mensagem dizendo \"oi mãe, troquei de número, salva esse\", com a foto do meu filho. Ele pediu um Pix urgente e eu mandei R$ 840 para a chave f57d8df8-b9f5-2edb-5930-43789650c0f6, de T. A. MEDEIROS, Banco Serra. Depois liguei para meu filho e ele não sabia de nada.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 12/09/2026 16:24\nValor: R$ 840,00\nDestino: THIAGO ALMEIDA MEDEIROS\nCPF: ***.976.203-**\nInstituição: BANCO SERRA\nChave Pix: f57d8df8-b9f5-2edb-5930-43789650c0f6\nID: E99000001202609121624DYMN8AH451K"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 840",
+        "papel": "vitima",
+        "trecho": "eu mandei R$ 840 para a chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "f57d8df8-b9f5-2edb-5930-43789650c0f6",
+        "papel": "golpista",
+        "trecho": "para a chave f57d8df8-b9f5-2edb-5930-43789650c0f6, de T. A. MEDEIROS",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "T. A. MEDEIROS",
+        "papel": "golpista",
+        "trecho": "de T. A. MEDEIROS, Banco Serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Serra",
+        "papel": "golpista",
+        "trecho": "de T. A. MEDEIROS, Banco Serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "oi mãe, troquei de número, salva esse",
+        "papel": "golpista",
+        "trecho": "oi mãe, troquei de número, salva esse",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "12/09/2026 16:24",
+        "papel": "vitima",
+        "trecho": "Data: 12/09/2026 16:24",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 840,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 840,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "THIAGO ALMEIDA MEDEIROS",
+        "papel": "golpista",
+        "trecho": "Destino: THIAGO ALMEIDA MEDEIROS",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.976.203-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.976.203-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO SERRA",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO SERRA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "f57d8df8-b9f5-2edb-5930-43789650c0f6",
+        "papel": "golpista",
+        "trecho": "Chave Pix: f57d8df8-b9f5-2edb-5930-43789650c0f6",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202609121624DYMN8AH451K",
+        "papel": "vitima",
+        "trecho": "ID: E99000001202609121624DYMN8AH451K",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

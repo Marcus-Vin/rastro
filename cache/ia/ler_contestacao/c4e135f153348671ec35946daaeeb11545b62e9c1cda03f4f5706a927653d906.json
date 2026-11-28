@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "c4e135f153348671ec35946daaeeb11545b62e9c1cda03f4f5706a927653d906",
+  "data": "2026-11-28T17:32:46+00:00",
+  "entrada": {
+    "id": "MED-0172",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "no sábado paguei R$ 760 de sinal duma moto pra Mariana Monteiro e ela sumiu"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 760",
+        "papel": "vitima",
+        "trecho": "paguei R$ 760 de sinal",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Mariana Monteiro",
+        "papel": "golpista",
+        "trecho": "pra Mariana Monteiro e ela sumiu",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "no sábado",
+        "papel": "vitima",
+        "trecho": "no sábado paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

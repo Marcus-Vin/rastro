@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "4b271fde68baa17c803d2050e2125b6b5a51d70815485348c5ca8ca9f7b9e960",
+  "data": "2026-11-28T17:32:24+00:00",
+  "entrada": {
+    "id": "MED-0053",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei 900 reais de sinal de uma moto pra beatriz pinto vieira faz quase duas semanas. Nada até agora."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "900 reais",
+        "papel": "vitima",
+        "trecho": "Paguei 900 reais de sinal",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "beatriz pinto vieira",
+        "papel": "golpista",
+        "trecho": "pra beatriz pinto vieira faz",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "faz quase duas semanas",
+        "papel": "vitima",
+        "trecho": "faz quase duas semanas.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

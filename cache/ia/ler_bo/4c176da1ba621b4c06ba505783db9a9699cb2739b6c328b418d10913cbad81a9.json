@@ -1,0 +1,57 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "4c176da1ba621b4c06ba505783db9a9699cb2739b6c328b418d10913cbad81a9",
+  "data": "2026-11-28T17:34:03+00:00",
+  "entrada": {
+    "id": "BO-0141",
+    "texto": "Fui chamada pela Juliana, do RH da Conecta Talentos, numa segunda de tarde, pra um trabalho de avaliar produto. Fiz várias tarefas e o saldo crecia no painel. Quando quis sacar ela disse que \"falta só a última tarefa premium pra liberar tudo\" e que pra fazer essa tarefa eu tinha que depositar. Mandei R$ 110 no pix (83)987024856, do F. C. VIEIRA, serra. A tarefa premium nunca liberou e o grupo sumiu do meu celuar. Depois descobri que uma colega do trabalho tinha caido no mesmo golpe.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "Fui chamada pela Juliana, do RH da Conecta Talentos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta só a última tarefa premium pra liberar tudo",
+        "papel": "golpista",
+        "trecho": "\"falta só a última tarefa premium pra liberar tudo\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 110",
+        "papel": "vitima",
+        "trecho": "Mandei R$ 110 no pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(83)987024856",
+        "papel": "golpista",
+        "trecho": "Mandei R$ 110 no pix (83)987024856, do F. C. VIEIRA, serra.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83)987024856",
+        "papel": "golpista",
+        "trecho": "Mandei R$ 110 no pix (83)987024856, do F. C. VIEIRA, serra.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "F. C. VIEIRA",
+        "papel": "golpista",
+        "trecho": "(83)987024856, do F. C. VIEIRA, serra.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

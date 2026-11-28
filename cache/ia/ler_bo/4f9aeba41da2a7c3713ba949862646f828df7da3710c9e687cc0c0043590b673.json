@@ -1,0 +1,118 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "4f9aeba41da2a7c3713ba949862646f828df7da3710c9e687cc0c0043590b673",
+  "data": "2026-11-28T17:39:19+00:00",
+  "entrada": {
+    "id": "BO-0062",
+    "texto": "Relata a vítima que, por volta das 9 e meia da noite, pagou 370 reais de taxa de saque cobrada pela Juliana, do RH da Conecta Talentos, que garantia que \"todo mundo do grupo já sacou hoje\". O Pix foi para a chave SEVERINO.PIX7@CORREIO.EXAMPLE, em nome de severino medeiros araujo, aurora. A vítima ligou para o 0800 733 2200 de seu banco. Telefone da vítima: 84984496937.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 370,00\nData: 29/10/2026 21:29\nRecebedor: SEVERINO MEDEIROS ARAUJO\nCPF/CNPJ: ***.225.541-**\nInstituição: Banco Aurora\nChave: severino.pix7@correio.example\nE2E: E99000003202610292129TUYJFQ9J4U0"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "370 reais",
+        "papel": "vitima",
+        "trecho": "pagou 370 reais de taxa de saque",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "cobrada pela Juliana, do RH da Conecta Talentos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "todo mundo do grupo já sacou hoje",
+        "papel": "golpista",
+        "trecho": "garantia que \"todo mundo do grupo já sacou hoje\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "SEVERINO.PIX7@CORREIO.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "O Pix foi para a chave SEVERINO.PIX7@CORREIO.EXAMPLE",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "severino medeiros araujo",
+        "papel": "golpista",
+        "trecho": "em nome de severino medeiros araujo, aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 733 2200",
+        "papel": "instituicao",
+        "trecho": "ligou para o 0800 733 2200 de seu banco",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "84984496937",
+        "papel": "vitima",
+        "trecho": "Telefone da vítima: 84984496937.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 370,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 370,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "29/10/2026 21:29",
+        "papel": "vitima",
+        "trecho": "Data: 29/10/2026 21:29",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "SEVERINO MEDEIROS ARAUJO",
+        "papel": "golpista",
+        "trecho": "Recebedor: SEVERINO MEDEIROS ARAUJO",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.225.541-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.225.541-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Aurora",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "severino.pix7@correio.example",
+        "papel": "golpista",
+        "trecho": "Chave: severino.pix7@correio.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000003202610292129TUYJFQ9J4U0",
+        "papel": "vitima",
+        "trecho": "E2E: E99000003202610292129TUYJFQ9J4U0",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

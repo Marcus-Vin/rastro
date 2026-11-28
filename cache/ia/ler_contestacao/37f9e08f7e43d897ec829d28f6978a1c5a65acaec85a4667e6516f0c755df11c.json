@@ -1,0 +1,27 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "37f9e08f7e43d897ec829d28f6978a1c5a65acaec85a4667e6516f0c755df11c",
+  "data": "2026-11-28T17:32:19+00:00",
+  "entrada": {
+    "id": "MED-0028",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "mano, acabei de mandar R$ 1.230,00 pra um robô de investimento e já vi que é furada. bloqueia aí por favor"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.230,00",
+        "papel": "vitima",
+        "trecho": "acabei de mandar R$ 1.230,00 pra um robô de investimento",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "2e7cd02dae2b8cabb18f3133aabea41bdeea72b18f3479e91b413673c002651c",
+  "data": "2026-11-28T17:32:45+00:00",
+  "entrada": {
+    "id": "MED-0166",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a contestação de um Pix de R$ 840 realizado no sábado, referente a investimento num robô que não permite resgate."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 840",
+        "papel": "vitima",
+        "trecho": "Pix de R$ 840 realizado no sábado",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "sábado",
+        "papel": "vitima",
+        "trecho": "realizado no sábado",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

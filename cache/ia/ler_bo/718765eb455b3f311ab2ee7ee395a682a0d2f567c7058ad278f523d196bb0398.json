@@ -1,0 +1,76 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "718765eb455b3f311ab2ee7ee395a682a0d2f567c7058ad278f523d196bb0398",
+  "data": "2026-11-28T17:33:47+00:00",
+  "entrada": {
+    "id": "BO-0089",
+    "texto": "Venho comunicar que recebi mensagem sobre uma encomenda retida, informando que \"após o pagamento a entrega é feita em 24 horas\". Efetuei o pagamento de R$ 125,01 via Pix para a chave 83 9 9107 0592, em nome de Francisco Pereira Ribeiro, bco litoral. Não havia encomenda. Contatei o 0800 701 1100 do meu banco. Telefone: +55 81 99188-2052.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Entregas: após o pagamento a entrega é feita em 24 horas\nEntregas: pix 83 9 9107 0592\nVanessa: pago"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "83 9 9107 0592",
+        "papel": "golpista",
+        "trecho": "para a chave 83 9 9107 0592, em nome",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Francisco Pereira Ribeiro",
+        "papel": "golpista",
+        "trecho": "em nome de Francisco Pereira Ribeiro, bco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco litoral",
+        "papel": "golpista",
+        "trecho": "em nome de Francisco Pereira Ribeiro, bco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 125,01",
+        "papel": "vitima",
+        "trecho": "Efetuei o pagamento de R$ 125,01 via Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "após o pagamento a entrega é feita em 24 horas",
+        "papel": "golpista",
+        "trecho": "Entregas: após o pagamento a entrega é feita em 24 horas",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "pix 83 9 9107 0592",
+        "papel": "golpista",
+        "trecho": "Entregas: pix 83 9 9107 0592",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "+55 81 99188-2052",
+        "papel": "vitima",
+        "trecho": "Telefone: +55 81 99188-2052.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 701 1100",
+        "papel": "instituicao",
+        "trecho": "Contatei o 0800 701 1100 do meu banco.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

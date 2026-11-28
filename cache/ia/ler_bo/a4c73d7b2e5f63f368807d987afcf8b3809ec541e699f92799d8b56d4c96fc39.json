@@ -1,0 +1,118 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "a4c73d7b2e5f63f368807d987afcf8b3809ec541e699f92799d8b56d4c96fc39",
+  "data": "2026-11-28T17:33:39+00:00",
+  "entrada": {
+    "id": "BO-0067",
+    "texto": "comprei ingresos de show do NELSON P FREITAS, ele dizia \"mando o ingresso por email assim que cair o pix\" e \"tem outro rapaz querendo, preciso confirmar agora\". paguei R$ 530, aurora, e nao chegou nada. liguei no 0800 701 1100 do meu banco. meu cel 83990228157.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 530,00\nData: 12/09/2026 19:04\nRecebedor: NELSON PINTO FREITAS\nCPF/CNPJ: ***.416.171-**\nInstituição: Banco Aurora\nChave: nelson.9755@correio.example\nE2E: E9900000120260912190498JQ9WW62JW"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "mando o ingresso por email assim que cair o pix",
+        "papel": "golpista",
+        "trecho": "\"mando o ingresso por email assim que cair o pix\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "tem outro rapaz querendo, preciso confirmar agora",
+        "papel": "golpista",
+        "trecho": "\"tem outro rapaz querendo, preciso confirmar agora\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "NELSON P FREITAS",
+        "papel": "golpista",
+        "trecho": "comprei ingresos de show do NELSON P FREITAS",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 530",
+        "papel": "vitima",
+        "trecho": "paguei R$ 530, aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "aurora",
+        "papel": "instituicao",
+        "trecho": "paguei R$ 530, aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 701 1100",
+        "papel": "instituicao",
+        "trecho": "liguei no 0800 701 1100 do meu banco",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83990228157",
+        "papel": "vitima",
+        "trecho": "meu cel 83990228157",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 530,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 530,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "12/09/2026 19:04",
+        "papel": "vitima",
+        "trecho": "Data: 12/09/2026 19:04",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "NELSON PINTO FREITAS",
+        "papel": "golpista",
+        "trecho": "Recebedor: NELSON PINTO FREITAS",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.416.171-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.416.171-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Aurora",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "nelson.9755@correio.example",
+        "papel": "golpista",
+        "trecho": "Chave: nelson.9755@correio.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E9900000120260912190498JQ9WW62JW",
+        "papel": "vitima",
+        "trecho": "E2E: E9900000120260912190498JQ9WW62JW",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}
