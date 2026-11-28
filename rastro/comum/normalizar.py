@@ -61,6 +61,12 @@ def telefone(texto: str) -> str | None:
     return digitos
 
 
+def cpf(texto: str) -> str | None:
+    """Os 11 dígitos, sem conferir o dígito verificador. `123.456.789-09` -> `12345678909`."""
+    digitos = re.sub(r"\D", "", texto)
+    return digitos if len(digitos) == 11 else None
+
+
 def cpf_mascarado(texto: str) -> str | None:
     """Os 6 dígitos do meio. `***.123.456-**` -> `123456`."""
     digitos = re.sub(r"\D", "", texto)
@@ -87,15 +93,15 @@ def chave_aleatoria(texto: str) -> str | None:
 
 
 def chave_pix(texto: str) -> str | None:
-    """Descobre se é e-mail, aleatória ou telefone. Nunca trata como CPF.
+    """Descobre se é e-mail, aleatória, CPF ou telefone.
 
-    Texto escrito como CPF (`123.456.789-09` ou com a palavra "CPF") devolve
-    None. Onze dígitos sem pontuação são ambíguos e seguem a regra do telefone.
+    Só é CPF quando está escrito como CPF (`123.456.789-09` ou com a palavra
+    "CPF"). Onze dígitos sem pontuação são ambíguos e seguem a regra do telefone.
     """
     if "@" in texto:
         return email(texto)
     if _FORMATO_CPF.search(texto) or re.search(r"\bcpf\b", texto, re.IGNORECASE):
-        return None
+        return cpf(texto)
     return chave_aleatoria(texto) or telefone(texto)
 
 
