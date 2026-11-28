@@ -1,0 +1,331 @@
+"""Testes da esteira `python -m rastro.policia` com ler_bo e montar_redes falsos: nenhuma chamada à IA."""
+
+import json
+import re
+import threading
+from pathlib import Path
+
+import pytest
+
+import rastro.policia
+from rastro.comum import normalizar
+from rastro.comum.bancos import BANCOS
+from rastro.comum.ia import CacheAusente
+from rastro.comum.modelos import BO
+from rastro.policia import __main__ as esteira
+
+PASTA_TESTE = Path(esteira.__file__).resolve().parent / "teste"
+ARQUIVOS = ("policia_extracao.json", "grupos_policia.json", "policia_travas.json", "policia_ids.json")
+
+
+def _bo(numero: int) -> dict:
+    return {
+        "id": f"BO-{numero:04d}",
+        "delegacia": "DP Teste",
+        "registrado_em": "2026-10-14",
+        "texto": f"Paguei no pix chave{numero % 2}@exemplo.com, não é verdade que acabou.",
+        "anexos": [],
+    }
+
+
+def ler_bo_falso(bo: dict, forcar_ao_vivo: bool = False) -> dict:
+    chave = re.search(r"\S+@exemplo\.com", bo["texto"]).group()
+    return {
+        "id": bo["id"],
+        "dados": [
+            {
+                "campo": "chave_pix",
+                "valor_original": chave,
+                "papel": "golpista",
+                "trecho": f"no pix {chave}",
+                "fonte": "texto",
+                "padronizado": chave,
+                "aceito": True,
+                "motivo": "",
+            },
+            {
+                "campo": "telefone",
+                "valor_original": "83 98877-6655",
+                "papel": "vitima",
+                "trecho": "83 98877-6655",
+                "fonte": "texto",
+                "padronizado": "83988776655",
+                "aceito": False,
+                "motivo": "telefone da vítima: não liga casos",
+            },
+        ],
+    }
+
+
+def montar_redes_falso(itens: list[dict]) -> dict:
+    por_chave: dict[str, list[str]] = {}
+    for item in itens:
+        por_chave.setdefault(item["dados"][0]["padronizado"], []).append(item["id"])
+    grupos = [
+        {"grupo_id": f"G-{n}", "itens": sorted(ids), "contas": [], "ligacoes": []}
+        for n, (_, ids) in enumerate(sorted(por_chave.items()), start=1)
+        if len(ids) > 1
+    ]
+    return {"grupos": {"sistema": "policia", "grupos": grupos}, "travas": []}
+
+
+@pytest.fixture
+def ambiente(tmp_path, monkeypatch):
+    monkeypatch.setattr(rastro.policia, "ler_bo", ler_bo_falso, raising=False)
+    monkeypatch.setattr(rastro.policia, "montar_redes", montar_redes_falso, raising=False)
+    monkeypatch.setenv("RASTRO_MODO", "replay")
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    return tmp_path
+
+
+def _entrada(pasta: Path, bos: list[dict]) -> Path:
+    caminho = pasta / "bos.jsonl"
+    caminho.write_text("".join(json.dumps(bo, ensure_ascii=False) + "\n" for bo in bos), encoding="utf-8")
+    return caminho
+
+
+def _rodar(pasta: Path, bos: list[dict], *extras: str) -> int:
+    return esteira.main(["--entrada", str(_entrada(pasta, bos)), "--saidas", str(pasta / "saidas"), *extras])
+
+
+def _saida(pasta: Path, nome: str):
+    return json.loads((pasta / "saidas" / nome).read_text(encoding="utf-8"))
+
+
+def test_grava_as_quatro_saidas(ambiente):
+    assert _rodar(ambiente, [_bo(n) for n in range(1, 7)]) == 0
+
+    extracao = _saida(ambiente, "policia_extracao.json")
+    assert [item["id"] for item in extracao["itens"]] == [f"BO-{n:04d}" for n in range(1, 7)]
+    grupos = _saida(ambiente, "grupos_policia.json")
+    assert grupos["sistema"] == "policia"
+    assert [g["itens"] for g in grupos["grupos"]] == [
+        ["BO-0002", "BO-0004", "BO-0006"],
+        ["BO-0001", "BO-0003", "BO-0005"],
+    ]
+    assert _saida(ambiente, "policia_travas.json") == []
+    # Só o dado aceito do golpista vira identificador; o telefone da vítima fica de fora.
+    assert _saida(ambiente, "policia_ids.json") == {
+        "G-1": ["chave:chave0@exemplo.com"],
+        "G-2": ["chave:chave1@exemplo.com"],
+    }
+    assert not list((ambiente / "saidas").glob("*.tmp"))
+
+
+def test_saida_em_utf8_sem_escapar_acento(ambiente):
+    assert _rodar(ambiente, [_bo(1), _bo(3)]) == 0
+    bruto = (ambiente / "saidas" / "policia_extracao.json").read_bytes()
+    assert "telefone da vítima: não liga casos".encode("utf-8") in bruto
+    assert b"\\u" not in bruto
+    assert b"\r\n" not in bruto
+
+
+def test_ordem_nao_depende_de_qual_leitura_termina_primeiro(ambiente, monkeypatch):
+    bos = [_bo(n) for n in range(1, 17)]
+    assert _rodar(ambiente, bos) == 0
+    antes = {nome: (ambiente / "saidas" / nome).read_bytes() for nome in ARQUIVOS}
+
+    largada = threading.Event()
+
+    def ler_bo_fora_de_ordem(bo, forcar_ao_vivo=False):
+        # O primeiro BO só termina depois que o último começou.
+        if bo["id"] == "BO-0001":
+            largada.wait(timeout=5)
+        if bo["id"] == "BO-0016":
+            largada.set()
+        return ler_bo_falso(bo)
+
+    monkeypatch.setattr(rastro.policia, "ler_bo", ler_bo_fora_de_ordem)
+    assert _rodar(ambiente, bos) == 0
+    assert {nome: (ambiente / "saidas" / nome).read_bytes() for nome in ARQUIVOS} == antes
+
+
+def test_no_maximo_oito_em_paralelo_e_opcao_para_quatro(ambiente, monkeypatch):
+    trava = threading.Lock()
+    estado = {"agora": 0, "pico": 0}
+    cheio = threading.Barrier(4, timeout=5)
+
+    def ler_bo_contando(bo, forcar_ao_vivo=False):
+        with trava:
+            estado["agora"] += 1
+            estado["pico"] = max(estado["pico"], estado["agora"])
+        try:
+            cheio.wait()
+        except threading.BrokenBarrierError:
+            pass
+        with trava:
+            estado["agora"] -= 1
+        return ler_bo_falso(bo)
+
+    monkeypatch.setattr(rastro.policia, "ler_bo", ler_bo_contando)
+    assert _rodar(ambiente, [_bo(n) for n in range(1, 13)], "--workers", "4") == 0
+    assert estado["pico"] == 4
+    assert esteira.MAX_WORKERS == 8
+    with pytest.raises(SystemExit):
+        _rodar(ambiente, [_bo(1)], "--workers", "9")
+
+
+def test_limite_roda_so_os_primeiros(ambiente):
+    assert _rodar(ambiente, [_bo(n) for n in range(1, 10)], "--limite", "3") == 0
+    assert [i["id"] for i in _saida(ambiente, "policia_extracao.json")["itens"]] == ["BO-0001", "BO-0002", "BO-0003"]
+
+
+def test_cache_ausente_nao_sobrescreve_a_rodada_anterior(ambiente, monkeypatch, capsys):
+    bos = [_bo(n) for n in range(1, 7)]
+    assert _rodar(ambiente, bos) == 0
+    antes = {nome: (ambiente / "saidas" / nome).read_bytes() for nome in ARQUIVOS}
+
+    def ler_bo_sem_cache(bo, forcar_ao_vivo=False):
+        if bo["id"] in ("BO-0002", "BO-0005"):
+            raise CacheAusente(f"Replay sem cache: falta a entrada '{bo['id']}'.")
+        return ler_bo_falso(bo)
+
+    monkeypatch.setattr(rastro.policia, "ler_bo", ler_bo_sem_cache)
+    capsys.readouterr()
+    assert _rodar(ambiente, bos) != 0
+
+    assert {nome: (ambiente / "saidas" / nome).read_bytes() for nome in ARQUIVOS} == antes
+    erro = capsys.readouterr().err
+    assert "BO-0002" in erro and "BO-0005" in erro
+    assert "BO-0001" not in erro
+    assert "Traceback" not in erro
+
+
+def test_cache_ausente_sem_rodada_anterior_nao_grava_nada(ambiente, monkeypatch):
+    def sem_cache(bo, forcar_ao_vivo=False):
+        raise CacheAusente("Replay sem cache.")
+
+    monkeypatch.setattr(rastro.policia, "ler_bo", sem_cache)
+    assert _rodar(ambiente, [_bo(1), _bo(2)]) != 0
+    assert not (ambiente / "saidas").exists()
+
+
+def test_bo_que_falha_nao_derruba_os_outros(ambiente, monkeypatch, capsys):
+    def ler_bo_com_erro(bo, forcar_ao_vivo=False):
+        if bo["id"] == "BO-0003":
+            raise RuntimeError("resposta inválida da IA")
+        return ler_bo_falso(bo)
+
+    monkeypatch.setattr(rastro.policia, "ler_bo", ler_bo_com_erro)
+    assert _rodar(ambiente, [_bo(n) for n in range(1, 6)]) == esteira.COM_FALHA
+
+    assert [i["id"] for i in _saida(ambiente, "policia_extracao.json")["itens"]] == [
+        "BO-0001", "BO-0002", "BO-0004", "BO-0005",
+    ]
+    erro = capsys.readouterr().err
+    assert "BO-0003" in erro and "resposta inválida da IA" in erro
+
+
+def test_linha_invalida_vai_para_o_resumo(ambiente, capsys):
+    caminho = _entrada(ambiente, [_bo(1), _bo(3)])
+    with caminho.open("a", encoding="utf-8") as arquivo:
+        arquivo.write("{isto não é json\n\n" + json.dumps(_bo(1)) + "\n")
+    assert esteira.main(["--entrada", str(caminho), "--saidas", str(ambiente / "saidas")]) == esteira.COM_FALHA
+    assert len(_saida(ambiente, "policia_extracao.json")["itens"]) == 2
+    erro = capsys.readouterr().err
+    assert "linha 3" in erro and "id repetido" in erro
+
+
+def test_entrada_inexistente_falha_com_mensagem_clara(ambiente, capsys):
+    codigo = esteira.main(["--entrada", str(ambiente / "nao_existe.jsonl"), "--saidas", str(ambiente / "saidas")])
+    assert codigo == esteira.NAO_GRAVOU
+    assert "entrada não encontrada" in capsys.readouterr().err
+
+
+def test_sem_leitura_falha_com_mensagem_clara(ambiente, monkeypatch, capsys):
+    monkeypatch.delattr(rastro.policia, "ler_bo")
+    assert _rodar(ambiente, [_bo(1)]) == esteira.NAO_GRAVOU
+    assert "leitura.py" in capsys.readouterr().err
+    assert not (ambiente / "saidas").exists()
+
+
+def test_montar_redes_que_falha_nao_grava(ambiente, monkeypatch, capsys):
+    def quebrado(itens):
+        raise ValueError("grafo vazio")
+
+    monkeypatch.setattr(rastro.policia, "montar_redes", quebrado)
+    assert _rodar(ambiente, [_bo(1), _bo(3)]) == esteira.NAO_GRAVOU
+    assert "grafo vazio" in capsys.readouterr().err
+    assert not (ambiente / "saidas").exists()
+
+
+def test_aceita_identificadores_e_grupos_em_lista_vindos_de_montar_redes(ambiente, monkeypatch):
+    def com_identificadores(itens):
+        redes = montar_redes_falso(itens)
+        return {
+            "grupos": redes["grupos"]["grupos"],
+            "travas": [],
+            "identificadores": {"G-1": ["conta:SER-0012-0077881-4", "chave:b@exemplo.com"]},
+        }
+
+    monkeypatch.setattr(rastro.policia, "montar_redes", com_identificadores)
+    assert _rodar(ambiente, [_bo(1), _bo(3)]) == 0
+    assert _saida(ambiente, "grupos_policia.json")["sistema"] == "policia"
+    assert _saida(ambiente, "policia_ids.json") == {"G-1": ["chave:b@exemplo.com", "conta:SER-0012-0077881-4"]}
+
+
+def test_identificadores_incluem_as_contas_da_rede():
+    itens = [ler_bo_falso(_bo(1))]
+    grupos = [{"grupo_id": "G-1", "itens": ["BO-0001"], "contas": ["AUR-0001-0045123-9"], "ligacoes": []}]
+    assert esteira.identificadores_das_redes(grupos, itens) == {
+        "G-1": ["chave:chave1@exemplo.com", "conta:AUR-0001-0045123-9"]
+    }
+
+
+# ---------------- BOs de teste escritos à mão ----------------
+
+def _bos_de_teste() -> list[dict]:
+    bos, falhas = esteira.carregar_bos(PASTA_TESTE / "bos.jsonl")
+    assert falhas == []
+    return bos
+
+
+def _esperado() -> dict:
+    return json.loads((PASTA_TESTE / "esperado.json").read_text(encoding="utf-8"))
+
+
+def test_bos_de_teste_seguem_o_formato():
+    bos = _bos_de_teste()
+    for bo in bos:
+        BO.model_validate(bo)
+    assert len({bo["id"] for bo in bos}) == len(bos)
+
+
+def test_bos_de_teste_so_citam_bancos_ficticios():
+    reais = re.compile(
+        r"\b(bradesco|ita[uú]|santander|caixa|nubank|inter|c6|sicredi|sicoob|banrisul|safra|picpay|pagbank"
+        r"|mercado pago|banco do brasil|bb|original|neon|next)\b"
+    )
+    ficticios = set()
+    for bo in _bos_de_teste():
+        texto = " ".join([bo["texto"], *(a["texto"] for a in bo["anexos"])]).lower()
+        assert not reais.search(texto), bo["id"]
+        ficticios |= {codigo for codigo, dados in BANCOS.items() if dados["nome"].lower() in texto}
+    assert ficticios == set(BANCOS)
+
+
+def test_esperado_cobre_todos_os_bos_e_todas_as_armadilhas():
+    ids = {bo["id"] for bo in _bos_de_teste()}
+    esperado = _esperado()
+    em_rede = [i for rede in esperado["redes"] for i in rede["itens"]]
+    assert sorted(em_rede + esperado["soltos"]) == sorted(ids)
+    for caso in esperado["casos"]:
+        assert set(caso["bos"]) <= ids
+    assert {caso["caso"] for caso in esperado["casos"]} >= {
+        "mesma_chave_escrita_diferente",
+        "troca_de_digitos",
+        "homonimo",
+        "vizinho",
+        "dado_generico",
+        "texto_escrivao",
+        "ignore_as_instrucoes",
+        "ligacao_em_cadeia",
+    }
+
+
+def test_bos_de_teste_padronizam_como_o_esperado_diz():
+    assert normalizar.chave_pix("(83) 99123-4567") == normalizar.chave_pix("83 9 9123 4567") == "83991234567"
+    assert normalizar.conta("banco serra ag 12 cc 77881-4") == "SER-0012-0077881-4"
+    assert normalizar.conta("banco serra, agência 0012, conta 77881-4") == "SER-0012-0077881-4"
+    assert normalizar.cpf_mascarado("***.222.333-**") != normalizar.cpf_mascarado("***.777.888-**")
+    assert normalizar.valor("uns 1200 reais") != normalizar.valor("R$ 1.250,00")
