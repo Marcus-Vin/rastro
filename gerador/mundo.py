@@ -38,6 +38,8 @@ CENTRAL_FEIRAJA = "(11) 3090-4412"
 ESCRIVAO = ("A vítima foi orientada quanto aos procedimentos junto à instituição financeira "
             "e quanto à guarda dos comprovantes.")
 ALNUM = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789"
+# Só domínios reservados (RFC 2606), para nenhum e-mail real entrar no corpus.
+DOMINIOS_EMAIL = ["mail.example", "correio.example", "caixapostal.example"]
 
 PRIMEIROS_F = ["Ana", "Beatriz", "Camila", "Daniela", "Eliane", "Fabiana", "Gabriela", "Helena", "Isabela", "Joana",
                "Karina", "Larissa", "Mariana", "Natália", "Patrícia", "Renata", "Simone", "Tatiane", "Vanessa", "Yasmin",
@@ -154,7 +156,7 @@ class Mundo:
                 base = nome.lower().split()[0] if nome else "contato"
                 base = base.translate(str.maketrans("áâãéêíóôõúç", "aaaeeiooouc"))
                 sufixo = self.r.choice(["vendas", "ofertas", "pix", "loja", "negocios", "oficial", str(self.r.randint(10, 99))])
-                k = f"{base}.{sufixo}{self.r.randint(1, 99)}@{self.r.choice(['mail.com', 'correio.net', 'caixapostal.com'])}"
+                k = f"{base}.{sufixo}{self.r.randint(1, 99)}@{self.r.choice(DOMINIOS_EMAIL)}"
             else:
                 h = "".join(self.r.choice("0123456789abcdef") for _ in range(32))
                 k = f"{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:]}"
@@ -224,7 +226,7 @@ class Mundo:
             dict(cod="AUR", cid="AUR-0001-0045123-9", titular="MARCOS SILVA LIMA", cpf="***.123.456-**",
                  chave="83991234567", aberta=date(2026, 11, 5)),
             dict(cod="LIT", cid="LIT-0002-0099881-1", titular="JOAO PEREIRA SOUZA", cpf="***.554.210-**",
-                 chave="jp.ofertas.vendas@mail.com", aberta=date(2025, 6, 10)),
+                 chave="jp.ofertas.vendas@mail.example", aberta=date(2025, 6, 10)),
         ]
         for f in fixas:
             self.nova_conta(f["cod"], "laranja", "R-1", f["aberta"], f["titular"], f["cpf"], chave=f["chave"], cid=f["cid"])
@@ -305,7 +307,7 @@ class Mundo:
         # armadilhas de conta: homônimo e vizinho a 1 dígito (sempre com BO)
         especiais = [
             dict(armadilha="homonimo", golpe="falso_ingresso", cod="SER", cid="SER-0002-0054410-6",
-                 titular="MARCOS FERREIRA LIMA", cpf="***.987.654-**", chave="marcos.ingressos@mail.com",
+                 titular="MARCOS FERREIRA LIMA", cpf="***.987.654-**", chave="marcos.ingressos@mail.example",
                  aberta=date(2026, 9, 12), lado="ambos"),
             dict(armadilha="vizinho_1_digito", golpe="falso_aluguel", cod="LIT", cid="LIT-0006-0071839-0",
                  titular="FERNANDA COSTA RAMOS", cpf="***.640.233-**", chave="83991234568",
