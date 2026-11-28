@@ -77,6 +77,13 @@ def test_chave_pix_escrita_como_cpf_devolve_os_11_digitos(texto, esperado):
     assert n.identificador("chave_pix", n.normalizar("chave_pix", texto)) == f"chave:{esperado}"
 
 
+@pytest.mark.parametrize("texto", ["123.456.789-0", "123.456.789/0", "123.456.789-091", "123.456.789-"])
+def test_chave_pix_com_cara_de_cpf_e_digitos_errados_e_none(texto):
+    assert n.chave_pix(texto) is None
+    assert n.normalizar("chave_pix", texto) is None
+    assert n.telefone(texto) is None
+
+
 def test_chave_pix_com_a_palavra_cpf_sem_11_digitos_e_none():
     assert n.chave_pix("CPF 123456") is None
     assert n.chave_pix("cpf (83) 3222-1234") is None
