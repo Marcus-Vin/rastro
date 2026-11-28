@@ -159,10 +159,13 @@ def ler_bo(bo: dict, forcar_ao_vivo: bool = False) -> dict:
     `identificador`; data_hora traz `aproximada`. Recusa da IA vira `dados` vazio,
     com `aviso` e `recusa=True`. Replay sem cache levanta `ia.CacheAusente`.
     """
+    anexos = bo.get("anexos") or []
+    if not isinstance(anexos, list) or not all(isinstance(a, dict) and isinstance(a.get("tipo"), str) for a in anexos):
+        raise ValueError("anexo malformado: `anexos` é uma lista de {tipo, texto}, e todo anexo tem `tipo`")
     entrada = {
         "id": bo["id"],
         "texto": bo.get("texto") or "",
-        "anexos": [{"tipo": a["tipo"], "texto": a.get("texto") or ""} for a in bo.get("anexos") or []],
+        "anexos": [{"tipo": a["tipo"], "texto": a.get("texto") or ""} for a in anexos],
     }
     resposta = ia.chamar("ler_bo", entrada, Leitura, forcar_ao_vivo=forcar_ao_vivo)
     if resposta.get("recusa"):
