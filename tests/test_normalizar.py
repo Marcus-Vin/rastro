@@ -62,8 +62,30 @@ def test_chave_pix(texto, esperado):
     assert n.chave_pix(texto) == esperado
 
 
-def test_chave_pix_de_11_digitos_e_telefone_nunca_cpf():
-    assert n.chave_pix("839.912.345-67") == "83991234567"
+@pytest.mark.parametrize("texto", [
+    "123.456.789-09",
+    "123.456.789/09",
+    "839.912.345-67",
+    "839.912.345 - 67",
+    "CPF 83991234567",
+    "cpf: 839.912.345-67",
+    "chave Pix CPF 83991234567",
+])
+def test_chave_pix_escrita_como_cpf_nao_vira_telefone(texto):
+    assert n.chave_pix(texto) is None
+    assert n.normalizar("chave_pix", texto) is None
+    assert n.identificador("chave_pix", n.normalizar("chave_pix", texto)) is None
+
+
+def test_chave_pix_de_11_digitos_sem_pontuacao_segue_como_telefone():
+    assert n.chave_pix("83991234567") == "83991234567"
+    assert n.normalizar("chave_pix", "83 99123-4567") == "83991234567"
+
+
+@pytest.mark.parametrize("texto", ["123.456.789-09", "839.912.345-67", "839.912.345/67"])
+def test_telefone_recusa_pontuacao_de_cpf(texto):
+    assert n.telefone(texto) is None
+    assert n.normalizar("telefone", texto) is None
 
 
 @pytest.mark.parametrize("texto, esperado", [
