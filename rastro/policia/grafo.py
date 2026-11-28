@@ -155,7 +155,11 @@ def _ingerir_rif(tx, rif: dict) -> None:
     tx.run(
         "MATCH (n:Sigiloso) WHERE (n:Identificador OR n:Pessoa) AND $id IN n.rifs AND NOT n.id IN $nos "
         "SET n.rifs = [id IN n.rifs WHERE id <> $id] "
-        "WITH n WHERE n.rifs = [] AND NOT (n)--() DELETE n",
+        "WITH n WHERE n.rifs = [] "
+        "FOREACH (_ IN CASE WHEN n:Identificador AND n.fonte = 'rif' AND EXISTS { MATCH (:BO)-[:CITA]->(n) } "
+        "AND NOT EXISTS { MATCH (n)-[a]-() WHERE a.fonte = 'rif' } THEN [1] ELSE [] END | "
+        "REMOVE n:Sigiloso, n.fonte, n.rifs) "
+        "WITH n WHERE NOT (n)--() DELETE n",
         id=rif_id, nos=list(achados),
     )
     tx.run(

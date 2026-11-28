@@ -155,12 +155,15 @@ def test_regravar_remove_so_nos_orfaos_do_rif(driver, rif):
     grafo.gravar_rifs(driver, [{**rif, "nos": [], "titulares": [], "fluxos": [], "travas": []}])
 
     assert _dados(driver, "MATCH (n) WHERE n:Identificador OR n:Pessoa "
-                  "RETURN n.id AS id, n.rifs AS rifs ORDER BY id") == [
-        {"id": CHAVE, "rifs": []},
-        {"id": LARANJA, "rifs": []},
-        {"id": CENTRAL, "rifs": ["RIF-0002"]},
+                  "RETURN n.id AS id, n.rifs AS rifs, n:Sigiloso AS sigiloso, n.fonte AS fonte ORDER BY id") == [
+        {"id": CHAVE, "rifs": None, "sigiloso": False, "fonte": None},
+        {"id": LARANJA, "rifs": None, "sigiloso": False, "fonte": None},
+        {"id": CENTRAL, "rifs": ["RIF-0002"], "sigiloso": True, "fonte": "rif"},
     ]
     assert _arestas(driver, outro)
+    arquivo_consultas = Path(grafo.__file__).with_name("consultas.cypher")
+    (consulta,) = [q for q in arquivo_consultas.read_text(encoding="utf-8").split(";") if "// 2." in q]
+    assert [linha["i"]["id"] for linha in _dados(driver, consulta)] == [LARANJA]
 
 
 @pytest.mark.parametrize("hipotese", [False, True])
