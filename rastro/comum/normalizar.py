@@ -36,7 +36,7 @@ _HORA_CHEIA = re.compile(
 _HORA_APOS_PREPOSICAO = re.compile(r"\b(?:a|d|pel)as?\s+(\d{1,2})(?![\d/:.,-])")
 # "3 horas atrás" e "há 2 horas" são duração, não hora do dia.
 _DURACAO_ANTES = re.compile(r"\b(?:ha|faz|fazem|durante)\s+(?:umas?\s+|cerca\s+de\s+|mais\s+de\s+)?$")
-_DURACAO_DEPOIS = re.compile(r"(?:\s+e\s+meia)?\s+(?:atras|depois)\b")
+_DURACAO_DEPOIS = re.compile(r"(?:\s+e\s+(?:meia|\d{1,2}(?:\s*min\w*)?))?\s+(?:atras|depois)\b")
 _E_MINUTOS = re.compile(r"\s*e\s+(\d{1,2})(?:\s*min\w*\b|(?=\s*(?:$|[.,;)]|d[aeo]\s+(?:manha|tarde|noite|madrugada))))")
 _APROXIMADA = re.compile(
     r"por\s+volta|cerca\s+de|aproximadamente|mais\s+ou\s+menos|\bumas?\b|\bpelas?\b"
@@ -237,7 +237,7 @@ def valor(texto: str) -> float | None:
     if not achado:
         return None
     depois = texto[achado.end() :].lower()
-    if re.match(r"\s*(?:x\b|vezes\b)", depois):
+    if re.match(r"\s*(?:x(?![a-z])|vezes\b)", depois):
         return None
     numero = achado.group().rstrip(".,")
     if re.fullmatch(r"\d{1,3}(,\d{3})+\.\d{2}", numero):
@@ -253,9 +253,9 @@ def valor(texto: str) -> float | None:
     mil = re.match(r"\s*(?:mil\b|k\b)", depois)
     if mil:
         resultado *= 1000
-        resto = re.match(r"\s*e\s+(\d{1,3})\b(?![.,]?\d|\s*centavos)", depois[mil.end() :])
+        resto = re.match(r"\s*e\s+(\d{1,3}(?:,\d{1,2})?)(?![.,]?\d|\s*centavos)", depois[mil.end() :])
         if resto:
-            resultado += int(resto.group(1))
+            resultado += float(resto.group(1).replace(",", "."))
     return resultado
 
 

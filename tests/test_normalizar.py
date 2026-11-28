@@ -224,6 +224,8 @@ def test_conta(texto, esperado):
     ("1 500,00", 1500.0),
     ("1,500.00", 1500.0),
     ("10x de 200", None),
+    ("10x200", None),
+    ("2 mil e 500,50", 2500.5),
     ("3 vezes de 150 reais", None),
     ("muito dinheiro", None),
 ])
@@ -253,6 +255,8 @@ def test_valor(texto, esperado):
     ("há 2 horas", None),
     ("faz umas 3 horas", None),
     ("2 horas depois", None),
+    ("2 horas e 30 minutos atrás", None),
+    ("2h30 atrás", None),
     ("14/10/2026", None),
     ("25:00", None),
     ("ontem", None),
