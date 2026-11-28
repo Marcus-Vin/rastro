@@ -277,6 +277,22 @@ def test_provavel_de_conta_com_cpf_diferente_nao_liga():
     assert r["travas"][0]["mesma_rede"] is False
 
 
+def test_limite_conhecido_provaveis_em_cadeia_por_bo_sem_cpf_juntam_cpfs_diferentes():
+    # LIMITE CONHECIDO (dono do P2: caso de borda, a rever se o placar mostrar
+    # fusão errada por este caminho). A trava do homônimo olha só o par: B, sem
+    # CPF, liga como provável a A e a C, que têm CPF do meio diferente, e os três
+    # ficam na mesma rede, com a trava A–C marcada `mesma_rede`. Este teste fixa
+    # o comportamento atual para que uma mudança futura seja deliberada.
+    r = montar_redes([bo(1, dado("chave_pix", "83991234567"), *MARCOS, dado("cpf_mascarado", "123456")),
+                      bo(2, dado("chave_pix", "83991234568"), *MARCOS),
+                      bo(3, dado("chave_pix", "83991234569"), *MARCOS, dado("cpf_mascarado", "987654"))])
+    assert grupos(r) == [["BO-0001", "BO-0002", "BO-0003"]]
+    assert [(l["a"], l["b"], l["tipo"]) for l in _ligacoes(r)] == [
+        ("BO-0001", "BO-0002", "provavel"), ("BO-0002", "BO-0003", "provavel")]
+    assert [(t["a"], t["b"], t["tipo"], t["mesma_rede"]) for t in r["travas"]] == [
+        ("BO-0001", "BO-0003", "homonimo", True)]
+
+
 def test_mesmo_cpf_do_meio_nao_trava():
     r = montar_redes([bo(1, dado("chave_pix", CHAVE), dado("cpf_mascarado", "123456")),
                       bo(2, dado("chave_pix", CHAVE), dado("cpf_mascarado", "123456")),
