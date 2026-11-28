@@ -440,7 +440,7 @@ Na tela, o hub mostra só os valores cifrados (o hex cortado), acendendo onde ba
 > **Mudou em 28/11/2026, às 13h (decidido pelo P4 com o mentor; vale para P3, P5 e a integração):**
 > - **Duas portas:** a abertura fica em `web/index.html` (página estática, porta 8000) e o botão "Entrar" leva à plataforma Streamlit (porta 8501). Não há login. `python rodar.py` sobe as duas.
 > - **Guia no topo de toda página:** "Passo X de 6", um título curto e um botão que faz o passo. São 8 cliques do lote ao cofre: rodar o lote → abrir a rede da Ana → pedir o RIF → preparar o pedido ao juiz → enviar → **assinatura do juiz (simulada)** → ir ao cofre → abrir o cofre.
-> - **A demonstração não troca de perfil.** O jurado vê o Rastro trabalhando. A assinatura do juiz é feita pelo guia, na hora, com Ed25519 de verdade (`assinar` do cofre), e a tela diz que é simulada. O perfil Juiz continua no menu para quem quiser ver.
+> - **A plataforma é só da polícia (decidido às 13h30).** Não há seletor de perfil nem páginas de Banco, COAF ou Juiz: quem usa o Rastro é o investigador. O banco e o COAF aparecem simulados dentro do fluxo (o RIF chega no dossiê), e a assinatura do juiz é feita pelo guia, na hora, com Ed25519 de verdade (`assinar` do cofre); a tela diz que é simulada. O menu lateral tem Caixa de entrada, Redes, Dossiê da rede, Pedidos e cofre, Auditoria e Como medimos.
 > - **Menos texto** (dica do mentor): uma frase por página, avisos curtos a cada ação ("RIF-0001 recebido.", "Cofre aberto.") e animações discretas que apontam o próximo botão.
 > - **O que a tela chama do motor** (por `tela/motor.py`, que usa o módulo real quando ele existe e, sem ele, uma versão de exemplo com o mesmo formato):
 >   - `rastro.coaf.pedir_rif(pedido) -> {"status": "rif" | "nada_encontrado" | "recusado", "rif": dict | None, "motivo": str}` (P5). O `pedido` tem `id`, `delegacia`, `procedimento` (`tipo`, `numero`), `motivo`, `medidas_anteriores` e `alvos` (`conta:...` e `chave:...`). Recusa sem procedimento ou motivo, sem medida anterior ou com alvos demais.
@@ -449,7 +449,7 @@ Na tela, o hub mostra só os valores cifrados (o hex cortado), acendendo onde ba
 
 > Mudou em 28/11/2026, às 10h: no lugar de uma tela que conta a história passo a passo (parecia slide), o jurado vê **a ferramenta que um delegado de estelionato usaria**, com a IA trabalhando ao vivo. A história da Ana continua, contada usando a ferramenta.
 
-**Perfis (seletor no menu lateral):** "Você é: Polícia | Banco | Juiz". Cada perfil vê só o que é dele. Trocar de perfil na frente do jurado é como mostramos o "cego".
+~~**Perfis (seletor no menu lateral):** "Você é: Polícia | Banco | Juiz".~~ (substituído às 13h30: a plataforma é só da polícia; ver o quadro acima.)
 
 **Polícia (investigador):**
 1. **Caixa de entrada:** "chegaram N BOs novos hoje" (o lote do dia, com a Ana dentro).
@@ -465,13 +465,13 @@ Na tela, o hub mostra só os valores cifrados (o hex cortado), acendendo onde ba
 5. **"Preparar pedido ao juiz":** o código junta os fatos conta por conta (BOs, trechos e o que veio no RIF) e a IA escreve a minuta só com esses fatos. O código confere se todo BO citado existe. Só entram contas da rede ou do RIF.
 6. **Pedidos:** depois da assinatura do juiz, o botão "abrir cofre" mostra o extrato e o caminho do dinheiro até a conta central.
 
-**Banco (analista):**
+~~**Banco (analista):**~~ (substituído: sem página na plataforma; o lado do banco entra pelo COAF simulado)
 - **contas suspeitas** com os sinais e os pesos à vista;
 - **contestações** com os trechos que a IA leu;
 - **comunicações enviadas ao COAF.** O banco nunca sabe se uma comunicação virou RIF nem quem pediu. ~~Hub~~ (substituído).
-- Sugestão para o P4: um perfil **COAF (simulado)**, que mostra a base de comunicações e os pedidos chegando.
+- ~~Sugestão para o P4: um perfil **COAF (simulado)**~~ (substituído: o COAF não tem página; o RIF aparece no dossiê da polícia).
 
-**Juiz:** pedidos pendentes; lê a minuta, vê as contas e a fundamentação, e assina ou nega. A assinatura é Ed25519 de verdade.
+~~**Juiz:** pedidos pendentes~~ (substituído: a assinatura do juiz é simulada pelo guia, com Ed25519 de verdade).
 
 **Para todos:**
 - **Auditoria:** o log encadeado da sessão, com os botões "verificar" e "simular adulteração";
