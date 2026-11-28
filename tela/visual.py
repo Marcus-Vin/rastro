@@ -158,6 +158,20 @@ button:focus:not(:focus-visible) {box-shadow:none !important; outline:none !impo
 .rs-topo h1 {font-size:2.2rem; font-weight:600; letter-spacing:-0.04em; line-height:1.05; margin-bottom:8px;}
 [data-testid="stMetric"] {background:#fffdf8; border:1px solid #e2dfd3; border-radius:12px; padding:12px 16px;}
 .st-key-guia {border-radius:12px !important; padding:16px 20px !important; margin:0 0 24px !important;}
+.rs-etapa {display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; padding:12px 4px; border-bottom:1px solid #e2dfd3;}
+.rs-etapa i, .rs-etapa-cab i {flex:none; width:26px; height:26px; border-radius:50%; display:inline-flex; align-items:center;
+  justify-content:center; font-style:normal; font-size:.8rem; font-weight:700;}
+.rs-etapa.feito i {background:#1b1c1f; color:#ffe14d;}
+.rs-etapa.depois i {border:1.5px solid #c9c6ba; color:#8a877c;}
+.rs-etapa b {font-weight:600; color:#1b1c1f;}
+.rs-etapa.depois b {color:#8a877c; font-weight:500;}
+.rs-etapa span {color:#4a4943; font-size:.92rem; min-width:0;}
+.rs-etapa-cab {display:flex; align-items:center; gap:12px; margin:2px 0 6px;}
+.rs-etapa-cab i {background:#ffe14d; border:1.5px solid #e0b100; color:#1b1c1f;}
+.rs-etapa-cab b {font-size:1.15rem; font-weight:650; color:#1b1c1f;}
+.rs-etapa-cab span {margin-left:auto; font-size:.75rem; font-weight:600; color:#8a877c;}
+.st-key-etapa_atual {border:2px solid #1b1c1f !important; border-radius:12px !important; background:#fffdf8;
+  padding:16px 20px !important; margin:12px 0 !important;}
 .rs-lote {border-radius:12px;}
 .rs-lote-l {padding:14px 20px;}
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"]:has(.rs-lado-rot) {margin-bottom:0 !important;}

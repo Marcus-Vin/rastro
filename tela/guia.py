@@ -1,7 +1,8 @@
 """A barra "próximo passo", no topo de toda página.
 
 Quem abre a plataforma pela primeira vez (um jurado) vê em que passo está e tem um botão
-que leva até ele. A plataforma é só da polícia: a assinatura do juiz é simulada ali mesmo.
+que faz o passo. O processo inteiro acontece na página Investigação; em outra página, o botão
+faz o passo e volta para lá. A assinatura do juiz é simulada ali mesmo.
 """
 
 import html
@@ -43,11 +44,13 @@ def atual() -> int:
     return 6
 
 
-def _rodar_lote():
+def _rodar_lote(voltar: bool = False):
     with st.status("O Rastro está lendo os BOs de hoje...", expanded=False) as status:
         estado.processar_lote(bool(st.session_state.get("ao_vivo")), st.write)
         status.update(label="Lote lido.", state="complete", expanded=False)
     estado.avisar(estado.resumo_do_lote())
+    if voltar:
+        st.session_state._ir = "entrada"
     st.rerun()
 
 
@@ -67,7 +70,27 @@ def _assinar_simulado():
     p["status"] = "assinado"
     motor.registrar("juiz", "pedido_assinado", f"{p['id']}: {len(p['pedido']['contas'])} contas")
     estado.avisar(f"{p['id']} assinado pelo juiz (simulado).")
-    nav.ir_depois("pedidos")
+
+
+def _fazer(passo: int, pagina_atual: str):
+    """Faz o passo n direto (o mesmo código dos botões das etapas) e volta para a Investigação."""
+    from tela import policia  # aqui dentro: a policia importa o guia
+    ss = st.session_state
+    g = _rede_principal()
+    if passo == 1:
+        ss.viu_rede = True
+    elif passo == 2:
+        policia.pedir_rif(g)
+    elif passo == 3:
+        policia.enviar_ao_juiz(g)
+    elif passo == 4:
+        _assinar_simulado()
+    elif passo == 5:
+        p = next((x for x in reversed(ss.pedidos) if x["rede"] == g["grupo_id"] and x["status"] == "assinado"), None)
+        if p:
+            policia.abrir_cofre(p)
+    if pagina_atual != "entrada":
+        nav.ir_depois("entrada")
 
 
 def _botao_do_passo(n: int, g: dict | None) -> str:
@@ -88,36 +111,28 @@ def faixa(pagina_atual: str):
 
     if n == 0:
         titulo = f"Ler os {len(ss.lote)} BOs de hoje"
-        texto = f"São {len(ss.lote)} BOs novos. Um é o da Ana: R$ 800 num falso anúncio de moto."
-        botao, acao = "Rodar o Rastro no lote de hoje", "lote"
+        botao = "Rodar o Rastro no lote de hoje"
     elif n == 1:
-        titulo = f"A Ana não está sozinha: {r['vitimas']} vítimas"
-        texto = (f"O BO da Ana não está sozinho: {r['vitimas']} vítimas e {reais(r['prejuizo'])}, "
-                 "ligadas pelas mesmas contas.")
-        botao, acao = "Abrir a rede da Ana", ("dossie", "Mapa")
+        titulo = f"A Ana não está sozinha: {r['vitimas']} vítimas e {reais(r['prejuizo'])}"
+        botao = "Seguir com a rede da Ana"
     elif n == 2:
         titulo = "Pedir o RIF ao COAF"
-        texto = "O banco já avisou o COAF sobre essas contas. O pedido sai pronto da rede."
-        botao, acao = "Ir para o pedido de RIF", ("dossie", ABA_RIF)
+        botao = "Pedir o RIF ao COAF"
     elif n == 3:
         rif = ss.rifs[g["grupo_id"]].get("rif")
         novas = [c for c in rif["contrapartes_principais"] if c["conta_id"] not in g.get("contas", [])] if rif else []
-        titulo = "Pedir o extrato ao juiz"
-        texto = (f"O RIF apontou {len(novas)} conta que nenhum BO citava." if novas
-                 else "O pedido ao juiz sai com as contas da rede.")
-        botao, acao = "Preparar o pedido ao juiz", ("dossie", ABA_PEDIDO)
+        titulo = ("Pedir o extrato ao juiz: o RIF apontou uma conta que nenhum BO citava" if novas
+                  else "Pedir o extrato ao juiz")
+        botao = "Enviar o pedido ao juiz"
     elif n == 4:
         titulo = "O juiz decide"
-        texto = "O extrato fica trancado até o juiz assinar."
-        botao, acao = "Assinatura do juiz (simulada)", "juiz"
+        botao = "Assinatura do juiz (simulada)"
     elif n == 5:
         titulo = "Abrir o cofre"
-        texto = "O juiz assinou. Só saem as contas autorizadas."
-        botao, acao = "Ir para o cofre", ("pedidos", None)
+        botao = "Abrir o cofre"
     else:
-        titulo = "Pronto"
-        texto = "Do BO de R$ 800 até a conta central que nenhum BO citava. Tudo ficou registrado."
-        botao, acao = "Ver a auditoria", ("auditoria", None)
+        titulo = "Pronto: do BO de R$ 800 até a conta central"
+        botao = "Ver a auditoria"
 
     total = len(PASSOS)
     feito = min(n, total)
@@ -130,17 +145,12 @@ def faixa(pagina_atual: str):
                      f'<b>{html.escape(titulo)}</b></div>'
                      + (f'<style>.st-key-{alvo} button {{animation: rs-pulso 1.6s ease-out .5s 3;}}</style>' if alvo else ""),
                      unsafe_allow_html=True)
-        if acao == "lote":
+        if n == 0:
             if dir_.button(botao, type="primary", key="guia_botao", width="stretch"):
-                _rodar_lote()
-            return
-        if acao == "juiz":
-            dir_.button(botao, type="primary", key="guia_botao", width="stretch", on_click=_assinar_simulado)
-            return
-        destino, aba = acao
-        ja_aqui = destino == pagina_atual and (aba is None or ss.get("aba_dossie") == aba)
-        if ja_aqui:
-            dir_.markdown('<p class="rs-prox-aqui">Logo abaixo <i>↓</i></p>', unsafe_allow_html=True)
+                _rodar_lote(voltar=pagina_atual != "entrada")
+        elif n >= total:
+            dir_.button(botao, type="primary", key="guia_botao", width="stretch", on_click=nav.ir_depois,
+                        args=("auditoria",), disabled=pagina_atual == "auditoria")
         else:
-            dir_.button(botao, type="primary", key="guia_botao", width="stretch",
-                        on_click=nav.ir_depois, args=(destino, aba))
+            dir_.button(botao, type="primary", key="guia_botao", width="stretch", on_click=_fazer,
+                        args=(n, pagina_atual))

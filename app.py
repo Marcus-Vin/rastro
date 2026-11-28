@@ -8,13 +8,16 @@ import streamlit as st
 st.set_page_config(page_title="Rastro", page_icon=str(Path(__file__).parent / "tela" / "logo.png"), layout="wide",
                    initial_sidebar_state="auto")
 
-from tela import dados, estado, guia, motor, nav, outros, policia, visual  # noqa: E402
+from tela import dados, estado, guia, investigacao, motor, nav, outros, policia, visual  # noqa: E402
 
 visual.estilo()
 estado.iniciar()
 ss = st.session_state
 PAGINAS = [
-    (policia.caixa_entrada, "Caixa de entrada", ":material/inbox:", "entrada"),
+    (investigacao.pagina, "Investigação", ":material/play_circle:", "entrada"),
+]
+CONSULTA = [
+    (policia.caixa_entrada, "BOs do dia", ":material/inbox:", "bos"),
     (policia.redes, "Redes", ":material/hub:", "redes"),
     (policia.dossie, "Dossiê da rede", ":material/folder_open:", "dossie"),
     (policia.pedidos, "Pedidos e cofre", ":material/lock:", "pedidos"),
@@ -25,7 +28,7 @@ COMUNS = [
 ]
 
 paginas = []
-for lista in (PAGINAS, COMUNS):
+for lista in (PAGINAS, CONSULTA, COMUNS):
     for fn, titulo, icone, url in lista:
         nav.PAGINAS[url] = st.Page(fn, title=titulo, icon=icone, url_path=url, default=(url == "entrada"))
         paginas.append(nav.PAGINAS[url])
@@ -43,6 +46,9 @@ with st.sidebar:
                 unsafe_allow_html=True)
     st.markdown('<div class="rs-lado-rot">Investigação</div>', unsafe_allow_html=True)
     for _, titulo, icone, url in PAGINAS:
+        st.page_link(nav.PAGINAS[url], label=titulo, icon=icone)
+    st.markdown('<div class="rs-lado-rot">Consultar</div>', unsafe_allow_html=True)
+    for _, titulo, icone, url in CONSULTA:
         st.page_link(nav.PAGINAS[url], label=titulo, icon=icone)
     st.markdown('<div class="rs-lado-rot">Controle</div>', unsafe_allow_html=True)
     for _, titulo, icone, url in COMUNS:
