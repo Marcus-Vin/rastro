@@ -1,8 +1,8 @@
 """Liga os BOs lidos pelo mesmo golpista e monta as redes (ESCOPO, Bloco 2, passos 5 a 7).
 
 Este arquivo é Python puro: decide quem liga com quem e o que fica barrado.
-O banco de grafos (`grafo.py`, Neo4j) só guarda o resultado e calcula os
-componentes conexos; sem `NEO4J_URI`, o `networkx` faz a mesma conta.
+As redes saem do `networkx`. O banco de grafos (`grafo.py`, Neo4j) é opcional
+e só guarda o resultado, para a visualização e as consultas Cypher.
 
 Só entram os dados aceitos e de papel golpista. Dado de vítima, de instituição
 ou recusado na conferência não liga nada.
@@ -421,14 +421,12 @@ def _citacoes(bos: dict[str, _BO]) -> list[dict]:
     return citacoes
 
 
-def _redes_no_neo4j(bos: dict[str, _BO], ligacoes: list[dict], travas: list[dict]) -> dict[str, list[str]]:
+def _gravar_no_neo4j(bos: dict[str, _BO], ligacoes: list[dict], travas: list[dict],
+                     redes: dict[str, list[str]]) -> None:
     from rastro.policia import grafo
 
     with grafo.conectar() as driver:
-        grafo.gravar(driver, sorted(bos), _citacoes(bos), ligacoes, travas)
-        redes = nomear_redes(grafo.componentes(driver))
-        grafo.gravar_redes(driver, redes)
-        return grafo.ler_redes(driver)
+        grafo.gravar(driver, sorted(bos), _citacoes(bos), ligacoes, travas, redes)
 
 
 def montar_redes(itens: list[dict]) -> dict:
@@ -438,20 +436,19 @@ def montar_redes(itens: list[dict]) -> dict:
     "ids": <policia_ids.json>}`. `ids` é `{"G-1": ["chave:...", "conta:..."]}`,
     os alvos do pedido de RIF de cada rede.
 
-    Com `NEO4J_URI` definido, grava o grafo no Neo4j e lê as redes de lá; sem
-    ele (ou com o Neo4j fora do ar), usa o `networkx`. O resultado é o mesmo.
+    As redes saem do `networkx`. Com `NEO4J_URI` definido, o resultado também é
+    gravado no Neo4j (sem apagar o grafo); com o banco fora do ar, só sai um
+    aviso no log. O retorno não depende do Neo4j.
     """
     bos = _ler_itens(itens)
     ligacoes, travas = calcular_ligacoes(itens)
 
-    redes = None
+    redes = nomear_redes(componentes_networkx(sorted(bos), ligacoes))
     if os.environ.get("NEO4J_URI", "").strip():
         try:
-            redes = _redes_no_neo4j(bos, ligacoes, travas)
+            _gravar_no_neo4j(bos, ligacoes, travas, redes)
         except Exception as erro:  # noqa: BLE001 - a tela não pode parar porque o banco caiu
-            _log.warning("Neo4j indisponível (%s: %s); redes montadas com o networkx.", type(erro).__name__, erro)
-    if redes is None:
-        redes = nomear_redes(componentes_networkx(sorted(bos), ligacoes))
+            _log.warning("Neo4j indisponível (%s: %s); grafo não gravado.", type(erro).__name__, erro)
 
     rede_de = {bo_id: grupo_id for grupo_id, itens_da_rede in redes.items() for bo_id in itens_da_rede}
     grupos, ids = [], {}
