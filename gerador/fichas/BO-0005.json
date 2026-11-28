@@ -1,0 +1,56 @@
+{
+ "id": "BO-0005",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Fernanda Almeida Souza",
+  "genero": "F"
+ },
+ "valor": 2600.0,
+ "pago_em": "2026-09-30T11:09",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-09-30",
+ "estilo": [
+  "formal",
+  "longo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "83 9 9368 6811",
+  "nome": "ANDRE R ALMEIDA",
+  "banco": "Banco Aurora",
+  "valor": "R$ 2.600"
+ },
+ "frases_golpista": [
+  "precisamos transferir seu saldo para uma conta segura"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83993686811"
+  ],
+  "conta": [
+   "AUR-0019-0999200-1"
+  ],
+  "cpf": [
+   "***.379.127-**"
+  ],
+  "telefone_vitima": [
+   "83998300074"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

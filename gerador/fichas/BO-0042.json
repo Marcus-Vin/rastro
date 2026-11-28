@@ -1,0 +1,54 @@
+{
+ "id": "BO-0042",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Carlos Almeida Pereira",
+  "genero": "M"
+ },
+ "valor": 840.0,
+ "pago_em": "2026-09-26T17:00",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-10-06",
+ "estilo": [
+  "erros_digitacao"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "(84)985847400",
+  "nome": "N. M. ROCHA",
+  "valor": "840 reais"
+ },
+ "frases_golpista": [
+  "pra sacar precisa pagar o imposto da operação antes"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "84985847400"
+  ],
+  "conta": [
+   "SER-0015-0980784-8"
+  ],
+  "cpf": [
+   "***.649.222-**"
+  ],
+  "telefone_vitima": [
+   "83990934012"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

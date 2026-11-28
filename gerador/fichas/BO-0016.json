@@ -1,0 +1,66 @@
+{
+ "id": "BO-0016",
+ "tipo": "bo",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Edson Gomes Carvalho",
+  "genero": "M"
+ },
+ "valor": 940.0,
+ "pago_em": "2026-11-05T16:48",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-15",
+ "estilo": [
+  "longo",
+  "curto"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "conta": "agência 0026 conta 0401506-3",
+  "nome": "fernanda rodrigues almeida",
+  "valor": "R$ 940,00"
+ },
+ "frases_golpista": [
+  "preço baixo pq preciso vender rapido"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83983884209"
+  ],
+  "conta": [
+   "AUR-0026-0401506-3"
+  ],
+  "cpf": [
+   "***.889.197-**"
+  ],
+  "telefone_vitima": [
+   "84997691893"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "preço baixo pq preciso vender rapido"
+   ]
+  }
+ ]
+}

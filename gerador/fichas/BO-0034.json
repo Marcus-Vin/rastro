@@ -1,0 +1,64 @@
+{
+ "id": "BO-0034",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Paulo Vieira Dias",
+  "genero": "M"
+ },
+ "valor": 110.0,
+ "pago_em": "2026-09-18T16:47",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-09-20",
+ "estilo": [
+  "minusculo",
+  "hora_aproximada"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "conta": "agência 22, conta 974425-4",
+  "valor": "110 reais",
+  "hora": "18:47"
+ },
+ "frases_golpista": [
+  "todo mundo do grupo já sacou hoje",
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
+ ],
+ "erro_corrigido_pelo_comprovante": {
+  "campo": "hora",
+  "escrito_no_texto": "18:47"
+ },
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "83987024856"
+  ],
+  "conta": [
+   "SER-0022-0974425-4"
+  ],
+  "cpf": [
+   "***.877.320-**"
+  ],
+  "telefone_vitima": [
+   "83997418475"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 110,00\nData: 18/09/2026 16:47\nRecebedor: FELIPE CORREIA VIEIRA\nCPF/CNPJ: ***.877.320-**\nInstituição: Banco Serra\nChave: 83987024856\nE2E: E99000001202609181647LT36VA7DULL"
+  }
+ ]
+}

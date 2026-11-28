@@ -1,0 +1,59 @@
+{
+ "id": "BO-0182",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Leonardo Nascimento Costa",
+  "genero": "M"
+ },
+ "valor": 3930.0,
+ "pago_em": "2026-09-01T19:20",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "Delegacia de Crimes Cibernéticos",
+ "registrado_em": "2026-09-02",
+ "estilo": [
+  "giria",
+  "longo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "ALINE.OFERTAS19@CAIXAPOSTAL.EXAMPLE",
+  "nome": "ALINE SANTOS OLIVEIRA",
+  "banco": "bco litoral",
+  "valor": "R$ 3.930,00",
+  "telefone_vitima": "83 9 9823 0244",
+  "sac_banco_vitima": "0800 701 1100"
+ },
+ "frases_golpista": [
+  "é um procedimento padrão de segurança",
+  "precisamos transferir seu saldo para uma conta segura"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "aline.ofertas19@caixapostal.example"
+  ],
+  "conta": [
+   "LIT-0026-0032464-7"
+  ],
+  "cpf": [
+   "***.449.261-**"
+  ],
+  "telefone_vitima": [
+   "83998230244"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

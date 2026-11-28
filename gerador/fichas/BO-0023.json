@@ -1,0 +1,61 @@
+{
+ "id": "BO-0023",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Igor Pinto Moura",
+  "genero": "M"
+ },
+ "valor": 390.0,
+ "pago_em": "2026-09-18T19:47",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-09-18",
+ "estilo": [
+  "hora_aproximada",
+  "formal"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "83984271611",
+  "nome": "ROBERTO R BARBOSA",
+  "banco": "bc aurora",
+  "valor": "R$ 390"
+ },
+ "frases_golpista": [
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83984271611"
+  ],
+  "conta": [
+   "AUR-0006-0866602-4"
+  ],
+  "cpf": [
+   "***.218.966-**"
+  ],
+  "telefone_vitima": [
+   "83993557149"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 390,00\nData: 18/09/2026 19:47\nRecebedor: ROBERTO RIBEIRO BARBOSA\nCPF/CNPJ: ***.218.966-**\nInstituição: Banco Aurora\nChave: 83984271611\nE2E: E99000001202609181947KD94HF1KKV8"
+  }
+ ]
+}

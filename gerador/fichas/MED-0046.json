@@ -1,0 +1,46 @@
+{
+ "id": "MED-0046",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Antônio Dias Rodrigues",
+  "genero": "M"
+ },
+ "valor": 2580.0,
+ "pago_em": "2026-10-14T14:14",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 2580",
+  "nome": "aline santos oliveira"
+ },
+ "permitidos": {
+  "chave": [
+   "aline.ofertas19@caixapostal.example"
+  ],
+  "conta": [
+   "LIT-0026-0032464-7"
+  ],
+  "telefone_vitima": [
+   "83992492207"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.449.261-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

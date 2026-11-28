@@ -1,0 +1,45 @@
+{
+ "id": "MED-0028",
+ "tipo": "contestacao",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Joana Melo Barbosa",
+  "genero": "F"
+ },
+ "valor": 1230.0,
+ "pago_em": "2026-11-11T20:17",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 1.230,00"
+ },
+ "permitidos": {
+  "chave": [
+   "84985847400"
+  ],
+  "conta": [
+   "SER-0015-0980784-8"
+  ],
+  "telefone_vitima": [
+   "83988145784"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.649.222-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

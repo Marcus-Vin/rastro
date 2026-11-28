@@ -1,0 +1,64 @@
+{
+ "id": "BO-0060",
+ "tipo": "bo",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Karina Vieira Nascimento",
+  "genero": "F"
+ },
+ "valor": 660.0,
+ "pago_em": "2026-09-24T10:51",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-09-29",
+ "estilo": [
+  "longo",
+  "formal"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "7caff66afc866385d0a470eed2ae4a1c",
+  "nome": "rosangela vieira almeida",
+  "banco": "aurora",
+  "valor": "660 reais",
+  "telefone_vitima": "+55 81 99600-1461",
+  "sac_banco_vitima": "0800 733 2200"
+ },
+ "frases_golpista": [
+  "to sem acesso ao banco, paga um boleto pra mim?",
+  "amanhã cedo eu te devolvo"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "7caff66a-fc86-6385-d0a4-70eed2ae4a1c"
+  ],
+  "conta": [
+   "AUR-0015-0930628-3"
+  ],
+  "cpf": [
+   "***.223.220-**"
+  ],
+  "telefone_vitima": [
+   "81996001461"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 660,00\nPara: ROSANGELA VIEIRA ALMEIDA\nBANCO AURORA\nAgência: 0015 Conta: 0930628-3\n24/09/2026 10:51\nID da transação: E990000032026092410515FE395WR02V"
+  }
+ ]
+}

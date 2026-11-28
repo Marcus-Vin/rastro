@@ -1,0 +1,68 @@
+{
+ "id": "BO-0052",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Gabriela Oliveira Lima",
+  "genero": "F"
+ },
+ "valor": 390.0,
+ "pago_em": "2026-10-08T18:03",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Cabedelo",
+ "registrado_em": "2026-10-08",
+ "estilo": [
+  "minusculo",
+  "formal"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "nome": "FABIANA R NASCIMENTO",
+  "banco": "bco litoral",
+  "valor": "390 reais"
+ },
+ "frases_golpista": [
+  "falta só a última tarefa premium pra liberar tudo",
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b"
+  ],
+  "conta": [
+   "LIT-0005-0496881-9"
+  ],
+  "cpf": [
+   "***.255.800-**"
+  ],
+  "telefone_vitima": [
+   "84995832040"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 390,00\nData: 08/10/2026 18:03\nRecebedor: FABIANA ROCHA NASCIMENTO\nCPF/CNPJ: ***.255.800-**\nInstituição: Banco Litoral\nChave: 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b\nE2E: E990000032026100818037P8KPM6XWJ1"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "todo mundo do grupo já sacou hoje"
+   ]
+  }
+ ]
+}

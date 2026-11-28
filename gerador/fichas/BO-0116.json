@@ -1,0 +1,59 @@
+{
+ "id": "BO-0116",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Beatriz Monteiro Brito",
+  "genero": "F"
+ },
+ "valor": 2170.0,
+ "pago_em": "2026-11-17T15:55",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Cabedelo",
+ "registrado_em": "2026-11-20",
+ "estilo": [
+  "minusculo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "83 98707-3792",
+  "nome": "Fernanda Lima Dias",
+  "valor": "2170 reais"
+ },
+ "frases_golpista": [
+  "quanto mais você coloca, mais o robô rende"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83987073792"
+  ],
+  "conta": [
+   "AUR-0011-0161436-9"
+  ],
+  "cpf": [
+   "***.697.706-**"
+  ],
+  "telefone_vitima": [
+   "81983921193"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 2.170,00\nPara: FERNANDA LIMA DIAS\nBANCO AURORA\nAgência: 0011 Conta: 0161436-9\n17/11/2026 15:55\nID da transação: E99000001202611171555ZWSA0V3C15J"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "id": "BO-0066",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Karina Moura Santos",
+  "genero": "F"
+ },
+ "valor": 1270.0,
+ "pago_em": "2026-10-17T20:48",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-10-17",
+ "estilo": [
+  "minusculo",
+  "hora_aproximada"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "(84) 98584-7400",
+  "nome": "NELSON M. ROCHA",
+  "banco": "Banco Serra",
+  "valor": "1270 reais"
+ },
+ "frases_golpista": [
+  "rendimento garantido de 5% ao dia"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "84985847400"
+  ],
+  "conta": [
+   "SER-0015-0980784-8"
+  ],
+  "cpf": [
+   "***.649.222-**"
+  ],
+  "telefone_vitima": [
+   "83993834757"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 17/10/2026 20:48\nValor: R$ 1.270,00\nDestino: NELSON MEDEIROS ROCHA\nCPF: ***.649.222-**\nInstituição: BANCO SERRA\nChave Pix: 84985847400\nID: E990000032026101720486JG0E2ELPAR"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "pra sacar precisa pagar o imposto da operação antes",
+    "(84) 98584-7400"
+   ]
+  }
+ ]
+}

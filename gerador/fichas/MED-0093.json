@@ -1,0 +1,48 @@
+{
+ "id": "MED-0093",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "bicicleta elétrica",
+  "preco_anunciado": 2100
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Nelson Teixeira Costa",
+  "genero": "M"
+ },
+ "valor": 660.0,
+ "pago_em": "2026-11-22T12:34",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 660"
+ },
+ "permitidos": {
+  "chave": [
+   "83995382758"
+  ],
+  "conta": [
+   "SER-0020-0742878-3"
+  ],
+  "telefone_vitima": [
+   "83986351459"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.549.339-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

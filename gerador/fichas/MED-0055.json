@@ -1,0 +1,48 @@
+{
+ "id": "MED-0055",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "celular top de linha",
+  "preco_anunciado": 1900
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Paulo Souza Barbosa",
+  "genero": "M"
+ },
+ "valor": 780.0,
+ "pago_em": "2026-11-25T19:34",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 780"
+ },
+ "permitidos": {
+  "chave": [
+   "83990907902"
+  ],
+  "conta": [
+   "SER-0026-0951163-2"
+  ],
+  "telefone_vitima": [
+   "83984750320"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.456.597-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

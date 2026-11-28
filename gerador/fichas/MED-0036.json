@@ -1,0 +1,46 @@
+{
+ "id": "MED-0036",
+ "tipo": "contestacao",
+ "golpe": "falso_investimento",
+ "rede": null,
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Juliana Farias Moura",
+  "genero": "F"
+ },
+ "valor": 1280.0,
+ "pago_em": "2026-09-18T17:37",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 1280",
+  "nome": "Mariana"
+ },
+ "permitidos": {
+  "chave": [
+   "83993346319"
+  ],
+  "conta": [
+   "SER-0024-0182997-2"
+  ],
+  "telefone_vitima": [
+   "81992163501"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.710.137-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

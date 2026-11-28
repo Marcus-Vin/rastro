@@ -1,0 +1,49 @@
+{
+ "id": "MED-0078",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Jorge Rodrigues Souza",
+  "genero": "M"
+ },
+ "valor": 1000.0,
+ "pago_em": "2026-10-29T22:20",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 1.000",
+  "chave": "B9A75E78-CB4D-5E00-1ACA-1E3162A070D2"
+ },
+ "permitidos": {
+  "chave": [
+   "b9a75e78-cb4d-5e00-1aca-1e3162a070d2"
+  ],
+  "conta": [
+   "AUR-0015-0775893-3"
+  ],
+  "telefone_vitima": [
+   "83999515857"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.116.665-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

@@ -1,0 +1,49 @@
+{
+ "id": "MED-0101",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "notebook gamer",
+  "preco_anunciado": 2400
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Camila Monteiro Santos",
+  "genero": "F"
+ },
+ "valor": 630.0,
+ "pago_em": "2026-09-08T17:56",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "630 reais",
+  "nome": "ana ribeiro araujo"
+ },
+ "permitidos": {
+  "chave": [
+   "b618f039-8df5-3f12-b106-9cedcec90b54"
+  ],
+  "conta": [
+   "SER-0012-0642978-3"
+  ],
+  "telefone_vitima": [
+   "83994405711"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.467.733-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

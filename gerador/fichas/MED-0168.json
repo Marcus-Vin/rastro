@@ -1,0 +1,45 @@
+{
+ "id": "MED-0168",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Beatriz Costa Farias",
+  "genero": "F"
+ },
+ "valor": 180.0,
+ "pago_em": "2026-10-21T17:26",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 180,00"
+ },
+ "permitidos": {
+  "chave": [
+   "severino.pix7@correio.example"
+  ],
+  "conta": [
+   "AUR-0030-0730826-5"
+  ],
+  "telefone_vitima": [
+   "83997233614"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.225.541-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

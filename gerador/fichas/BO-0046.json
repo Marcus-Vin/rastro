@@ -1,0 +1,56 @@
+{
+ "id": "BO-0046",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": null,
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Márcio Correia Araújo",
+  "genero": "M"
+ },
+ "valor": 820.0,
+ "pago_em": "2026-10-18T10:01",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-10-19",
+ "estilo": [
+  "giria",
+  "erros_digitacao"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "83 99020-1614",
+  "nome": "BEATRIZ R. OLIVEIRA",
+  "banco": "banco serra",
+  "valor": "R$ 820"
+ },
+ "frases_golpista": [
+  "pra sacar precisa pagar o imposto da operação antes"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83990201614"
+  ],
+  "conta": [
+   "SER-0014-0837385-0"
+  ],
+  "cpf": [
+   "***.214.280-**"
+  ],
+  "telefone_vitima": [
+   "81986413646"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

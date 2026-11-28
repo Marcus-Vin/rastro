@@ -1,0 +1,45 @@
+{
+ "id": "MED-0153",
+ "tipo": "contestacao",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Beatriz Araújo Lima",
+  "genero": "F"
+ },
+ "valor": 930.0,
+ "pago_em": "2026-09-27T16:25",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "930 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "gustavo.oficial95@correio.example"
+  ],
+  "conta": [
+   "AUR-0029-0880986-3"
+  ],
+  "telefone_vitima": [
+   "84988990157"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.223.940-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

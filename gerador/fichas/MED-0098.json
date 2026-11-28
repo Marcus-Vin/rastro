@@ -1,0 +1,46 @@
+{
+ "id": "MED-0098",
+ "tipo": "contestacao",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Gustavo Oliveira Monteiro",
+  "genero": "M"
+ },
+ "valor": 690.0,
+ "pago_em": "2026-10-21T20:06",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 690,00",
+  "nome": "Isabela Araujo"
+ },
+ "permitidos": {
+  "chave": [
+   "83981479002"
+  ],
+  "conta": [
+   "LIT-0007-0558895-3"
+  ],
+  "telefone_vitima": [
+   "83987238476"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.702.976-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

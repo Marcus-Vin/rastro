@@ -1,0 +1,46 @@
+{
+ "id": "MED-0137",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Wagner Santos Oliveira",
+  "genero": "M"
+ },
+ "valor": 310.0,
+ "pago_em": "2026-09-12T14:46",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 310",
+  "chave": "(83) 98702-4856"
+ },
+ "permitidos": {
+  "chave": [
+   "83987024856"
+  ],
+  "conta": [
+   "SER-0022-0974425-4"
+  ],
+  "telefone_vitima": [
+   "83995998499"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.877.320-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

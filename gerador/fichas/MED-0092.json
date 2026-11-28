@@ -1,0 +1,46 @@
+{
+ "id": "MED-0092",
+ "tipo": "contestacao",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Patrícia Farias Gomes",
+  "genero": "F"
+ },
+ "valor": 112.39,
+ "pago_em": "2026-11-05T13:13",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 112,39",
+  "nome": "S. O. ROCHA"
+ },
+ "permitidos": {
+  "chave": [
+   "simone.oficial20@caixapostal.example"
+  ],
+  "conta": [
+   "AUR-0003-0506965-6"
+  ],
+  "telefone_vitima": [
+   "83983021857"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.662.870-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

@@ -1,0 +1,66 @@
+{
+ "id": "BO-0105",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Carlos Rocha Nascimento",
+  "genero": "M"
+ },
+ "valor": 4960.0,
+ "pago_em": "2026-11-23T22:56",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-11-27",
+ "estilo": [
+  "longo",
+  "giria"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "Carlos.loja89@correio.example",
+  "nome": "CARLOS A GOMES",
+  "banco": "banco serra",
+  "valor": "4960 reais"
+ },
+ "frases_golpista": [
+  "detectamos uma compra suspeita no seu cartão",
+  "precisamos transferir seu saldo para uma conta segura"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "carlos.loja89@correio.example"
+  ],
+  "conta": [
+   "SER-0018-0820038-3"
+  ],
+  "cpf": [
+   "***.897.661-**"
+  ],
+  "telefone_vitima": [
+   "83995634553"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "não desligue, estou com o setor de fraudes na linha",
+    "Carlos.loja89@correio.example"
+   ]
+  }
+ ]
+}

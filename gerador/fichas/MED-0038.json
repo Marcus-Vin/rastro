@@ -1,0 +1,46 @@
+{
+ "id": "MED-0038",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Diego Cavalcanti Dias",
+  "genero": "M"
+ },
+ "valor": 1970.0,
+ "pago_em": "2026-09-06T22:00",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 1.970",
+  "nome": "Rosangela Oliveira Brito"
+ },
+ "permitidos": {
+  "chave": [
+   "81996840244"
+  ],
+  "conta": [
+   "AUR-0010-0389020-8"
+  ],
+  "telefone_vitima": [
+   "83984478267"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.404.876-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

@@ -1,0 +1,54 @@
+{
+ "id": "BO-0038",
+ "tipo": "bo",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Sandra Medeiros Lima",
+  "genero": "F"
+ },
+ "valor": 330.0,
+ "pago_em": "2026-11-16T20:44",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-17",
+ "estilo": [
+  "hora_aproximada"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "nome": "RENATA B. SOUZA",
+  "banco": "Banco Aurora",
+  "valor": "R$ 330,00"
+ },
+ "frases_golpista": [
+  "tem outro rapaz querendo, preciso confirmar agora"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83991879549"
+  ],
+  "conta": [
+   "AUR-0023-0542412-4"
+  ],
+  "cpf": [
+   "***.548.154-**"
+  ],
+  "telefone_vitima": [
+   "83996987174"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

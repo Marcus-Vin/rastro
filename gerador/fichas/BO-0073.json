@@ -1,0 +1,54 @@
+{
+ "id": "BO-0073",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Eduardo Dias Barbosa",
+  "genero": "M"
+ },
+ "valor": 3390.0,
+ "pago_em": "2026-09-22T22:25",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-09-22",
+ "estilo": [
+  "curto"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "conta": "agência 22, conta 959032-5",
+  "valor": "3.390 reais"
+ },
+ "frases_golpista": [
+  "não desligue, estou com o setor de fraudes na linha",
+  "é um procedimento padrão de segurança"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "08f0ec3b-611c-e71d-a182-46f850271622"
+  ],
+  "conta": [
+   "AUR-0022-0959032-5"
+  ],
+  "cpf": [
+   "***.169.764-**"
+  ],
+  "telefone_vitima": [
+   "81998065111"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

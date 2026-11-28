@@ -1,0 +1,47 @@
+{
+ "id": "MED-0133",
+ "tipo": "contestacao",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Aline Moura Rocha",
+  "genero": "F"
+ },
+ "valor": 1230.0,
+ "pago_em": "2026-09-14T18:11",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 1.230",
+  "nome": "Marcio Rocha Monteiro",
+  "chave": "8adb239a-2026-0a82-7a29-7e3f35147ccf"
+ },
+ "permitidos": {
+  "chave": [
+   "8adb239a-2026-0a82-7a29-7e3f35147ccf"
+  ],
+  "conta": [
+   "SER-0005-0890838-5"
+  ],
+  "telefone_vitima": [
+   "81996272585"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.501.299-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

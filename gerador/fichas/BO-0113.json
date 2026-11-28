@@ -1,0 +1,61 @@
+{
+ "id": "BO-0113",
+ "tipo": "bo",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "videogame com dois controles",
+  "preco_anunciado": 1500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Francisco Brito Carvalho",
+  "genero": "M"
+ },
+ "valor": 600.0,
+ "pago_em": "2026-10-17T15:21",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-10-20",
+ "estilo": [
+  "giria",
+  "erros_digitacao"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "77b57bb1b93b7275725e08cbbe515017",
+  "valor": "600 reais",
+  "telefone_vitima": "83 99202-4949",
+  "sac_banco_vitima": "0800 733 2200",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "manda o sinal que eu seguro pra vc",
+  "faz o pix que amanhã cedo eu te entrego"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "77b57bb1-b93b-7275-725e-08cbbe515017"
+  ],
+  "conta": [
+   "SER-0023-0263557-8"
+  ],
+  "cpf": [
+   "***.729.393-**"
+  ],
+  "telefone_vitima": [
+   "83992024949"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

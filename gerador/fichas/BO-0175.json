@@ -1,0 +1,61 @@
+{
+ "id": "BO-0175",
+ "tipo": "bo",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Luiz Dias Pereira",
+  "genero": "M"
+ },
+ "valor": 1210.0,
+ "pago_em": "2026-10-08T11:29",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-10-11",
+ "estilo": [
+  "curto"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "83.99707.6279",
+  "nome": "Debora Araujo",
+  "banco": "bc litoral",
+  "valor": "R$ 1210"
+ },
+ "frases_golpista": [
+  "oi mãe, troquei de número, salva esse",
+  "to sem acesso ao banco, paga um boleto pra mim?"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83997076279"
+  ],
+  "conta": [
+   "LIT-0011-0946124-7"
+  ],
+  "cpf": [
+   "***.592.445-**"
+  ],
+  "telefone_vitima": [
+   "84982437518"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 1.210,00\nData: 08/10/2026 11:29\nRecebedor: DEBORA FARIAS ARAUJO\nCPF/CNPJ: ***.592.445-**\nInstituição: Banco Litoral\nChave: 83997076279\nE2E: E99000001202610081129P9FMJU8E9BW"
+  }
+ ]
+}

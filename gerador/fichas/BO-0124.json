@@ -1,0 +1,57 @@
+{
+ "id": "BO-0124",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Isabela Rodrigues Vieira",
+  "genero": "F"
+ },
+ "valor": 750.0,
+ "pago_em": "2026-11-15T19:38",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Tambaú",
+ "registrado_em": "2026-11-20",
+ "estilo": [
+  "curto",
+  "longo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "ricardo.loja21 @ correio.example",
+  "nome": "Ricardo Costa Lima",
+  "banco": "aurora",
+  "valor": "R$ 750",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "faz a reserva hoje que eu bloqueio a data"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "ricardo.loja21@correio.example"
+  ],
+  "conta": [
+   "AUR-0026-0508111-3"
+  ],
+  "cpf": [
+   "***.831.518-**"
+  ],
+  "telefone_vitima": [
+   "81997408071"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

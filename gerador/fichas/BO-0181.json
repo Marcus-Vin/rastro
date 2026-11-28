@@ -1,0 +1,55 @@
+{
+ "id": "BO-0181",
+ "tipo": "bo",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Natália Almeida Costa",
+  "genero": "F"
+ },
+ "valor": 151.83,
+ "pago_em": "2026-09-04T21:25",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Cristo Redentor",
+ "registrado_em": "2026-09-05",
+ "estilo": [
+  "formal"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "(83)995010004",
+  "nome": "Mariana Medeiros Ribeiro",
+  "banco": "Banco Serra",
+  "valor": "R$ 151,83"
+ },
+ "frases_golpista": [
+  "sua encomenda está retida, pague a taxa de liberação"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83995010004"
+  ],
+  "conta": [
+   "SER-0026-0955502-7"
+  ],
+  "cpf": [
+   "***.243.403-**"
+  ],
+  "telefone_vitima": [
+   "81984334098"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

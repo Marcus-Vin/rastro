@@ -1,0 +1,54 @@
+{
+ "id": "BO-0076",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Nelson Pinto Farias",
+  "genero": "M"
+ },
+ "valor": 180.0,
+ "pago_em": "2026-10-24T15:45",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Cabedelo",
+ "registrado_em": "2026-10-29",
+ "estilo": [
+  "hora_aproximada"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "Daniela.negocios33@correio.example",
+  "banco": "aurora",
+  "valor": "R$ 180"
+ },
+ "frases_golpista": [
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "daniela.negocios33@correio.example"
+  ],
+  "conta": [
+   "AUR-0030-0499488-3"
+  ],
+  "cpf": [
+   "***.267.381-**"
+  ],
+  "telefone_vitima": [
+   "83987468364"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

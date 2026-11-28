@@ -1,0 +1,45 @@
+{
+ "id": "MED-0004",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Fabiana Freitas Rocha",
+  "genero": "F"
+ },
+ "valor": 270.0,
+ "pago_em": "2026-11-08T17:25",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 270,00"
+ },
+ "permitidos": {
+  "chave": [
+   "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b"
+  ],
+  "conta": [
+   "LIT-0005-0496881-9"
+  ],
+  "telefone_vitima": [
+   "83981951271"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.255.800-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

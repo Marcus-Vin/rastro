@@ -1,0 +1,4 @@
+Central: precisamos transferir seu saldo para uma conta segura
+Central: chave 81 99684-0244
+Central: me passa o código que chegou por SMS que eu faço a transferência daqui
+Diego: mandei o código

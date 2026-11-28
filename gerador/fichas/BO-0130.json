@@ -1,0 +1,72 @@
+{
+ "id": "BO-0130",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Henrique Rodrigues Teixeira",
+  "genero": "M"
+ },
+ "valor": 380.0,
+ "pago_em": "2026-11-07T17:59",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-11-07",
+ "estilo": [
+  "formal",
+  "hora_aproximada"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "daniela.negocios33@correio.example",
+  "nome": "Daniela",
+  "banco": "aurora",
+  "valor": "R$ 380",
+  "telefone_vitima": "83986466431",
+  "sac_banco_vitima": "0800 721 0000"
+ },
+ "frases_golpista": [
+  "falta só a última tarefa premium pra liberar tudo",
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "daniela.negocios33@correio.example"
+  ],
+  "conta": [
+   "AUR-0030-0499488-3"
+  ],
+  "cpf": [
+   "***.267.381-**"
+  ],
+  "telefone_vitima": [
+   "83986466431"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 380,00\nData: 07/11/2026 17:59\nRecebedor: DANIELA SOUZA LIMA\nCPF/CNPJ: ***.267.381-**\nInstituição: Banco Aurora\nChave: daniela.negocios33@correio.example\nE2E: E99000002202611071759VM8A22UJ1ZY"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "falta só a última tarefa premium pra liberar tudo",
+    "daniela.negocios33@correio.example"
+   ]
+  }
+ ]
+}

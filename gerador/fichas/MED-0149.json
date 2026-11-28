@@ -1,0 +1,45 @@
+{
+ "id": "MED-0149",
+ "tipo": "contestacao",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Márcio Pereira Gomes",
+  "genero": "M"
+ },
+ "valor": 490.0,
+ "pago_em": "2026-10-15T14:01",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "490 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "a1e5276a-ee41-2002-f8db-82f9722b6c70"
+  ],
+  "conta": [
+   "AUR-0009-0619940-2"
+  ],
+  "telefone_vitima": [
+   "83986115702"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.466.318-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

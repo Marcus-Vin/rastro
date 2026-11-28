@@ -1,0 +1,49 @@
+{
+ "id": "MED-0142",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Ana Almeida Moura",
+  "genero": "F"
+ },
+ "valor": 970.0,
+ "pago_em": "2026-11-20T16:42",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "970 reais",
+  "nome": "F. R. ALMEIDA"
+ },
+ "permitidos": {
+  "chave": [
+   "83983884209"
+  ],
+  "conta": [
+   "AUR-0026-0401506-3"
+  ],
+  "telefone_vitima": [
+   "81983779995"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.889.197-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}
