@@ -42,13 +42,13 @@ def rif():
         "aviso": "Relatório de inteligência. Não é prova.",
         "nos": [
             {"id": LARANJA, "tipo": "conta", "papel": "titular", "achado": "reforco",
-             "origem": "veio do RIF", "rif_id": "RIF-0001", "bos": [BO]},
+             "origem": "rede", "rif_id": "RIF-0001", "bos": [BO]},
             {"id": CENTRAL, "tipo": "conta", "papel": "contraparte", "achado": "pista_nova",
              "origem": "veio do RIF", "rif_id": "RIF-0001", "bos": []},
             {"id": CHAVE, "tipo": "chave", "papel": "titular", "achado": "reforco",
-             "origem": "veio do RIF", "rif_id": "RIF-0001", "bos": [BO, "BO-0004"]},
+             "origem": "rede", "rif_id": "RIF-0001", "bos": [BO, "BO-0004"]},
             {"id": TITULAR, "tipo": "pessoa", "papel": "titular", "achado": "reforco",
-             "origem": "veio do RIF", "rif_id": "RIF-0001", "bos": [BO]},
+             "origem": "rede", "rif_id": "RIF-0001", "bos": [BO]},
             {"id": HOMONIMO, "tipo": "pessoa", "papel": "titular", "achado": "pista_nova",
              "origem": "veio do RIF", "rif_id": "RIF-0001", "bos": []},
         ],
@@ -109,6 +109,12 @@ def test_grava_rif_idempotente_e_reaproveita_conta_e_chave(driver, rif):
     }
     assert _dados(driver, "MATCH (a)-[r]->() WHERE a:RIF OR a:Pessoa OR type(r) = 'ENVIOU_PARA' "
                   "RETURN DISTINCT r.fonte AS fonte, r.rif AS rif") == [{"fonte": "rif", "rif": rif["rif_id"]}]
+    assert {(a["tipo"], a["para"], a["props"]["origem"]) for a in arestas
+            if a["props"].get("achado") == "reforco" and a["tipo"] != "TITULAR"} == {
+        ("CONTA_DO_RIF", LARANJA, "rede"), ("CONTA_DO_RIF", CHAVE, "rede"), ("ENVOLVE", TITULAR, "rede"),
+    }
+    (contraparte,) = [a for a in arestas if a["tipo"] == "CONTRAPARTE"]
+    assert contraparte["props"]["origem"] == "veio do RIF"
     assert {a["para"] for a in arestas if a["tipo"] == "SOBRE"} == set(rif["bos"])
     (fluxo,) = [a for a in arestas if a["tipo"] == "ENVIOU_PARA"]
     assert (fluxo["de"], fluxo["para"]) == (LARANJA, CENTRAL)
