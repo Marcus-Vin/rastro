@@ -1,6 +1,8 @@
 # Rastro: instruções para o agente
 
-O Rastro lê BOs de golpe e contestações do MED e cruza os dois lados sem que um veja o dado do outro. É do Hack IA Brasil 2026, e os dados são 100% sintéticos. A especificação completa está no `ESCOPO.md`: **leia o escopo antes de escrever código**. Este arquivo não repete o escopo. Ele diz como trabalhar sem atrapalhar o resto do time.
+O Rastro lê BOs de golpe e contestações do MED. A polícia liga os BOs em redes e, com a rede montada, pede o RIF ao COAF (simulado), que devolve o que os bancos já tinham comunicado. O extrato só sai com a assinatura do juiz. É do Hack IA Brasil 2026, e os dados são 100% sintéticos. A especificação completa está no `ESCOPO.md`: **leia o escopo antes de escrever código**. Este arquivo não repete o escopo. Ele diz como trabalhar sem atrapalhar o resto do time.
+
+> O hub cego (PSI) foi substituído pelo RIF (ESCOPO, aviso no topo e Bloco 5; pesquisa em `docs/RIF.md`). Código ou texto que ainda fala em hub está desatualizado.
 
 ## Várias pessoas trabalham neste repositório ao mesmo tempo
 
@@ -12,7 +14,7 @@ Cada pessoa usa o próprio agente, na própria máquina, numa frente diferente. 
 |---|---|---|
 | **P1**: corpus, gabarito e placar | `gerador/`, `dados/`, `placar/` | `rastro/policia/`, `rastro/banco/`, `rastro/hub/` (não lê nem altera: o corpus não pode ser feito olhando o motor) |
 | **P2**: Rastro Polícia | `rastro/policia/`, `rastro/comum/` (`normalizar.py`, `citacao.py`, `ia.py`, `genericos.py`, `prompts/`) | `dados/gabarito.json` (nunca lê) |
-| **P3**: Rastro Banco, hub e cofre | `rastro/banco/`, `rastro/hub/` | `dados/gabarito.json` (nunca lê) |
+| **P3**: Rastro Banco, cofre e log | `rastro/banco/`, `rastro/hub/` (`cofre.py` e `log.py`; o `psi.py` caiu) | `dados/gabarito.json` (nunca lê) |
 | **P5**: RIF e COAF simulado | `rastro/coaf/` | `dados/gabarito.json` e `dados/extratos.jsonl` (nunca lê) |
 | **P4**: tela e pitch | `app.py`, `rodar.py`, `README.md`, `PITCH.md` | o motor; a tela só lê `saidas/` |
 
@@ -24,7 +26,7 @@ Uma mudança nestes arquivos quebra o trabalho de outra pessoa sem ela perceber.
 
 - **`rastro/comum/modelos.py`**: os formatos combinados. Renomear ou remover um campo quebra P1, P2, P3 e P4 ao mesmo tempo. Se for preciso, só **acrescente** um campo opcional, com valor padrão, e num commit só dele.
 - **`rastro/comum/bancos.py`**: os apelidos dos bancos. O P1 escreve os BOs com eles, e o P2 e o P3 os usam para reconhecer o banco.
-- **`rastro/comum/normalizar.py`**: se a polícia e o banco padronizarem de jeitos diferentes, nada bate no hub. O formato do identificador (`chave:...` e `conta:...`) não muda sem acordo.
+- **`rastro/comum/normalizar.py`**: se a polícia, o banco e o COAF simulado padronizarem de jeitos diferentes, o pedido de RIF não casa com as comunicações e o RIF não liga na rede. O formato do identificador (`chave:...` e `conta:...`) não muda sem acordo.
 - **`rastro/comum/ia.py` e `rastro/comum/prompts/`**: mudar o texto de um prompt muda o hash do cache e **invalida as respostas gravadas** daquela tarefa. Depois disso, o replay falha até alguém rodar de novo no modo ao vivo.
 - **`requirements.txt`**: nada entra sem combinar com o time (ver ESCOPO, Parte 3, "Ambiente").
 
@@ -35,7 +37,7 @@ Se você não é o dono e precisa de uma mudança num desses arquivos, **não fa
 - **`git pull --rebase` antes de começar, antes de cada commit grande e sempre antes do push.**
 - **Commits pequenos, de um assunto só, com mensagem em português.** O histórico é avaliado pelo júri.
 - **Use `git add <caminho>`, nunca `git add .` nem `git add -A`.** Isso evita commitar arquivo de outra frente, saída gerada por engano ou o `.env`.
-- **Nunca use `git push --force`, `git reset --hard` nem `git rebase` em commit que já foi enviado**, e nunca reescreva o histórico da `main`. Outras três pessoas estão em cima dele.
+- **Nunca use `git push --force`, `git reset --hard` nem `git rebase` em commit que já foi enviado**, e nunca reescreva o histórico da `main`. O resto do time está em cima dele.
 - **Conflito no rebase:** resolva sozinho só se for na pasta do seu bloco. Se o conflito estiver em arquivo de outra pessoa ou num arquivo compartilhado, pare e mostre ao usuário. Não escolha "a minha versão" no lugar da do outro.
 - **Não "conserte" código de outra frente**, mesmo que pareça errado ou que um teste dele esteja falhando. Mostre o problema ao usuário.
 - **Não reformate nem reorganize arquivos que você não está mudando** (imports, aspas, espaços). Isso gera conflito à toa.
@@ -46,16 +48,17 @@ Se você não é o dono e precisa de uma mudança num desses arquivos, **não fa
 - **`dados/` é do P1.** Os outros só leem. Para testar antes do corpus existir, crie amostras na **sua** pasta (ex.: `rastro/policia/teste/`), nunca em `dados/`.
 - **O motor nunca lê `dados/gabarito.json`.** Só o `placar/` lê. Não abra o gabarito "só para conferir": se o motor for ajustado olhando a resposta, o placar perde o valor.
 - **`dados/extratos.jsonl` é a zona vermelha.** Só `rastro/hub/cofre.py` lê.
-- **`saidas/`**: cada etapa escreve só os próprios arquivos (`policia_*`, `banco_*`, `grupos_<sistema>.json`, `log.jsonl` e `placar.json`). Não sobrescreva nem commite a saída de outra etapa. Se você rodou a esteira inteira localmente, faça o commit só das saídas do seu bloco.
+- **`saidas/`**: cada etapa escreve só os próprios arquivos (`policia_*`, `banco_*`, `coaf_pedidos.json`, `rifs.json`, `grupos_<sistema>.json`, `log.jsonl` e `placar.json`). Não sobrescreva nem commite a saída de outra etapa. Se você rodou a esteira inteira localmente, faça o commit só das saídas do seu bloco.
 - **`cache/ia/`**: os arquivos têm nome por hash e ficam numa pasta por tarefa (`cache/ia/<tarefa>/`). Não apague a pasta inteira nem o cache de outra tarefa. Cache "estranho" se mostra ao usuário, não se limpa.
 
 ## A API custa dinheiro e a chave é do time
 
-- O padrão é `RASTRO_MODO=replay`. **Não rode no modo `ao_vivo` sem o usuário pedir**, porque uma rodada completa custa cerca de US$ 12, e o limite de uso é compartilhado com as outras três pessoas.
+- O padrão é `RASTRO_MODO=replay`. **Não rode no modo `ao_vivo` sem o usuário pedir**, porque uma rodada completa custa cerca de US$ 12, e o limite de uso é compartilhado com o resto do time.
 - Para testar uma mudança, chame a API com 1 a 3 entradas antes de rodar as 200.
 - Com várias pessoas usando a mesma chave, aparece erro 429 (limite de uso). Use no máximo `max_workers=8` e baixe para 4 se o 429 se repetir.
 - **A chave fica só no `.env`.** Nunca coloque a chave em código, log, saída, mensagem de commit ou arquivo de cache. Antes de cada commit, confira se nada parecido com `sk-ant-` entrou no diff.
 - As chaves do "juiz" ficam em `segredos/`, que está fora do Git.
+- **Neo4j (P2, issue #30):** é opcional e serve para visualizar e consultar as redes. `NEO4J_URI` e `NEO4J_PASSWORD` ficam só no `.env`. Sem `NEO4J_URI`, tudo roda sem Docker; não crie código que exija o Neo4j para rodar a demo. O `tests/test_grafo.py` regrava o banco apontado: nunca rode contra o Neo4j de outra pessoa.
 
 ## Prazos do dia (ESCOPO, "Horário")
 
