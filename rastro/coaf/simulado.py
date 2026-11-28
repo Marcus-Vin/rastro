@@ -4,10 +4,7 @@ from datetime import date
 from pathlib import Path
 from uuid import uuid4
 
-try:
-    from rastro.comum import normalizar
-except ImportError:
-    from . import normalizacao as normalizar
+from rastro.comum import normalizar
 
 try:
     from rastro.hub.log import registrar
