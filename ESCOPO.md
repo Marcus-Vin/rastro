@@ -792,7 +792,8 @@ Usar `Literal` do Python nos campos com lista fechada, para o schema travar os v
 - cada pedaço do nome menor tem que bater com um pedaço do maior, na mesma ordem, e uma inicial vale ("M" bate com "MARCOS");
 - precisa de pelo menos um sobrenome inteiro em comum;
 - exemplo: "M. S. LIMA" é compatível com "MARCOS SILVA LIMA";
-- dois "MARCOS LIMA" com CPF do meio diferente e contas ou chaves só parecidas não são unidos: a trava do homônimo barra a ligação provável.
+- dois "MARCOS LIMA" com CPF do meio diferente e contas ou chaves só parecidas não ganham ligação provável direta: a trava do homônimo barra essa ligação.
+- **limite conhecido (PR #26):** isso não garante redes separadas. Os dois BOs ainda podem cair na mesma rede por uma cadeia de prováveis que passa por um BO sem CPF (A com CPF, B sem CPF, C com outro CPF, chaves a 1 dígito em sequência). Nesse caso a trava `homonimo` sai em `policia_travas.json` com `mesma_rede: true`. Decisão do P2: tratar como caso de borda, a rever se o placar mostrar fusão errada por esse caminho.
 
 **Dado genérico** (substitui a regra dos 5% da versão anterior):
 - chave Pix e conta **nunca** são genéricas: a conta de uma rede grande aparece em muitos BOs, e isso é o sinal, não ruído;
