@@ -1,9 +1,10 @@
 """O grafo no Neo4j. Só roda com NEO4J_URI definido (ver rastro/policia/docker-compose.neo4j.yml).
 
-Atenção: estes testes regravam os nós :BO e :Identificador do banco apontado.
+Atenção: estes testes apagam os nós :BO e :Identificador do banco apontado antes de cada teste.
 """
 
 import os
+from pathlib import Path
 
 import pytest
 
@@ -42,11 +43,20 @@ ITENS = [
 ]
 
 
+def _ler_redes(driver):
+    from rastro.policia import grafo
+
+    return grafo.ler_redes(driver)
+
+
 @pytest.fixture
 def driver():
     from rastro.policia import grafo
 
     with grafo.conectar() as d:
+        with d.session() as sessao:
+            for rotulo in grafo.ROTULOS_DO_P2:
+                sessao.run(f"MATCH (n:{rotulo}) DETACH DELETE n").consume()
         yield d
 
 
@@ -65,13 +75,15 @@ def _contar(driver, consulta):
 
 def test_neo4j_devolve_o_mesmo_que_o_networkx(driver, monkeypatch):
     chamadas = []
-    original = redes._redes_no_neo4j
-    monkeypatch.setattr(redes, "_redes_no_neo4j", lambda *a: chamadas.append(1) or original(*a))
+    original = redes._gravar_no_neo4j
+    monkeypatch.setattr(redes, "_gravar_no_neo4j", lambda *a: chamadas.append(1) or original(*a))
     pelo_neo4j = montar_redes(ITENS)
     assert chamadas, "montar_redes não passou pelo Neo4j"
     assert pelo_neo4j == _sem_neo4j(ITENS)
     assert [g["itens"] for g in pelo_neo4j["grupos"]["grupos"]] == [
         ["BO-0001", "BO-0002", "BO-0003", "BO-0004"], ["BO-0005", "BO-0006"]]
+    gravadas = _ler_redes(driver)
+    assert gravadas == {g["grupo_id"]: g["itens"] for g in pelo_neo4j["grupos"]["grupos"]}
 
 
 def test_grafo_gravado_tem_os_nos_e_as_arestas(driver):
@@ -89,6 +101,17 @@ def test_grafo_gravado_tem_os_nos_e_as_arestas(driver):
     assert rede_de["BO-0007"] is None and rede_de["BO-0013"] is None
     assert lig["tipo"] == "provavel" and len(lig["trechos"]) == 2 and "1 dígito" in lig["motivo"]
     assert lig["comprovada"] is False
+
+
+def test_dado_generico_fica_marcado_e_fora_dos_centrais(driver):
+    montar_redes(ITENS)
+    assert _contar(driver, "MATCH (i:Identificador {id:'telefone:08007210000'}) WHERE i.generico RETURN count(i)") == 1
+    assert _contar(driver, f"MATCH (i:Identificador {{id:'chave_pix:{CHAVE}'}}) WHERE NOT i.generico RETURN count(i)") == 1
+    consulta = (Path(__file__).resolve().parents[1] / "rastro/policia/consultas.cypher").read_text(encoding="utf-8")
+    centrais = [q for q in consulta.split(";") if "// 6." in q][0]
+    with driver.session() as sessao:
+        valores = {l["valor"] for l in sessao.run(centrais)}
+    assert CHAVE in valores and "08007210000" not in valores
 
 
 def test_aviso_cpf_divergente_vai_para_o_grafo_como_trava(driver):
@@ -130,27 +153,46 @@ def test_gravar_duas_vezes_deixa_o_banco_igual(driver):
     assert retrato() == antes
 
 
-def test_regravar_apaga_so_os_rotulos_do_p2(driver):
+def test_nao_apaga_o_grafo_nem_o_que_e_de_outra_frente(driver):
     with driver.session() as sessao:
         sessao.run("MERGE (:DeOutraFrente {id: 'fica'})").consume()
     try:
         montar_redes(ITENS)
         montar_redes(ITENS[4:6])
         assert _contar(driver, "MATCH (n:DeOutraFrente) RETURN count(n)") == 1
-        assert _contar(driver, "MATCH (b:BO) RETURN count(b)") == 2
-        assert _contar(driver, "MATCH (i:Identificador) RETURN count(i)") == 1
+        assert _contar(driver, "MATCH (b:BO) RETURN count(b)") == 13
+        assert _contar(driver, "MATCH (:BO)-[r:LIGADO]->(:BO) RETURN count(r)") == 5
+        assert _ler_redes(driver) == {"G-1": ["BO-0005", "BO-0006"]}
     finally:
         with driver.session() as sessao:
             sessao.run("MATCH (n:DeOutraFrente) DELETE n").consume()
+
+
+def test_bo_relido_refaz_so_as_arestas_dele(driver):
+    montar_redes(ITENS[4:6])
+    montar_redes([bo(7, dado("chave_pix", CHAVE)), bo(8, dado("chave_pix", CHAVE))])
+    assert _contar(driver, "MATCH (b:BO) RETURN count(b)") == 4
+    assert _contar(driver, "MATCH (:BO)-[r:LIGADO]->(:BO) RETURN count(r)") == 2
+    # BO-0008 relido sem a chave: a ligação e o identificador que ninguém cita somem
+    montar_redes([bo(7, dado("chave_pix", CHAVE)), bo(8)])
+    with driver.session() as sessao:
+        ligados = sessao.run("MATCH (a:BO)-[:LIGADO]->(b:BO) RETURN a.id AS a, b.id AS b ORDER BY a").data()
+        rede_de = {l["id"]: l["rede"] for l in sessao.run("MATCH (b:BO) RETURN b.id AS id, b.rede AS rede")}
+    assert ligados == [{"a": "BO-0005", "b": "BO-0006"}]
+    # BO-0005/6 não vieram nas duas últimas chamadas: a ligação fica, a rede (da chamada) não
+    assert set(rede_de.values()) == {None}
+    assert _contar(driver, f"MATCH (i:Identificador {{id: 'chave_pix:{CHAVE}'}})<-[:CITA]-(b:BO) RETURN count(b)") == 1
 
 
 def test_sem_nenhuma_ligacao_nao_ha_rede(driver):
     itens = [bo(1, dado("chave_pix", CHAVE)), bo(2, dado("chave_pix", "11977776666"))]
     assert montar_redes(itens) == _sem_neo4j(itens)
     assert montar_redes([]) == _sem_neo4j([])
-    assert _contar(driver, "MATCH (b:BO) RETURN count(b)") == 0
+    assert _contar(driver, "MATCH (b:BO) RETURN count(b)") == 2
+    assert _contar(driver, "MATCH (b:BO) WHERE b.rede IS NOT NULL RETURN count(b)") == 0
 
 
-def test_projecao_do_gds_nao_fica_para_tras(driver):
-    montar_redes(ITENS)
-    assert _contar(driver, "CALL gds.graph.list() YIELD graphName WHERE graphName STARTS WITH 'rastro_p2_' RETURN count(*)") == 0
+def test_sem_plugin_gds(driver):
+    with driver.session() as sessao:
+        procedimentos = sessao.run("SHOW PROCEDURES YIELD name WHERE name STARTS WITH 'gds.' RETURN count(*) AS n").single()
+    assert procedimentos["n"] == 0
