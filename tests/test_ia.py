@@ -31,20 +31,21 @@ LEITURA = {
 }
 
 
+def test_cache_invalido_tambem_e_cache_ausente():
+    assert issubclass(ia.CacheInvalido, ia.CacheAusente)
+
+
 class ClienteFalso:
     def __init__(self, stop_reason="end_turn", saida=LEITURA):
         self.chamadas = []
         self.stop_reason = stop_reason
         self.saida = saida
-        self.beta = SimpleNamespace(messages=SimpleNamespace(parse=self._parse))
+        self.beta = SimpleNamespace(messages=SimpleNamespace(create=self._create))
 
-    def _parse(self, **parametros):
+    def _create(self, **parametros):
         self.chamadas.append(parametros)
-        recusa = self.stop_reason == "refusal"
-        return SimpleNamespace(
-            stop_reason=self.stop_reason,
-            parsed_output=None if recusa else Leitura.model_validate(self.saida),
-        )
+        texto = self.saida if isinstance(self.saida, str) else json.dumps(self.saida, ensure_ascii=False)
+        return SimpleNamespace(stop_reason=self.stop_reason, content=[SimpleNamespace(type="text", text=texto)])
 
 
 @pytest.fixture
@@ -100,6 +101,17 @@ def test_hash_muda_quando_o_prompt_muda(ambiente):
 def test_hash_muda_quando_a_entrada_muda(ambiente):
     outro = {**BO, "texto": BO["texto"] + " Mais um detalhe."}
     assert ia.calcular_hash("ler_bo", outro, Leitura) != ia.calcular_hash("ler_bo", BO, Leitura)
+
+
+@pytest.mark.parametrize("tarefa", ["ler_bo", "ler_contestacao"])
+def test_respostas_gravadas_no_repositorio_continuam_valendo(tarefa):
+    """Mudar prompt, schema, modelo ou a mensagem montada invalida o cache: tem que ser de propósito."""
+    arquivos = sorted((ia.RAIZ / "cache" / "ia" / tarefa).glob("*.json"))
+    if not arquivos:
+        pytest.skip(f"sem cache gravado de {tarefa}")
+    for arquivo in arquivos:
+        registro = json.loads(arquivo.read_text(encoding="utf-8"))
+        assert ia.calcular_hash(tarefa, registro["entrada"], Leitura) == arquivo.stem, arquivo.name
 
 
 def test_replay_sem_cache_diz_o_que_falta(ambiente, monkeypatch):
@@ -166,8 +178,10 @@ def test_parametros_da_chamada(ambiente, monkeypatch):
     parametros = cliente.chamadas[0]
     assert parametros["model"] == "claude-haiku-5-5"
     assert parametros["max_tokens"] == 4000
-    assert parametros["output_config"] == {"effort": "low"}
-    assert parametros["output_format"] is Leitura
+    assert parametros["output_config"]["effort"] == "low"
+    formato = parametros["output_config"]["format"]
+    assert formato["type"] == "json_schema"
+    assert "chave_pix" in json.dumps(formato["schema"])
     assert "temperature" not in parametros
     assert "fallbacks" not in parametros
 
@@ -178,10 +192,11 @@ def test_parametros_da_chamada(ambiente, monkeypatch):
     (mensagem,) = parametros["messages"]
     assert mensagem["role"] == "user"
     conteudo = mensagem["content"]
-    assert conteudo.startswith("<fonte>") and conteudo.endswith("</fonte>")
+    assert conteudo.startswith("<fonte>\n") and conteudo.endswith("\n</fonte>")
     assert BO["texto"] in conteudo
     assert BO["anexos"][0]["texto"] in conteudo
     assert 'fonte="comprovante_pix"' in conteudo
+    assert "betas" not in parametros
 
 
 def test_fonte_nao_fecha_a_propria_marca():
@@ -189,6 +204,80 @@ def test_fonte_nao_fecha_a_propria_marca():
     conteudo = ia.montar_fonte(entrada)
     assert conteudo.count("</fonte>") == 1
     assert conteudo.endswith("</fonte>")
+
+
+@pytest.mark.parametrize("saida", ["", "Não posso ajudar com isso.", LEITURA])
+def test_recusa_vale_com_qualquer_texto(ambiente, monkeypatch, saida):
+    usar_cliente(monkeypatch, ClienteFalso(stop_reason="refusal", saida=saida))
+    assert ia.chamar("ler_bo", BO, Leitura, forcar_ao_vivo=True) == {"dados": [], "recusa": True}
+
+
+def test_resposta_cortada_diz_que_foi_o_limite_e_nao_grava(ambiente, monkeypatch):
+    usar_cliente(monkeypatch, ClienteFalso(stop_reason="max_tokens", saida='{"dados": [{"campo": "chave_p'))
+    with pytest.raises(ia.RespostaInvalida, match="cortada no limite de 4000 tokens"):
+        ia.chamar("ler_bo", BO, Leitura, forcar_ao_vivo=True)
+    assert not list((ambiente / "cache").rglob("*.json"))
+
+
+@pytest.mark.parametrize("saida", ["não é json", {"dados": "x"}])
+def test_saida_fora_do_envelope_nao_grava(ambiente, monkeypatch, saida):
+    usar_cliente(monkeypatch, ClienteFalso(saida=saida))
+    with pytest.raises(ia.RespostaInvalida, match=r"fora do formato \(stop_reason='end_turn'\)"):
+        ia.chamar("ler_bo", BO, Leitura, forcar_ao_vivo=True)
+    assert not list((ambiente / "cache").rglob("*.json"))
+
+
+@pytest.mark.parametrize(
+    "conteudo",
+    [
+        '{"saida": {"dados": [{"campo"',
+        "{}",
+        '{"saida": {"recusa": true}}',
+        '{"saida": {"dados": [], "recusa": "false"}}',
+        '{"saida": {"dados": [{"campo": "x"}], "recusa": true}}',
+        '{"saida": {"dados": ["x"]}}',
+    ],
+)
+def test_replay_com_cache_invalido_avisa_e_nao_devolve(ambiente, monkeypatch, conteudo):
+    sem_api(monkeypatch)
+    arquivo = ia.caminho_cache("ler_bo", ia.calcular_hash("ler_bo", BO, Leitura))
+    arquivo.parent.mkdir(parents=True)
+    arquivo.write_text(conteudo, encoding="utf-8")
+    with pytest.raises(ia.CacheInvalido, match="BO-9001"):
+        ia.chamar("ler_bo", BO, Leitura)
+    with pytest.raises(ia.CacheAusente):
+        ia.chamar("ler_bo", BO, Leitura)
+    assert arquivo.read_text(encoding="utf-8") == conteudo
+
+
+def test_cache_com_itens_fora_do_schema_passa_pelo_envelope(ambiente, monkeypatch):
+    sem_api(monkeypatch)
+    saida = {"dados": [{"campo": "inventado"}]}
+    arquivo = ia.caminho_cache("ler_bo", ia.calcular_hash("ler_bo", BO, Leitura))
+    arquivo.parent.mkdir(parents=True)
+    arquivo.write_text(json.dumps({"saida": saida}), encoding="utf-8")
+
+    assert ia.chamar("ler_bo", BO, Leitura) == saida
+
+
+def test_resposta_com_item_fora_do_schema_e_cacheada(ambiente, monkeypatch):
+    itens = [
+        *LEITURA["dados"],
+        {
+            "campo": "valor",
+            "valor_original": "R$ 500,00",
+            "papel": "golpista",
+            "trecho": "Paguei R$ 500,00",
+            "fonte": "texto",
+        },
+        dict(LEITURA["dados"][0], campo="email"),
+    ]
+    usar_cliente(monkeypatch, ClienteFalso(saida={"dados": itens}))
+
+    assert ia.chamar("ler_bo", BO, Leitura, forcar_ao_vivo=True) == {"dados": itens}
+
+    arquivo = ia.caminho_cache("ler_bo", ia.calcular_hash("ler_bo", BO, Leitura))
+    assert json.loads(arquivo.read_text(encoding="utf-8"))["saida"] == {"dados": itens}
 
 
 def test_recusa_vira_leitura_vazia(ambiente, monkeypatch, caplog):
