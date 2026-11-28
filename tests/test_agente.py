@@ -296,6 +296,43 @@ def test_texto_de_bo_nao_fecha_a_fonte_nem_vira_evidencia(ambiente, monkeypatch)
     assert resultado["achados"][0]["aceito"] is False
 
 
+def test_bo_de_outra_rede_ou_que_nao_cita_o_identificador_nao_vale_como_prova(ambiente, monkeypatch):
+    resultado, _ = gravar(
+        monkeypatch, ENTRADA_CHAVE,
+        [usar("buscar_identificador", tipo="chave", valor=CHAVE), usar("buscar_cpf", cpf="987.654")],
+        [concluir(achado("mesma_rede", "A chave é da rede, com o BO-0003.", ["G-1", f"chave:{CHAVE}", "BO-0003"]),
+                  achado("citado_em", "A chave é citada no BO-0003.", [f"chave:{CHAVE}", "BO-0003"]),
+                  achado("citado_em", "A chave é citada em 2 BOs.", [f"chave:{CHAVE}", "BO-0001", "BO-0002"]))],
+    )
+    assert [(a["aceito"], a["motivo"]) for a in resultado["achados"]] == [
+        (False, agente_conferencia.MOTIVO_BO_FORA_DA_REDE), (False, agente_conferencia.MOTIVO_BO_NAO_CITA), (True, "")]
+
+
+def test_cpf_inteiro_comecado_em_zero_e_procurado_como_chave_no_formato_de_cpf(ambiente):
+    itens = [bo(1, dado("chave_pix", "01234567890"), dado("cpf_mascarado", "234567")),
+             bo(2, dado("chave_pix", "1234567890"))]
+    saida = agente.Ferramentas(memoria(itens), {}).buscar_cpf("012.345.678-90")
+    assert saida["como_chave_pix"]["identificador"] == "chave:01234567890"
+    assert [c["bo"] for c in saida["como_chave_pix"]["citacoes"]] == ["BO-0001"]
+
+
+def test_ao_vivo_com_outro_grafo_no_neo4j_usa_o_grafo_em_memoria(ambiente, monkeypatch):
+    class OutroGrafo:  # o banco foi regravado: os mesmos BOs, em outras redes
+        def rede_dos_bos(self, bos):
+            return {b: "G-7" for b in bos}
+
+    monkeypatch.setattr(agente, "abrir_neo4j", lambda: OutroGrafo())
+    resultado, _ = gravar(monkeypatch, ENTRADA_CHAVE, *ROTEIRO_CHAVE)
+    assert resultado["aviso"] == agente.AVISO_NEO4J_DIFERENTE
+    assert resultado["achados"][0]["aceito"] is True
+
+    class MesmoGrafo(OutroGrafo):
+        def rede_dos_bos(self, bos):
+            return memoria().rede_dos_bos(bos)
+
+    assert agente._mesmo_grafo(MesmoGrafo(), memoria()) and not agente._mesmo_grafo(OutroGrafo(), memoria())
+
+
 def test_vocabulario_proibido_recusa_o_achado(ambiente, monkeypatch):
     resultado, _ = gravar(monkeypatch, ENTRADA_CHAVE, ROTEIRO_CHAVE[0],
                           [concluir(achado("mesma_rede", "A chave é da quadrilha.", ["G-1", f"chave:{CHAVE}"]))])
