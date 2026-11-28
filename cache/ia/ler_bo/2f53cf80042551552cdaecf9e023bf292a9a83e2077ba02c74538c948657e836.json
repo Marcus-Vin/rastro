@@ -2,7 +2,7 @@
   "tarefa": "ler_bo",
   "modelo": "claude-haiku-5-5",
   "hash": "2f53cf80042551552cdaecf9e023bf292a9a83e2077ba02c74538c948657e836",
-  "data": "2026-11-28T17:33:40+00:00",
+  "data": "2026-11-28T17:39:21+00:00",
   "entrada": {
     "id": "BO-0072",
     "texto": "Relata o comunicante que caiu num golpe na compra de uma moto. Pagou R$ 700 de sinal no pix 83991234576, de MARCOS SILVA LIMA, bco aurora. A central do FeiraJá, (11) 3090-4412, e o 0800 721 0000 do banco dele não resolveram. Contato: +55 81 99085-0593.",
@@ -11,10 +11,17 @@
   "saida": {
     "dados": [
       {
+        "campo": "valor",
+        "valor_original": "R$ 700",
+        "papel": "vitima",
+        "trecho": "Pagou R$ 700 de sinal",
+        "fonte": "texto"
+      },
+      {
         "campo": "chave_pix",
         "valor_original": "83991234576",
         "papel": "golpista",
-        "trecho": "pagou R$ 700 de sinal no pix 83991234576, de MARCOS",
+        "trecho": "no pix 83991234576, de MARCOS",
         "fonte": "texto"
       },
       {
@@ -28,14 +35,7 @@
         "campo": "banco",
         "valor_original": "bco aurora",
         "papel": "golpista",
-        "trecho": "de MARCOS SILVA LIMA, bco aurora",
-        "fonte": "texto"
-      },
-      {
-        "campo": "valor",
-        "valor_original": "R$ 700",
-        "papel": "vitima",
-        "trecho": "Pagou R$ 700 de sinal",
+        "trecho": "MARCOS SILVA LIMA, bco aurora",
         "fonte": "texto"
       },
       {
@@ -49,7 +49,14 @@
         "campo": "telefone",
         "valor_original": "(11) 3090-4412",
         "papel": "instituicao",
-        "trecho": "A central do FeiraJá, (11) 3090-4412, e o",
+        "trecho": "A central do FeiraJá, (11) 3090-4412,",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 721 0000",
+        "papel": "instituicao",
+        "trecho": "o 0800 721 0000 do banco dele",
         "fonte": "texto"
       }
     ]

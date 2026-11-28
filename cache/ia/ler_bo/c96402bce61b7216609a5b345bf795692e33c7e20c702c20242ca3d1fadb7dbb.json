@@ -2,7 +2,7 @@
   "tarefa": "ler_bo",
   "modelo": "claude-haiku-5-5",
   "hash": "c96402bce61b7216609a5b345bf795692e33c7e20c702c20242ca3d1fadb7dbb",
-  "data": "2026-11-28T17:33:47+00:00",
+  "data": "2026-11-28T17:39:33+00:00",
   "entrada": {
     "id": "BO-0086",
     "texto": "a comunicante relata que, em novembro, a juliana do rh da conecta talentos a chamou para um trabalho online, dizendo que \"é só curtir e avaliar produtos, você ganha de 50 a 300 por dia\". nos primeiros dias ela recebeu pequenos valores e ficou confiante. na quinta-feira, dia 5, a recrutadora disse que era preciso pagar uma taxa para continuar no grupo e liberar o saque. a comunicante pagou R$ 180 no pix Severino.pix7@correio.example, em nome de Severino Araujo, bco aurora. depois disso, a recrutadora passou a pedir valores maiores e, quando a comunicante se negou, foi removida do grupo e não recebeu nada.",
@@ -16,13 +16,6 @@
   "saida": {
     "dados": [
       {
-        "campo": "nome",
-        "valor_original": "Juliana",
-        "papel": "golpista",
-        "trecho": "a juliana do rh da conecta talentos a chamou",
-        "fonte": "texto"
-      },
-      {
         "campo": "chave_pix",
         "valor_original": "Severino.pix7@correio.example",
         "papel": "golpista",
@@ -33,14 +26,14 @@
         "campo": "nome",
         "valor_original": "Severino Araujo",
         "papel": "golpista",
-        "trecho": "em nome de Severino Araujo, bco aurora",
+        "trecho": "em nome de Severino Araujo",
         "fonte": "texto"
       },
       {
         "campo": "banco",
         "valor_original": "bco aurora",
         "papel": "golpista",
-        "trecho": "em nome de Severino Araujo, bco aurora",
+        "trecho": "bco aurora",
         "fonte": "texto"
       },
       {
@@ -54,7 +47,7 @@
         "campo": "data_hora",
         "valor_original": "quinta-feira, dia 5",
         "papel": "vitima",
-        "trecho": "na quinta-feira, dia 5, a recrutadora disse",
+        "trecho": "na quinta-feira, dia 5, a recrutadora",
         "fonte": "texto"
       },
       {
