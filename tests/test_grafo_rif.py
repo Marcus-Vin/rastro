@@ -194,6 +194,17 @@ def test_homonimos_nao_fundem_nem_viram_reforco(driver, rif):
     ]
 
 
+def test_homonimo_em_outro_bo_nao_remove_reforco_valido(driver, rif):
+    _montar_bos()
+    rif["travas"].append({"tipo": "homonimo", "pessoa": TITULAR, "bo": "BO-0004",
+                          "motivo": "CPF do meio diferente"})
+    grafo.gravar_rifs(driver, [rif])
+    assert _dados(driver, "MATCH (:RIF)-[a:ENVOLVE]->(p:Pessoa {id: $id}) "
+                  "RETURN a.achado AS achado", id=TITULAR) == [{"achado": "reforco"}]
+    assert _dados(driver, "MATCH (:RIF)-[t:TRAVA {pessoa: $id}]->(b:BO) "
+                  "RETURN b.id AS bo", id=TITULAR) == [{"bo": "BO-0004"}]
+
+
 @pytest.mark.parametrize("variavel", ["RASTRO_NEO4J_RIF", "NEO4J_URI"])
 def test_gravar_rif_exige_as_duas_variaveis(driver, rif, monkeypatch, variavel):
     monkeypatch.delenv(variavel)

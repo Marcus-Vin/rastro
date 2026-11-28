@@ -116,7 +116,10 @@ def _ingerir_rif(tx, rif: dict) -> None:
     rif_id = rif["rif_id"]
     pessoas = []
     identificadores = []
-    homonimos = {trava["pessoa"] for trava in rif["travas"] if trava["tipo"] == "homonimo"}
+    homonimos: dict[str, set[str]] = {}
+    for trava in rif["travas"]:
+        if trava["tipo"] == "homonimo":
+            homonimos.setdefault(trava["pessoa"], set()).add(trava["bo"])
     achados = {no["id"]: no["achado"] for no in rif["nos"]}
     origens_por_destino: dict[str, set[str]] = {}
     for fluxo in rif["fluxos"]:
@@ -132,8 +135,10 @@ def _ingerir_rif(tx, rif: dict) -> None:
             nome, _, cpf = valor.rpartition("|")
             if prefixo != "pessoa" or not nome or not re.fullmatch(r"[0-9]{6}|\?", cpf):
                 raise ValueError("Identificador de pessoa do RIF fora do contrato")
+            bos_travados = homonimos.get(no["id"], set())
+            so_homonimos = bool(bos_travados) and not set(no["bos"]).difference(bos_travados)
             pessoas.append({**no, "nome": nome, "cpf_meio": None if cpf == "?" else cpf,
-                            "achado": None if no["id"] in homonimos else no["achado"]})
+                            "achado": None if so_homonimos else no["achado"]})
         else:
             conta = no["tipo"] == "conta"
             identificadores.append({**no, "campo": "conta" if conta else "chave_pix", "valor": valor,
