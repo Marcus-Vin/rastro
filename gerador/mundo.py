@@ -646,6 +646,8 @@ def fichas(m: Mundo) -> list[dict]:
                     chave_conversa = r.choice(formas_chave(v["chave"])[:3])
                 anexos.append(dict(tipo="conversa", escrever=True,
                                    obrigatorias=[r.choice(kit["frases"])] + ([chave_conversa] if chave_conversa and r.random() < 0.5 else [])))
+            if v.get("armadilha") == "chave_digitada_errada":
+                anexos = []  # sem print: a chave certa no anexo tornaria a ligação exata
             delegacia = "DP Mangabeira" if v.get("fixa") == "ana" else r.choice(DELEGACIAS)
             saida.append(dict(id=v["bo_id"], tipo="bo", **base, delegacia=delegacia,
                               registrado_em=v["registrado_em"].isoformat(), estilo=estilo,
