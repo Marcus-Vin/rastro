@@ -2,7 +2,7 @@
   "tarefa": "ler_bo",
   "modelo": "claude-haiku-5-5",
   "hash": "99f2c0ac166ed02c52983e95fa4612d7fad9096657901fe21dc8145cd76d05ee",
-  "data": "2026-11-28T17:39:50+00:00",
+  "data": "2026-11-28T17:33:55+00:00",
   "entrada": {
     "id": "BO-0114",
     "texto": "o comunicante relata que, no fim de outubro, recebeu convite da juliana, do rh da conecta talentos, para um trabalho de avaliar produtos em casa. ele fez as tarefas durante alguns dias e chegou a ver um saldo acumulado no painel. na quinta-feira, dia 29, ao pedir o saque, a recrutadora informou que \"pra liberar o saque precisa pagar a taxa de ativação da conta\". o comunicante pagou 240 reais, por volta das quatro da tarde, para a chave 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b, litoral. depois do pagamento a recrutadora parou de responder e o painel ficou fora do ar.",
@@ -23,13 +23,6 @@
         "fonte": "texto"
       },
       {
-        "campo": "chave_pix",
-        "valor_original": "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b",
-        "papel": "golpista",
-        "trecho": "para a chave 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b, litoral",
-        "fonte": "texto"
-      },
-      {
         "campo": "valor",
         "valor_original": "240 reais",
         "papel": "vitima",
@@ -37,10 +30,10 @@
         "fonte": "texto"
       },
       {
-        "campo": "data_hora",
-        "valor_original": "quinta-feira, dia 29",
-        "papel": "vitima",
-        "trecho": "na quinta-feira, dia 29, ao pedir o saque",
+        "campo": "chave_pix",
+        "valor_original": "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b",
+        "papel": "golpista",
+        "trecho": "para a chave 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b, litoral",
         "fonte": "texto"
       },
       {
@@ -49,6 +42,20 @@
         "papel": "golpista",
         "trecho": "\"pra liberar o saque precisa pagar a taxa de ativação da conta\"",
         "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "29/10/2026 15:48",
+        "papel": "vitima",
+        "trecho": "Data: 29/10/2026 15:48",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 240,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 240,00",
+        "fonte": "comprovante_pix"
       },
       {
         "campo": "nome",
@@ -76,20 +83,6 @@
         "valor_original": "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b",
         "papel": "golpista",
         "trecho": "Chave Pix: 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b",
-        "fonte": "comprovante_pix"
-      },
-      {
-        "campo": "valor",
-        "valor_original": "R$ 240,00",
-        "papel": "vitima",
-        "trecho": "Valor: R$ 240,00",
-        "fonte": "comprovante_pix"
-      },
-      {
-        "campo": "data_hora",
-        "valor_original": "29/10/2026 15:48",
-        "papel": "vitima",
-        "trecho": "Data: 29/10/2026 15:48",
         "fonte": "comprovante_pix"
       },
       {
