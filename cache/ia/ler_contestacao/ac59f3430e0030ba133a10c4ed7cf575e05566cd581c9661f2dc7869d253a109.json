@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "ac59f3430e0030ba133a10c4ed7cf575e05566cd581c9661f2dc7869d253a109",
+  "data": "2026-11-28T17:32:16+00:00",
+  "entrada": {
+    "id": "MED-0014",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei R$ 750 de reserva de casa de praia hoje à noite na chave Ricardo.loja21@correio.example e o anúncio sumiu. quero meu dinheiro de volta"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "Ricardo.loja21@correio.example",
+        "papel": "golpista",
+        "trecho": "na chave Ricardo.loja21@correio.example e o anúncio sumiu",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 750",
+        "papel": "vitima",
+        "trecho": "paguei R$ 750 de reserva de casa de praia hoje",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje à noite",
+        "papel": "vitima",
+        "trecho": "paguei R$ 750 de reserva de casa de praia hoje à noite",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

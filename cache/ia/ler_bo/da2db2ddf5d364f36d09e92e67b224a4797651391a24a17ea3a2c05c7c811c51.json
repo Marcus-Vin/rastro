@@ -1,0 +1,129 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "da2db2ddf5d364f36d09e92e67b224a4797651391a24a17ea3a2c05c7c811c51",
+  "data": "2026-11-28T17:33:20+00:00",
+  "entrada": {
+    "id": "BO-0012",
+    "texto": "Relata a comunicante que se interessou por uma moto 150 cilindradas anunciada no FeiraJá e chegou a ligar no (11) 3090-4412 do site, que não soube dizer nada sobre o vendedor. O vendedor disse \"manda o sinal que eu seguro pra vc\", e ela, toda empolgada, pagou R$ 610,00 via Pix na chave 17b3f6f8-b137-ddda-52a7-6d045cc89778, de MATEUS M ROCHA, bco aurora. O cara sumiu do mapa.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 610,00\nData: 27/11/2026 19:00\nRecebedor: MATEUS MONTEIRO ROCHA\nCPF/CNPJ: ***.971.583-**\nInstituição: Banco Aurora\nChave: 17b3f6f8-b137-ddda-52a7-6d045cc89778\nE2E: E99000003202611271900X6KXQ2Y5Y19"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Vendedor: preço baixo pq preciso vender rapido\nVendedor: o pix é 17b3f6f8-b137-ddda-52a7-6d045cc89778\nEliane: mandei, confere ai"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "golpista",
+        "trecho": "ligar no (11) 3090-4412 do site",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 610,00",
+        "papel": "vitima",
+        "trecho": "pagou R$ 610,00 via Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "17b3f6f8-b137-ddda-52a7-6d045cc89778",
+        "papel": "golpista",
+        "trecho": "na chave 17b3f6f8-b137-ddda-52a7-6d045cc89778",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "MATEUS M ROCHA",
+        "papel": "golpista",
+        "trecho": "de MATEUS M ROCHA, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco aurora",
+        "papel": "golpista",
+        "trecho": "de MATEUS M ROCHA, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "manda o sinal que eu seguro pra vc",
+        "papel": "golpista",
+        "trecho": "manda o sinal que eu seguro pra vc",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 610,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 610,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "27/11/2026 19:00",
+        "papel": "vitima",
+        "trecho": "Data: 27/11/2026 19:00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "MATEUS MONTEIRO ROCHA",
+        "papel": "golpista",
+        "trecho": "Recebedor: MATEUS MONTEIRO ROCHA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.971.583-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.971.583-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Aurora",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "17b3f6f8-b137-ddda-52a7-6d045cc89778",
+        "papel": "golpista",
+        "trecho": "Chave: 17b3f6f8-b137-ddda-52a7-6d045cc89778",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000003202611271900X6KXQ2Y5Y19",
+        "papel": "vitima",
+        "trecho": "E2E: E99000003202611271900X6KXQ2Y5Y19",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "17b3f6f8-b137-ddda-52a7-6d045cc89778",
+        "papel": "golpista",
+        "trecho": "o pix é 17b3f6f8-b137-ddda-52a7-6d045cc89778",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "preço baixo pq preciso vender rapido",
+        "papel": "golpista",
+        "trecho": "preço baixo pq preciso vender rapido",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

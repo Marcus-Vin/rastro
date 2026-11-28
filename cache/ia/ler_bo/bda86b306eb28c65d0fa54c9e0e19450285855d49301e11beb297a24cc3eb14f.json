@@ -1,0 +1,90 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "bda86b306eb28c65d0fa54c9e0e19450285855d49301e11beb297a24cc3eb14f",
+  "data": "2026-11-28T17:33:43+00:00",
+  "entrada": {
+    "id": "BO-0078",
+    "texto": "lá pelas 10 da noite eu reservei uma casa de praia e o dono disse \"faz a reserva hoje que eu bloqueio a data\". mandei 460 reais na chave 83 99375-1532 e nunca mais respondeu. cheguei la e a casa nao exisita. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 460,00\nData: 06/09/2026 22:29\nRecebedor: CAMILA GOMES PINTO\nCPF/CNPJ: ***.803.749-**\nInstituição: Banco Aurora\nChave: 83993751532\nE2E: E99000001202609062229NKTJHDXYGAM"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "faz a reserva hoje que eu bloqueio a data",
+        "papel": "golpista",
+        "trecho": "faz a reserva hoje que eu bloqueio a data",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "460 reais",
+        "papel": "vitima",
+        "trecho": "mandei 460 reais na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83 99375-1532",
+        "papel": "golpista",
+        "trecho": "mandei 460 reais na chave 83 99375-1532",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 460,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 460,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "06/09/2026 22:29",
+        "papel": "vitima",
+        "trecho": "Data: 06/09/2026 22:29",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "CAMILA GOMES PINTO",
+        "papel": "golpista",
+        "trecho": "Recebedor: CAMILA GOMES PINTO",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.803.749-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.803.749-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Aurora",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83993751532",
+        "papel": "golpista",
+        "trecho": "Chave: 83993751532",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202609062229NKTJHDXYGAM",
+        "papel": "vitima",
+        "trecho": "E2E: E99000001202609062229NKTJHDXYGAM",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

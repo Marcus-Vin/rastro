@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "0d95f62b4ab93ced19744c432f317fd315d030b0a4c1e0d53c08b07e90d758ee",
+  "data": "2026-11-28T17:33:55+00:00",
+  "entrada": {
+    "id": "BO-0118",
+    "texto": "Venho registrar que comprei ingressos de JULIANA P MELO, que afirmou que \"os ingressos são originais, comprei e não vou poder ir\". Efetuei o pagamento de 540 reais para a banco litoral ag 17 cc 659441-7. Os ingressos não foram entregues.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Juliana: tem outro rapaz querendo, preciso confirmar agora\nMariana: vou pagar agora entao\nJuliana: ok, aguardo"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "JULIANA P MELO",
+        "papel": "golpista",
+        "trecho": "comprei ingressos de JULIANA P MELO, que afirmou",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "os ingressos são originais, comprei e não vou poder ir",
+        "papel": "golpista",
+        "trecho": "\"os ingressos são originais, comprei e não vou poder ir\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "540 reais",
+        "papel": "vitima",
+        "trecho": "Efetuei o pagamento de 540 reais para a banco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "banco litoral ag 17 cc 659441-7",
+        "papel": "golpista",
+        "trecho": "para a banco litoral ag 17 cc 659441-7.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "tem outro rapaz querendo, preciso confirmar agora",
+        "papel": "golpista",
+        "trecho": "tem outro rapaz querendo, preciso confirmar agora",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

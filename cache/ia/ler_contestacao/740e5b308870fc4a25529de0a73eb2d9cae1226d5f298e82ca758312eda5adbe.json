@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "740e5b308870fc4a25529de0a73eb2d9cae1226d5f298e82ca758312eda5adbe",
+  "data": "2026-11-28T17:32:23+00:00",
+  "entrada": {
+    "id": "MED-0051",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a contestação de um Pix de 830 reais realizado em 17 de novembro para F. R. ALMEIDA, chave (83)983884209, como sinal de uma motocicleta. Desde então, aguardei o contato da vendedora, que não ocorreu."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "830 reais",
+        "papel": "vitima",
+        "trecho": "Pix de 830 reais realizado em 17 de novembro",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "17 de novembro",
+        "papel": "vitima",
+        "trecho": "Pix de 830 reais realizado em 17 de novembro",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "F. R. ALMEIDA",
+        "papel": "golpista",
+        "trecho": "para F. R. ALMEIDA, chave (83)983884209",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83)983884209",
+        "papel": "golpista",
+        "trecho": "chave (83)983884209, como sinal",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "d51489f4fac48c2a8a518249ced9861404f2864d5bdf73a005a4cb807a87fd96",
+  "data": "2026-11-28T17:33:18+00:00",
+  "entrada": {
+    "id": "BO-0004",
+    "texto": "Relata o comunicante que recebeu mensagem informando que sua encomenda estava retida e que \"após o pagamento a entrega é feita em 24 horas\". Efetuou o pagamento de R$ 154,42 via Pix para a chave fernanda.vendas53@correio.example, bco litoral. A encomenda não foi entregue e o comunicante verificou que não havia nenhuma compra em seu nome.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 154,42\nData: 17/10/2026 19:29\nRecebedor: FERNANDA OLIVEIRA SILVA\nCPF/CNPJ: ***.100.887-**\nInstituição: Banco Litoral\nChave: fernanda.vendas53@correio.example\nE2E: E99000002202610171929KSXHK1CNKMA"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "após o pagamento a entrega é feita em 24 horas",
+        "papel": "golpista",
+        "trecho": "\"após o pagamento a entrega é feita em 24 horas\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 154,42",
+        "papel": "vitima",
+        "trecho": "Efetuou o pagamento de R$ 154,42 via Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "fernanda.vendas53@correio.example",
+        "papel": "golpista",
+        "trecho": "para a chave fernanda.vendas53@correio.example, bco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco litoral",
+        "papel": "golpista",
+        "trecho": "fernanda.vendas53@correio.example, bco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 154,42",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 154,42",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "17/10/2026 19:29",
+        "papel": "vitima",
+        "trecho": "Data: 17/10/2026 19:29",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "FERNANDA OLIVEIRA SILVA",
+        "papel": "golpista",
+        "trecho": "Recebedor: FERNANDA OLIVEIRA SILVA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.100.887-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.100.887-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Litoral",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Litoral",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "fernanda.vendas53@correio.example",
+        "papel": "golpista",
+        "trecho": "Chave: fernanda.vendas53@correio.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000002202610171929KSXHK1CNKMA",
+        "papel": "vitima",
+        "trecho": "E2E: E99000002202610171929KSXHK1CNKMA",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

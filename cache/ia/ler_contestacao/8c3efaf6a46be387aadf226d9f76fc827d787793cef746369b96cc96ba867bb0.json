@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "8c3efaf6a46be387aadf226d9f76fc827d787793cef746369b96cc96ba867bb0",
+  "data": "2026-11-28T17:32:19+00:00",
+  "entrada": {
+    "id": "MED-0020",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Olá. Na sexta-feira, dia 18, paguei R$ 190 de taxa para liberar o saque de um trabalho online de avaliação de produtos. A recrutadora, que se apresentava como Juliana, do RH de uma empresa chamada Conecta Talentos, me colocou num grupo com outras pessoas e dizia que todos já tinham sacado. Depois do pagamento, ela pediu outra taxa e eu me recusei. No fim de semana tentei falar com ela várias vezes, sem resposta, e hoje vi que o grupo foi apagado. Estou abrindo esta contestação para pedir a devolução do valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 190",
+        "papel": "vitima",
+        "trecho": "paguei R$ 190 de taxa para liberar o saque",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "sexta-feira, dia 18",
+        "papel": "vitima",
+        "trecho": "Na sexta-feira, dia 18, paguei",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "se apresentava como Juliana, do RH",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "todos já tinham sacado",
+        "papel": "golpista",
+        "trecho": "dizia que todos já tinham sacado",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

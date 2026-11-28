@@ -1,0 +1,43 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "26fb06c59b0b2823d00821dcd842452f6f42bf90a659f604873e147594f7a3b5",
+  "data": "2026-11-28T17:33:16+00:00",
+  "entrada": {
+    "id": "BO-0003",
+    "texto": "Relata o comunicante que recebeu mensagem de um número desconhecido dizendo \"oi mãe, troquei de número, salva esse\", passando-se pelo filho dele, que mora fora. A pessoa pediu ajuda pra pagar umas contas e o comunicante, achando que era o filho mesmo, mandou R$ 980,00 pro pix Ricardo.6477@mail.example, em nome de R. C. GOMES, serra. Quando ligou pro filho de verdade, ele disse que não tinha mandado mensagem nenhuma. Caiu feio.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "oi mãe, troquei de número, salva esse",
+        "papel": "golpista",
+        "trecho": "\"oi mãe, troquei de número, salva esse\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 980,00",
+        "papel": "vitima",
+        "trecho": "mandou R$ 980,00 pro pix Ricardo.6477@mail.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "Ricardo.6477@mail.example",
+        "papel": "golpista",
+        "trecho": "pro pix Ricardo.6477@mail.example, em nome de R. C. GOMES",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "R. C. GOMES",
+        "papel": "golpista",
+        "trecho": "em nome de R. C. GOMES, serra",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "50b6cce3c98901df322d6f126fc93329e34938428232c5948757ebbfd7998441",
+  "data": "2026-11-28T17:32:21+00:00",
+  "entrada": {
+    "id": "MED-0035",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa tarde. Há três semanas comprei ingressos para um show de J. P. MELO, que encontrei num anúncio. Paguei R$ 540 por Pix e ela disse que mandaria os ingressos por e-mail. Esperei, cobrei várias vezes e ela sempre dava uma desculpa. O show aconteceu no último fim de semana e eu não consegui entrar, porque os ingressos nunca chegaram. Agora ela não responde mais. Peço a devolução do valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 540",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 540 por Pix",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "ela disse que mandaria os ingressos por e-mail",
+        "papel": "golpista",
+        "trecho": "ela disse que mandaria os ingressos por e-mail",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "Há três semanas",
+        "papel": "vitima",
+        "trecho": "Há três semanas comprei ingressos",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

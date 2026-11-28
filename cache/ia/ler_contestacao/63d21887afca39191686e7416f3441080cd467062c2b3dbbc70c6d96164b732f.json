@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "63d21887afca39191686e7416f3441080cd467062c2b3dbbc70c6d96164b732f",
+  "data": "2026-11-28T17:32:37+00:00",
+  "entrada": {
+    "id": "MED-0125",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei R$ 960 num celular pra Karina, chave KARINA.VENDAS20@MAIL.EXAMPLE, hoje de noite. ela sumiu"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 960",
+        "papel": "vitima",
+        "trecho": "paguei R$ 960 num celular",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Karina",
+        "papel": "golpista",
+        "trecho": "pra Karina, chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "KARINA.VENDAS20@MAIL.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "chave KARINA.VENDAS20@MAIL.EXAMPLE, hoje",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje de noite",
+        "papel": "vitima",
+        "trecho": "hoje de noite. ela sumiu",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

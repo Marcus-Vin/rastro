@@ -1,0 +1,57 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "3b4afb8c6d1414f28c74355030696d35bb69607a64b6f26f2ce351d16542aaa3",
+  "data": "2026-11-28T17:33:54+00:00",
+  "entrada": {
+    "id": "BO-0113",
+    "texto": "vei, comprei um videogame com dois controle no feiraja, o cara disse \"manda o sinal que eu seguro pra vc\". mandei 600 reais na chave 77b57bb1b93b7275725e08cbbe515017 e ele \"faz o pix que amanhã cedo eu te entrego\". nada. liguei no 0800 733 2200 do meu banco e no (11) 3090-4412 do feiraja. meu cel 83 99202-4949.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "600 reais",
+        "papel": "vitima",
+        "trecho": "mandei 600 reais na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "77b57bb1b93b7275725e08cbbe515017",
+        "papel": "golpista",
+        "trecho": "na chave 77b57bb1b93b7275725e08cbbe515017",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "faz o pix que amanhã cedo eu te entrego",
+        "papel": "golpista",
+        "trecho": "\"faz o pix que amanhã cedo eu te entrego\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 733 2200",
+        "papel": "instituicao",
+        "trecho": "liguei no 0800 733 2200 do meu banco",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "(11) 3090-4412 do feiraja",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83 99202-4949",
+        "papel": "vitima",
+        "trecho": "meu cel 83 99202-4949",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

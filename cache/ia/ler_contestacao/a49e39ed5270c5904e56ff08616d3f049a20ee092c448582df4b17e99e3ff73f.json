@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "a49e39ed5270c5904e56ff08616d3f049a20ee092c448582df4b17e99e3ff73f",
+  "data": "2026-11-28T17:32:42+00:00",
+  "entrada": {
+    "id": "MED-0146",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Na quinta passada mandei R$ 4.440,00 pra chave 08F0EC3B-611C-E71D-A182-46F850271622 numa ligação de falsa central."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 4.440,00",
+        "papel": "vitima",
+        "trecho": "mandei R$ 4.440,00 pra chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "08F0EC3B-611C-E71D-A182-46F850271622",
+        "papel": "golpista",
+        "trecho": "pra chave 08F0EC3B-611C-E71D-A182-46F850271622",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "Na quinta passada",
+        "papel": "vitima",
+        "trecho": "Na quinta passada mandei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

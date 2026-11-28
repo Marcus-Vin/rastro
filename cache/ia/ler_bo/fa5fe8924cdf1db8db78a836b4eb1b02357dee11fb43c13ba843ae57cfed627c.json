@@ -1,0 +1,90 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "fa5fe8924cdf1db8db78a836b4eb1b02357dee11fb43c13ba843ae57cfed627c",
+  "data": "2026-11-28T17:34:22+00:00",
+  "entrada": {
+    "id": "BO-0190",
+    "texto": "Relata o comunicante q um cara de nome Thiago ligou dizendo \"detectamos uma compra suspeita no seu cartão\". Na pilha, ele mandou 4830 reais pro pix 81997254805, bc litoral. Depois viu q era golpe. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 4.830,00\nPara: THIAGO BARBOSA LIMA\nBANCO LITORAL\nAgência: 0018 Conta: 0097056-1\n10/10/2026 21:23\nID da transação: E99000001202610102123F0Z3QSZQHX9"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Thiago",
+        "papel": "golpista",
+        "trecho": "um cara de nome Thiago ligou",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "81997254805",
+        "papel": "golpista",
+        "trecho": "pro pix 81997254805, bc litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc litoral",
+        "papel": "golpista",
+        "trecho": "pro pix 81997254805, bc litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 4.830,00",
+        "papel": "vitima",
+        "trecho": "R$ 4.830,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "THIAGO BARBOSA LIMA",
+        "papel": "golpista",
+        "trecho": "Para: THIAGO BARBOSA LIMA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO LITORAL",
+        "papel": "golpista",
+        "trecho": "BANCO LITORAL",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "BANCO LITORAL\nAgência: 0018 Conta: 0097056-1",
+        "papel": "golpista",
+        "trecho": "BANCO LITORAL\nAgência: 0018 Conta: 0097056-1",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "10/10/2026 21:23",
+        "papel": "vitima",
+        "trecho": "10/10/2026 21:23",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202610102123F0Z3QSZQHX9",
+        "papel": "vitima",
+        "trecho": "ID da transação: E99000001202610102123F0Z3QSZQHX9",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "detectamos uma compra suspeita no seu cartão",
+        "papel": "golpista",
+        "trecho": "detectamos uma compra suspeita no seu cartão",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

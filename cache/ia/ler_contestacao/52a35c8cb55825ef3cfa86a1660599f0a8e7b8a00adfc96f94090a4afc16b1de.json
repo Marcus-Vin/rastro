@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "52a35c8cb55825ef3cfa86a1660599f0a8e7b8a00adfc96f94090a4afc16b1de",
+  "data": "2026-11-28T17:32:36+00:00",
+  "entrada": {
+    "id": "MED-0123",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei R$ 1810 numa ligação de falsa central no sábado passado."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1810",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 1810 numa ligação de falsa central no sábado passado.",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "sábado passado",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 1810 numa ligação de falsa central no sábado passado.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

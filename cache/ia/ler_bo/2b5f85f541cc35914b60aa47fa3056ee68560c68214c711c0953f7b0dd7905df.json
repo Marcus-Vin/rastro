@@ -1,0 +1,64 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "2b5f85f541cc35914b60aa47fa3056ee68560c68214c711c0953f7b0dd7905df",
+  "data": "2026-11-28T17:34:01+00:00",
+  "entrada": {
+    "id": "BO-0136",
+    "texto": "achei uma casa de praia no feiraja e a dona, Mariana Nascimento Santos, disse \"faz a reserva hoje que eu bloqueio a data\". paguei R$ 660,00 na chave (83)982558722, bco serra, quase onze da noite. o número de ajuda do site, (11) 3090-4412, só me deu protocolo. a casa não existia.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Mariana Nascimento Santos",
+        "papel": "golpista",
+        "trecho": "a dona, Mariana Nascimento Santos, disse",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "faz a reserva hoje que eu bloqueio a data",
+        "papel": "golpista",
+        "trecho": "\"faz a reserva hoje que eu bloqueio a data\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 660,00",
+        "papel": "vitima",
+        "trecho": "paguei R$ 660,00 na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83)982558722",
+        "papel": "golpista",
+        "trecho": "na chave (83)982558722, bco serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco serra",
+        "papel": "golpista",
+        "trecho": "(83)982558722, bco serra, quase",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "quase onze da noite",
+        "papel": "vitima",
+        "trecho": "bco serra, quase onze da noite.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "o número de ajuda do site, (11) 3090-4412, só me deu protocolo.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

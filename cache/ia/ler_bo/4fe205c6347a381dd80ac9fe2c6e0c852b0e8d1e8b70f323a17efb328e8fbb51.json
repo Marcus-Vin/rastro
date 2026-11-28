@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "4fe205c6347a381dd80ac9fe2c6e0c852b0e8d1e8b70f323a17efb328e8fbb51",
+  "data": "2026-11-28T17:33:16+00:00",
+  "entrada": {
+    "id": "BO-0006",
+    "texto": "rapaz, chegou um zap dizendo que meu pacote tava preso e que \"após o pagamento a entrega é feita em 24 horas\". paguei 99,52 no pix JOSE.PIX73@CORREIO.EXAMPLE, nome Jose Almeida, bco serra. nem pacote eu tinha esperando, vacilei.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "JOSE.PIX73@CORREIO.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "paguei 99,52 no pix JOSE.PIX73@CORREIO.EXAMPLE, nome Jose Almeida",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "99,52",
+        "papel": "vitima",
+        "trecho": "paguei 99,52 no pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Jose Almeida",
+        "papel": "golpista",
+        "trecho": "nome Jose Almeida, bco serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco serra",
+        "papel": "golpista",
+        "trecho": "nome Jose Almeida, bco serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "após o pagamento a entrega é feita em 24 horas",
+        "papel": "golpista",
+        "trecho": "após o pagamento a entrega é feita em 24 horas",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

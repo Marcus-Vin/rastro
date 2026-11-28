@@ -1,0 +1,87 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "c1dbd1112c2726499bc13e501198bac08edef9550e52936837247b8d4f0423b6",
+  "data": "2026-11-28T17:33:26+00:00",
+  "entrada": {
+    "id": "BO-0029",
+    "texto": "minha \"filha\" me chamou num número novo e disse \"amanhã cedo eu te devolvo\". mandei R$ 1.100 pra bc aurora ag 2 cc 245059-9, de uma tal Aline. era golpe.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 16/11/2026 22:16\nValor: R$ 1.100,00\nDestino: ALINE COSTA RODRIGUES\nCPF: ***.528.945-**\nInstituição: BANCO AURORA\nChave Pix: 81984425933\nID: E99000002202611162216LZ2TD58ENL5"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Desconhecido: mae, to sem acesso ao banco, paga um boleto pra mim?\nLuciana: quanto filha?\nDesconhecido: 1.100, amanha te devolvo"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "81984425933",
+        "papel": "golpista",
+        "trecho": "Chave Pix: 81984425933",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.100,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 1.100,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "16/11/2026 22:16",
+        "papel": "vitima",
+        "trecho": "Data: 16/11/2026 22:16",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ALINE COSTA RODRIGUES",
+        "papel": "golpista",
+        "trecho": "Destino: ALINE COSTA RODRIGUES",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.528.945-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.528.945-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000002202611162216LZ2TD58ENL5",
+        "papel": "vitima",
+        "trecho": "ID: E99000002202611162216LZ2TD58ENL5",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "amanhã cedo eu te devolvo",
+        "papel": "golpista",
+        "trecho": "disse \"amanhã cedo eu te devolvo\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "número novo",
+        "papel": "golpista",
+        "trecho": "me chamou num número novo",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

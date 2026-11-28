@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "37246b32dcd27c3e9ecaa5d3d92cc22cc7900f817256033cd8ff235db6948b38",
+  "data": "2026-11-28T17:33:56+00:00",
+  "entrada": {
+    "id": "BO-0121",
+    "texto": "Recebi \"oi mãe, troquei de número, salva esse\" e mandei 770 reais pro pix 83.98815.1153, LUIZ DIAS BRITO, bc serra.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "oi mãe, troquei de número, salva esse",
+        "papel": "golpista",
+        "trecho": "Recebi \"oi mãe, troquei de número, salva esse\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "770 reais",
+        "papel": "vitima",
+        "trecho": "mandei 770 reais pro pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83.98815.1153",
+        "papel": "golpista",
+        "trecho": "pro pix 83.98815.1153",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "LUIZ DIAS BRITO",
+        "papel": "golpista",
+        "trecho": "83.98815.1153, LUIZ DIAS BRITO",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc serra",
+        "papel": "golpista",
+        "trecho": "LUIZ DIAS BRITO, bc serra",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "195be7caed97fa68347d2f3d9d9560007ceb3910ec7f0a72232db0a80016b083",
+  "data": "2026-11-28T17:32:22+00:00",
+  "entrada": {
+    "id": "MED-0048",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei 135,73 de taxa de encomenda e era golpe."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "135,73",
+        "papel": "vitima",
+        "trecho": "Paguei 135,73 de taxa de encomenda",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}
