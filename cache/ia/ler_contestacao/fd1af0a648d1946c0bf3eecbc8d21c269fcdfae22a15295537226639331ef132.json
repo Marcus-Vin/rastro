@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "fd1af0a648d1946c0bf3eecbc8d21c269fcdfae22a15295537226639331ef132",
+  "data": "2026-11-28T17:32:26+00:00",
+  "entrada": {
+    "id": "MED-0066",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "hoje cedo um falso atendente me fez mandar R$ 3190. quero bloquear"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 3190",
+        "papel": "vitima",
+        "trecho": "me fez mandar R$ 3190.",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje cedo",
+        "papel": "vitima",
+        "trecho": "hoje cedo um falso atendente",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

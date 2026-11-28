@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "350fac5e3b75c2c764870aaba88eaa7db4731fa5837f2d9c8422cdd3d76d9c19",
+  "data": "2026-11-28T17:32:36+00:00",
+  "entrada": {
+    "id": "MED-0120",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Na terça paguei R$ 620 de sinal duma moto pro Diego Silva Pinto, chave 83990907902. Ele sumiu."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Diego Silva Pinto",
+        "papel": "golpista",
+        "trecho": "pro Diego Silva Pinto, chave 83990907902",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83990907902",
+        "papel": "golpista",
+        "trecho": "chave 83990907902",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 620",
+        "papel": "vitima",
+        "trecho": "paguei R$ 620 de sinal",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "terça",
+        "papel": "vitima",
+        "trecho": "Na terça paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

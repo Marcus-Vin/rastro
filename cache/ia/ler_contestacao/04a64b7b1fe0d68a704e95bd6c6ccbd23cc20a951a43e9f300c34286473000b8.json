@@ -1,0 +1,27 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "04a64b7b1fe0d68a704e95bd6c6ccbd23cc20a951a43e9f300c34286473000b8",
+  "data": "2026-11-28T17:32:45+00:00",
+  "entrada": {
+    "id": "MED-0168",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "na quarta passada paguei R$ 180,00 de taxa de trabalho online e não recebi nada"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 180,00",
+        "papel": "vitima",
+        "trecho": "paguei R$ 180,00 de taxa de trabalho online",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

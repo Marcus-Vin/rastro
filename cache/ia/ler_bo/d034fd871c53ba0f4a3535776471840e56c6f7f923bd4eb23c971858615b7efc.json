@@ -1,0 +1,101 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "d034fd871c53ba0f4a3535776471840e56c6f7f923bd4eb23c971858615b7efc",
+  "data": "2026-11-28T17:34:18+00:00",
+  "entrada": {
+    "id": "BO-0179",
+    "texto": "a vitima relata q viu uma moto 160 no feiraja e o vendedor disse \"preço baixo pq preciso vender rapido\". mandou R$ 830 na chave 17B3F6F8-B137-DDDA-52A7-6D045CC89778, Banco Aurora. o (11) 3090-4412 do site nao resolveu e a moto nunca exisitu.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 830,00\nPara: MATEUS MONTEIRO ROCHA\nBANCO AURORA\nAgência: 0001 Conta: 0680839-6\n13/11/2026 10:25\nID da transação: E99000003202611131025R206NM32N9K"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Vendedor: preço baixo pq preciso vender rapido\nVendedor: 17B3F6F8-B137-DDDA-52A7-6D045CC89778\nNelson: mandei"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "preço baixo pq preciso vender rapido",
+        "papel": "golpista",
+        "trecho": "o vendedor disse \"preço baixo pq preciso vender rapido\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "17B3F6F8-B137-DDDA-52A7-6D045CC89778",
+        "papel": "golpista",
+        "trecho": "na chave 17B3F6F8-B137-DDDA-52A7-6D045CC89778",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Banco Aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "o (11) 3090-4412 do site nao resolveu",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 830,00",
+        "papel": "vitima",
+        "trecho": "R$ 830,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "MATEUS MONTEIRO ROCHA",
+        "papel": "golpista",
+        "trecho": "Para: MATEUS MONTEIRO ROCHA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "BANCO AURORA\nAgência: 0001 Conta: 0680839-6",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA\nAgência: 0001 Conta: 0680839-6",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "13/11/2026 10:25",
+        "papel": "vitima",
+        "trecho": "13/11/2026 10:25",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000003202611131025R206NM32N9K",
+        "papel": "vitima",
+        "trecho": "ID da transação: E99000003202611131025R206NM32N9K",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "17B3F6F8-B137-DDDA-52A7-6D045CC89778",
+        "papel": "golpista",
+        "trecho": "Vendedor: 17B3F6F8-B137-DDDA-52A7-6D045CC89778",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "preço baixo pq preciso vender rapido",
+        "papel": "golpista",
+        "trecho": "Vendedor: preço baixo pq preciso vender rapido",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

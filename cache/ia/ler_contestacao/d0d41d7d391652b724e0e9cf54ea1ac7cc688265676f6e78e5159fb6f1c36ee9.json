@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "d0d41d7d391652b724e0e9cf54ea1ac7cc688265676f6e78e5159fb6f1c36ee9",
+  "data": "2026-11-28T17:32:17+00:00",
+  "entrada": {
+    "id": "MED-0021",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a contestação de um Pix de R$ 1100 feito ontem à noite, após uma mensagem de alguém que se passou por minha filha."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1100",
+        "papel": "vitima",
+        "trecho": "Pix de R$ 1100 feito ontem",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "ontem à noite",
+        "papel": "vitima",
+        "trecho": "feito ontem à noite",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

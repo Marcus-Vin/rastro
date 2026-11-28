@@ -1,7 +1,8 @@
 """Telefones e e-mails genéricos: aparecem em muitos BOs sem ser do golpista.
 
-Lista fixa, feita com bom senso (o que uma delegacia de verdade veria), sem
-olhar o corpus. Só vale para telefone e e-mail: chave Pix e conta nunca são
+Lista fixa, feita com bom senso (o que uma delegacia de verdade veria). A
+única entrada que vem do corpus é a central do FeiraJá, o marketplace fictício
+da demo (ESCOPO, Parte 3, "Dado genérico"). Só vale para telefone e e-mail: chave Pix e conta nunca são
 genéricas. A regra dos 15% fica em `montar_redes`.
 
 Os valores chegam já padronizados pelo `normalizar.py`: telefone só com
@@ -31,6 +32,7 @@ GENERICOS: set[str] = {
     "197",  # Polícia Civil
     "1331",  # Anatel
     # atendimento de marketplace e de plataforma de anúncio
+    "1130904412",  # central do FeiraJá (marketplace fictício da demo)
     "sac@olx.com.br",
     "atendimento@olx.com.br",
     "suporte@olx.com.br",

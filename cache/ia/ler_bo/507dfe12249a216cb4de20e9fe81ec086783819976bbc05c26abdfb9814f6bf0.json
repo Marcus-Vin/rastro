@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "507dfe12249a216cb4de20e9fe81ec086783819976bbc05c26abdfb9814f6bf0",
+  "data": "2026-11-28T17:33:20+00:00",
+  "entrada": {
+    "id": "BO-0016",
+    "texto": "Achei uma moto 150 cilindradas 2018 num anúncio e a vendedora, fernanda rodrigues almeida, disse que era \"preço baixo pq preciso vender rapido\". Paguei R$ 940,00 de sinal na agência 0026 conta 0401506-3, como ela passou. Combinamos de eu buscar a moto no fim de semana, mas no dia ela não atendeu mais e o endereço que ela deu era de uma oficina que nunca ouviu falar dela.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Fernanda: oi, a moto ta otima, so trocar o oleo\nFernanda: preço baixo pq preciso vender rapido\nEdson: consigo ver antes?\nFernanda: faz o sinal e ja reservo pra vc"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "fernanda rodrigues almeida",
+        "papel": "golpista",
+        "trecho": "a vendedora, fernanda rodrigues almeida, disse",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 940,00",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 940,00 de sinal",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "agência 0026 conta 0401506-3",
+        "papel": "golpista",
+        "trecho": "na agência 0026 conta 0401506-3, como ela passou",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "preço baixo pq preciso vender rapido",
+        "papel": "golpista",
+        "trecho": "preço baixo pq preciso vender rapido",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "faz o sinal e ja reservo pra vc",
+        "papel": "golpista",
+        "trecho": "faz o sinal e ja reservo pra vc",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

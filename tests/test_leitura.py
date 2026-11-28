@@ -1,5 +1,8 @@
 """Testes de rastro/policia/leitura.py com a IA simulada: sem cache e sem API."""
 
+import json
+from types import SimpleNamespace
+
 import pytest
 
 from rastro.comum import ia
@@ -105,6 +108,41 @@ def test_citacao_inexistente_e_recusada_e_fica_na_saida(ia_falsa):
     ]
 
 
+def test_leitura_aceita_trecho_com_tag_falso_literal(ia_falsa, monkeypatch, tmp_path):
+    texto = 'veja <parte fonte="x"> chave a@b.example. Paguei R$ 800,00'
+    bo = {"id": "BO-TAG", "texto": texto, "anexos": []}
+    trecho = '<parte fonte="x"> chave a@b.example'
+    resposta = {
+        "dados": [
+            dado("chave_pix", "a@b.example", trecho),
+            dado("valor", "R$ 800,00", "Paguei R$ 800,00"),
+            dado("email", "a@b.example", trecho),
+        ]
+    }
+    chamada = {}
+
+    def criar(**parametros):
+        chamada.update(parametros)
+        return SimpleNamespace(
+            stop_reason="end_turn",
+            content=[SimpleNamespace(type="text", text=json.dumps(resposta, ensure_ascii=False))],
+        )
+
+    monkeypatch.setattr(ia, "criar_cliente", lambda: SimpleNamespace(
+        beta=SimpleNamespace(messages=SimpleNamespace(create=criar))
+    ))
+    monkeypatch.setattr(ia, "PASTA_CACHE", tmp_path / "cache" / "ia")
+
+    resultado = ler_bo(bo, forcar_ao_vivo=True)
+
+    assert resultado["dados"][0]["aceito"] is True
+    assert resultado["dados"][0]["trecho"] == trecho
+    assert resultado["dados"][1]["aceito"] is True
+    assert resultado["dados"][2]["aceito"] is False
+    assert resultado["dados"][2]["motivo"] == "item fora do formato combinado"
+    assert texto in chamada["messages"][0]["content"]
+
+
 def test_trecho_e_conferido_contra_a_parte_indicada_em_fonte(ia_falsa):
     # O trecho existe no comprovante, mas a IA disse que veio do texto.
     no_texto, no_comprovante = ler(
@@ -152,6 +190,13 @@ def test_valor_original_vazio_e_recusado(ia_falsa, vazio):
 
 
 # ---------- formato, papel e dado genérico ----------
+
+@pytest.mark.parametrize("anexos", [[{"texto": "sem tipo"}], "comprovante", ["comprovante"]])
+def test_anexo_malformado_falha_com_mensagem_clara(ia_falsa, anexos):
+    ia_falsa()
+    with pytest.raises(ValueError, match="anexo malformado"):
+        ler_bo({**BO, "anexos": anexos})
+
 
 def test_formato_invalido_e_recusado(ia_falsa):
     (item,) = ler(ia_falsa, dado("chave_pix", "MARCOS S LIMA", "no nome de MARCOS S LIMA"))
@@ -206,6 +251,30 @@ def test_o_primeiro_motivo_que_falha_e_o_que_fica(ia_falsa):
     # Citação errada e papel de vítima: fica o motivo da citação.
     (item,) = ler(ia_falsa, dado("telefone", "83 90000-0000", "contato é 83 90000-0000", papel="vitima"))
     assert item["motivo"] == "trecho não existe na fonte"
+
+
+def test_conta_do_comprovante_com_o_banco_na_linha_de_cima(ia_falsa):
+    bo = {
+        "id": "BO-9003",
+        "texto": "Mandei para o banco aurora ag 11 cc 161436-9.",
+        "anexos": [{
+            "tipo": "comprovante_pix",
+            "texto": "Para: FERNANDA LIMA DIAS\nBANCO AURORA\nAgência: 0011 Conta: 0161436-9\nValor: R$ 800,00",
+        }],
+    }
+    duas_linhas = "BANCO AURORA\nAgência: 0011 Conta: 0161436-9"
+    relato, comprovante, so_a_conta = ler(
+        ia_falsa,
+        dado("conta", "banco aurora ag 11 cc 161436-9", "para o banco aurora ag 11 cc 161436-9"),
+        dado("conta", duas_linhas, duas_linhas, "comprovante_pix"),
+        dado("conta", "Agência: 0011 Conta: 0161436-9", "Agência: 0011 Conta: 0161436-9", "comprovante_pix"),
+        bo=bo,
+    )
+    assert comprovante["aceito"] is True
+    assert comprovante["identificador"] == "conta:AUR-0011-0161436-9"
+    assert relato["identificador"] == "conta:AUR-0011-0161436-9"
+    assert relato["comprovado"] is True
+    assert so_a_conta["aceito"] is False
 
 
 # ---------- comprovado ou sem comprovação ----------
@@ -468,3 +537,62 @@ def test_meio_dia_com_qualificador_so_no_trecho_fica_aproximado(ia_falsa, trecho
 def test_meio_dia_sem_qualificador_fica_exato(ia_falsa):
     (item,) = ler(ia_falsa, dado("data_hora", "meio-dia", "paguei ao meio-dia"), bo={"id": "BO-9007", "texto": "paguei ao meio-dia."})
     assert (item["padronizado"], item["aproximada"]) == ("12:00", False)
+
+
+BO_CONTA = {
+    "id": "BO-9008",
+    "texto": "Depositei na banco aurora ag 11 cc 161436-9. Liguei no 0800 do banco serra.",
+    "anexos": [
+        {"tipo": "comprovante_pix", "texto": "Para: FERNANDA LIMA DIAS\nBANCO AURORA\nAgência: 0011 Conta: 0161436-9"}
+    ],
+}
+
+
+def test_conta_sem_banco_nao_le_banco_nem_agencia_do_trecho(ia_falsa):
+    bo = {"id": "BO-9011", "texto": "Paguei 3 vezes do meu banco serra para a conta 161436-9."}
+    (item,) = ler(ia_falsa, dado("conta", "conta 161436-9", "Paguei 3 vezes do meu banco serra para a conta 161436-9"), bo=bo)
+    assert (item["aceito"], item["motivo"]) == (False, "formato inválido")
+
+
+def test_conta_sem_banco_fica_recusada_quando_o_bo_tem_duas_contas(ia_falsa):
+    bo = {"id": "BO-9012", "texto": "Paguei no banco aurora ag 11 conta 161436-9 e depois na ag 22 conta 974425-4."}
+    itens = ler(
+        ia_falsa,
+        dado("banco", "banco aurora", "Paguei no banco aurora"),
+        dado("conta", "ag 11 conta 161436-9", "ag 11 conta 161436-9"),
+        dado("conta", "ag 22 conta 974425-4", "na ag 22 conta 974425-4"),
+        bo=bo,
+    )
+    assert [item["aceito"] for item in itens] == [True, False, False]
+
+
+def test_conta_sem_banco_usa_o_unico_banco_do_golpista_na_mesma_fonte(ia_falsa):
+    itens = ler(
+        ia_falsa,
+        dado("banco", "BANCO AURORA", "BANCO AURORA", "comprovante_pix"),
+        dado("conta", "Agência: 0011 Conta: 0161436-9", "Agência: 0011 Conta: 0161436-9", "comprovante_pix"),
+        bo=BO_CONTA,
+    )
+    assert (itens[1]["aceito"], itens[1]["identificador"]) == (True, "conta:AUR-0011-0161436-9")
+    assert itens[1]["comprovado_por"] == "comprovante_pix"
+
+
+def test_conta_sem_banco_nenhum_fica_recusada(ia_falsa):
+    bo = {"id": "BO-9009", "texto": "depositou 890 reais na ag 11 conta 161436-9."}
+    (item,) = ler(ia_falsa, dado("conta", "ag 11 conta 161436-9", "na ag 11 conta 161436-9"), bo=bo)
+    assert (item["aceito"], item["motivo"]) == (False, "formato inválido")
+
+
+def test_conta_sem_banco_nao_usa_banco_da_vitima_nem_banco_em_duvida(ia_falsa):
+    bo = {"id": "BO-9010", "texto": "Paguei na ag 11 conta 161436-9. Meu banco é o banco serra. Ele falou em banco aurora e em banco litoral."}
+    conta = dado("conta", "ag 11 conta 161436-9", "Paguei na ag 11 conta 161436-9")
+    itens = ler(ia_falsa, dado("banco", "banco serra", "Meu banco é o banco serra", papel="vitima"), conta, bo=bo)
+    assert itens[1]["aceito"] is False
+    itens = ler(
+        ia_falsa,
+        dado("banco", "banco aurora", "Ele falou em banco aurora"),
+        dado("banco", "banco litoral", "em banco litoral"),
+        conta,
+        bo=bo,
+    )
+    assert itens[2]["aceito"] is False

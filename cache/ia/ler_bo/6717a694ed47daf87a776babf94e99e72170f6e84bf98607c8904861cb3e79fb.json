@@ -1,0 +1,104 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "6717a694ed47daf87a776babf94e99e72170f6e84bf98607c8904861cb3e79fb",
+  "data": "2026-11-28T17:34:21+00:00",
+  "entrada": {
+    "id": "BO-0188",
+    "texto": "Relata o comunicante que, no domingo, dia 22, procurou uma casa de praia para um fim de semana com a familia e achou um anúncio no FeiraJá. O dono, SERGIO O. BARBOSA, disse \"faz a reserva hoje que eu bloqueio a data\" e mandou fotos bonitas da casa. O comunicante perguntou se podia visitar antes, e o anunciante disse que morava em outra cidade. Por volta das nove da noite o comunicante pagou R$ 680,00, bco serra. No dia seguinte pediu o endereço completo e o anunciante parou de reponder. Ele ligou pro (11) 3090-4412 do FeiraJá, que disse que ia analizar o anúncio. Quando voltou a olhar, o anúncio ja tinha sido tirado do ar.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 22/11/2026 20:46\nValor: R$ 680,00\nDestino: SERGIO OLIVEIRA BARBOSA\nCPF: ***.195.597-**\nInstituição: BANCO SERRA\nChave Pix: 83989728028\nID: E99000002202611222046NQJF10MMM8Y"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "data_hora",
+        "valor_original": "no domingo, dia 22",
+        "papel": "vitima",
+        "trecho": "no domingo, dia 22, procurou uma casa de praia",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "SERGIO O. BARBOSA",
+        "papel": "golpista",
+        "trecho": "O dono, SERGIO O. BARBOSA, disse",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 680,00",
+        "papel": "vitima",
+        "trecho": "o comunicante pagou R$ 680,00, bco serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco serra",
+        "papel": "golpista",
+        "trecho": "pagou R$ 680,00, bco serra.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "Ele ligou pro (11) 3090-4412 do FeiraJá",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "22/11/2026 20:46",
+        "papel": "vitima",
+        "trecho": "Data: 22/11/2026 20:46",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 680,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 680,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "SERGIO OLIVEIRA BARBOSA",
+        "papel": "golpista",
+        "trecho": "Destino: SERGIO OLIVEIRA BARBOSA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.195.597-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.195.597-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO SERRA",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO SERRA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83989728028",
+        "papel": "golpista",
+        "trecho": "Chave Pix: 83989728028",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000002202611222046NQJF10MMM8Y",
+        "papel": "vitima",
+        "trecho": "ID: E99000002202611222046NQJF10MMM8Y",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

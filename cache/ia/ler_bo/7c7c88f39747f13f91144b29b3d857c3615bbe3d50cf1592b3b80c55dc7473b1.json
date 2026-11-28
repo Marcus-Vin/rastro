@@ -1,0 +1,76 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "7c7c88f39747f13f91144b29b3d857c3615bbe3d50cf1592b3b80c55dc7473b1",
+  "data": "2026-11-28T17:34:23+00:00",
+  "entrada": {
+    "id": "BO-0195",
+    "texto": "Relata o comunicante que recebeu ligaçao de pessoa que se dizia do banco, afirmando \"não desligue, estou com o setor de fraudes na linha\". Efetuou trasferência de R$ 4850 para ROBERTO N LIMA, bc aurora. Constatou depois tratar-se de golpe.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 4.850,00\nPara: ROBERTO NASCIMENTO LIMA\nBANCO AURORA\nAgência: 0022 Conta: 0959032-5\n10/10/2026 10:46\nID da transação: E990000012026101010468TMHRMQVYFP"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "não desligue, estou com o setor de fraudes na linha",
+        "papel": "golpista",
+        "trecho": "afirmando \"não desligue, estou com o setor de fraudes na linha\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 4850",
+        "papel": "vitima",
+        "trecho": "Efetuou trasferência de R$ 4850 para ROBERTO N LIMA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ROBERTO N LIMA",
+        "papel": "golpista",
+        "trecho": "para ROBERTO N LIMA, bc aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 4.850,00",
+        "papel": "vitima",
+        "trecho": "R$ 4.850,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ROBERTO NASCIMENTO LIMA",
+        "papel": "golpista",
+        "trecho": "Para: ROBERTO NASCIMENTO LIMA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "BANCO AURORA\nAgência: 0022 Conta: 0959032-5",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA\nAgência: 0022 Conta: 0959032-5",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "10/10/2026 10:46",
+        "papel": "vitima",
+        "trecho": "10/10/2026 10:46",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E990000012026101010468TMHRMQVYFP",
+        "papel": "vitima",
+        "trecho": "ID da transação: E990000012026101010468TMHRMQVYFP",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "cc48a47677965ce95a0e38849bc0a7794023ac01e1a87dc9a022ba2087dd0e0d",
+  "data": "2026-11-28T17:32:35+00:00",
+  "entrada": {
+    "id": "MED-0118",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "hoje cedo ligaram dizendo que eram do banco e saiu R$ 2.690,00 da minha conta pra Tatiane Batista Araujo. não fui eu"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.690,00",
+        "papel": "vitima",
+        "trecho": "saiu R$ 2.690,00 da minha conta",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Tatiane Batista Araujo",
+        "papel": "golpista",
+        "trecho": "pra Tatiane Batista Araujo",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje cedo",
+        "papel": "vitima",
+        "trecho": "hoje cedo ligaram dizendo",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "eram do banco",
+        "papel": "golpista",
+        "trecho": "ligaram dizendo que eram do banco",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

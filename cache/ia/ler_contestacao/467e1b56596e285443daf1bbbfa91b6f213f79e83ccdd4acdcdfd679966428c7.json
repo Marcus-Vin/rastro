@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "467e1b56596e285443daf1bbbfa91b6f213f79e83ccdd4acdcdfd679966428c7",
+  "data": "2026-11-28T17:32:43+00:00",
+  "entrada": {
+    "id": "MED-0154",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Olá. Na terça-feira, dia 13 de outubro, à noite, paguei 90 reais por Pix como taxa de ativação de um trabalho online de avaliação de produtos. A recrutadora tinha me colocado num grupo onde todo mundo dizia que tinha sacado. Depois do pagamento ela pediu mais taxas e eu não paguei. Esperei mais de uma semana achando que o saque ia sair, mas fui removida do grupo. Peço a análise e a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "90 reais",
+        "papel": "vitima",
+        "trecho": "paguei 90 reais por Pix como taxa de ativação",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "terça-feira, dia 13 de outubro, à noite",
+        "papel": "vitima",
+        "trecho": "Na terça-feira, dia 13 de outubro, à noite, paguei 90 reais",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

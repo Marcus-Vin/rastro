@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "d67bd216ac2587c9e8f744c79784a80d2582231130d5d08d9bbad50953f7d336",
+  "data": "2026-11-28T17:32:33+00:00",
+  "entrada": {
+    "id": "MED-0110",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a contestação de 380 reais pagos em 7 de novembro como taxa de trabalho online que não foi honrado."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "380 reais",
+        "papel": "vitima",
+        "trecho": "contestação de 380 reais pagos em 7 de novembro",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "7 de novembro",
+        "papel": "vitima",
+        "trecho": "pagos em 7 de novembro",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "452dc5a5f03d91d050056a7daa00c576532402d6598b940e51e2daf3676e471e",
+  "data": "2026-11-28T17:34:17+00:00",
+  "entrada": {
+    "id": "BO-0177",
+    "texto": "Relata a vítima que tava doida por uma moto 150 e achou uma no FeiraJá. O vendedor, Mateus Rocha, mandou \"manda o sinal que eu seguro pra vc\". Ela mandou 980 reais na chave 17b3f6f8b137ddda52a76d045cc89778, banco aurora, e o cara meteu o pé. Ligou no (11) 3090-4412 e só ouviu musiquinha.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 980,00\nPara: MATEUS MONTEIRO ROCHA\nBANCO AURORA\nAgência: 0001 Conta: 0680839-6\n13/11/2026 19:20\nID da transação: E99000003202611131920X3ZRPYLEDB8"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Mateus: só consigo mostrar depois do sinal, to viajando\nAna: e se eu quiser ver antes?\nMateus: só depois do sinal"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Mateus Rocha",
+        "papel": "golpista",
+        "trecho": "O vendedor, Mateus Rocha, mandou",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "manda o sinal que eu seguro pra vc",
+        "papel": "golpista",
+        "trecho": "manda o sinal que eu seguro pra vc",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "17b3f6f8b137ddda52a76d045cc89778",
+        "papel": "golpista",
+        "trecho": "na chave 17b3f6f8b137ddda52a76d045cc89778, banco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco aurora",
+        "papel": "golpista",
+        "trecho": "na chave 17b3f6f8b137ddda52a76d045cc89778, banco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "golpista",
+        "trecho": "Ligou no (11) 3090-4412 e só ouviu musiquinha.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 980,00",
+        "papel": "vitima",
+        "trecho": "R$ 980,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "MATEUS MONTEIRO ROCHA",
+        "papel": "golpista",
+        "trecho": "Para: MATEUS MONTEIRO ROCHA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA\nAgência: 0001 Conta: 0680839-6",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "BANCO AURORA\nAgência: 0001 Conta: 0680839-6",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA\nAgência: 0001 Conta: 0680839-6",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "13/11/2026 19:20",
+        "papel": "vitima",
+        "trecho": "13/11/2026 19:20",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000003202611131920X3ZRPYLEDB8",
+        "papel": "vitima",
+        "trecho": "ID da transação: E99000003202611131920X3ZRPYLEDB8",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "só depois do sinal",
+        "papel": "golpista",
+        "trecho": "Mateus: só depois do sinal",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

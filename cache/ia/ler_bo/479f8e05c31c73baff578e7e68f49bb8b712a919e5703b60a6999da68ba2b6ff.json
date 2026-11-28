@@ -1,0 +1,83 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "479f8e05c31c73baff578e7e68f49bb8b712a919e5703b60a6999da68ba2b6ff",
+  "data": "2026-11-28T17:33:45+00:00",
+  "entrada": {
+    "id": "BO-0082",
+    "texto": "Relata a vítima que, por volta das 8 da noite de quinta-feira, pagou 610 reais de sinal de uma moto 160 anunciada no FeiraJá. A vendedora, JULIANA B. TEIXEIRA, dizia \"só consigo mostrar depois do sinal, to viajando\". O Pix foi para a chave c7ec02e5-f2a2-5212-efce-f3c4647d7e4a. A vítima ligou no (11) 3090-4412, do FeiraJá, e no 0800 733 2200 do seu banco. Telefone da vítima: (84) 98242-3053.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Juliana: faz o pix que amanhã cedo eu te entrego\nJuliana: chave c7ec02e5-f2a2-5212-efce-f3c4647d7e4a\nJoana: feito"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "JULIANA B. TEIXEIRA",
+        "papel": "golpista",
+        "trecho": "A vendedora, JULIANA B. TEIXEIRA, dizia",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "610 reais",
+        "papel": "vitima",
+        "trecho": "pagou 610 reais de sinal",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "só consigo mostrar depois do sinal, to viajando",
+        "papel": "golpista",
+        "trecho": "dizia \"só consigo mostrar depois do sinal, to viajando\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "c7ec02e5-f2a2-5212-efce-f3c4647d7e4a",
+        "papel": "golpista",
+        "trecho": "O Pix foi para a chave c7ec02e5-f2a2-5212-efce-f3c4647d7e4a.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "ligou no (11) 3090-4412, do FeiraJá",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 733 2200",
+        "papel": "instituicao",
+        "trecho": "e no 0800 733 2200 do seu banco",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(84) 98242-3053",
+        "papel": "vitima",
+        "trecho": "Telefone da vítima: (84) 98242-3053.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "c7ec02e5-f2a2-5212-efce-f3c4647d7e4a",
+        "papel": "golpista",
+        "trecho": "Juliana: chave c7ec02e5-f2a2-5212-efce-f3c4647d7e4a",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "faz o pix que amanhã cedo eu te entrego",
+        "papel": "golpista",
+        "trecho": "Juliana: faz o pix que amanhã cedo eu te entrego",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

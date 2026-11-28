@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "941916dadb220d3f52e13a236376c7c297cc12e8f2ef694e4d50a0da9d590d24",
+  "data": "2026-11-28T17:32:17+00:00",
+  "entrada": {
+    "id": "MED-0015",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "comprei ingressos de Roberto Araujo Melo ontem à tarde, paguei 700 reais e ate agora nada. ele não responde"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Roberto Araujo Melo",
+        "papel": "golpista",
+        "trecho": "comprei ingressos de Roberto Araujo Melo",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "700 reais",
+        "papel": "vitima",
+        "trecho": "paguei 700 reais",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "ontem à tarde",
+        "papel": "vitima",
+        "trecho": "ontem à tarde",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

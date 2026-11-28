@@ -1,0 +1,111 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "38c062d5a698f2363c80e7ec9ce91c4c7e970f388a8e18e377571db9b813ede8",
+  "data": "2026-11-28T17:34:04+00:00",
+  "entrada": {
+    "id": "BO-0137",
+    "texto": "Comprei uma moto 160 da mariana pinto monteiro, que disse \"manda o sinal que eu seguro pra vc\". Mandei 620 reais no pix 83 99453-6202, banco litoral. Ela sumiu. Liguei pro (11) 3090-4412 do FeiraJá e nao adiantou nd.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 16/11/2026 19:21\nValor: R$ 620,00\nDestino: MARIANA PINTO MONTEIRO\nCPF: ***.720.670-**\nInstituição: BANCO LITORAL\nChave Pix: 83994536202\nID: E99000001202611161921FA0E89BT4ZY"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "mariana pinto monteiro",
+        "papel": "golpista",
+        "trecho": "Comprei uma moto 160 da mariana pinto monteiro, que disse",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "manda o sinal que eu seguro pra vc",
+        "papel": "golpista",
+        "trecho": "que disse \"manda o sinal que eu seguro pra vc\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "620 reais",
+        "papel": "vitima",
+        "trecho": "Mandei 620 reais no pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83 99453-6202",
+        "papel": "golpista",
+        "trecho": "pix 83 99453-6202, banco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco litoral",
+        "papel": "golpista",
+        "trecho": "pix 83 99453-6202, banco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "Liguei pro (11) 3090-4412 do FeiraJá",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "16/11/2026 19:21",
+        "papel": "vitima",
+        "trecho": "Data: 16/11/2026 19:21",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 620,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 620,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "MARIANA PINTO MONTEIRO",
+        "papel": "golpista",
+        "trecho": "Destino: MARIANA PINTO MONTEIRO",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.720.670-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.720.670-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO LITORAL",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO LITORAL",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83994536202",
+        "papel": "golpista",
+        "trecho": "Chave Pix: 83994536202",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202611161921FA0E89BT4ZY",
+        "papel": "vitima",
+        "trecho": "ID: E99000001202611161921FA0E89BT4ZY",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

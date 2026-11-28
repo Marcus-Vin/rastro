@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "34028b5922b820e499011c01d0a33709fa6cd04f05d0522f2ffd481f88cf2523",
+  "data": "2026-11-28T17:32:39+00:00",
+  "entrada": {
+    "id": "MED-0137",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei R$ 310 de taxa hoje na chave (83) 98702-4856. golpe"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 310",
+        "papel": "vitima",
+        "trecho": "paguei R$ 310 de taxa hoje na chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje",
+        "papel": "vitima",
+        "trecho": "paguei R$ 310 de taxa hoje na chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83) 98702-4856",
+        "papel": "golpista",
+        "trecho": "na chave (83) 98702-4856. golpe",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

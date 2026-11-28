@@ -1,0 +1,104 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "ac35729c541d27fbda837a4e6fa4af89553c49265444023d87674c3fb2934158",
+  "data": "2026-11-28T17:34:16+00:00",
+  "entrada": {
+    "id": "BO-0174",
+    "texto": "Relata o comunicante que comprou ingressos dum show e o vendedor jurou que \"os ingressos são originais, comprei e não vou poder ir\". Mandou R$ 700,00 no pix roberto.8049 @ caixapostal.example e ficou chupando dedo. Ligou no 0800 701 1100 do banco dele. Telefone: (83) 99154-6237.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 26/11/2026 16:51\nValor: R$ 700,00\nDestino: ROBERTO ARAUJO MELO\nCPF: ***.464.207-**\nInstituição: BANCO AURORA\nChave Pix: roberto.8049@caixapostal.example\nID: E99000001202611261651KKMZW66374E"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "roberto.8049 @ caixapostal.example",
+        "papel": "golpista",
+        "trecho": "Mandou R$ 700,00 no pix roberto.8049 @ caixapostal.example e ficou",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 700,00",
+        "papel": "vitima",
+        "trecho": "Mandou R$ 700,00 no pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(83) 99154-6237",
+        "papel": "vitima",
+        "trecho": "Telefone: (83) 99154-6237.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "roberto.8049@caixapostal.example",
+        "papel": "golpista",
+        "trecho": "Chave Pix: roberto.8049@caixapostal.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ROBERTO ARAUJO MELO",
+        "papel": "golpista",
+        "trecho": "Destino: ROBERTO ARAUJO MELO",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.464.207-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.464.207-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 700,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 700,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "26/11/2026 16:51",
+        "papel": "vitima",
+        "trecho": "Data: 26/11/2026 16:51",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202611261651KKMZW66374E",
+        "papel": "vitima",
+        "trecho": "ID: E99000001202611261651KKMZW66374E",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 701 1100",
+        "papel": "instituicao",
+        "trecho": "Ligou no 0800 701 1100 do banco dele.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "os ingressos são originais, comprei e não vou poder ir",
+        "papel": "golpista",
+        "trecho": "os ingressos são originais, comprei e não vou poder ir",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

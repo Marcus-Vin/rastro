@@ -1,0 +1,36 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "ec30d764a0a637cd6c7a8d004f0bc6c9fd9ac07f23df183bc9a313d6fa07de0f",
+  "data": "2026-11-28T17:33:43+00:00",
+  "entrada": {
+    "id": "BO-0073",
+    "texto": "Relata o comunicante que, após ligação de falso atendente que dizia \"não desligue, estou com o setor de fraudes na linha\", transferiu 3.390 reais para a agência 22, conta 959032-5.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "não desligue, estou com o setor de fraudes na linha",
+        "papel": "golpista",
+        "trecho": "não desligue, estou com o setor de fraudes na linha",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "3.390 reais",
+        "papel": "vitima",
+        "trecho": "transferiu 3.390 reais para a agência 22",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "agência 22, conta 959032-5",
+        "papel": "golpista",
+        "trecho": "agência 22, conta 959032-5",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

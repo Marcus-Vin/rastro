@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "26f8aa5eb2cad7b7ac9b64f34515b2ccc5c1a534dd867debc73e9d1690b82ebd",
+  "data": "2026-11-28T17:32:37+00:00",
+  "entrada": {
+    "id": "MED-0128",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei 730 reais de sinal duma moto agora há pouco na chave 7366CDCF-1BA1-CDE1-1DF5-1CF198D4AF11. já me bloqueou"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "730 reais",
+        "papel": "vitima",
+        "trecho": "paguei 730 reais de sinal",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "7366CDCF-1BA1-CDE1-1DF5-1CF198D4AF11",
+        "papel": "golpista",
+        "trecho": "na chave 7366CDCF-1BA1-CDE1-1DF5-1CF198D4AF11",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "agora há pouco",
+        "papel": "vitima",
+        "trecho": "agora há pouco",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "36ea9193bcd18947e58ca483934f7a24a1c321dca85bdc5af487560857edd6d7",
+  "data": "2026-11-28T17:32:33+00:00",
+  "entrada": {
+    "id": "MED-0109",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "hoje de tarde um falso atendente me fez mandar R$ 2.160 pra aline santos oliveira, chave ALINE.OFERTAS19@CAIXAPOSTAL.EXAMPLE, que o atendente passou. quero bloquear"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.160",
+        "papel": "vitima",
+        "trecho": "me fez mandar R$ 2.160 pra aline",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "aline santos oliveira",
+        "papel": "golpista",
+        "trecho": "pra aline santos oliveira, chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "ALINE.OFERTAS19@CAIXAPOSTAL.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "chave ALINE.OFERTAS19@CAIXAPOSTAL.EXAMPLE, que",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje de tarde",
+        "papel": "vitima",
+        "trecho": "hoje de tarde um falso atendente",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

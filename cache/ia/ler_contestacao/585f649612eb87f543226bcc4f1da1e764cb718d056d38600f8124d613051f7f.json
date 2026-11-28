@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "585f649612eb87f543226bcc4f1da1e764cb718d056d38600f8124d613051f7f",
+  "data": "2026-11-28T17:32:26+00:00",
+  "entrada": {
+    "id": "MED-0067",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Acabei de mandar 3.300 reais pra Aline.ofertas19@caixapostal.example numa ligação falsa do banco. Bloqueiem."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "Aline.ofertas19@caixapostal.example",
+        "papel": "golpista",
+        "trecho": "mandar 3.300 reais pra Aline.ofertas19@caixapostal.example",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "3.300 reais",
+        "papel": "vitima",
+        "trecho": "mandar 3.300 reais pra Aline",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Aline",
+        "papel": "golpista",
+        "trecho": "3.300 reais pra Aline.ofertas19",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

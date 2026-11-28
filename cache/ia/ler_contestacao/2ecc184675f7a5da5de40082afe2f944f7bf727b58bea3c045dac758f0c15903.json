@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "2ecc184675f7a5da5de40082afe2f944f7bf727b58bea3c045dac758f0c15903",
+  "data": "2026-11-28T17:32:34+00:00",
+  "entrada": {
+    "id": "MED-0113",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Mandei 840 reais no sábado achando que era meu filho."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "840 reais",
+        "papel": "vitima",
+        "trecho": "Mandei 840 reais no sábado",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "sábado",
+        "papel": "vitima",
+        "trecho": "Mandei 840 reais no sábado",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

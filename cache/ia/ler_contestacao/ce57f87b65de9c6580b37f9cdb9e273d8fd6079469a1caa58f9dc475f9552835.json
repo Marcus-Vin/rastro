@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "ce57f87b65de9c6580b37f9cdb9e273d8fd6079469a1caa58f9dc475f9552835",
+  "data": "2026-11-28T17:32:17+00:00",
+  "entrada": {
+    "id": "MED-0017",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei R$ 820,00 num videogame para C. D. BATISTA, chave (81)985254313, e o vendedor sumiu. Quero contestar."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 820,00",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 820,00 num videogame",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "C. D. BATISTA",
+        "papel": "golpista",
+        "trecho": "para C. D. BATISTA, chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(81)985254313",
+        "papel": "golpista",
+        "trecho": "chave (81)985254313, e o vendedor",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

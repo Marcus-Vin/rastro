@@ -1,0 +1,97 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "0a85584939da8583e15060c48c210de0c62f049675057033bdaafaa625838d4e",
+  "data": "2026-11-28T17:33:57+00:00",
+  "entrada": {
+    "id": "BO-0120",
+    "texto": "Lá pelas 3 da tarde me ligaram dizendo \"detectamos uma compra suspeita no seu cartão\" e \"não desligue, estou com o setor de fraudes na linha\". Fiz um Pix de 3.440 reais para a chave 08F0EC3B-611C-E71D-A182-46F850271622, de Roberto Lima, bco aurora.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 3.440,00\nPara: ROBERTO NASCIMENTO LIMA\nBANCO AURORA\nAgência: 0022 Conta: 0959032-5\n15/09/2026 15:10\nID da transação: E9900000320260915151087EXQ9RBQXH"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "detectamos uma compra suspeita no seu cartão",
+        "papel": "golpista",
+        "trecho": "\"detectamos uma compra suspeita no seu cartão\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "não desligue, estou com o setor de fraudes na linha",
+        "papel": "golpista",
+        "trecho": "\"não desligue, estou com o setor de fraudes na linha\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "3.440 reais",
+        "papel": "vitima",
+        "trecho": "Fiz um Pix de 3.440 reais para a chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "08F0EC3B-611C-E71D-A182-46F850271622",
+        "papel": "golpista",
+        "trecho": "para a chave 08F0EC3B-611C-E71D-A182-46F850271622, de Roberto Lima",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Roberto Lima",
+        "papel": "golpista",
+        "trecho": "de Roberto Lima, bco aurora.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco aurora",
+        "papel": "golpista",
+        "trecho": "de Roberto Lima, bco aurora.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 3.440,00",
+        "papel": "vitima",
+        "trecho": "R$ 3.440,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ROBERTO NASCIMENTO LIMA",
+        "papel": "golpista",
+        "trecho": "Para: ROBERTO NASCIMENTO LIMA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "BANCO AURORA\nAgência: 0022 Conta: 0959032-5",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA\nAgência: 0022 Conta: 0959032-5",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "15/09/2026 15:10",
+        "papel": "vitima",
+        "trecho": "15/09/2026 15:10",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E9900000320260915151087EXQ9RBQXH",
+        "papel": "vitima",
+        "trecho": "ID da transação: E9900000320260915151087EXQ9RBQXH",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

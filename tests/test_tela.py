@@ -50,9 +50,8 @@ class LeituraHTML(HTMLParser):
 
 @pytest.fixture(autouse=True)
 def modo_exemplo(monkeypatch):
+    # No modo exemplo, o motor da tela usa só a versão de exemplo, mesmo com os módulos dos blocos instalados.
     monkeypatch.setenv("RASTRO_TELA", "exemplo")
-    # Mantém a versão de exemplo mesmo quando os módulos dos blocos chegarem.
-    monkeypatch.setattr(motor, "_funcao", lambda modulo, nome: None)
 
 
 @pytest.fixture
@@ -154,24 +153,55 @@ def test_destacar_permite_marcas_adjacentes():
     assert leitura.valores_marcados() == ["Ana", "Silva"]
 
 
-def test_cruzar_exemplo_acha_exatamente_cinco_identificadores():
-    policia = [f"conta:teste-{numero:04d}" for numero in range(20)]
-    banco = {f"conta:teste-{numero:04d}": numero + 1 for numero in range(15, 30)}
-    esperados = {f"conta:teste-{numero:04d}" for numero in range(15, 20)}
+@pytest.fixture
+def coaf_exemplo(monkeypatch):
+    """Usa o COAF de exemplo da tela, mesmo que o rastro.coaf do P5 já exista."""
+    linhas = (Path(__file__).resolve().parent.parent / "saidas" / "exemplo" / "coaf_comunicacoes.jsonl")
+    base = [json.loads(x) for x in linhas.read_text(encoding="utf-8").splitlines() if x.strip()]
+    monkeypatch.setattr(motor, "_funcao", lambda modulo, nome: None)
+    monkeypatch.setattr(motor.dados, "coaf_comunicacoes", lambda: base)
+    return base
 
-    resultado = motor.cruzar(policia, banco)
 
-    assert len(resultado["policia"]) == 20
-    assert len(resultado["banco"]) == 15
-    assert len(resultado["batidas"]) == 5
-    assert set(resultado["batidas"]) == set(resultado["policia"]) & set(resultado["banco"])
-    assert {item["identificador"] for item in resultado["policia_ve"]} == esperados
-    assert len(resultado["policia_ve"]) == 5
-    assert {item["cifrado"] for item in resultado["policia_ve"]} == set(resultado["batidas"])
-    assert {item["identificador"]: item["contestacoes"] for item in resultado["policia_ve"]} == {
-        identificador: banco[identificador] for identificador in esperados
-    }
-    assert resultado["banco_ve"] == {"quantos_bateram": 5}
+def _pedido(**mudar):
+    pedido = {"id": "SEIC-0001", "delegacia": "DP Teste", "procedimento": {"tipo": "IP", "numero": "IP 1/2026"},
+              "motivo": "rede de teste", "alvos": ["conta:AUR-0001-0045123-9", "conta:LIT-0002-0099881-1",
+                                                     "chave:83991234567"],
+              "medidas_anteriores": ["BO-0001"]}
+    pedido.update(mudar)
+    return pedido
+
+
+@pytest.mark.parametrize("mudar", [
+    {"procedimento": {"tipo": "IP", "numero": ""}},
+    {"motivo": ""},
+    {"medidas_anteriores": []},
+    {"alvos": [f"conta:X-{n}" for n in range(21)]},
+])
+def test_pedir_rif_recusa_pedido_incompleto_primeira_medida_ou_pesca(coaf_exemplo, mudar):
+    resposta = motor.pedir_rif(_pedido(**mudar))
+
+    assert resposta["status"] == "recusado"
+    assert resposta["rif"] is None
+
+
+def test_pedir_rif_sem_comunicacao_devolve_nada_encontrado(coaf_exemplo):
+    resposta = motor.pedir_rif(_pedido(alvos=["conta:AUR-0001-9999999-9"]))
+
+    assert resposta["status"] == "nada_encontrado"
+    assert resposta["rif"] is None
+
+
+def test_rif_so_traz_alvos_e_contrapartes_diretas_e_aponta_a_central(coaf_exemplo):
+    resposta = motor.pedir_rif(_pedido())
+    rif = resposta["rif"]
+    contas = {c for e in rif["envolvidos"] for c in e["contas"]}
+
+    assert resposta["status"] == "rif"
+    assert contas == {"AUR-0001-0045123-9", "LIT-0002-0099881-1", "SER-0003-0077001-4"}
+    assert rif["contrapartes_principais"][0] == {"conta_id": "SER-0003-0077001-4", "recebido": 3950.0}
+    assert "COM-AUR-0031" not in rif["comunicacoes"]
+    assert rif["aviso"].startswith("Relatório de inteligência. Não é prova.")
 
 
 def test_verificar_cadeia_do_arquivo_de_exemplo_integra(eventos_exemplo):
@@ -203,3 +233,141 @@ def test_montar_redes_exemplo_agrupa_os_sete_bos_e_preserva_os_soltos():
     assert len(grupos) == 1
     assert set(grupos[0]["itens"]) == esperados
     assert all(soltos.isdisjoint(grupo["itens"]) for grupo in grupos)
+
+
+def _bo_escrito_na_hora():
+    return {"id": "BO-NOVO-1", "delegacia": "Plantão", "registrado_em": "2026-11-28",
+            "texto": "Paguei 400 reais de sinal de uma moto no pix 83991234567, do Marcos.", "anexos": []}
+
+
+def test_bo_escrito_na_hora_e_lido_pela_ia_mesmo_no_modo_exemplo(monkeypatch):
+    chamadas = []
+
+    def leitor(bo, forcar_ao_vivo=False):
+        chamadas.append(forcar_ao_vivo)
+        return {"id": bo["id"], "dados": []}
+
+    monkeypatch.setattr(motor, "_importar", lambda modulo, nome: leitor)
+    monkeypatch.setattr(motor, "tem_chave", lambda: True)
+    assert motor.ler_bo(_bo_escrito_na_hora())["id"] == "BO-NOVO-1"
+    assert chamadas == [True]
+
+
+def test_bo_escrito_na_hora_sem_chave_diz_o_que_falta(monkeypatch):
+    monkeypatch.setattr(motor, "tem_chave", lambda: False)
+    with pytest.raises(motor.Indisponivel, match="ANTHROPIC_API_KEY"):
+        motor.ler_bo(_bo_escrito_na_hora())
+
+
+def test_bo_do_lote_continua_vindo_da_leitura_gravada(monkeypatch):
+    monkeypatch.setattr(motor, "_importar", lambda modulo, nome: pytest.fail("não deveria chamar a IA"))
+    assert motor.ler_bo({"id": "BO-0001", "texto": "x"})["id"] == "BO-0001"
+
+
+def test_modo_exemplo_nunca_chama_o_motor_real(monkeypatch):
+    monkeypatch.setenv("RASTRO_TELA", "exemplo")
+    assert motor._funcao("json", "dumps") is None
+    assert motor.origem("json", "dumps") == "exemplo da tela"
+    monkeypatch.setenv("RASTRO_TELA", "real")
+    assert motor._funcao("json", "dumps") is not None
+
+
+def test_redes_saem_do_motor_do_p2_tambem_no_modo_exemplo(monkeypatch):
+    monkeypatch.setenv("RASTRO_TELA", "exemplo")
+    chamadas = []
+
+    def montar(itens):
+        chamadas.append(len(itens))
+        return {"grupos": {"sistema": "policia", "grupos": []}, "travas": []}
+
+    monkeypatch.setattr(motor, "_importar", lambda modulo, nome: montar if nome == "montar_redes" else None)
+    assert motor.montar_redes({"BO-0001": {"id": "BO-0001", "dados": []}}) == ([], [])
+    assert chamadas == [1]
+
+
+class _Sessao(dict):
+    __getattr__ = dict.__getitem__
+
+    def __setattr__(self, k, v):
+        self[k] = v
+
+
+def _sessao_lida(monkeypatch, redes=None, travas=None):
+    import streamlit as st
+
+    from tela import dados
+    extracao = dados.extracao_policia()
+    lote = [i for i in dados.lote_novo() if i in extracao]
+    ss = _Sessao(bos={b["id"]: b for b in dados.bos()}, lote=lote, lidos=dict(extracao), lidos_hoje=list(lote))
+    if redes is None:
+        redes, travas = motor.montar_redes(ss.lidos)
+    ss.redes, ss.travas = redes, travas
+    monkeypatch.setattr(st, "session_state", ss)
+    return ss
+
+
+def _redes_do_desenho(d: dict) -> set[frozenset]:
+    """O que o JS faz: une só pelas ligações do motor."""
+    pai = {b["id"]: b["id"] for b in d["bos"]}
+
+    def raiz(x):
+        while pai[x] != x:
+            x = pai[x]
+        return x
+    for l in d["ligacoes"]:
+        pai[raiz(l["a"])] = raiz(l["b"])
+    grupos: dict[str, set] = {}
+    for b in d["bos"]:
+        grupos.setdefault(raiz(b["id"]), set()).add(b["id"])
+    return {frozenset(g) for g in grupos.values() if len(g) >= 2}
+
+
+def test_grafo_vivo_desenha_as_redes_do_motor(monkeypatch):
+    from tela import grafo_vivo
+    ss = _sessao_lida(monkeypatch)
+    d = grafo_vivo.montar()
+    assert _redes_do_desenho(d) == {frozenset(g["itens"]) for g in ss.redes}
+    assert d["ordem"] == ss.lote and not d["pendentes"]
+
+
+def test_grafo_vivo_nao_junta_bos_so_porque_citam_a_mesma_chave(monkeypatch):
+    """Se o motor recusou a ligação (chave genérica), o desenho também não junta."""
+    from tela import grafo_vivo
+    ss = _sessao_lida(monkeypatch)
+    sem_ligacao = [{**g, "ligacoes": []} for g in ss.redes]
+    _sessao_lida(monkeypatch, redes=sem_ligacao, travas=[])
+    d = grafo_vivo.montar()
+    assert any(len(b["ids"]) for b in d["bos"])
+    assert _redes_do_desenho(d) == set()
+
+
+def test_grafo_vivo_mostra_o_rif_e_o_caminho_do_dinheiro_que_aconteceram(monkeypatch):
+    """A pista do RIF e as setas de dinheiro saem da resposta do COAF e dos extratos, não de um roteiro."""
+    from tela import estado, grafo_vivo, policia
+    ss = _sessao_lida(monkeypatch)
+    ss.update(rifs={}, pedidos=[], pedidos_rif=[])
+    g = estado.rede_de(estado.ANA)
+    assert grafo_vivo.tocar_agora() == "lote" and grafo_vivo.tocar_agora() == ""
+
+    policia.pedir_rif(g)
+    d = grafo_vivo.montar()
+    pistas = {f"conta:{p['conta']}" for p in policia.pistas_do_rif(g, ss.rifs[g["grupo_id"]]["rif"])}
+    assert pistas and {p["id"] for p in d["processo"]["rif"]["pistas"]} == pistas
+    citadas = {x for b in d["bos"] for x in b["ids"]}
+    assert not pistas & citadas
+    assert all(i["nova"] for i in d["ids"] if i["id"] in pistas)
+    assert grafo_vivo.tocar_agora() == "rif"
+
+    policia.enviar_ao_juiz(g)
+    p = ss.pedidos[0]
+    p["pedido_assinado"], p["status"] = motor.assinar(p["pedido"]), "assinado"
+    policia.abrir_cofre(p)
+    d = grafo_vivo.montar()
+    esperado = {}
+    for e in p["extratos"]:
+        for l in e["lancamentos"]:
+            if l["tipo"] == "saida":
+                k = (f"conta:{e['conta_id']}", f"conta:{l['contraparte']}")
+                esperado[k] = esperado.get(k, 0) + l["valor"]
+    assert {(x["de"], x["para"]): x["valor"] for x in d["processo"]["dinheiro"]} == esperado
+    assert d["processo"]["pedido"]["aberto"] and grafo_vivo.tocar_agora() == "cofre"

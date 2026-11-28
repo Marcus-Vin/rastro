@@ -1,0 +1,104 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "4995d4d6f37fc9808e77ba9c2bad35ed31cc4aadc6bcce6632c62e714a91d268",
+  "data": "2026-11-28T17:34:05+00:00",
+  "entrada": {
+    "id": "BO-0143",
+    "texto": "A vítima pagou 470 reais de reserva de casa de praia na chave luiz.negocios32@mail.example, banco litoral. O anúncio dizia \"a casa tem vista pro mar, só mais uma data livre\". Ligou no (11) 3090-4412, número do FeiraJá, sem solução.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 08/09/2026 09:43\nValor: R$ 470,00\nDestino: LUIZ TEIXEIRA SILVA\nCPF: ***.154.703-**\nInstituição: BANCO LITORAL\nChave Pix: luiz.negocios32@mail.example\nID: E9900000120260908094371U6XLBZK5M"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "470 reais",
+        "papel": "vitima",
+        "trecho": "A vítima pagou 470 reais de reserva",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "luiz.negocios32@mail.example",
+        "papel": "golpista",
+        "trecho": "na chave luiz.negocios32@mail.example, banco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco litoral",
+        "papel": "golpista",
+        "trecho": "na chave luiz.negocios32@mail.example, banco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "golpista",
+        "trecho": "Ligou no (11) 3090-4412, número do FeiraJá",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "a casa tem vista pro mar, só mais uma data livre",
+        "papel": "golpista",
+        "trecho": "O anúncio dizia \"a casa tem vista pro mar, só mais uma data livre\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 470,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 470,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "08/09/2026 09:43",
+        "papel": "vitima",
+        "trecho": "Data: 08/09/2026 09:43",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "LUIZ TEIXEIRA SILVA",
+        "papel": "golpista",
+        "trecho": "Destino: LUIZ TEIXEIRA SILVA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.154.703-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.154.703-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO LITORAL",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO LITORAL",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "luiz.negocios32@mail.example",
+        "papel": "golpista",
+        "trecho": "Chave Pix: luiz.negocios32@mail.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E9900000120260908094371U6XLBZK5M",
+        "papel": "vitima",
+        "trecho": "ID: E9900000120260908094371U6XLBZK5M",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

@@ -44,3 +44,8 @@ def test_outros_campos_e_valor_vazio_nao_sao_genericos():
 def test_lista_ja_esta_padronizada():
     for valor in GENERICOS:
         assert re.fullmatch(r"\d+|[a-z0-9._-]+@[a-z0-9.-]+", valor), valor
+
+
+def test_central_de_marketplace_eh_generica():
+    assert eh_generico("telefone", "1130904412")
+    assert not eh_generico("chave_pix", "1130904412")

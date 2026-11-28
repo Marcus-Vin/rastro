@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "e795c05442e42dcbc8f95e068a68eb10406f2256f9a72bb13f0f0d7e04f668ac",
+  "data": "2026-11-28T17:32:31+00:00",
+  "entrada": {
+    "id": "MED-0096",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei R$ 880 de sinal duma moto hoje de manhã pro Mateus Rocha e ele sumiu"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 880",
+        "papel": "vitima",
+        "trecho": "paguei R$ 880 de sinal duma moto",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje de manhã",
+        "papel": "vitima",
+        "trecho": "hoje de manhã pro Mateus Rocha",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Mateus Rocha",
+        "papel": "golpista",
+        "trecho": "pro Mateus Rocha e ele sumiu",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

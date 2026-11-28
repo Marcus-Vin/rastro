@@ -56,12 +56,13 @@ def test_o_relato_vai_para_a_ia_como_parte_contestacao(ia_falsa):
     ler_contestacao(MED, forcar_ao_vivo=True)
     assert chamadas[0]["tarefa"] == "ler_contestacao" and chamadas[0]["ao_vivo"] is True
     mensagem = ia.montar_fonte(chamadas[0]["entrada"])
-    assert f'<parte fonte="contestacao">\n{MED["texto"]}\n</parte>' in mensagem
+    marca = ia._marca(chamadas[0]["entrada"])
+    assert f'<parte-{marca} fonte="contestacao" parte="2 de 2">\n{MED["texto"]}\n</parte-{marca}>' in mensagem
     assert MED["conta_recebedora"] not in mensagem and MED["e2e"] not in mensagem
 
 
 def test_o_prompt_existe_e_fala_da_parte_contestacao():
-    assert '<parte fonte="contestacao">' in ia.ler_prompt("ler_contestacao")
+    assert 'fonte="contestacao"' in ia.ler_prompt("ler_contestacao")
 
 
 def test_dado_do_relato_aceito_com_identificador(ia_falsa):
@@ -73,6 +74,20 @@ def test_dado_do_relato_aceito_com_identificador(ia_falsa):
 def test_citacao_inexistente_descartada(ia_falsa):
     (item,) = do_relato(ia_falsa, dado("nome", "Marcos Lima", "o vendedor Marcos Lima sumiu"))
     assert item["aceito"] is False and item["motivo"] == "trecho não existe na fonte"
+
+
+def test_conta_do_relato_sem_o_digito_depois_de_hifen_e_espaco_recusada(ia_falsa):
+    relato = "Mandei para banco aurora ag 0001 conta 45123- 9 e paguei 800- 2 dias depois ele sumiu."
+    cortada, inteira, valor = do_relato(
+        ia_falsa,
+        dado("conta", "banco aurora ag 0001 conta 45123", "banco aurora ag 0001 conta 45123- 9"),
+        dado("conta", "banco aurora ag 0001 conta 45123- 9", "banco aurora ag 0001 conta 45123- 9"),
+        dado("valor", "800", "paguei 800- 2 dias depois"),
+        med={**MED, "texto": relato},
+    )
+    assert cortada["aceito"] is False and cortada["motivo"] == "valor é pedaço de um dado maior"
+    assert inteira["aceito"] is True and inteira["identificador"] == "conta:AUR-0001-0045123-9"
+    assert valor["aceito"] is True and valor["padronizado"] == "800"
 
 
 def test_valor_vazio_recusado(ia_falsa):
