@@ -87,6 +87,11 @@ def ao_vivo_exemplo() -> dict:
     return _ler_json(EXEMPLO / "ao_vivo_exemplo.json", {})
 
 
+def coaf_comunicacoes() -> list[dict]:
+    """A base do COAF simulado: histórico (P1) mais o que o Rastro Banco comunicou."""
+    return _ler_jsonl((DADOS if modo() == "real" else EXEMPLO) / "coaf_comunicacoes.jsonl")
+
+
 def extratos_exemplo() -> list[dict]:
     """Só no modo exemplo. No modo real, o extrato só sai do cofre do P3."""
     return _ler_jsonl(EXEMPLO / "extratos.jsonl")

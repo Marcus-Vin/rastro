@@ -537,3 +537,62 @@ def test_meio_dia_com_qualificador_so_no_trecho_fica_aproximado(ia_falsa, trecho
 def test_meio_dia_sem_qualificador_fica_exato(ia_falsa):
     (item,) = ler(ia_falsa, dado("data_hora", "meio-dia", "paguei ao meio-dia"), bo={"id": "BO-9007", "texto": "paguei ao meio-dia."})
     assert (item["padronizado"], item["aproximada"]) == ("12:00", False)
+
+
+BO_CONTA = {
+    "id": "BO-9008",
+    "texto": "Depositei na banco aurora ag 11 cc 161436-9. Liguei no 0800 do banco serra.",
+    "anexos": [
+        {"tipo": "comprovante_pix", "texto": "Para: FERNANDA LIMA DIAS\nBANCO AURORA\nAgência: 0011 Conta: 0161436-9"}
+    ],
+}
+
+
+def test_conta_sem_banco_nao_le_banco_nem_agencia_do_trecho(ia_falsa):
+    bo = {"id": "BO-9011", "texto": "Paguei 3 vezes do meu banco serra para a conta 161436-9."}
+    (item,) = ler(ia_falsa, dado("conta", "conta 161436-9", "Paguei 3 vezes do meu banco serra para a conta 161436-9"), bo=bo)
+    assert (item["aceito"], item["motivo"]) == (False, "formato inválido")
+
+
+def test_conta_sem_banco_fica_recusada_quando_o_bo_tem_duas_contas(ia_falsa):
+    bo = {"id": "BO-9012", "texto": "Paguei no banco aurora ag 11 conta 161436-9 e depois na ag 22 conta 974425-4."}
+    itens = ler(
+        ia_falsa,
+        dado("banco", "banco aurora", "Paguei no banco aurora"),
+        dado("conta", "ag 11 conta 161436-9", "ag 11 conta 161436-9"),
+        dado("conta", "ag 22 conta 974425-4", "na ag 22 conta 974425-4"),
+        bo=bo,
+    )
+    assert [item["aceito"] for item in itens] == [True, False, False]
+
+
+def test_conta_sem_banco_usa_o_unico_banco_do_golpista_na_mesma_fonte(ia_falsa):
+    itens = ler(
+        ia_falsa,
+        dado("banco", "BANCO AURORA", "BANCO AURORA", "comprovante_pix"),
+        dado("conta", "Agência: 0011 Conta: 0161436-9", "Agência: 0011 Conta: 0161436-9", "comprovante_pix"),
+        bo=BO_CONTA,
+    )
+    assert (itens[1]["aceito"], itens[1]["identificador"]) == (True, "conta:AUR-0011-0161436-9")
+    assert itens[1]["comprovado_por"] == "comprovante_pix"
+
+
+def test_conta_sem_banco_nenhum_fica_recusada(ia_falsa):
+    bo = {"id": "BO-9009", "texto": "depositou 890 reais na ag 11 conta 161436-9."}
+    (item,) = ler(ia_falsa, dado("conta", "ag 11 conta 161436-9", "na ag 11 conta 161436-9"), bo=bo)
+    assert (item["aceito"], item["motivo"]) == (False, "formato inválido")
+
+
+def test_conta_sem_banco_nao_usa_banco_da_vitima_nem_banco_em_duvida(ia_falsa):
+    bo = {"id": "BO-9010", "texto": "Paguei na ag 11 conta 161436-9. Meu banco é o banco serra. Ele falou em banco aurora e em banco litoral."}
+    conta = dado("conta", "ag 11 conta 161436-9", "Paguei na ag 11 conta 161436-9")
+    itens = ler(ia_falsa, dado("banco", "banco serra", "Meu banco é o banco serra", papel="vitima"), conta, bo=bo)
+    assert itens[1]["aceito"] is False
+    itens = ler(
+        ia_falsa,
+        dado("banco", "banco aurora", "Ele falou em banco aurora"),
+        dado("banco", "banco litoral", "em banco litoral"),
+        conta,
+        bo=bo,
+    )
+    assert itens[2]["aceito"] is False
