@@ -15,7 +15,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from dotenv import load_dotenv
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 RAIZ = Path(__file__).resolve().parents[2]
 PASTA_PROMPTS = Path(__file__).resolve().parent / "prompts"
@@ -31,6 +31,14 @@ log = logging.getLogger(__name__)
 
 class CacheAusente(LookupError):
     """No replay, a resposta desta entrada ainda não foi gravada."""
+
+
+class CacheInvalido(ValueError):
+    """O arquivo do cache existe, mas não traz uma saída no formato da tarefa."""
+
+
+class RespostaInvalida(RuntimeError):
+    """A IA respondeu, mas a saída não serve: cortada ou fora do formato."""
 
 
 def _lf(valor):
@@ -75,12 +83,12 @@ def criar_cliente():
     return Anthropic(max_retries=5)
 
 
-_MARCA_FONTE = re.compile(r"<(/?)\s*fonte\s*>", re.IGNORECASE)
+_MARCA_FONTE = re.compile(r"<(/?)\s*(fonte|parte)(?=[\s>/])", re.IGNORECASE)
 
 
 def _como_dado(texto: str) -> str:
-    # O texto não pode fechar o <fonte> por conta própria.
-    return _MARCA_FONTE.sub(r"<\1 fonte>", texto)
+    # O texto não pode fechar o <fonte> nem abrir uma <parte> (um "comprovante") por conta própria.
+    return _MARCA_FONTE.sub(r"<\1 \2", texto)
 
 
 def montar_fonte(entrada: dict) -> str:
@@ -88,7 +96,7 @@ def montar_fonte(entrada: dict) -> str:
     if isinstance(entrada.get("texto"), str):
         partes = [("texto", entrada["texto"])]
         for anexo in entrada.get("anexos") or []:
-            partes.append((anexo["tipo"], anexo["texto"]))
+            partes.append((re.sub(r"[^\w-]", "_", str(anexo.get("tipo"))), anexo.get("texto") or ""))
         corpo = "\n".join(
             f'<parte fonte="{nome}">\n{_como_dado(texto)}\n</parte>' for nome, texto in partes
         )
@@ -98,21 +106,48 @@ def montar_fonte(entrada: dict) -> str:
 
 
 def _chamar_api(prompt: str, entrada: dict, schema: type[BaseModel]) -> dict:
-    resposta = criar_cliente().beta.messages.parse(
+    from anthropic import transform_schema
+
+    resposta = criar_cliente().beta.messages.create(
         model=MODELO,
         max_tokens=MAX_TOKENS,
-        output_config={"effort": "low"},
+        output_config={
+            "effort": "low",
+            "format": {"type": "json_schema", "schema": transform_schema(schema)},
+        },
         system=[{"type": "text", "text": prompt, "cache_control": {"type": "ephemeral"}}],
         messages=[{"role": "user", "content": montar_fonte(entrada)}],
-        output_format=schema,
     )
+    # O motivo da parada vem antes do texto: a recusa pode trazer texto nenhum, vazio ou uma frase.
     if resposta.stop_reason == "refusal":
         return {"dados": [], "recusa": True}
-    if resposta.parsed_output is None:
-        raise RuntimeError(
-            f"A IA não devolveu uma resposta válida (stop_reason={resposta.stop_reason!r})."
+    if resposta.stop_reason == "max_tokens":
+        raise RespostaInvalida(
+            f"A resposta da IA foi cortada no limite de {MAX_TOKENS} tokens (stop_reason='max_tokens')."
         )
-    return resposta.parsed_output.model_dump(mode="json")
+    texto = "".join(bloco.text for bloco in resposta.content if getattr(bloco, "type", None) == "text")
+    try:
+        return schema.model_validate_json(texto).model_dump(mode="json")
+    except ValidationError as erro:
+        detalhe = erro.errors()[0]
+        onde = ".".join(str(parte) for parte in detalhe["loc"]) or "resposta"
+        raise RespostaInvalida(
+            f"A IA devolveu uma saída fora do formato (stop_reason={resposta.stop_reason!r}; "
+            f"{onde}: {detalhe['msg']})."
+        ) from erro
+
+
+def _ler_cache(arquivo: Path, tarefa: str, id_entrada: str, schema: type[BaseModel]) -> dict:
+    try:
+        saida = json.loads(arquivo.read_text(encoding="utf-8"))["saida"]
+        if not saida.get("recusa"):
+            schema.model_validate(saida)
+    except (ValueError, KeyError, TypeError, AttributeError) as erro:
+        raise CacheInvalido(
+            f"Cache inválido: a resposta gravada da tarefa '{tarefa}' para a entrada '{id_entrada}' "
+            f"({arquivo.name}) não está no formato esperado. Mostre o arquivo ao dono do P2; não apague sem conferir."
+        ) from erro
+    return saida
 
 
 def chamar(tarefa: str, entrada: dict, schema: type[BaseModel], forcar_ao_vivo: bool = False) -> dict:
@@ -135,7 +170,7 @@ def chamar(tarefa: str, entrada: dict, schema: type[BaseModel], forcar_ao_vivo: 
                 f"'{id_entrada}' ({arquivo.name}). Rode esta entrada com RASTRO_MODO=ao_vivo "
                 "para gravar."
             )
-        return json.loads(arquivo.read_text(encoding="utf-8"))["saida"]
+        return _ler_cache(arquivo, tarefa, id_entrada, schema)
 
     saida = _chamar_api(prompt, entrada, schema)
     if saida.get("recusa"):
