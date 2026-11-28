@@ -159,6 +159,133 @@ def colisoes(c: Corpus, valores_por_item: dict[str, set[str]], tipos: set[str] =
     return saida
 
 
+def chaves_no_texto(texto: str) -> set[str]:
+    """Chaves Pix escritas no texto, padronizadas: e-mail, aleatória e telefone (os 0800 ficam de fora)."""
+    from gerador.montar import ALEATORIA, EMAIL, SAC, TELEFONE
+
+    chaves = set()
+    for regex in (EMAIL, ALEATORIA):
+        for m in regex.finditer(texto):
+            chaves.add(padronizar_chave(m.group()))
+            texto = texto.replace(m.group(), " ")
+    texto = SAC.sub(" ", texto)
+    return chaves | {padronizar_chave(m.group()) for m in TELEFONE.finditer(texto)}
+
+
+def a_um_digito(a: str, b: str) -> bool:
+    """Uma troca, inclusão, remoção ou inversão de vizinhos: o erro de digitação de uma chave."""
+    from rapidfuzz.distance import DamerauLevenshtein
+
+    return a != b and DamerauLevenshtein.distance(a, b) == 1
+
+
+def ngramas(texto: str, n: int = 4) -> set[tuple[str, ...]]:
+    palavras = re.findall(r"\w+", texto.lower())
+    return {tuple(palavras[i:i + n]) for i in range(len(palavras) - n + 1)}
+
+
+def idade_em_dias(conta: dict) -> int:
+    return (DATA_REFERENCIA - datetime.fromisoformat(conta["aberta_em"][:10])).days
+
+
+def auditar_armadilhas(r: Relatorio, c: Corpus) -> None:
+    """B. Cada armadilha do gabarito tem que existir de fato no texto ou nos sinais da conta."""
+    from gerador.montar import SAC
+    from rastro.comum import modelos
+
+    tipos = Counter(a["tipo"] for a in c.gab.get("armadilhas", []))
+    faltando = set(modelos.TipoArmadilha.__args__) - set(tipos)
+    r.checar(not faltando, "armadilhas: os 8 tipos estão no gabarito", f"armadilhas ausentes: {sorted(faltando)}")
+    dono = {padronizar_chave(k): x for x in c.contas for k in x["chaves_pix"]}
+    escritas = {i: chaves_no_texto(texto_completo(x)) for i, x in c.por_id.items() if i.startswith("BO-")}
+    contas_da_rede = {rd["rede_id"]: set(rd.get("contas", [])) for rd in c.gab["redes"]}
+
+    for arm in c.gab.get("armadilhas", []):
+        tipo = arm["tipo"]
+        itens = [i for i in arm["itens"] if i in c.por_id]
+        textos = [texto_completo(c.por_id[i]) for i in itens]
+        if tipo == "homonimo" and itens:
+            r.checar(any(CPF_MASCARADO.search(t) for t in textos),
+                     "homônimo: o BO traz o CPF mascarado (a trava tem como agir)",
+                     "homônimo: nenhum BO da armadilha cita CPF; a trava do homônimo não tem como agir")
+            nomes = [nomes_do_golpista(c, i) for i in itens]
+            if all(nomes):
+                r.checar(bool(set.intersection(*nomes)), f"homônimo: os BOs citam o mesmo nome ({sorted(set.intersection(*nomes))[0]})",
+                         f"homônimo: os BOs da armadilha não citam o mesmo nome ({nomes})")
+        elif tipo == "texto_escrivao" and len(itens) >= 2:
+            frases = Counter(f.strip() for i in itens for f in set(re.split(r"(?<=[.!?])\s+", c.por_id[i]["texto"]))
+                             if len(f) > 40)
+            r.checar(any(n >= 2 for n in frases.values()), "texto de escrivão: parágrafo repetido entre BOs",
+                     "texto de escrivão: não há frase longa repetida entre os BOs da armadilha", grave=False)
+        elif tipo == "chave_digitada_errada":
+            redes = {c.rede.get(i) for i in itens}
+            contas = contas_da_rede.get(next(iter(redes)), set()) if len(redes) == 1 else set()
+            achadas = sorted({(i, k, real) for i in itens for k in escritas.get(i, ()) if k not in dono
+                              for real, x in dono.items() if x["conta_id"] in contas and a_um_digito(k, real)})
+            r.checar(bool(achadas),
+                     f"chave digitada errada: {achadas[0][0]} escreve {achadas[0][1]}, a 1 dígito de {achadas[0][2]} "
+                     f"da {next(iter(redes))}" if achadas else "",
+                     f"chave digitada errada: nenhum BO de {itens} escreve uma chave a 1 dígito de uma chave da "
+                     f"mesma rede (redes: {sorted(map(str, redes))})")
+        elif tipo == "vizinho_1_digito":
+            pares = sorted({(a, ka, b, kb) for a, b in combinations(itens, 2)
+                            for ka in escritas.get(a, ()) for kb in escritas.get(b, ())
+                            if ka in dono and kb in dono and a_um_digito(ka, kb)
+                            and dono[ka]["titular_cpf_mascarado"] != dono[kb]["titular_cpf_mascarado"]
+                            and dono[ka]["banco"] != dono[kb]["banco"]})
+            r.checar(bool(pares),
+                     f"vizinho a 1 dígito: {pares[0][1]} ({pares[0][0]}) e {pares[0][3]} ({pares[0][2]}) "
+                     "são de titulares e bancos diferentes" if pares else "",
+                     f"vizinho a 1 dígito: os BOs {itens} não trazem chaves a 1 dígito de titulares e bancos diferentes")
+        elif tipo == "mesmo_roteiro":
+            comuns = set.intersection(*(ngramas(t) for t in textos)) if textos else set()
+            redes = [c.rede.get(i) for i in itens]
+            contas = [contas_da_rede.get(rd, set()) for rd in set(redes)]
+            separadas = (None not in redes and len(set(redes)) == len(itens)
+                         and all(not (a & b) for a, b in combinations(contas, 2)))
+            r.checar(bool(comuns) and separadas,
+                     f"mesmo roteiro: {len(itens)} redes com frases em comum ('{' '.join(sorted(comuns)[0])}') "
+                     "e contas diferentes" if comuns else "",
+                     f"mesmo roteiro: {itens} sem frase em comum ({len(comuns)} sequências de 4 palavras) "
+                     f"ou sem redes e contas separadas (redes: {redes})")
+        elif tipo == "dado_da_vitima":
+            sem_0800 = [i for i, t in zip(itens, textos) if not SAC.search(t)]
+            telefones = {i: {padronizar_chave(t) for t in c.fichas[i]["permitidos"].get("telefone_vitima", [])}
+                         for i in itens if i in c.fichas}
+            sem_telefone = [i for i, ts in telefones.items() if not ts & escritas.get(i, set())]
+            de_golpista = [i for i, ts in telefones.items() if ts & set(dono)]
+            r.checar(not (sem_0800 or sem_telefone or de_golpista),
+                     f"dado da vítima: os {len(itens)} BOs trazem o 0800 do banco"
+                     + (" e o telefone da própria vítima, que não é chave de ninguém" if telefones else ""),
+                     f"dado da vítima: sem 0800 {sem_0800}, sem o telefone da vítima {sem_telefone}, "
+                     f"telefone que é chave de uma conta {de_golpista}")
+        elif tipo == "dado_generico":
+            comuns = set.intersection(*(escritas.get(i, set()) for i in itens)) - set(dono) if itens else set()
+            grupos = {k: {c.grupo(i) for i, ks in escritas.items() if k in ks} for k in comuns}
+            espalhado = {k: g for k, g in grupos.items() if len(g) >= 3}
+            k = next(iter(espalhado), None)
+            r.checar(bool(espalhado),
+                     f"dado genérico: {k} aparece em BOs de {len(espalhado[k])} grupos e não é chave de ninguém" if k else "",
+                     f"dado genérico: nenhum telefone comum aos BOs {itens} aparece em 3 ou mais grupos "
+                     f"(comuns: {sorted(comuns)})")
+        elif tipo == "comerciante_honesto":
+            for x in (c.conta[i] for i in arm["itens"] if i in c.conta):
+                meds = [i for i in itens if i.startswith("MED-")]
+                problemas = [nome for nome, ruim in (
+                    ("é de uma rede", x["conta_id"] in c.laranjas),
+                    ("tem menos de 1 ano", idade_em_dias(x) < 365),
+                    ("tem menos de 10 pagadores em 30 dias", x["pagadores_distintos_30d"] < 10),
+                    ("repassa em menos de 1 hora", x["repasse_mediano_min"] < 60),
+                    # o gerador dá 1 marcação antiga a um deles, de propósito: a marcação sozinha não separa
+                    ("tem mais de 1 marcação de fraude", x.get("marcacoes_fraude", 0) > 1),
+                    ("a contestação é de outra conta", any(c.por_id[m]["conta_recebedora"] != x["conta_id"] for m in meds)),
+                ) if ruim]
+                r.checar(not problemas,
+                         f"comerciante honesto: {x['conta_id']} com {idade_em_dias(x) // 365} anos, "
+                         f"{x['pagadores_distintos_30d']} pagadores e repasse de {x['repasse_mediano_min']:g} min",
+                         f"comerciante honesto: {x['conta_id']} {', '.join(problemas)}")
+
+
 def auditar_justica(r: Relatorio, c: Corpus) -> None:
     """A. O gabarito não pode punir quem liga certo nem esconder armadilha."""
     # A mesma chave ou conta do golpista em dois grupos nunca é armadilha: a chave a 1 dígito é outra chave.
@@ -328,22 +455,7 @@ def auditar(pasta: Path) -> Relatorio:
         r.checar((base["alcance"] or 0) < 0.5, msg + " (há espaço para a IA ganhar)",
                  msg + " (corpus fácil demais para o concorrente sem IA)", grave=False)
 
-    # 6. Armadilhas visíveis no texto
-    por_id = {x["id"]: x for x in bos + meds}
-    tipos = Counter(a["tipo"] for a in gab.get("armadilhas", []))
-    faltando = set(modelos.TipoArmadilha.__args__) - set(tipos)
-    r.checar(not faltando, "armadilhas: os 8 tipos estão no gabarito", f"armadilhas ausentes: {sorted(faltando)}")
-    for arm in gab.get("armadilhas", []):
-        itens = [por_id[i] for i in arm["itens"] if i in por_id]
-        if arm["tipo"] == "homonimo" and itens:
-            r.checar(any(CPF_MASCARADO.search(texto_completo(x)) for x in itens),
-                     "homônimo: o BO traz o CPF mascarado (a trava tem como agir)",
-                     "homônimo: nenhum BO da armadilha cita CPF; a trava do homônimo não tem como agir")
-        if arm["tipo"] == "texto_escrivao" and len(itens) >= 2:
-            frases = Counter(f.strip() for x in itens for f in set(re.split(r"(?<=[.!?])\s+", x["texto"]))
-                             if len(f) > 40)
-            r.checar(any(n >= 2 for n in frases.values()), "texto de escrivão: parágrafo repetido entre BOs",
-                     "texto de escrivão: não há frase longa repetida entre os BOs da armadilha", grave=False)
+    # 6. Armadilhas: ver auditar_armadilhas
 
     # 7. Prazos e status das contestações
     fora_prazo, status_errado = 0, 0
@@ -381,6 +493,7 @@ def auditar(pasta: Path) -> Relatorio:
 
     c = carregar(pasta)
     auditar_justica(r, c)
+    auditar_armadilhas(r, c)
     return r
 
 
