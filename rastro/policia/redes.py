@@ -91,16 +91,23 @@ class _BO:
     def __init__(self, bo_id: str):
         self.id = bo_id
         self.valores: dict[str, dict[str, dict]] = {}
+        self._comprovados: set[tuple[str, str]] = set()
 
     def acrescentar(self, dado: dict) -> None:
         do_campo = self.valores.setdefault(dado["campo"], {})
         valor = dado["padronizado"]
+        if dado.get("comprovado") is True:
+            self._comprovados.add((dado["campo"], valor))
         atual = do_campo.get(valor)
         if atual is None or _ORDEM_FONTE.get(dado.get("fonte"), 9) < _ORDEM_FONTE.get(atual.get("fonte"), 9):
             do_campo[valor] = dado
 
     def de(self, campo: str) -> list[str]:
         return sorted(self.valores.get(campo, {}))
+
+    def comprovado(self, valor: str, *campos: str) -> bool:
+        """O valor aparece no comprovante ou na conversa do BO (marcado pela leitura)."""
+        return any((campo, valor) in self._comprovados for campo in campos)
 
     def trecho(self, campo: str, valor: str | None = None) -> str:
         do_campo = self.valores.get(campo, {})
@@ -163,9 +170,12 @@ class _Calculo:
     def juntos(self, a: str, b: str) -> bool:
         return self._raiz(a) == self._raiz(b)
 
-    def ligar(self, a: str, b: str, tipo: str, motivo: str, trecho_a: str, trecho_b: str) -> None:
-        if (a, b) not in self.ligacoes:
-            self.ligacoes[(a, b)] = {"a": a, "b": b, "tipo": tipo, "motivo": motivo, "trechos": [trecho_a, trecho_b]}
+    def ligar(self, a: str, b: str, tipo: str, motivo: str, trecho_a: str, trecho_b: str, comprovada: bool) -> None:
+        # Entre dois dados que ligam o mesmo par, fica o comprovado nos dois BOs.
+        atual = self.ligacoes.get((a, b))
+        if atual is None or (comprovada and not atual["comprovada"]):
+            self.ligacoes[(a, b)] = {"a": a, "b": b, "tipo": tipo, "motivo": motivo,
+                                     "trechos": [trecho_a, trecho_b], "comprovada": comprovada}
         self._pai[self._raiz(b)] = self._raiz(a)
 
     def travar(self, a: str, b: str, tipo: str, motivo: str, trecho_a: str, trecho_b: str) -> None:
@@ -221,7 +231,8 @@ def _ligar_certas(c: _Calculo, genericos: dict[tuple[str, str], str]) -> None:
                 else:
                     donos.setdefault((espaco, valor), {}).setdefault(bo.id, campo)
 
-    for (_, valor), campo_de in sorted(donos.items()):
+    for (espaco, valor), campo_de in sorted(donos.items()):
+        campos = _CAMPOS_CONTATO if espaco == 0 else (_CAMPOS_QUE_LIGAM[espaco],)
         # Dentro de um mesmo valor, liga só o que falta para juntar (árvore), sem
         # passar por cima da trava do homônimo: o resultado é o mesmo de ligar
         # todos os pares, com muito menos arestas.
@@ -242,7 +253,8 @@ def _ligar_certas(c: _Calculo, genericos: dict[tuple[str, str], str]) -> None:
             if raiz(a) == raiz(b):
                 continue
             grupo[raiz(b)] = raiz(a)
-            c.ligar(a, b, "certa", motivo, c.bos[a].trecho(campo_de[a], valor), c.bos[b].trecho(campo_de[b], valor))
+            c.ligar(a, b, "certa", motivo, c.bos[a].trecho(campo_de[a], valor), c.bos[b].trecho(campo_de[b], valor),
+                    c.bos[a].comprovado(valor, *campos) and c.bos[b].comprovado(valor, *campos))
 
     for (campo, valor), quem in sorted(barrados.items()):
         for a, b in zip(sorted(quem), sorted(quem)[1:]):
@@ -292,8 +304,11 @@ def _ligar_provaveis(c: _Calculo) -> None:
                     ligou = True
                     if not c.juntos(a, b):
                         c.ligar(a, b, "provavel", f"{perto}, nome e banco compatíveis",
-                                bo_a.trecho(campo, valor_a), bo_b.trecho(campo, valor_b))
-            if ligou:
+                                bo_a.trecho(campo, valor_a), bo_b.trecho(campo, valor_b),
+                                bo_a.comprovado(valor_a, campo) and bo_b.comprovado(valor_b, campo))
+            # Um BO que traz as duas (relato com erro de digitação e comprovante certo)
+            # já junta os dois lados por ligação certa: não há vizinho a avisar.
+            if ligou or set(donos[v]) & set(donos[w]):
                 continue
             # Vizinho: um aviso por BO do lado com menos BOs, para não encher a tela.
             lado = donos[v] if len(donos[v]) <= len(donos[w]) else donos[w]
@@ -321,7 +336,9 @@ def _travar_homonimos_pelo_nome(c: _Calculo) -> None:
 def calcular_ligacoes(itens: list[dict]) -> tuple[list[dict], list[dict]]:
     """Devolve (ligações, travas) entre os BOs, sem montar as redes e sem banco.
 
-    Ligação: `{"a", "b", "tipo": "certa" | "provavel", "motivo", "trechos": [2]}`.
+    Ligação: `{"a", "b", "tipo": "certa" | "provavel", "motivo", "trechos": [2], "comprovada"}`.
+    `comprovada` é true só quando o dado que sustenta a ligação é `comprovado` nos
+    dois BOs. Dado não comprovado liga do mesmo jeito.
     Trava: `{"a", "b", "tipo": "homonimo" | "vizinho" | "dado_generico", "motivo", "trechos": [2]}`.
     Em todas, `a` < `b`, e a lista sai ordenada.
     """
@@ -370,7 +387,8 @@ def _citacoes(bos: dict[str, _BO]) -> list[dict]:
             for valor in bo.de(campo):
                 dado = bo.valores[campo][valor]
                 citacoes.append({"bo": bo.id, "id": f"{campo}:{valor}", "campo": campo, "valor": valor,
-                                 "trecho": dado.get("trecho", ""), "fonte": dado.get("fonte", "")})
+                                 "trecho": dado.get("trecho", ""), "fonte": dado.get("fonte", ""),
+                                 "comprovado": bo.comprovado(valor, campo)})
     return citacoes
 
 

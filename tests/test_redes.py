@@ -11,10 +11,13 @@ def sem_neo4j(monkeypatch):
     monkeypatch.delenv("NEO4J_URI", raising=False)
 
 
-def dado(campo, padronizado, papel="golpista", aceito=True, fonte="texto", trecho=None):
-    return {"campo": campo, "valor_original": padronizado, "papel": papel, "fonte": fonte,
-            "trecho": trecho or f"{campo} {padronizado}", "padronizado": padronizado,
-            "aceito": aceito, "motivo": "" if aceito else "recusado"}
+def dado(campo, padronizado, papel="golpista", aceito=True, fonte="texto", trecho=None, comprovado=None):
+    d = {"campo": campo, "valor_original": padronizado, "papel": papel, "fonte": fonte,
+         "trecho": trecho or f"{campo} {padronizado}", "padronizado": padronizado,
+         "aceito": aceito, "motivo": "" if aceito else "recusado"}
+    if comprovado is not None:  # sem a chave, o dado vale como não comprovado
+        d["comprovado"] = comprovado
+    return d
 
 
 def bo(numero, *dados):
@@ -73,7 +76,8 @@ def test_mesmo_dado_padronizado_liga_como_certa(campo, valor, motivo):
     r = montar_redes([bo(1, dado(campo, valor, trecho="trecho um")), bo(2, dado(campo, valor, trecho="trecho dois"))])
     assert grupos(r) == [["BO-0001", "BO-0002"]]
     assert r["grupos"]["grupos"][0]["ligacoes"] == [
-        {"a": "BO-0001", "b": "BO-0002", "tipo": "certa", "motivo": motivo, "trechos": ["trecho um", "trecho dois"]}
+        {"a": "BO-0001", "b": "BO-0002", "tipo": "certa", "motivo": motivo, "trechos": ["trecho um", "trecho dois"],
+         "comprovada": False}
     ]
     assert r["travas"] == []
 
@@ -173,7 +177,7 @@ def test_troca_de_digitos_com_nome_e_banco_liga_como_provavel():
     assert r["grupos"]["grupos"][0]["ligacoes"] == [{
         "a": "BO-0001", "b": "BO-0002", "tipo": "provavel",
         "motivo": f"chave a 1 dígito ({CHAVE} × {CHAVE_TROCADA}), nome e banco compatíveis",
-        "trechos": ["chave certa", "chave trocada"],
+        "trechos": ["chave certa", "chave trocada"], "comprovada": False,
     }]
     assert r["travas"] == []
 
@@ -322,3 +326,91 @@ def test_neo4j_fora_do_ar_cai_no_networkx(monkeypatch):
     monkeypatch.setenv("NEO4J_URI", "bolt://127.0.0.1:1")
     monkeypatch.setenv("NEO4J_PASSWORD", "qualquer")
     assert montar_redes(itens) == esperado
+
+
+# ---------------- dado comprovado ----------------
+
+def _ligacoes(resultado):
+    return [l for g in resultado["grupos"]["grupos"] for l in g["ligacoes"]]
+
+
+@pytest.mark.parametrize("em_a, em_b, esperado", [
+    (True, True, True),
+    (True, False, False),
+    (False, True, False),
+    (False, False, False),
+    (True, None, False),  # sem a chave `comprovado` no item, vale como false
+    (None, None, False),
+])
+def test_ligacao_certa_so_e_comprovada_com_o_dado_comprovado_nos_dois_bos(em_a, em_b, esperado):
+    r = montar_redes([bo(1, dado("chave_pix", CHAVE, comprovado=em_a)), bo(2, dado("chave_pix", CHAVE, comprovado=em_b))])
+    assert grupos(r) == [["BO-0001", "BO-0002"]]  # dado não comprovado liga do mesmo jeito
+    assert _ligacoes(r)[0]["comprovada"] is esperado
+    assert _ligacoes(r)[0]["motivo"] == f"mesma chave Pix {CHAVE}"
+
+
+def test_comprovado_vale_pelo_dado_que_liga_e_nao_por_outro_dado_do_bo():
+    r = montar_redes([bo(1, dado("chave_pix", CHAVE), dado("conta", "AUR-0001-0045123-9", comprovado=True)),
+                      bo(2, dado("chave_pix", CHAVE, comprovado=True))])
+    assert _ligacoes(r)[0]["comprovada"] is False
+
+
+def test_chave_igual_ao_telefone_comprovada_nos_dois_lados():
+    r = montar_redes([bo(1, dado("chave_pix", CHAVE, comprovado=True)), bo(2, dado("telefone", CHAVE, comprovado=True))])
+    assert _ligacoes(r)[0]["comprovada"] is True
+
+
+def test_valor_no_relato_e_no_comprovante_do_mesmo_bo_conta_como_comprovado():
+    r = montar_redes([
+        bo(1, dado("chave_pix", CHAVE, trecho="no relato", comprovado=True),
+           dado("chave_pix", CHAVE, fonte="comprovante_pix", trecho="no comprovante", comprovado=True)),
+        bo(2, dado("chave_pix", CHAVE, fonte="conversa", comprovado=True)),
+    ])
+    assert _ligacoes(r)[0]["comprovada"] is True
+    assert _ligacoes(r)[0]["trechos"][0] == "no comprovante"
+
+
+@pytest.mark.parametrize("em_a, em_b, esperado", [(True, True, True), (True, False, False), (None, None, False)])
+def test_ligacao_provavel_comprovada_pelos_identificadores_dos_dois_lados(em_a, em_b, esperado):
+    r = montar_redes([bo(1, dado("chave_pix", CHAVE, comprovado=em_a), *MARCOS),
+                      bo(2, dado("chave_pix", CHAVE_TROCADA, comprovado=em_b), dado("nome", "M S LIMA"), dado("banco", "AUR"))])
+    (ligacao,) = _ligacoes(r)
+    assert ligacao["tipo"] == "provavel" and ligacao["comprovada"] is esperado
+    assert ligacao["motivo"] == f"chave a 1 dígito ({CHAVE} × {CHAVE_TROCADA}), nome e banco compatíveis"
+
+
+def test_par_ligado_por_dois_dados_fica_com_o_comprovado():
+    r = montar_redes([bo(1, dado("chave_pix", CHAVE), dado("conta", "AUR-0001-0045123-9", comprovado=True)),
+                      bo(2, dado("chave_pix", CHAVE), dado("conta", "AUR-0001-0045123-9", comprovado=True))])
+    (ligacao,) = _ligacoes(r)
+    assert ligacao["comprovada"] is True and ligacao["motivo"] == "mesma conta AUR-0001-0045123-9"
+
+
+# ---------------- duas chaves do mesmo campo no mesmo BO ----------------
+
+DUAS_CHAVES = (dado("chave_pix", CHAVE_TROCADA, trecho="relato com erro"),
+               dado("chave_pix", CHAVE, fonte="comprovante_pix", trecho="comprovante", comprovado=True))
+
+
+def test_duas_chaves_no_mesmo_bo_nao_ligam_o_bo_a_ele_mesmo():
+    ligacoes, travas_ = calcular_ligacoes([bo(1, *DUAS_CHAVES, *MARCOS)])
+    assert ligacoes == [] and travas_ == []
+    r = montar_redes([bo(1, *DUAS_CHAVES, *MARCOS), bo(2, dado("chave_pix", "11977776666"))])
+    assert grupos(r) == [] and r["travas"] == []
+
+
+@pytest.mark.parametrize("outra, comprovada", [(CHAVE, True), (CHAVE_TROCADA, False)])
+def test_duas_chaves_no_mesmo_bo_ligam_como_certa_sem_trava(outra, comprovada):
+    # O outro BO não tem nome nem banco: sem a guarda, sairia uma trava de vizinho.
+    r = montar_redes([bo(1, *DUAS_CHAVES), bo(2, dado("chave_pix", outra, comprovado=True))])
+    (ligacao,) = _ligacoes(r)
+    assert (ligacao["a"], ligacao["b"], ligacao["tipo"]) == ("BO-0001", "BO-0002", "certa")
+    assert ligacao["comprovada"] is comprovada
+    assert r["travas"] == []
+
+
+def test_duas_chaves_no_mesmo_bo_juntam_quem_tem_cada_uma():
+    r = montar_redes([bo(1, *DUAS_CHAVES), bo(2, dado("chave_pix", CHAVE)), bo(3, dado("chave_pix", CHAVE_TROCADA))])
+    assert grupos(r) == [["BO-0001", "BO-0002", "BO-0003"]]
+    assert all(l["a"] != l["b"] and l["tipo"] == "certa" for l in _ligacoes(r))
+    assert r["travas"] == []
