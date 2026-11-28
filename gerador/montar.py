@@ -16,6 +16,7 @@ import re
 import sys
 from pathlib import Path
 
+from rastro.comum.bancos import BANCOS
 from rastro.comum.modelos import BO, Contestacao
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -28,7 +29,16 @@ EMAIL = re.compile(r"[\w.+-]+\s?@\s?[\w-]+(?:\.[\w-]+)+")
 ALEATORIA = re.compile(r"\b[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}\b", re.IGNORECASE)
 TELEFONE = re.compile(r"(?<![\d*])(?:\+?55\s?)?\(?\d{2}\)?[\s.]?(?:9[\s.]?)?\d{4}[\s.-]?\d{4}(?!\d)")
 SAC = re.compile(r"\b0800[\s.-]?\d{3}[\s.-]?\d{4}\b")
-CONTA = re.compile(r"\b(?:cc|conta|c/c)\s*:?\s*(\d{3,7})-(\d)\b", re.IGNORECASE)
+COD_DO_APELIDO = {a.lower(): cod for cod, b in BANCOS.items() for a in [b["nome"], *b["apelidos"]]}
+_APELIDOS = "|".join(re.escape(a) for a in sorted(COD_DO_APELIDO, key=len, reverse=True))
+CONTA_ID = re.compile(r"\b(" + "|".join(BANCOS) + r")-(\d{4})-(\d{7})-(\d)\b")
+# banco e agência são opcionais, mas, quando aparecem junto da conta, têm que bater com a ficha
+CONTA = re.compile(
+    r"(?:\b(?P<banco>" + _APELIDOS + r")\b[\s,]*)?"
+    r"(?:\b(?:ag[eê]ncia|ag)\.?\s*:?\s*(?P<ag>\d{1,4})[\s,]*)?"
+    r"\b(?:cc|conta|c/c)\s*:?\s*(?P<cc>\d{3,7})-(?P<dv>\d)\b",
+    re.IGNORECASE,
+)
 CPF = re.compile(r"\*{3}\.\d{3}\.\d{3}-\*{2}")
 BANCOS_REAIS = re.compile(
     r"\b(ita[uú]|bradesco|santander|caixa econ[oô]mica|banco do brasil|nubank|banco inter|c6 bank|btg|sicredi|sicoob|"
@@ -54,10 +64,12 @@ def problemas(texto: str, obrigatorias: list[str], permitidos: dict) -> list[str
     erros = [f"falta a forma obrigatória {f!r}" for f in obrigatorias if not contem(texto, f)]
     chaves = {k.lower().replace("-", "") for k in permitidos.get("chave", [])}
     fones = {digitos(x) for k in ("chave", "telefone_vitima", "sac", "central_feiraja") for x in permitidos.get(k, [])}
-    contas = set()
-    for cid in permitidos.get("conta", []):
-        _, ag, cc, dv = cid.split("-")
-        contas |= {(cc, dv), (cc.lstrip("0"), dv)}
+    contas = [cid.split("-") for cid in permitidos.get("conta", [])]
+
+    def conta_permitida(cod, ag, cc, dv) -> bool:
+        return any(int(cc) == int(c) and dv == d and (ag is None or int(ag) == int(a)) and (cod is None or cod == b)
+                   for b, a, c, d in contas)
+
     sobra = texto
     for m in EMAIL.finditer(texto):
         if re.sub(r"\s", "", m.group()).lower() not in chaves:
@@ -71,8 +83,13 @@ def problemas(texto: str, obrigatorias: list[str], permitidos: dict) -> list[str
         if digitos(m.group()) not in fones:
             erros.append(f"0800 fora da ficha: {m.group()!r}")
         sobra = sobra.replace(m.group(), " ")
+    for m in CONTA_ID.finditer(sobra):
+        if not conta_permitida(*m.groups()):
+            erros.append(f"conta fora da ficha: {m.group()!r}")
+        sobra = sobra.replace(m.group(), " ")
     for m in CONTA.finditer(sobra):
-        if (m.group(1), m.group(2)) not in contas:
+        cod = COD_DO_APELIDO[m["banco"].lower()] if m["banco"] else None
+        if not conta_permitida(cod, m["ag"], m["cc"], m["dv"]):
             erros.append(f"conta fora da ficha: {m.group()!r}")
         sobra = sobra.replace(m.group(), " ")
     for m in TELEFONE.finditer(sobra):
