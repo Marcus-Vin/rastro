@@ -1,0 +1,184 @@
+"""Confere o corpus do P1 (dados/exemplo/ e, quando existir, dados/) contra o gabarito e as regras da issue #1."""
+
+import json
+import re
+from datetime import date, datetime
+from pathlib import Path
+
+import pytest
+
+from rastro.comum.bancos import BANCOS
+from rastro.comum.modelos import BO, Conta, Contestacao, Extrato, Gabarito
+
+RAIZ = Path(__file__).resolve().parents[1]
+DATA_REFERENCIA = date(2026, 11, 28)
+PASTAS = [p for p in (RAIZ / "dados" / "exemplo", RAIZ / "dados") if (p / "gabarito.json").exists()]
+
+BANCOS_REAIS = re.compile(
+    r"\b(ita[uú]|bradesco|santander|caixa econ[oô]mica|banco do brasil|nubank|banco inter|c6 bank|btg|sicredi|sicoob|"
+    r"picpay|mercado pago|mercado livre|olx|pagbank|pagseguro|banrisul|neon)\b",
+    re.IGNORECASE,
+)
+PROIBIDAS = re.compile(r"quadrilha|brecha|golpes resolvidos|mapa de crime|proteger o idoso", re.IGNORECASE)
+E2E = re.compile(r"^E(\d{8})(\d{12})[A-Z0-9]{11}$")
+
+
+def ler_jsonl(caminho: Path) -> list[dict]:
+    if not caminho.exists():
+        return []
+    return [json.loads(l) for l in caminho.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+@pytest.fixture(params=PASTAS, ids=lambda p: p.relative_to(RAIZ).as_posix())
+def corpus(request):
+    pasta = request.param
+    return {
+        "pasta": pasta,
+        "bos": ler_jsonl(pasta / "bos.jsonl"),
+        "meds": ler_jsonl(pasta / "contestacoes.jsonl"),
+        "contas": ler_jsonl(pasta / "contas.jsonl"),
+        "extratos": ler_jsonl(pasta / "extratos.jsonl"),
+        "gabarito": json.loads((pasta / "gabarito.json").read_text(encoding="utf-8")),
+        "lote": json.loads((pasta / "lote_novo.json").read_text(encoding="utf-8")),
+    }
+
+
+def textos(c) -> list[str]:
+    saida = []
+    for b in c["bos"]:
+        saida.append(b["texto"])
+        saida.extend(a["texto"] for a in b["anexos"])
+    saida.extend(m["texto"] for m in c["meds"])
+    return saida
+
+
+def test_registros_validam_nos_modelos(corpus):
+    for b in corpus["bos"]:
+        BO.model_validate(b)
+    for m in corpus["meds"]:
+        Contestacao.model_validate(m)
+    for c in corpus["contas"]:
+        Conta.model_validate(c)
+    for e in corpus["extratos"]:
+        Extrato.model_validate(e)
+    Gabarito.model_validate(corpus["gabarito"])
+
+
+def test_ids_unicos(corpus):
+    for chave, campo in (("bos", "id"), ("meds", "id"), ("contas", "conta_id"), ("extratos", "conta_id")):
+        ids = [r[campo] for r in corpus[chave]]
+        assert len(ids) == len(set(ids)), chave
+    rec = [m["recuperacao_id"] for m in corpus["meds"]]
+    assert len(rec) == len(set(rec))
+
+
+def test_gabarito_cobre_o_corpus(corpus):
+    g = corpus["gabarito"]
+    itens = [i for r in g["redes"] for i in r["itens"]] + g["soltos"]
+    assert len(itens) == len(set(itens)), "item em mais de uma rede ou em rede e soltos"
+    corpus_ids = {b["id"] for b in corpus["bos"]} | {m["id"] for m in corpus["meds"]}
+    if corpus["bos"]:
+        assert set(itens) == corpus_ids
+    else:  # textos ainda não montados: só as contestações estão em dados/
+        assert {m["id"] for m in corpus["meds"]} == {i for i in itens if i.startswith("MED-")}
+
+
+def test_armadilhas_apontam_coisas_reais(corpus):
+    g = corpus["gabarito"]
+    conhecidos = {i for r in g["redes"] for i in r["itens"]} | set(g["soltos"]) | {c["conta_id"] for c in corpus["contas"]}
+    tipos = {a["tipo"] for a in g["armadilhas"]}
+    assert len(tipos) == 8
+    for a in g["armadilhas"]:
+        assert a["itens"] and set(a["itens"]) <= conhecidos, a
+    rede_de = {i: r["rede_id"] for r in g["redes"] for i in r["itens"]}
+    for a in g["armadilhas"]:
+        if a["nao_pode_juntar"]:
+            redes = [rede_de[i] for i in a["itens"] if i in rede_de]
+            assert len(redes) == len(set(redes)), f"armadilha {a['tipo']} com dois itens da mesma rede"
+
+
+def test_contas_e_extratos(corpus):
+    g = corpus["gabarito"]
+    contas = {c["conta_id"] for c in corpus["contas"]}
+    assert contas == {e["conta_id"] for e in corpus["extratos"]}
+    das_redes = {c for r in g["redes"] for c in r["contas"]}
+    assert das_redes <= contas
+    assert set(g["contas_honestas"]) == contas - das_redes
+    for m in corpus["meds"]:
+        assert m["conta_recebedora"] in contas
+
+
+def test_conta_central_so_nos_extratos(corpus):
+    centrais = {r["conta_central"] for r in corpus["gabarito"]["redes"]}
+    contas = {c["conta_id"] for c in corpus["contas"]}
+    assert not centrais & contas
+    assert not centrais & {m["conta_recebedora"] for m in corpus["meds"]}
+    for t in textos(corpus):
+        for central in centrais:
+            _, ag, cc, dv = central.split("-")
+            assert central not in t and f"{cc}-{dv}" not in t and f"{cc.lstrip('0')}-{dv}" not in t
+    por_conta = {e["conta_id"]: e["lancamentos"] for e in corpus["extratos"]}
+    for r in corpus["gabarito"]["redes"]:
+        for c in r["contas"]:
+            assert any(l["tipo"] == "saida" and l["contraparte"] == r["conta_central"] for l in por_conta[c])
+
+
+def test_e2e_bate_com_extrato(corpus):
+    ispbs = {b["ispb"] for b in BANCOS.values()}
+    entradas = {
+        (e["conta_id"], l["e2e"]) for e in corpus["extratos"] for l in e["lancamentos"] if l["tipo"] == "entrada"
+    }
+    for m in corpus["meds"]:
+        achou = E2E.match(m["e2e"])
+        assert achou and achou.group(1) in ispbs, m["e2e"]
+        assert achou.group(2) == re.sub(r"\D", "", m["pago_em"])
+        assert (m["conta_recebedora"], m["e2e"]) in entradas
+
+
+def test_laranjas_repassam_rapido(corpus):
+    por_conta = {e["conta_id"]: e["lancamentos"] for e in corpus["extratos"]}
+    for r in corpus["gabarito"]["redes"]:
+        for c in r["contas"]:
+            ls = por_conta[c]
+            for i, l in enumerate(ls):
+                if l["tipo"] != "entrada":
+                    continue
+                t = datetime.fromisoformat(l["em"])
+                saidas = [datetime.fromisoformat(s["em"]) for s in ls if s["tipo"] == "saida"]
+                assert any(0 < (s - t).total_seconds() / 60 <= 10 for s in saidas), (c, l)
+
+
+def test_marcacoes_sozinhas_nao_acham_a_r1(corpus):
+    marcas = {c["conta_id"]: c.get("marcacoes_fraude", 0) for c in corpus["contas"]}
+    r1 = next(r for r in corpus["gabarito"]["redes"] if r["rede_id"] == "R-1")
+    assert not all(marcas[c] > 0 for c in r1["contas"])
+
+
+def test_prazo_e_status_das_contestacoes(corpus):
+    for m in corpus["meds"]:
+        aberta = datetime.fromisoformat(m["aberta_em"])
+        pago = datetime.fromisoformat(m["pago_em"])
+        assert pago <= aberta and (aberta - pago).days <= 80, m["id"]
+        recente = (DATA_REFERENCIA - aberta.date()).days < 7
+        assert (m["status"] == "em_analise") == recente, m["id"]
+        assert m["status"] in {"em_analise", "aprovada", "rejeitada"}
+        assert len(m["texto"]) <= 2000
+
+
+def test_lote_novo(corpus):
+    bos = {b["id"]: b for b in corpus["bos"]}
+    assert "BO-0001" in corpus["lote"]
+    if bos:
+        for i in corpus["lote"]:
+            assert bos[i]["registrado_em"] in {"2026-11-27", "2026-11-28"}, i
+
+
+def test_sem_banco_real_nem_palavra_proibida(corpus):
+    tudo = list(textos(corpus))
+    tudo += [json.dumps(c, ensure_ascii=False) for c in corpus["contas"]]
+    tudo.append(json.dumps(corpus["gabarito"], ensure_ascii=False))
+    for t in tudo:
+        assert not BANCOS_REAIS.search(t), t
+        assert not PROIBIDAS.search(t), t
+    nomes = {b["nome"] for b in BANCOS.values()}
+    assert {c["banco"] for c in corpus["contas"]} <= nomes
