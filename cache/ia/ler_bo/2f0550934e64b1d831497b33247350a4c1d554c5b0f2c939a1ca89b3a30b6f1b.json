@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "2f0550934e64b1d831497b33247350a4c1d554c5b0f2c939a1ca89b3a30b6f1b",
+  "data": "2026-11-28T17:33:49+00:00",
+  "entrada": {
+    "id": "BO-0098",
+    "texto": "reservei uma casa de praia, a dona falou \"metade agora e metade na entrega das chaves\". paguei R$ 850 na litoral ag 6 cc 409175-9. a casa nem existia. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Anfitriã: faz a reserva hoje que eu bloqueio a data\nEdson: pode ser metade?\nAnfitriã: pode sim"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 850",
+        "papel": "vitima",
+        "trecho": "paguei R$ 850 na litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "metade agora e metade na entrega das chaves",
+        "papel": "golpista",
+        "trecho": "\"metade agora e metade na entrega das chaves\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Edson",
+        "papel": "golpista",
+        "trecho": "Edson: pode ser metade?",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "faz a reserva hoje que eu bloqueio a data",
+        "papel": "golpista",
+        "trecho": "faz a reserva hoje que eu bloqueio a data",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

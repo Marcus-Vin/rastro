@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "7bcc0474d0516ab158d1164bb7b808c636a77223b8be080a10aa0d6a40908077",
+  "data": "2026-11-28T17:32:23+00:00",
+  "entrada": {
+    "id": "MED-0055",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei R$ 780 num celular anteontem e o vendedor sumiu"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 780",
+        "papel": "vitima",
+        "trecho": "paguei R$ 780 num celular anteontem",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "anteontem",
+        "papel": "vitima",
+        "trecho": "num celular anteontem",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

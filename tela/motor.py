@@ -1,6 +1,6 @@
 """O que a plataforma chama nos blocos de P2 e P3.
 
-Cada função tenta primeiro o código do dono (rastro.policia, rastro.hub...).
+Cada função tenta primeiro o código do dono (rastro.policia, rastro.coaf, rastro.hub...).
 Enquanto ele não existe, usa uma versão de exemplo, que a tela marca como tal.
 """
 
@@ -8,14 +8,12 @@ import hashlib
 import importlib
 import json
 import os
-import secrets
 from datetime import datetime
 
 import networkx as nx
 import streamlit as st
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey, X25519PublicKey
 
 from tela import dados
 
@@ -29,6 +27,14 @@ class CofreRecusado(Exception):
 
 
 def _funcao(modulo: str, nome: str):
+    # No modo exemplo, a demonstração usa só os dados de exemplo: nunca chama o motor real,
+    # que leria BOs fora do cache (e falharia sem chave) ou procuraria contas que o exemplo não tem.
+    if dados.modo() == "exemplo":
+        return None
+    return _importar(modulo, nome)
+
+
+def _importar(modulo: str, nome: str):
     try:
         return getattr(importlib.import_module(modulo), nome)
     except (ImportError, AttributeError):
@@ -64,7 +70,13 @@ def ler_bo(bo: dict, ao_vivo: bool = False) -> dict:
     ex = dados.ao_vivo_exemplo()
     if ex and _sem_espaco(bo["texto"]) == _sem_espaco(ex["texto"]):
         return {"id": bo["id"], "dados": ex["resultado"]["dados"]}
-    raise Indisponivel("a leitura de um BO novo precisa do leitor do P2 (rastro.policia.ler_bo) e da chave da API")
+    # BO escrito na hora: não tem leitura gravada, então quem lê é a IA de verdade, mesmo no modo exemplo.
+    leitor = _importar("rastro.policia", "ler_bo")
+    if not tem_chave():
+        raise Indisponivel("para ler um BO escrito na hora, coloque a ANTHROPIC_API_KEY no .env")
+    if not leitor:
+        raise Indisponivel("o leitor de BOs (rastro.policia.ler_bo) não está instalado")
+    return leitor(bo, forcar_ao_vivo=True)
 
 
 def identificadores(item: dict) -> set[str]:
@@ -78,7 +90,9 @@ def identificadores(item: dict) -> set[str]:
 
 def montar_redes(itens: dict[str, dict]) -> tuple[list[dict], list[dict]]:
     """Devolve (grupos, travas) para os itens já lidos."""
-    f = _funcao("rastro.policia", "montar_redes")
+    # As redes saem sempre do motor do P2 quando ele está instalado, também no modo exemplo:
+    # o grafo da tela tem de mostrar o que o motor liga, inclusive para um BO escrito na hora.
+    f = _importar("rastro.policia", "montar_redes")
     if f:
         r = f(list(itens.values()))
         grupos = r["grupos"]["grupos"] if isinstance(r["grupos"], dict) else r["grupos"]
@@ -133,30 +147,62 @@ def _trecho_de(item: dict, ident: str) -> str:
     return ""
 
 
-# ---------------- Hub cego (P3) ----------------
+# ---------------- COAF simulado (P5) ----------------
 
-def _mul(k: bytes, u: bytes) -> bytes:
-    return X25519PrivateKey.from_private_bytes(k).exchange(X25519PublicKey.from_public_bytes(u))
-
-
-def _h(x: str) -> bytes:
-    return hashlib.sha256(b"rastro-psi|" + x.encode()).digest()
+LIMITE_ALVOS = 20
+AVISO_RIF = "Relatório de inteligência. Não é prova. Uso restrito ao procedimento informado."
 
 
-def cruzar(ids_policia: list[str], ids_banco: dict[str, int]) -> dict:
-    f = _funcao("rastro.hub.psi", "cruzar")
+def pedir_rif(pedido: dict) -> dict:
+    """Pedido pelo SEI-C simulado. Devolve {"status": "rif" | "nada_encontrado" | "recusado", "rif", "motivo"}."""
+    f = _funcao("rastro.coaf", "pedir_rif")
     if f:
-        return f(ids_policia, ids_banco)
-    a, b = secrets.token_bytes(32), secrets.token_bytes(32)
-    pol = [(x, _mul(b, _mul(a, _h(x))).hex()) for x in ids_policia]
-    ban = [(y, _mul(a, _mul(b, _h(y))).hex()) for y in ids_banco]
-    conjunto = {c for _, c in ban}
-    batidas = [c for _, c in pol if c in conjunto]
-    return {
-        "policia": [c for _, c in pol], "banco": [c for _, c in ban], "batidas": batidas,
-        "policia_ve": [{"cifrado": c, "identificador": x, "contestacoes": ids_banco[x]} for x, c in pol if c in conjunto],
-        "banco_ve": {"quantos_bateram": len(batidas)},
-    }
+        return f(pedido)
+    proc = pedido.get("procedimento") or {}
+    if not (proc.get("tipo") and proc.get("numero")) or not pedido.get("motivo"):
+        return {"status": "recusado", "rif": None, "motivo": "falta o procedimento (tipo e número) ou o motivo"}
+    if not pedido.get("medidas_anteriores"):
+        return {"status": "recusado", "rif": None, "motivo": "o RIF não pode ser a primeira medida da investigação"}
+    if len(pedido.get("alvos", [])) > LIMITE_ALVOS:
+        return {"status": "recusado", "rif": None,
+                "motivo": f"mais de {LIMITE_ALVOS} alvos: pedido genérico é pesca"}
+    base = dados.coaf_comunicacoes()
+    alvos = {a.split(":", 1)[1] for a in pedido["alvos"] if a.startswith("conta:")}
+    dos_alvos = [c for c in base if c["conta_id"] in alvos]
+    if not dos_alvos:
+        return {"status": "nada_encontrado", "rif": None, "motivo": "nenhuma comunicação sobre os alvos na base"}
+    ligadas = {cp["conta_id"] for c in dos_alvos for cp in c["contrapartes"]}
+    das_contrapartes = [c for c in base if c["conta_id"] in ligadas and c["conta_id"] not in alvos]
+    recebido: dict[str, float] = {}
+    for c in dos_alvos:
+        for cp in c["contrapartes"]:
+            recebido[cp["conta_id"]] = recebido.get(cp["conta_id"], 0.0) + cp["enviado"]
+    envolvidos = [{"nome": c["titular_nome"], "cpf_mascarado": c["titular_cpf_mascarado"], "contas": [c["conta_id"]],
+                   "papel": "titular" if c["conta_id"] in alvos else "contraparte"} for c in dos_alvos + das_contrapartes]
+    periodos = [x for c in dos_alvos for x in c["movimentacao"]["periodo"]]
+    principais = sorted(({"conta_id": k, "recebido": v} for k, v in recebido.items() if k not in alvos),
+                        key=lambda x: -x["recebido"])
+    topo = principais[0] if principais else None
+    narrativa = (f"{len(dos_alvos)} contas dos alvos foram comunicadas por {len({c['banco'] for c in dos_alvos})} "
+                 f"instituições, com {sum(c['movimentacao']['pagadores_distintos'] for c in dos_alvos)} pagadores distintos "
+                 "e repasse rápido.")
+    if topo:
+        narrativa += (f" A principal contraparte é a conta {topo['conta_id']}, que recebeu R$ {topo['recebido']:,.2f}"
+                      .replace(",", "X").replace(".", ",").replace("X", ".") + " das contas dos alvos.")
+    rif = {"id": "RIF-" + pedido.get("id", "SEIC-0000").split("-")[-1], "modalidade": "intercambio",
+           "pedido_id": pedido.get("id"), "produzido_em": agora()[:10], "destinatario": pedido.get("delegacia"),
+           "envolvidos": envolvidos, "comunicacoes": [c["id"] for c in dos_alvos + das_contrapartes],
+           "movimentacao": {"periodo": [min(periodos), max(periodos)],
+                            "creditos": sum(c["movimentacao"]["creditos"] for c in dos_alvos),
+                            "debitos": sum(c["movimentacao"]["debitos"] for c in dos_alvos),
+                            "pagadores_distintos": sum(c["movimentacao"]["pagadores_distintos"] for c in dos_alvos)},
+           "contrapartes_principais": principais, "narrativa": narrativa, "aviso": AVISO_RIF}
+    return {"status": "rif", "rif": rif, "motivo": ""}
+
+
+def comunicacoes_do_banco() -> list[dict]:
+    """O que o Rastro Banco comunicou ao COAF. O banco não fica sabendo se virou RIF."""
+    return [c for c in dados.coaf_comunicacoes() if c.get("origem") == "rastro_banco"]
 
 
 # ---------------- Cofre (P3) ----------------
@@ -189,20 +235,21 @@ def assinar(pedido: dict) -> dict:
     return assinado
 
 
-def abrir(pedido_assinado: dict, contas_que_bateram: list[str]) -> list[dict]:
+def abrir(pedido_assinado: dict, contas_permitidas: list[str]) -> list[dict]:
+    """Só abre contas da rede da polícia ou do RIF, com a assinatura do juiz."""
     f = _funcao("rastro.hub.cofre", "abrir")
     if f:
         try:
-            return f(pedido_assinado, contas_que_bateram)
+            return f(pedido_assinado, contas_permitidas)
         except Exception as e:  # o CofreRecusado do P3
             if type(e).__name__ == "CofreRecusado":
                 raise CofreRecusado(str(e)) from e
             raise
     if dados.modo() == "real":
         raise Indisponivel("no modo real, o extrato só sai do cofre do P3 (rastro.hub.cofre.abrir)")
-    fora = [c for c in pedido_assinado["contas"] if c not in contas_que_bateram]
+    fora = [c for c in pedido_assinado["contas"] if c not in contas_permitidas]
     if fora:
-        raise CofreRecusado(f"conta fora do cruzamento: {', '.join(fora)}. Quebra genérica é anulada.")
+        raise CofreRecusado(f"conta fora da rede e do RIF: {', '.join(fora)}. Quebra genérica é anulada.")
     try:
         _chave_juiz().public_key().verify(bytes.fromhex(pedido_assinado.get("assinatura", "")),
                                           _bytes_pedido(pedido_assinado))

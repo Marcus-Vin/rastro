@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "ed5291473f07b90ea4a15f11618488617df470854be4f4518c06f8e4bd1d338f",
+  "data": "2026-11-28T17:32:21+00:00",
+  "entrada": {
+    "id": "MED-0034",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a contestação de um Pix de 290 reais realizado ontem à noite para a chave daniela.negocios33 @ correio.example, referente a uma taxa de trabalho online que se revelou golpe."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "290 reais",
+        "papel": "vitima",
+        "trecho": "Pix de 290 reais realizado ontem à noite",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "ontem à noite",
+        "papel": "vitima",
+        "trecho": "realizado ontem à noite para a chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "daniela.negocios33 @ correio.example",
+        "papel": "golpista",
+        "trecho": "para a chave daniela.negocios33 @ correio.example",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

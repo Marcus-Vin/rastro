@@ -1,0 +1,101 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "fa343c1fa07f1d1bbcb09fe402ba31120be5251543183e635615b9f90a3a4aca",
+  "data": "2026-11-28T17:34:06+00:00",
+  "entrada": {
+    "id": "BO-0146",
+    "texto": "aluguei casa de praia, a dona beatriz rocha melo disse que era metade agora e o resto na chegada. paguei R$ 600 na ag 18 conta 180989-8. cheguei la e nao tinha casa nenuma.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 03/10/2026 09:58\nValor: R$ 600,00\nDestino: BEATRIZ ROCHA MELO\nCPF: ***.881.782-**\nInstituição: BANCO LITORAL\nChave Pix: dd3db371-bd05-0bf3-7fa2-c8575c429431\nID: E99000001202610030958HSATMWFN1Q0"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Beatriz: metade agora e metade na entrega das chaves\nAndré: fechado\nBeatriz: mando o endereço depois"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "beatriz rocha melo",
+        "papel": "golpista",
+        "trecho": "a dona beatriz rocha melo disse",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 600",
+        "papel": "vitima",
+        "trecho": "paguei R$ 600 na ag",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "ag 18 conta 180989-8",
+        "papel": "golpista",
+        "trecho": "paguei R$ 600 na ag 18 conta 180989-8.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 600,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 600,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "03/10/2026 09:58",
+        "papel": "vitima",
+        "trecho": "Data: 03/10/2026 09:58",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "BEATRIZ ROCHA MELO",
+        "papel": "golpista",
+        "trecho": "Destino: BEATRIZ ROCHA MELO",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.881.782-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.881.782-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO LITORAL",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO LITORAL",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "dd3db371-bd05-0bf3-7fa2-c8575c429431",
+        "papel": "golpista",
+        "trecho": "Chave Pix: dd3db371-bd05-0bf3-7fa2-c8575c429431",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202610030958HSATMWFN1Q0",
+        "papel": "vitima",
+        "trecho": "ID: E99000001202610030958HSATMWFN1Q0",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "metade agora e metade na entrega das chaves",
+        "papel": "golpista",
+        "trecho": "Beatriz: metade agora e metade na entrega das chaves",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

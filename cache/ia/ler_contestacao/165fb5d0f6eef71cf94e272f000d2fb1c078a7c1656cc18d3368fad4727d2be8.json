@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "165fb5d0f6eef71cf94e272f000d2fb1c078a7c1656cc18d3368fad4727d2be8",
+  "data": "2026-11-28T17:32:38+00:00",
+  "entrada": {
+    "id": "MED-0124",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "pô, no domingo paguei 350 reais pro severino.pix7 @ correio.example, taxa de trampo online. nada caiu"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "severino.pix7 @ correio.example",
+        "papel": "golpista",
+        "trecho": "pro severino.pix7 @ correio.example",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "severino",
+        "papel": "golpista",
+        "trecho": "pro severino",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "350 reais",
+        "papel": "vitima",
+        "trecho": "paguei 350 reais",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "no domingo",
+        "papel": "vitima",
+        "trecho": "no domingo paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

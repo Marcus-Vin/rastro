@@ -1,0 +1,125 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "95b1eebc16f1317f08614e85c837aa7b6bfdfca3b6f21248a2d879d011f0692d",
+  "data": "2026-11-28T17:34:23+00:00",
+  "entrada": {
+    "id": "BO-0193",
+    "texto": "No domingo, dia 1º de novembro, recebi mensagem da Juliana, do RH da Conecta Talentos, com uma oferta de trabalho em casa. Ela explicou que \"é só curtir e avaliar produtos, você ganha de 50 a 300 por dia\" e me colocou num grupo com outras pessoas. No primeiro dia recebi alguns reais, o que me deixou confiante. À tarde ela disse que, para sacar o que eu tinha acumulado, \"pra liberar o saque precisa pagar a taxa de ativação da conta\". Paguei R$ 240 na chave daniela.negocios33@correio.example, bc aurora, perto das cinco horas. Depois do pagamento o saque não saiu e me pediram mais dinheiro. Liguei para o 0800 701 1100 do meu banco. Telefone para contato: +55 83 98973-8874.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 01/11/2026 16:48\nValor: R$ 240,00\nDestino: DANIELA SOUZA LIMA\nCPF: ***.267.381-**\nInstituição: BANCO AURORA\nChave Pix: daniela.negocios33@correio.example\nID: E99000001202611011648E8753L621YT"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "recebi mensagem da Juliana, do RH da Conecta Talentos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia",
+        "papel": "golpista",
+        "trecho": "\"é só curtir e avaliar produtos, você ganha de 50 a 300 por dia\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pra liberar o saque precisa pagar a taxa de ativação da conta",
+        "papel": "golpista",
+        "trecho": "\"pra liberar o saque precisa pagar a taxa de ativação da conta\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "daniela.negocios33@correio.example",
+        "papel": "golpista",
+        "trecho": "Paguei R$ 240 na chave daniela.negocios33@correio.example, bc aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc aurora",
+        "papel": "golpista",
+        "trecho": "correio.example, bc aurora, perto das cinco horas",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 240",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 240 na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "+55 83 98973-8874",
+        "papel": "golpista",
+        "trecho": "Telefone para contato: +55 83 98973-8874.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 701 1100",
+        "papel": "instituicao",
+        "trecho": "Liguei para o 0800 701 1100 do meu banco.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "01/11/2026 16:48",
+        "papel": "vitima",
+        "trecho": "Data: 01/11/2026 16:48",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 240,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 240,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "DANIELA SOUZA LIMA",
+        "papel": "golpista",
+        "trecho": "Destino: DANIELA SOUZA LIMA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.267.381-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.267.381-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "daniela.negocios33@correio.example",
+        "papel": "golpista",
+        "trecho": "Chave Pix: daniela.negocios33@correio.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202611011648E8753L621YT",
+        "papel": "vitima",
+        "trecho": "ID: E99000001202611011648E8753L621YT",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

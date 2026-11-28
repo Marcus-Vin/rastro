@@ -11,6 +11,21 @@
 >
 > Os trechos abaixo que ainda falam em hub ou PSI estão marcados como **(substituído)**. Cada dono atualiza a própria seção.
 
+## Onde cada bloco está (28/11/2026, 13h)
+
+> Fotografia para alinhar o time antes do congelamento das 14h. Quem mudar de estado atualiza a própria linha.
+
+| Bloco | Na `main` | Em andamento | Falta antes das 14h |
+|---|---|---|---|
+| **P1**: corpus, gabarito e placar | Corpus completo (200 BOs, 175 contestações, contas, extratos, `lote_novo.json`), gabarito, placar (busca exata, prompt único, polícia + RIF), BOs de ataque e chaves Pix nas comunicações do COAF (PRs #3, #4, #5, #6, #9, #19, #27, #29). | Nada aberto. | Rodar o placar com as saídas reais do P2 quando elas entrarem. |
+| **P2**: Rastro Polícia | Só o esqueleto (`rastro/policia/__init__.py`). | PRs #20 a #26 e #31 abertos (`citacao`, `genericos`, `normalizar`, `ia`, `ler_bo`, esteira, `montar_redes`, Neo4j), revisados; a branch `p2-integracao` junta todos. | Mergear na `main`; gravar o cache do replay (ao vivo só com o ok do time); confirmar com o P5 o consumidor do RIF (#18). **O #26 e o #31 acrescentam `neo4j==5.28.8` ao `requirements.txt`: precisa do ok do time.** |
+| **P3**: Rastro Banco, cofre e log | Só o esqueleto (`rastro/banco/` e `rastro/hub/` com `__init__.py`). | Nenhuma branch publicada. | `rastro.hub.cofre` com `criar_pedido`, `assinar` e `abrir(pedido_assinado, contas_permitidas)` (contrato no Bloco 4). Sem isso, vale o plano B: a tela abre o cofre de exemplo e declara. |
+| **P4**: plataforma e pitch | O commit zero da tela (`app.py`, `tela/`). | PR #37 (`p4-tela-rif`, revisão do Marcus-Vin): a abertura em `web/`, o guia de 6 passos, o fluxo do RIF na tela, o juiz simulado, menos texto, animações, logo novo e o modo exemplo isolado do motor real; 18 testes em `tests/test_tela.py`. Junto com a `main` atual (com o P2 parcial), passam os 153 testes e a demo vai até o fim sem exceção. | Mergear o #37 (antes do #42); atualizar o `PITCH.md` para o fluxo do RIF. |
+| **P5**: RIF e COAF simulado | Nada (`rastro/coaf/` não existe). | Nenhuma branch publicada. | `rastro.coaf.pedir_rif(pedido)` com o contrato do Bloco 4. Sem isso, a tela usa o COAF de exemplo, que casa só por `conta:`; o do P5 deve casar também por `chave:` (PR #29). |
+| **Integração** (a pedido do Nícolas) | Revisões publicadas nos PRs do P2; código de entrega ainda em PR. | PR #42 (`entrega-verificacao-rif`, base no #37): `verificar_entrega.py`, `tests/test_verificar_entrega.py` e `tests/test_fluxo_produto.py`; revisão pedida ao `edudolivs`. Jornada lote → rede → RIF → juiz → cofre → auditoria → reinício validada; 71 testes selecionados passaram na combinação com o #37 e a `main`. O isolamento do modo exemplo ficou com o P4, no #37. | Revisar e integrar o #37 antes do #42; conferir as saídas reais quando os motores e o cache estiverem disponíveis. |
+
+**Riscos para as 14h:** P3 e P5 sem código publicado (a demo cai no plano B, declarado na tela); o P2 ainda fora da `main`; `neo4j` no `requirements.txt` sem acordo; o repositório precisa ficar público antes das 16h (dono: Marcus-Vin).
+
 ## O objetivo
 
 O júri tem que sair pensando: **"eles atacaram um problema gigante do Brasil com uma engenharia que ninguém tinha feito"**.
@@ -478,9 +493,19 @@ Na tela, o hub mostra só os valores cifrados (o hex cortado), acendendo onde ba
 
 ## Bloco 4 (P4): a plataforma do investigador + pitch
 
+> **Mudou em 28/11/2026, às 13h (decidido pelo P4 com o mentor; vale para P3, P5 e a integração):**
+> - **Duas portas:** a abertura fica em `web/index.html` (página estática, porta 8000) e o botão "Entrar" leva à plataforma Streamlit (porta 8501). Não há login. `python rodar.py` sobe as duas.
+> - **Guia no topo de toda página:** "Passo X de 6", um título curto e um botão que faz o passo. São 8 cliques do lote ao cofre: rodar o lote → abrir a rede da Ana → pedir o RIF → preparar o pedido ao juiz → enviar → **assinatura do juiz (simulada)** → ir ao cofre → abrir o cofre.
+> - **A plataforma é só da polícia (decidido às 13h30).** Não há seletor de perfil nem páginas de Banco, COAF ou Juiz: quem usa o Rastro é o investigador. O banco e o COAF aparecem simulados dentro do fluxo (o RIF chega no dossiê), e a assinatura do juiz é feita pelo guia, na hora, com Ed25519 de verdade (`assinar` do cofre); a tela diz que é simulada. O menu lateral tem Caixa de entrada, Redes, Dossiê da rede, Pedidos e cofre, Auditoria e Como medimos.
+> - **Menos texto** (dica do mentor): uma frase por página, avisos curtos a cada ação ("RIF-0001 recebido.", "Cofre aberto.") e animações discretas que apontam o próximo botão.
+> - **O que a tela chama do motor** (por `tela/motor.py`, que usa o módulo real quando ele existe e, sem ele, uma versão de exemplo com o mesmo formato):
+>   - `rastro.coaf.pedir_rif(pedido) -> {"status": "rif" | "nada_encontrado" | "recusado", "rif": dict | None, "motivo": str}` (P5). O `pedido` tem `id`, `delegacia`, `procedimento` (`tipo`, `numero`), `motivo`, `medidas_anteriores` e `alvos` (`conta:...` e `chave:...`). Recusa sem procedimento ou motivo, sem medida anterior ou com alvos demais.
+>   - `rastro.hub.cofre.criar_pedido(inquerito, contas, motivo)`, `assinar(pedido)` e `abrir(pedido_assinado, contas_permitidas)` (P3). `contas_permitidas` = contas da rede + contas que o RIF apontou. Conta fora disso, ou pedido alterado depois da assinatura, levanta `CofreRecusado`.
+> - **Enquanto P3 e P5 não entregam,** a tela usa `saidas/exemplo/` (incluindo `coaf_comunicacoes.jsonl`) e mostra "modo exemplo". No modo real, o cofre só abre pelo `rastro.hub.cofre`.
+
 > Mudou em 28/11/2026, às 10h: no lugar de uma tela que conta a história passo a passo (parecia slide), o jurado vê **a ferramenta que um delegado de estelionato usaria**, com a IA trabalhando ao vivo. A história da Ana continua, contada usando a ferramenta.
 
-**Perfis (seletor no menu lateral):** "Você é: Polícia | Banco | Juiz". Cada perfil vê só o que é dele. Trocar de perfil na frente do jurado é como mostramos o "cego".
+~~**Perfis (seletor no menu lateral):** "Você é: Polícia | Banco | Juiz".~~ (substituído às 13h30: a plataforma é só da polícia; ver o quadro acima.)
 
 **Polícia (investigador):**
 1. **Caixa de entrada:** "chegaram N BOs novos hoje" (o lote do dia, com a Ana dentro).
@@ -496,13 +521,13 @@ Na tela, o hub mostra só os valores cifrados (o hex cortado), acendendo onde ba
 5. **"Preparar pedido ao juiz":** o código junta os fatos conta por conta (BOs, trechos e o que veio no RIF) e a IA escreve a minuta só com esses fatos. O código confere se todo BO citado existe. Só entram contas da rede ou do RIF.
 6. **Pedidos:** depois da assinatura do juiz, o botão "abrir cofre" mostra o extrato e o caminho do dinheiro até a conta central.
 
-**Banco (analista):**
+~~**Banco (analista):**~~ (substituído: sem página na plataforma; o lado do banco entra pelo COAF simulado)
 - **contas suspeitas** com os sinais e os pesos à vista;
 - **contestações** com os trechos que a IA leu;
 - **comunicações enviadas ao COAF.** O banco nunca sabe se uma comunicação virou RIF nem quem pediu. ~~Hub~~ (substituído).
-- Sugestão para o P4: um perfil **COAF (simulado)**, que mostra a base de comunicações e os pedidos chegando.
+- ~~Sugestão para o P4: um perfil **COAF (simulado)**~~ (substituído: o COAF não tem página; o RIF aparece no dossiê da polícia).
 
-**Juiz:** pedidos pendentes; lê a minuta, vê as contas e a fundamentação, e assina ou nega. A assinatura é Ed25519 de verdade.
+~~**Juiz:** pedidos pendentes~~ (substituído: a assinatura do juiz é simulada pelo guia, com Ed25519 de verdade).
 
 **Para todos:**
 - **Auditoria:** o log encadeado da sessão, com os botões "verificar" e "simular adulteração";
@@ -536,7 +561,7 @@ Na tela, o hub mostra só os valores cifrados (o hex cortado), acendendo onde ba
 
 ### Pitch (3 min + 2 min de perguntas)
 
-O roteiro usa a plataforma, ao vivo, na ordem: caixa de entrada → rodar o lote → a Ana cai na rede → dossiê → pedido de RIF → RIF aponta a conta central → pedido ao juiz → juiz assina → cofre → placar.
+O roteiro usa a plataforma, ao vivo, na ordem: caixa de entrada → rodar o lote → a Ana cai na rede → dossiê → pedido de RIF → RIF aponta a conta central → pedido ao juiz → assinatura do juiz (simulada, sem trocar de perfil) → cofre → placar.
 - **Números permitidos:**
   - "para cada 100 BOs de golpe, menos de 3 ações penais" (2,26 milhões de BOs em 2025 e 63,7 mil ações penais);
   - MED: só 13,4% do valor devolvido.

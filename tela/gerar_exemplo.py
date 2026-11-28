@@ -365,6 +365,45 @@ EXTRATOS = [
     ]},
 ]
 
+# ---------------- COAF simulado: a base de comunicações ----------------
+# "rastro_banco": o que o Rastro Banco marcou e comunicou agora.
+# "historico": o que os bancos já tinham comunicado antes (inclusive contas que o Rastro Banco não vê).
+
+
+def com(cid, banco, em, tipo, conta_id, titular, cpf, periodo, creditos, debitos, pagadores, contrapartes, descricao, origem):
+    return {"id": cid, "banco": banco, "comunicada_em": em, "tipo": tipo, "conta_id": conta_id,
+            "titular_nome": titular, "titular_cpf_mascarado": cpf,
+            "movimentacao": {"periodo": periodo, "creditos": creditos, "debitos": debitos,
+                             "pagadores_distintos": pagadores},
+            "contrapartes": [{"conta_id": c, "enviado": v} for c, v in contrapartes],
+            "descricao": descricao, "origem": origem}
+
+
+COAF_COMUNICACOES = [
+    com("COM-AUR-0007", "AUR", "2026-10-20", "suspeita", "AUR-0001-0045123-9", "MARCOS SILVA LIMA", "***.123.456-**",
+        ["2026-10-08", "2026-10-19"], 31200.0, 31050.0, 41, [(CENTRAL, 2420.0)],
+        "Conta aberta há 6 dias recebe Pix de dezenas de pagadores distintos e repassa em minutos a uma "
+        "única conta em outra instituição. Saldo mantido perto de zero.", "rastro_banco"),
+    com("COM-LIT-0002", "LIT", "2026-10-27", "suspeita", "LIT-0002-0099881-1", "JOAO PEREIRA SOUZA", "***.987.654-**",
+        ["2026-10-18", "2026-10-26"], 18400.0, 18320.0, 28, [(CENTRAL, 1530.0)],
+        "Créditos fracionados de pessoas físicas sem relação aparente com o titular, repassados no mesmo dia.",
+        "rastro_banco"),
+    com("COM-SER-0011", "SER", "2026-10-29", "suspeita", "SER-0003-0012345-6", "RENATA ALVES COSTA", "***.321.987-**",
+        ["2026-10-20", "2026-10-28"], 9700.0, 9690.0, 17, [(CENTRAL, 590.0)],
+        "Movimentação incompatível com a renda declarada; repasses para conta de terceiro no próprio banco.",
+        "historico"),
+    com("COM-SER-0019", "SER", "2026-10-28", "automatica", CENTRAL, "CLAUDIO M DIAS", "***.555.210-**",
+        ["2026-10-14", "2026-10-27"], 4540.0, 4500.0, 3, [("saque em espécie", 3000.0), ("corretora de cripto", 1500.0)],
+        "Saque em espécie acima do limite de comunicação automática, logo depois de créditos de contas "
+        "recém-abertas em outras instituições.", "historico"),
+    com("COM-AUR-0031", "AUR", "2026-10-02", "suspeita", "AUR-0001-0067890-3", "PAULO R NUNES", "***.777.888-**",
+        ["2026-09-20", "2026-10-01"], 14100.0, 14000.0, 33, [("LIT-0002-0055501-2", 13900.0)],
+        "Conta nova com muitos pagadores distintos.", "rastro_banco"),
+    com("COM-LIT-0044", "LIT", "2026-09-12", "automatica", "LIT-0002-0031415-9", "PADARIA BOM PAO LTDA", "**.***.418/0001-**",
+        ["2026-09-01", "2026-09-11"], 61200.0, 60800.0, 310, [],
+        "Depósito em espécie acima do limite de comunicação automática.", "historico"),
+]
+
 # ---------------- Placar (números de exemplo, não medidos) ----------------
 
 PLACAR = {
@@ -455,6 +494,7 @@ def main():
     gravar("banco_suspeitas.json", BANCO_SUSPEITAS)
     gravar("hub_resultado.json", hub())
     gravar("extratos.jsonl", EXTRATOS)
+    gravar("coaf_comunicacoes.jsonl", COAF_COMUNICACOES)
     gravar("placar.json", PLACAR)
     gravar("ao_vivo_exemplo.json", AO_VIVO)
     gravar("banco_ids.json", BANCO_IDS)

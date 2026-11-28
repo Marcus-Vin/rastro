@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "0cf24614be1701339d3f9546bae0991535b6bbd97ac266d8e0bfc208f5edd33a",
+  "data": "2026-11-28T17:32:38+00:00",
+  "entrada": {
+    "id": "MED-0126",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Bom dia. Hoje, por volta das nove horas, paguei R$ 660 por Pix como sinal de uma moto 160 anunciada num site de vendas. O vendedor disse que tinha outros interessados e que precisava do sinal para segurar a moto. Logo depois do pagamento ele parou de responder e o anúncio saiu do ar. Estou abrindo a contestação poucas horas depois para tentar recuperar o valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 660",
+        "papel": "vitima",
+        "trecho": "paguei R$ 660 por Pix como sinal",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "Hoje, por volta das nove horas",
+        "papel": "vitima",
+        "trecho": "Hoje, por volta das nove horas",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "O vendedor disse que tinha outros interessados e que precisava do sinal para segurar a moto.",
+        "papel": "golpista",
+        "trecho": "O vendedor disse que tinha outros interessados",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

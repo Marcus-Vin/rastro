@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5d7549084d89341f8e015630bd454938eee38a56a84a2decd6a49c01bb5fabac",
+  "data": "2026-11-28T17:32:32+00:00",
+  "entrada": {
+    "id": "MED-0099",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a devolução de 110 reais pagos hoje como taxa de trabalho online fraudulento."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "110 reais",
+        "papel": "vitima",
+        "trecho": "Solicito a devolução de 110 reais pagos hoje",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje",
+        "papel": "vitima",
+        "trecho": "110 reais pagos hoje",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

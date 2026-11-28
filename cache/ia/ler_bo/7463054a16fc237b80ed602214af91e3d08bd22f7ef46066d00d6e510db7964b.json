@@ -1,0 +1,71 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "7463054a16fc237b80ed602214af91e3d08bd22f7ef46066d00d6e510db7964b",
+  "data": "2026-11-28T17:33:20+00:00",
+  "entrada": {
+    "id": "BO-0014",
+    "texto": "Venho registrar que encontrei no FeiraJá uma motocicleta 160 cilindradas, ano 2019, anunciada por R$ 3.500,00. Antes de negociar, liguei para o telefone de atendimento do site, (11) 3090-4412, para saber se o anúncio era verificado, e fui informado de que sim. A vendedora, Vanessa Nascimento Freitas, afirmou: \"preço baixo pq preciso vender rapido\" e \"manda o sinal que eu seguro pra vc\". Transferi 680 reais para a chave 83.99538.2758, banco serra. Depois disso, não tive mais retorno. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 3.500,00",
+        "papel": "vitima",
+        "trecho": "anunciada por R$ 3.500,00",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "telefone de atendimento do site, (11) 3090-4412,",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Vanessa Nascimento Freitas",
+        "papel": "golpista",
+        "trecho": "A vendedora, Vanessa Nascimento Freitas, afirmou",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "preço baixo pq preciso vender rapido",
+        "papel": "golpista",
+        "trecho": "preço baixo pq preciso vender rapido",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "manda o sinal que eu seguro pra vc",
+        "papel": "golpista",
+        "trecho": "manda o sinal que eu seguro pra vc",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "680 reais",
+        "papel": "vitima",
+        "trecho": "Transferi 680 reais para a chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83.99538.2758",
+        "papel": "golpista",
+        "trecho": "para a chave 83.99538.2758, banco serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco serra",
+        "papel": "golpista",
+        "trecho": "para a chave 83.99538.2758, banco serra",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

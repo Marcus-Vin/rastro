@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "4e3b15fe6616a9db55851dca8a11d1ea2e3539d30fc61770b8655a8f4b2afac0",
+  "data": "2026-11-28T17:32:16+00:00",
+  "entrada": {
+    "id": "MED-0011",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a contestação de um Pix de R$ 760 realizado na segunda-feira como sinal de uma moto anunciada na internet. A vendedora deixou de responder após o pagamento."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 760",
+        "papel": "vitima",
+        "trecho": "Pix de R$ 760 realizado na segunda-feira",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "segunda-feira",
+        "papel": "vitima",
+        "trecho": "Pix de R$ 760 realizado na segunda-feira",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

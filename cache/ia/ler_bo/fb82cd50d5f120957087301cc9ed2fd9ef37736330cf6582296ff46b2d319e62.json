@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "fb82cd50d5f120957087301cc9ed2fd9ef37736330cf6582296ff46b2d319e62",
+  "data": "2026-11-28T17:34:01+00:00",
+  "entrada": {
+    "id": "BO-0134",
+    "texto": "Relata a comunicante que, na tarde de sábado, 26 de setembro, recebeu ligação de um homem que se apresentou como analista de segurança de seu banco. Ele informou que uma transferência suspeita havia sido bloqueada e que, para evitar novas tentativas, a comunicante deveria mover seu saldo para uma conta de proteção. Diante da insegurança da comunicante, o interlocutor afirmou que \"é um procedimento padrão de segurança\" e que o dinheiro voltaria em até 24 horas. A comunicante transferiu 4.740 reais para a agência 2, conta 197280-1, em nome de NELSON A. BATISTA, que seria um funcionário do setor. Na segunda-feira, ao procurar sua agência, foi informada de que o banco não realiza contatos desse tipo e que a conta de destino não pertencia à instituição. A comunicante relata que o valor era a reserva da família.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é um procedimento padrão de segurança",
+        "papel": "golpista",
+        "trecho": "afirmou que \"é um procedimento padrão de segurança\" e que o dinheiro voltaria em até 24 horas",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "4.740 reais",
+        "papel": "vitima",
+        "trecho": "A comunicante transferiu 4.740 reais para a agência 2",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "agência 2, conta 197280-1",
+        "papel": "golpista",
+        "trecho": "transferiu 4.740 reais para a agência 2, conta 197280-1, em nome de NELSON A. BATISTA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "NELSON A. BATISTA",
+        "papel": "golpista",
+        "trecho": "em nome de NELSON A. BATISTA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "sábado, 26 de setembro",
+        "papel": "vitima",
+        "trecho": "na tarde de sábado, 26 de setembro, recebeu ligação",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

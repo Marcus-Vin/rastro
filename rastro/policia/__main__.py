@@ -2,7 +2,8 @@
 
 Lê os BOs, chama `ler_bo` em paralelo, monta as redes e grava as saídas do P2
 em `saidas/`. Roda em replay por padrão (RASTRO_MODO); em replay, BO sem cache
-não sobrescreve as saídas da rodada anterior.
+vira falha; as saídas são gravadas com os demais BOs lidos, e ficam intactas
+quando nenhum BO é lido.
 """
 
 import argparse
@@ -27,7 +28,7 @@ ARQ_IDS = "policia_ids.json"
 
 OK = 0
 COM_FALHA = 1  # saídas gravadas, mas algum BO falhou
-NAO_GRAVOU = 2  # nada foi gravado (entrada, cache ou peça ausente)
+NAO_GRAVOU = 2  # nada foi gravado (entrada ou peça ausente)
 
 
 class EsteiraParada(Exception):
@@ -82,7 +83,7 @@ def _funcao(nome: str, arquivo: str):
 
 
 def ler_todos(bos: list[dict], max_workers: int = MAX_WORKERS):
-    """Lê os BOs em paralelo. Devolve (itens na ordem da entrada, sem_cache, falhas)."""
+    """Lê BOs em paralelo e devolve (itens, (id, mensagem) sem cache, falhas)."""
     ler_bo = _funcao("ler_bo", "leitura.py")
 
     def um(bo: dict):
@@ -104,7 +105,7 @@ def ler_todos(bos: list[dict], max_workers: int = MAX_WORKERS):
         if situacao == "ok":
             itens.append(valor)
         elif situacao == "sem_cache":
-            sem_cache.append(bo["id"])
+            sem_cache.append((bo["id"], valor))
         else:
             falhas.append((bo["id"], valor))
     return itens, sem_cache, falhas
@@ -222,19 +223,17 @@ def executar(argv=None) -> int:
 
     itens, sem_cache, falhas_leitura = ler_todos(bos, argumentos.workers)
     falhas += falhas_leitura
+    falhas.extend(
+        (bo_id, f"sem resposta gravada: {mensagem}")
+        for bo_id, mensagem in sem_cache
+    )
     if falhas:
         _listar(f"{len(falhas)} BO(s) com falha:", [f"{bo_id}: {motivo}" for bo_id, motivo in falhas])
     if sem_cache:
-        _listar(
-            f"Replay sem cache para {len(sem_cache)} BO(s); as saídas anteriores em "
-            f"{argumentos.saidas} não foram alteradas:",
-            sem_cache,
-        )
         print(
-            "Peça ao dono do P2 uma rodada com RASTRO_MODO=ao_vivo para gravar o cache desses BOs.",
+            "Para gravar a resposta desses BOs, rode com RASTRO_MODO=ao_vivo (peça ao dono do P2).",
             file=sys.stderr,
         )
-        return NAO_GRAVOU
     if not itens:
         raise EsteiraParada("nenhum BO foi lido; nada foi gravado.")
 

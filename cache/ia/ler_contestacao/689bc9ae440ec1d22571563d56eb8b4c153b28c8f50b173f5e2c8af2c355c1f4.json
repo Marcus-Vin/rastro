@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "689bc9ae440ec1d22571563d56eb8b4c153b28c8f50b173f5e2c8af2c355c1f4",
+  "data": "2026-11-28T17:32:23+00:00",
+  "entrada": {
+    "id": "MED-0050",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei R$ 980 de sinal de uma moto para Marcos Silva Lima, chave 83.99123.4567. Ele sumiu."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 980",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 980 de sinal de uma moto",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Marcos Silva Lima",
+        "papel": "golpista",
+        "trecho": "para Marcos Silva Lima, chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83.99123.4567",
+        "papel": "golpista",
+        "trecho": "chave 83.99123.4567.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

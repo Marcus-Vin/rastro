@@ -1,0 +1,97 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "6ecb26fbfc90660b9779b40f9ff712487aa2a6d0deecd19f82417f1a2ecbab76",
+  "data": "2026-11-28T17:33:40+00:00",
+  "entrada": {
+    "id": "BO-0069",
+    "texto": "Relata o comunicante que caiu na lábia da Vanessa Freitas, que vendia uma moto 150 e dizia \"tenho mais 3 interessado, se mandar o sinal hj ela é sua\". Mandou R$ 790,00 no pix 83995382758, serra, e a moto nunca existiu. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 790,00\nData: 30/10/2026 21:53\nRecebedor: VANESSA NASCIMENTO FREITAS\nCPF/CNPJ: ***.549.339-**\nInstituição: Banco Serra\nChave: 83995382758\nE2E: E990000032026103021538LYA3P78Q13"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Vanessa Freitas",
+        "papel": "golpista",
+        "trecho": "caiu na lábia da Vanessa Freitas, que vendia",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+        "papel": "golpista",
+        "trecho": "dizia \"tenho mais 3 interessado, se mandar o sinal hj ela é sua\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83995382758",
+        "papel": "golpista",
+        "trecho": "Mandou R$ 790,00 no pix 83995382758, serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 790,00",
+        "papel": "vitima",
+        "trecho": "Mandou R$ 790,00 no pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "790,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 790,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "30/10/2026 21:53",
+        "papel": "vitima",
+        "trecho": "Data: 30/10/2026 21:53",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "VANESSA NASCIMENTO FREITAS",
+        "papel": "golpista",
+        "trecho": "Recebedor: VANESSA NASCIMENTO FREITAS",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.549.339-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.549.339-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Serra",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Serra",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83995382758",
+        "papel": "golpista",
+        "trecho": "Chave: 83995382758",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E990000032026103021538LYA3P78Q13",
+        "papel": "vitima",
+        "trecho": "E2E: E990000032026103021538LYA3P78Q13",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

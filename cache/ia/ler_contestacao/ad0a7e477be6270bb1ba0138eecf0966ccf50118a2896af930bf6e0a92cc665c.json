@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "ad0a7e477be6270bb1ba0138eecf0966ccf50118a2896af930bf6e0a92cc665c",
+  "data": "2026-11-28T17:32:43+00:00",
+  "entrada": {
+    "id": "MED-0158",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa noite. Hoje, por volta das oito e meia, paguei R$ 600 na chave 83 99123-4567 como sinal de uma moto 150 anunciada num site de vendas. O vendedor dizia que precisava vender rápido e que só mostraria a moto depois do sinal. Logo depois do pagamento ele parou de responder e o anúncio sumiu. Estou abrindo esta contestação poucas horas depois, na esperança de bloquear o valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 600",
+        "papel": "vitima",
+        "trecho": "paguei R$ 600 na chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83 99123-4567",
+        "papel": "golpista",
+        "trecho": "na chave 83 99123-4567 como sinal",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "Hoje, por volta das oito e meia",
+        "papel": "vitima",
+        "trecho": "Hoje, por volta das oito e meia, paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}
