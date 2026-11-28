@@ -65,8 +65,6 @@ def _ingerir(tx, bos: list[str], citacoes: list[dict], ligacoes: list[dict], tra
         "MATCH (b:BO {id: c.bo}) "
         "MERGE (i:Identificador {id: c.id}) SET i.campo = c.campo, i.valor = c.valor, i.generico = c.generico "
         "FOREACH (_ IN CASE WHEN c.campo = 'conta' THEN [1] ELSE [] END | SET i:Conta) "
-        "FOREACH (_ IN CASE WHEN i:Sigiloso AND i.fonte = 'rif' THEN [1] ELSE [] END | "
-        "REMOVE i:Sigiloso, i.fonte, i.rifs) "
         "MERGE (b)-[r:CITA]->(i) SET r.trecho = c.trecho, r.fonte = c.fonte, r.comprovado = c.comprovado",
         citacoes=citacoes,
     )
@@ -179,8 +177,9 @@ def _ingerir_rif(tx, rif: dict) -> None:
     tx.run(
         "MATCH (r:RIF {id: $id}) UNWIND $identificadores AS i "
         "MERGE (n:Identificador {id: i.id}) "
-        "ON CREATE SET n:Sigiloso, n.fonte = 'rif', n.campo = i.campo, n.valor = i.valor "
-        "FOREACH (_ IN CASE WHEN n:Sigiloso AND NOT $id IN coalesce(n.rifs, []) THEN [1] ELSE [] END | "
+        "ON CREATE SET n.campo = i.campo, n.valor = i.valor "
+        "SET n:Sigiloso, n.fonte = 'rif' "
+        "FOREACH (_ IN CASE WHEN NOT $id IN coalesce(n.rifs, []) THEN [1] ELSE [] END | "
         "SET n.rifs = coalesce(n.rifs, []) + $id) "
         "FOREACH (_ IN CASE WHEN i.tipo = 'conta' THEN [1] ELSE [] END | SET n:Conta, n.banco = i.banco) "
         "FOREACH (_ IN CASE WHEN i.papel = 'contraparte' THEN [1] ELSE [] END | "

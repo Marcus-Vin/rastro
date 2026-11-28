@@ -98,11 +98,11 @@ def test_grava_rif_idempotente_e_reaproveita_conta_e_chave(driver, rif):
         "id": rif["rif_id"], "pedido_id": rif["pedido_id"], "aviso": rif["aviso"],
         "fonte": "rif", "rifs": [rif["rif_id"]],
     }
-    assert set(por_id[LARANJA]["rotulos"]) == {"Identificador", "Conta"}
+    assert set(por_id[LARANJA]["rotulos"]) == {"Identificador", "Conta", "Sigiloso"}
     assert set(por_id[CENTRAL]["rotulos"]) == {"Identificador", "Conta", "Sigiloso"}
     assert por_id[CENTRAL]["props"]["fonte"] == "rif"
     assert por_id[CENTRAL]["props"]["rifs"] == [rif["rif_id"]]
-    assert set(por_id[CHAVE]["rotulos"]) == {"Identificador"}
+    assert set(por_id[CHAVE]["rotulos"]) == {"Identificador", "Sigiloso"}
     assert len([no for no in nos if no["id"] in (CHAVE, LARANJA)]) == 2
     assert {a["tipo"] for a in arestas} == {
         "SOBRE", "ENVOLVE", "TITULAR", "CONTA_DO_RIF", "CONTRAPARTE", "ENVIOU_PARA", "TRAVA",
@@ -182,9 +182,20 @@ def test_reler_bos_preserva_rif_e_nao_o_inclui_no_resultado(driver, rif):
     montar_redes([_bo(BO, CENTRAL)])
     assert _dados(driver, "MATCH (:BO)-[:CITA]->(n:Conta {id: $id}) "
                   "RETURN n:Sigiloso AS sigiloso, n.fonte AS fonte, n.rifs AS rifs", id=CENTRAL) == [
-        {"sigiloso": False, "fonte": None, "rifs": None}
+        {"sigiloso": True, "fonte": "rif", "rifs": [rif["rif_id"]]}
     ]
     assert _arestas(driver, rif) == arestas
+
+
+def test_regravar_rif_restaura_metadados_de_conta_ja_citada(driver, rif):
+    grafo.gravar_rifs(driver, [rif])
+    _montar_bos()
+    _dados(driver, "MATCH (n:Conta {id: $id}) REMOVE n:Sigiloso, n.fonte, n.rifs", id=LARANJA)
+    grafo.gravar_rifs(driver, [rif])
+    assert _dados(driver, "MATCH (:BO)-[:CITA]->(n:Conta:Sigiloso {id: $id}) "
+                  "RETURN n.fonte AS fonte, n.rifs AS rifs", id=LARANJA) == [
+        {"fonte": "rif", "rifs": [rif["rif_id"]]}
+    ]
 
 
 def test_homonimos_nao_fundem_nem_viram_reforco(driver, rif):
@@ -259,7 +270,7 @@ def test_cli_e_consultas_do_caminho_laranja_central(driver, rif, tmp_path, monke
     assert all(linha["x"]["id"] not in (CENTRAL, rif["rif_id"]) for linha in resultados[13])
 
 
-def test_consultas_de_bo_mostram_conta_do_rif_quando_o_bo_tambem_cita(driver, rif):
+def test_consultas_de_bo_omitem_conta_do_rif_mesmo_quando_o_bo_tambem_cita(driver, rif):
     montar_redes([_bo(BO, CHAVE), _bo("BO-0004", CHAVE)])
     grafo.gravar_rifs(driver, [rif])
     assert _dados(driver, "MATCH (i:Conta:Sigiloso {id: $id}) RETURN count(i) AS n", id=LARANJA) == [{"n": 1}]
@@ -273,9 +284,5 @@ def test_consultas_de_bo_mostram_conta_do_rif_quando_o_bo_tambem_cita(driver, ri
         resultados[n] = _dados(driver, consulta)
     for n in (1, 13):
         alvos = {linha["x"]["id"] for linha in resultados[n]}
-        assert LARANJA in alvos
-        assert alvos.isdisjoint({CENTRAL, rif["rif_id"]})
-    assert len(resultados[2]) == 2
-    assert {linha["valor"] for linha in resultados[6]} == {
-        CHAVE.removeprefix("chave:"), LARANJA.removeprefix("conta:"),
-    }
+        assert alvos and alvos.isdisjoint({LARANJA, CENTRAL, CHAVE, rif["rif_id"]})
+    assert resultados[2] == resultados[6] == []
