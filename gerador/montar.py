@@ -43,8 +43,13 @@ def digitos(s: str) -> str:
     return d[2:] if len(d) == 13 and d.startswith("55") else d
 
 
+def contem(texto: str, forma: str) -> bool:
+    """A forma aparece inteira: 'R$ 800' não vale dentro de 'R$ 8000', nem uma chave dentro de outra maior."""
+    return re.search(r"(?<![\w.@])" + re.escape(forma) + r"(?![\w@]|[.,]\d)", texto) is not None
+
+
 def problemas(texto: str, obrigatorias: list[str], permitidos: dict) -> list[str]:
-    erros = [f"falta a forma obrigatória {f!r}" for f in obrigatorias if f not in texto]
+    erros = [f"falta a forma obrigatória {f!r}" for f in obrigatorias if not contem(texto, f)]
     chaves = {k.lower().replace("-", "") for k in permitidos.get("chave", [])}
     fones = {digitos(x) for k in ("chave", "telefone_vitima", "sac", "central_feiraja") for x in permitidos.get(k, [])}
     contas = set()

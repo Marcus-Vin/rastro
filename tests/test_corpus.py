@@ -231,3 +231,6 @@ def test_montar_recusa_identificador_fora_da_ficha():
     assert problemas("pix (83) 99123-4567 e golpista@mail.com", [], permitidos)
     assert problemas("ag 1 cc 45123-9", [], permitidos) == []
     assert problemas("ag 1 cc 45124-9", [], permitidos)
+    assert problemas("paguei R$ 8000", ["R$ 800"], permitidos)
+    assert problemas("paguei R$ 800,50", ["R$ 800"], permitidos)
+    assert problemas("paguei R$ 800.", ["R$ 800"], permitidos) == []
