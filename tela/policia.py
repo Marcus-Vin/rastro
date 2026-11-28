@@ -84,6 +84,8 @@ def caixa_entrada():
         delegacia = cols[2].text_input("Delegacia", value="Plantão", key="nova_delegacia")
         if dados.modo() == "exemplo":
             cols[1].button("Usar um relato de exemplo", on_click=_preencher_exemplo, width="stretch")
+        if not motor.tem_chave():
+            st.caption("Sem chave da API, só o relato de exemplo é lido. Para ler o seu, coloque a ANTHROPIC_API_KEY no .env.")
         if cols[0].button("Registrar o BO", type="primary", width="stretch"):
             texto = ss.get("novo_texto", "").strip()
             if len(texto) < 20:

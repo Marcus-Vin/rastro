@@ -31,6 +31,10 @@ def _funcao(modulo: str, nome: str):
     # que leria BOs fora do cache (e falharia sem chave) ou procuraria contas que o exemplo não tem.
     if dados.modo() == "exemplo":
         return None
+    return _importar(modulo, nome)
+
+
+def _importar(modulo: str, nome: str):
     try:
         return getattr(importlib.import_module(modulo), nome)
     except (ImportError, AttributeError):
@@ -66,7 +70,13 @@ def ler_bo(bo: dict, ao_vivo: bool = False) -> dict:
     ex = dados.ao_vivo_exemplo()
     if ex and _sem_espaco(bo["texto"]) == _sem_espaco(ex["texto"]):
         return {"id": bo["id"], "dados": ex["resultado"]["dados"]}
-    raise Indisponivel("a leitura de um BO novo precisa do leitor do P2 (rastro.policia.ler_bo) e da chave da API")
+    # BO escrito na hora: não tem leitura gravada, então quem lê é a IA de verdade, mesmo no modo exemplo.
+    leitor = _importar("rastro.policia", "ler_bo")
+    if not tem_chave():
+        raise Indisponivel("para ler um BO escrito na hora, coloque a ANTHROPIC_API_KEY no .env")
+    if not leitor:
+        raise Indisponivel("o leitor de BOs (rastro.policia.ler_bo) não está instalado")
+    return leitor(bo, forcar_ao_vivo=True)
 
 
 def identificadores(item: dict) -> set[str]:

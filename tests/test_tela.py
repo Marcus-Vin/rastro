@@ -235,6 +235,35 @@ def test_montar_redes_exemplo_agrupa_os_sete_bos_e_preserva_os_soltos():
     assert all(soltos.isdisjoint(grupo["itens"]) for grupo in grupos)
 
 
+def _bo_escrito_na_hora():
+    return {"id": "BO-NOVO-1", "delegacia": "Plantão", "registrado_em": "2026-11-28",
+            "texto": "Paguei 400 reais de sinal de uma moto no pix 83991234567, do Marcos.", "anexos": []}
+
+
+def test_bo_escrito_na_hora_e_lido_pela_ia_mesmo_no_modo_exemplo(monkeypatch):
+    chamadas = []
+
+    def leitor(bo, forcar_ao_vivo=False):
+        chamadas.append(forcar_ao_vivo)
+        return {"id": bo["id"], "dados": []}
+
+    monkeypatch.setattr(motor, "_importar", lambda modulo, nome: leitor)
+    monkeypatch.setattr(motor, "tem_chave", lambda: True)
+    assert motor.ler_bo(_bo_escrito_na_hora())["id"] == "BO-NOVO-1"
+    assert chamadas == [True]
+
+
+def test_bo_escrito_na_hora_sem_chave_diz_o_que_falta(monkeypatch):
+    monkeypatch.setattr(motor, "tem_chave", lambda: False)
+    with pytest.raises(motor.Indisponivel, match="ANTHROPIC_API_KEY"):
+        motor.ler_bo(_bo_escrito_na_hora())
+
+
+def test_bo_do_lote_continua_vindo_da_leitura_gravada(monkeypatch):
+    monkeypatch.setattr(motor, "_importar", lambda modulo, nome: pytest.fail("não deveria chamar a IA"))
+    assert motor.ler_bo({"id": "BO-0001", "texto": "x"})["id"] == "BO-0001"
+
+
 def test_modo_exemplo_nunca_chama_o_motor_real(monkeypatch):
     monkeypatch.setenv("RASTRO_TELA", "exemplo")
     assert motor._funcao("json", "dumps") is None
