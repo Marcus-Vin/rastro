@@ -25,7 +25,8 @@ def hash_evento(evento: dict) -> str:
 def _linhas() -> list[str]:
     if not ARQUIVO.exists():
         return []
-    return [x for x in ARQUIVO.read_text(encoding="utf-8").splitlines() if x.strip()]
+    # Só "\n" separa eventos: splitlines() também quebraria num U+2028 colado dentro do detalhe.
+    return [x for x in ARQUIVO.read_text(encoding="utf-8").split("\n") if x.strip()]
 
 
 def registrar(ator: str, acao: str, detalhe: str) -> dict:
