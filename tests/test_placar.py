@@ -2,8 +2,10 @@
 
 import json
 
+from gerador.rifs import montar_rifs, serializar
 from placar import busca_exata
-from placar.placar import _chave_minima, avaliar, calcular, contas_do_rif, montar_cruzado, rifs_simulados
+from placar.placar import (_chave_minima, avaliar, buscar_rifs, calcular, contas_do_rif, montar_cruzado,
+                           rifs_simulados)
 
 GABARITO = {
     "redes": [
@@ -268,3 +270,85 @@ def test_chave_minima_iguala_as_formas_da_mesma_chave():
     assert {_chave_minima(k) for k in [uuid, uuid.replace("-", ""), uuid.upper()]} == {uuid}
     assert _chave_minima("JP.Ofertas @ mail.example") == "jp.ofertas@mail.example"
     assert _chave_minima("83991234568") != _chave_minima("83991234567")
+
+
+def com_completa(id_, conta, chaves, enviado):
+    return {"id": id_, "banco": conta[:3], "comunicada_em": "2026-10-20", "tipo": "suspeita", "conta_id": conta,
+            "titular_nome": "FULANO", "titular_cpf_mascarado": "***.111.222-**", "chaves_pix": chaves,
+            "movimentacao": {"periodo": ["2026-10-01", "2026-10-10"], "creditos": enviado, "debitos": enviado,
+                             "pagadores_distintos": 3},
+            "contrapartes": [{"conta_id": CENTRAL, "enviado": enviado}], "descricao": "Repassa tudo."}
+
+
+PRONTOS = montar_rifs([com_completa("COM-AUR-0001", LARANJA_A, ["83991234567"], 900.0),
+                       com_completa("COM-LIT-0001", LARANJA_B, ["jp.ofertas@mail.example"], 700.0)])
+
+
+def test_rede_com_a_chave_da_laranja_recebe_o_rif_pronto_dela():
+    policia = [{"grupo_id": "G-1", "itens": ["BO-0001", "BO-0002"], "contas": []}]
+    rifs = buscar_rifs(policia, PRONTOS, {"G-1": ["chave:(83) 99123-4567"]})
+    assert [(r["conta_alvo"], r["pedido_por"]) for r in rifs] == [(LARANJA_A, "G-1")]
+    assert CENTRAL in contas_do_rif(rifs[0])
+    assert all("pedido_por" not in r for r in PRONTOS)
+
+
+def test_rif_pronto_nao_volta_pela_chave_a_um_digito():
+    policia = [{"grupo_id": "G-1", "itens": ["BO-0001", "BO-0002"], "contas": []}]
+    assert buscar_rifs(policia, PRONTOS, {"G-1": ["chave:83991234568"]}) == []
+
+
+def test_duas_redes_pelos_rifs_prontos_viram_uma_pela_central():
+    policia = [{"grupo_id": "G-1", "itens": ["BO-0001"], "contas": []},
+               {"grupo_id": "G-2", "itens": ["BO-0002"], "contas": [LARANJA_B]}]
+    rifs = buscar_rifs(policia, PRONTOS, {"G-1": ["chave:83991234567"]})
+    assert [r["pedido_por"] for r in rifs] == ["G-1", "G-2"]
+    cruzado = montar_cruzado(policia, [], rifs)
+    assert [g["itens"] for g in cruzado] == [["BO-0001", "BO-0002"]]
+    assert CENTRAL in cruzado[0]["contas"]
+
+
+def test_calcular_usa_os_rifs_prontos_de_dados(tmp_path):
+    saidas, dados = tmp_path / "saidas", tmp_path / "dados"
+    saidas.mkdir(), dados.mkdir()
+    escrever(saidas, "grupos_policia.json", {"sistema": "policia", "grupos": [
+        {"grupo_id": "G-1", "itens": ["BO-0001"], "contas": []},
+        {"grupo_id": "G-2", "itens": ["BO-0002"], "contas": []}]})
+    escrever(saidas, "policia_ids.json", {"G-1": ["chave:83991234567"], "G-2": ["chave:jp.ofertas@mail.example"]})
+    (dados / "rifs.jsonl").write_text(serializar(PRONTOS), encoding="utf-8")
+    placar = calcular(GABARITO, saidas, dados)
+    cruzado = next(s for s in placar["sistemas"] if s["sistema"] == "cruzado")
+    assert placar["rif"] == {"fonte": "dados/rifs.jsonl", "rifs": 2}
+    assert cruzado["r1_achadas"] == 2 and cruzado["acerto"] == 1.0
+    # saidas/rifs.json continua tendo prioridade
+    escrever(saidas, "rifs.json", {"rifs": []})
+    assert calcular(GABARITO, saidas, dados)["rif"] == {"fonte": "rifs.json", "rifs": 0}
+
+
+def test_calcular_com_rifs_prontos_traz_as_contas_que_o_banco_comunicou(tmp_path):
+    saidas, dados = tmp_path / "saidas", tmp_path / "dados"
+    saidas.mkdir(), dados.mkdir()
+    escrever(saidas, "grupos_policia.json", {"sistema": "policia", "grupos": [
+        {"grupo_id": "G-1", "itens": ["BO-0003"], "contas": []}]})
+    escrever(saidas, "grupos_banco.json", {"sistema": "banco", "grupos": [
+        {"grupo_id": "G-1", "itens": ["BO-0004"], "contas": ["SER-0003-0012345-6"]}]})
+    escrever(saidas, "policia_ids.json", {"G-1": ["chave:serra.vendas@mail.example"]})
+    escrever(saidas, "banco_suspeitas.json", {"contas": [{"conta_id": "SER-0003-0012345-6", "suspeita": True}]})
+    (dados / "contas.jsonl").write_text(json.dumps(
+        {"conta_id": "SER-0003-0012345-6", "chaves_pix": ["serra.vendas@mail.example"]}), encoding="utf-8")
+    (dados / "rifs.jsonl").write_text(serializar(PRONTOS), encoding="utf-8")
+    placar = calcular(GABARITO, saidas, dados)
+    cruzado = next(s for s in placar["sistemas"] if s["sistema"] == "cruzado")
+    assert placar["rif"] == {"fonte": "dados/rifs.jsonl", "rifs": 1}
+    assert cruzado["alcance"] == round(1 / 7, 2) and cruzado["acerto"] == 1.0
+
+
+def test_cruzado_com_rifs_prontos_e_o_proprio_gabarito_da_100_por_cento(tmp_path):
+    escrever(tmp_path, "grupos_policia.json", {"sistema": "policia", "grupos": [
+        {"grupo_id": f"G-{i}", "itens": r["itens"], "contas": r["contas"]}
+        for i, r in enumerate(GABARITO["redes"], 1)]})
+    escrever(tmp_path, "policia_ids.json", {"G-1": ["chave:83991234567"]})
+    (tmp_path / "rifs.jsonl").write_text(serializar(PRONTOS), encoding="utf-8")
+    placar = calcular(GABARITO, tmp_path, tmp_path)
+    cruzado = next(s for s in placar["sistemas"] if s["sistema"] == "cruzado")
+    assert placar["rif"]["fonte"] == "dados/rifs.jsonl"
+    assert (cruzado["acerto"], cruzado["alcance"], cruzado["fusoes_erradas"]) == (1.0, 1.0, 0)
