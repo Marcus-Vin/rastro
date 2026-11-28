@@ -15,7 +15,7 @@
  "valor": 700.0,
  "pago_em": "2026-11-18T20:13",
  "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Bayeux",
+ "delegacia": "Central de Flagrantes",
  "registrado_em": "2026-11-23",
  "estilo": [
   "curto"
@@ -68,7 +68,8 @@
    "tipo": "conversa",
    "escrever": true,
    "obrigatorias": [
-    "faz o pix que amanhã cedo eu te entrego"
+    "faz o pix que amanhã cedo eu te entrego",
+    "83991234567"
    ]
   }
  ]
