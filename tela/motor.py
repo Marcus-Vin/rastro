@@ -90,7 +90,9 @@ def identificadores(item: dict) -> set[str]:
 
 def montar_redes(itens: dict[str, dict]) -> tuple[list[dict], list[dict]]:
     """Devolve (grupos, travas) para os itens já lidos."""
-    f = _funcao("rastro.policia", "montar_redes")
+    # As redes saem sempre do motor do P2 quando ele está instalado, também no modo exemplo:
+    # o grafo da tela tem de mostrar o que o motor liga, inclusive para um BO escrito na hora.
+    f = _importar("rastro.policia", "montar_redes")
     if f:
         r = f(list(itens.values()))
         grupos = r["grupos"]["grupos"] if isinstance(r["grupos"], dict) else r["grupos"]

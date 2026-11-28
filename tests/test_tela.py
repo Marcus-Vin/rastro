@@ -272,6 +272,18 @@ def test_modo_exemplo_nunca_chama_o_motor_real(monkeypatch):
     assert motor._funcao("json", "dumps") is not None
 
 
+def test_redes_saem_do_motor_do_p2_tambem_no_modo_exemplo(monkeypatch):
+    monkeypatch.setenv("RASTRO_TELA", "exemplo")
+    chamadas = []
+
+    def montar(itens):
+        chamadas.append(len(itens))
+        return {"grupos": {"sistema": "policia", "grupos": []}, "travas": []}
+
+    monkeypatch.setattr(motor, "_importar", lambda modulo, nome: montar if nome == "montar_redes" else None)
+    assert motor.montar_redes({"BO-0001": {"id": "BO-0001", "dados": []}}) == ([], [])
+    assert chamadas == [1]
+
 
 class _Sessao(dict):
     __getattr__ = dict.__getitem__

@@ -39,7 +39,7 @@ No topo de toda página, um guia mostra o passo atual e o botão que faz o passo
 
 1. **Caixa de entrada:** rodar o Rastro no lote do dia. A IA lê cada BO, e o código confere os trechos.
 2. **Redes:** o BO da Ana, de R$ 800, entra numa rede de 7 vítimas (exemplo).
-3. **Dossiê da rede:** o grafo, cada ligação com o motivo e os trechos, e as travas (homônimo barrado, roteiro parecido só como sugestão).
+3. **Dossiê da rede:** o grafo, cada ligação com o motivo e os trechos, e as travas (homônimo e CPF diferente barrados; chave genérica não liga).
 4. **Pedido de RIF ao COAF:** o pedido sai pronto da rede, pelo SEI-C simulado. O RIF aponta a conta central que nenhum BO cita. Cada abertura do RIF fica na auditoria.
 5. **Pedido ao juiz:** a fundamentação vem conta por conta, só com as contas da rede ou do RIF.
 6. **Assinatura do juiz (simulada):** Ed25519 de verdade, feita pelo guia.
