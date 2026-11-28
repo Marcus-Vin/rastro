@@ -432,6 +432,12 @@ function etapaRif(animar) {
       `${p.titular ? ", titular " + p.titular : ""}. Nenhum BO cita esta conta.`));
   }
   if (!r.pistas.length) e.appendChild(h("p", null, "Nenhuma conta nova além das que os BOs já citavam."));
+  const reforcos = (r.reforcos || []).filter(x => N.has(x));
+  if (reforcos.length) {
+    if (animar) reforcos.forEach(pulsar);
+    e.appendChild(h("p", "res", `O RIF reforça ${reforcos.length} ${reforcos.length === 1 ? "dado" : "dados"} que os BOs já citavam: ${reforcos.map(nomeId).join(", ")}.`));
+  }
+  for (const t of r.homonimos || []) e.appendChild(h("p", "trava", `${t.bo}: homônimo de ${t.nome} no RIF, CPF do meio diferente. Não liga.`));
   mostrarLegenda("leg-rif");
   alpha = Math.max(alpha, .6);
 }

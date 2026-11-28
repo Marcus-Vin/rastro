@@ -11,7 +11,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from tela import estado
+from tela import estado, motor
 from tela.motor import identificadores
 
 _HTML = Path(__file__).with_name("grafo_vivo.html")
@@ -147,7 +147,10 @@ def _processo(gid: str | None, ids: dict) -> dict:
         pistas = [{"id": conta(cp["conta_id"], True), "recebido": cp["recebido"], "de": de,
                    "titular": (quem.get(cp["conta_id"]) or {}).get("nome", "")}
                   for cp in r.get("contrapartes_principais", []) if cp["conta_id"] not in g.get("contas", [])]
-        rif = {"id": r.get("id", "RIF"), "status": "rif", "comunicacoes": len(r.get("comunicacoes", [])), "pistas": pistas}
+        resumo = motor.resumo_do_rif(r, g, ss.lidos) or {"reforcos": [], "travas": []}
+        rif = {"id": r.get("id", "RIF"), "status": "rif", "comunicacoes": len(r.get("comunicacoes", [])), "pistas": pistas,
+               "reforcos": [n["id"] for n in resumo["reforcos"] if n["id"] in ids],
+               "homonimos": [{"bo": t["bo"], "nome": t["pessoa"].split(":", 1)[1].split("|")[0]} for t in resumo["travas"]]}
     elif resp:
         rif = {"id": "", "status": resp.get("status"), "motivo": resp.get("motivo", ""), "pistas": []}
 
