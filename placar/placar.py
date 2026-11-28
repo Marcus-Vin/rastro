@@ -14,9 +14,11 @@ Métricas, por sistema:
 
 O `cruzado` é "polícia + RIF": une os grupos da polícia e do banco que o mesmo RIF
 liga. Lê `saidas/rifs.json` se o consumidor do RIF já gravou (e casa cada RIF com a
-rede pelo pedido em `saidas/coaf_pedidos.json`, se houver); senão, simula o COAF
-com `dados/coaf_comunicacoes.jsonl` e as contas que o banco comunicou, pedindo com
-os identificadores de `saidas/policia_ids.json` (chave Pix incluída).
+rede pelo pedido em `saidas/coaf_pedidos.json`, se houver); senão, busca nos RIFs
+prontos de `dados/rifs.jsonl` (gerador/rifs.py) os que batem com os identificadores
+de `saidas/policia_ids.json` (chave Pix incluída), como o `pedir_rif` faz na demo.
+Sem `dados/rifs.jsonl`, simula o COAF com `dados/coaf_comunicacoes.jsonl`. Nos dois
+casos, as contas que o banco comunicou entram na base.
 Só o placar enxerga os dois lados, e só para medir. No produto, ninguém enxerga.
 
 Uso: python -m placar.placar
@@ -220,7 +222,7 @@ def ler_rifs(saidas: Path) -> list[dict] | None:
 
 def rifs_simulados(policia: list[dict], comunicacoes: list[dict],
                    policia_ids: dict | None = None) -> list[dict]:
-    """Sem `saidas/rifs.json`, faz o que o COAF simulado faria (ESCOPO, Bloco 5).
+    """Sem `saidas/rifs.json` nem `dados/rifs.jsonl`, faz o que o COAF simulado faria (ESCOPO, Bloco 5).
 
     Cada rede da polícia vira um pedido com os identificadores dela como alvos
     (`saidas/policia_ids.json`, chave incluída, mais as contas do grupo). Uma
@@ -244,6 +246,36 @@ def rifs_simulados(policia: list[dict], comunicacoes: list[dict],
                      "envolvidos": [{"contas": sorted(envolvidas)}],
                      "contrapartes_principais": [{"conta_id": c} for c in sorted(ligadas)]})
     return rifs
+
+
+def bate_rif(rif: dict, contas: set[str], chaves: set[str]) -> bool:
+    """O RIF pronto volta para o pedido pela conta alvo ou por uma chave Pix do titular."""
+    if rif.get("conta_alvo") in contas:
+        return True
+    titular = [e for e in rif.get("envolvidos", []) if e.get("papel") == "titular"]
+    return any(padronizar_chave(k) in chaves for e in titular for k in e.get("chaves_pix", []))
+
+
+def buscar_rifs(policia: list[dict], prontos: list[dict], policia_ids: dict | None = None) -> list[dict]:
+    """A busca do `pedir_rif` na demo: cada rede da polícia pede com os identificadores dela.
+
+    Volta todo RIF pronto cuja `conta_alvo` está nos alvos `conta:` ou cuja chave do
+    titular está nos alvos `chave:` (igualdade depois de padronizar). Cada RIF que volta
+    é uma cópia marcada com a rede que pediu (`pedido_por`).
+    """
+    rifs = []
+    for g in policia:
+        contas, chaves = separar_alvos(alvos_da_rede(g, policia_ids))
+        rifs += [dict(rif, pedido_por=g["grupo_id"]) for rif in prontos if bate_rif(rif, contas, chaves)]
+    return rifs
+
+
+def rifs_do_banco(contas_banco: set[str], chaves: dict[str, list[str]]) -> list[dict]:
+    """As contas que o Rastro Banco comunicou: RIF mínimo, só com a conta e as chaves dela."""
+    return [{"id": f"RIF-BANCO-{n:04d}", "conta_alvo": c,
+             "envolvidos": [{"contas": [c], "chaves_pix": list(chaves.get(c, [])), "papel": "titular"}],
+             "contrapartes_principais": []}
+            for n, c in enumerate(sorted(contas_banco), 1)]
 
 
 def montar_cruzado(policia: list[dict], banco: list[dict], rifs: list[dict]) -> list[dict]:
@@ -312,11 +344,15 @@ def calcular(gabarito: dict, saidas: Path, dados: Path) -> dict:
         if rifs is None:
             # A base do COAF: o histórico (P1) mais o que o Rastro Banco comunicou,
             # com as chaves Pix que o banco sabe de cada conta.
-            base = ler_jsonl(dados / "coaf_comunicacoes.jsonl")
             chaves = {c["conta_id"]: c.get("chaves_pix", []) for c in ler_jsonl(dados / "contas.jsonl")}
-            base += [{"conta_id": c, "chaves_pix": list(chaves.get(c, [])), "contrapartes": []}
-                     for c in sorted(contas_banco)]
-            rifs, fonte = rifs_simulados(grupos["policia"], base, policia_ids), "simulado"
+            if (dados / "rifs.jsonl").exists():
+                prontos = ler_jsonl(dados / "rifs.jsonl") + rifs_do_banco(contas_banco, chaves)
+                rifs, fonte = buscar_rifs(grupos["policia"], prontos, policia_ids), "dados/rifs.jsonl"
+            else:
+                base = ler_jsonl(dados / "coaf_comunicacoes.jsonl")
+                base += [{"conta_id": c, "chaves_pix": list(chaves.get(c, [])), "contrapartes": []}
+                         for c in sorted(contas_banco)]
+                rifs, fonte = rifs_simulados(grupos["policia"], base, policia_ids), "simulado"
         else:
             pedidos = ler_pedidos(saidas)
             if pedidos:
