@@ -1,4 +1,4 @@
-"""Páginas do perfil Polícia: caixa de entrada, redes, dossiê e pedidos."""
+"""Páginas da investigação: caixa de entrada, redes, dossiê e pedidos."""
 
 import html
 
