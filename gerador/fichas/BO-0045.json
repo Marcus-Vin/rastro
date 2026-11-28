@@ -1,0 +1,57 @@
+{
+ "id": "BO-0045",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": null,
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Adriana Dias Lima",
+  "genero": "F"
+ },
+ "valor": 1050.0,
+ "pago_em": "2026-11-05T17:09",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-11-08",
+ "estilo": [
+  "curto"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "(83) 98518-1849",
+  "banco": "banco serra",
+  "valor": "R$ 1050",
+  "telefone_vitima": "(83) 99459-5533",
+  "sac_banco_vitima": "0800 701 1100"
+ },
+ "frases_golpista": [
+  "quanto mais você coloca, mais o robô rende",
+  "rendimento garantido de 5% ao dia"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83985181849"
+  ],
+  "conta": [
+   "SER-0029-0445146-0"
+  ],
+  "cpf": [
+   "***.730.809-**"
+  ],
+  "telefone_vitima": [
+   "83994595533"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

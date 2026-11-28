@@ -1,0 +1,63 @@
+{
+ "id": "BO-0065",
+ "tipo": "bo",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Rafael Ribeiro Teixeira",
+  "genero": "M"
+ },
+ "valor": 135.73,
+ "pago_em": "2026-09-03T18:03",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Tambaú",
+ "registrado_em": "2026-09-04",
+ "estilo": [
+  "curto"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "otavio.loja21@mail.example",
+  "nome": "OTAVIO S. OLIVEIRA",
+  "banco": "bco aurora",
+  "valor": "R$ 135,73"
+ },
+ "frases_golpista": [
+  "sua encomenda está retida, pague a taxa de liberação"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "otavio.loja21@mail.example"
+  ],
+  "conta": [
+   "AUR-0002-0300788-3"
+  ],
+  "cpf": [
+   "***.607.641-**"
+  ],
+  "telefone_vitima": [
+   "84981059033"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "após o pagamento a entrega é feita em 24 horas"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "BO-0063",
+ "tipo": "bo",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Isabela Correia Medeiros",
+  "genero": "F"
+ },
+ "valor": 440.0,
+ "pago_em": "2026-11-27T21:28",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-27",
+ "estilo": [
+  "erros_digitacao",
+  "giria"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "b554e2c9-765f-09b7-3109-9e5b6f6629c0",
+  "banco": "bc aurora",
+  "valor": "R$ 440"
+ },
+ "frases_golpista": [
+  "oi mãe, troquei de número, salva esse"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "b554e2c9-765f-09b7-3109-9e5b6f6629c0"
+  ],
+  "conta": [
+   "AUR-0014-0501182-4"
+  ],
+  "cpf": [
+   "***.557.736-**"
+  ],
+  "telefone_vitima": [
+   "83997575476"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

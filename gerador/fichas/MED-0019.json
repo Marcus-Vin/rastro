@@ -1,0 +1,46 @@
+{
+ "id": "MED-0019",
+ "tipo": "contestacao",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Karina Vieira Nascimento",
+  "genero": "F"
+ },
+ "valor": 660.0,
+ "pago_em": "2026-09-24T10:51",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "660 reais",
+  "nome": "rosangela vieira almeida"
+ },
+ "permitidos": {
+  "chave": [
+   "7caff66a-fc86-6385-d0a4-70eed2ae4a1c"
+  ],
+  "conta": [
+   "AUR-0015-0930628-3"
+  ],
+  "telefone_vitima": [
+   "81996001461"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.223.220-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

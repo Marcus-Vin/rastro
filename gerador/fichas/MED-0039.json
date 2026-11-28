@@ -1,0 +1,50 @@
+{
+ "id": "MED-0039",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Tatiane Pereira Nascimento",
+  "genero": "F"
+ },
+ "valor": 680.0,
+ "pago_em": "2026-11-22T19:39",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 680",
+  "nome": "Vanessa Freitas",
+  "chave": "(83) 99538-2758"
+ },
+ "permitidos": {
+  "chave": [
+   "83995382758"
+  ],
+  "conta": [
+   "SER-0020-0742878-3"
+  ],
+  "telefone_vitima": [
+   "83996976659"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.549.339-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

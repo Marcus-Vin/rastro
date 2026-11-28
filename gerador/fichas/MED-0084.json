@@ -1,0 +1,46 @@
+{
+ "id": "MED-0084",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Carlos Rocha Nascimento",
+  "genero": "M"
+ },
+ "valor": 4960.0,
+ "pago_em": "2026-11-23T22:56",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "4.960 reais",
+  "nome": "Carlos Almeida Gomes"
+ },
+ "permitidos": {
+  "chave": [
+   "carlos.loja89@correio.example"
+  ],
+  "conta": [
+   "SER-0018-0820038-3"
+  ],
+  "telefone_vitima": [
+   "83995634553"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.897.661-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

@@ -1,0 +1,46 @@
+{
+ "id": "MED-0108",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Juliana Pinto Nascimento",
+  "genero": "F"
+ },
+ "valor": 1610.0,
+ "pago_em": "2026-09-30T16:12",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 1.610",
+  "chave": "83.99906.2685"
+ },
+ "permitidos": {
+  "chave": [
+   "83999062685"
+  ],
+  "conta": [
+   "LIT-0013-0865946-8"
+  ],
+  "telefone_vitima": [
+   "83997679623"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.563.489-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

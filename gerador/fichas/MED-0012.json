@@ -1,0 +1,46 @@
+{
+ "id": "MED-0012",
+ "tipo": "contestacao",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Henrique Rodrigues Cavalcanti",
+  "genero": "M"
+ },
+ "valor": 165.99,
+ "pago_em": "2026-09-05T09:36",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "165,99",
+  "nome": "Luciana Correia"
+ },
+ "permitidos": {
+  "chave": [
+   "706acbb1-1222-f4dd-aa07-3115a3d4706e"
+  ],
+  "conta": [
+   "AUR-0020-0658543-8"
+  ],
+  "telefone_vitima": [
+   "83983903811"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.978.412-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

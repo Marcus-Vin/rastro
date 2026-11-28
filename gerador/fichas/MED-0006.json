@@ -1,0 +1,49 @@
+{
+ "id": "MED-0006",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "bicicleta elétrica",
+  "preco_anunciado": 2100
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Karina Farias Souza",
+  "genero": "F"
+ },
+ "valor": 610.0,
+ "pago_em": "2026-11-25T14:23",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 610,00",
+  "nome": "beatriz pinto vieira"
+ },
+ "permitidos": {
+  "chave": [
+   "7366cdcf-1ba1-cde1-1df5-1cf198d4af11"
+  ],
+  "conta": [
+   "LIT-0029-0397765-5"
+  ],
+  "telefone_vitima": [
+   "83995791374"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.947.190-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

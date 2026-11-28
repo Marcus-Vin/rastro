@@ -2,18 +2,31 @@
 
 > Sugestão do Nícolas para o time, 28/11/2026, manhã. **Nada aqui está fechado até o time aprovar.** Os pontos a alinhar estão no fim.
 
+> ⚠️ **Mudança de 28/11/2026: o RIF substitui o hub cego.** A ponte entre o banco e a polícia deixa de ser o PSI e passa a ser o canal que a lei já prevê: banco → comunicação ao COAF → pedido da polícia pelo SEI-C → RIF. Na demo, o COAF e o SEI-C são simulados. Detalhe no **Bloco 5**; a pesquisa jurídica com as fontes está em `docs/RIF.md`. O que muda para cada um:
+> - **P2:** a rede montada vira a base do pedido de RIF; o consumidor do RIF fica do lado da polícia (dono a definir).
+> - **P3:** o PSI cai. O Rastro Banco passa a mandar as contas suspeitas ao COAF simulado. O cofre (extrato só com o juiz) e o log continuam.
+> - **P4:** os passos 4 a 6 da plataforma mudam: "consultar o banco pelo hub" vira "pedir RIF ao COAF".
+> - **P1:** o placar troca "cruzado no hub" por "polícia + RIF". O corpus ganha o histórico de comunicações que o COAF já tem (Bloco 5).
+> - **Pitch:** a frase central muda, porque o COAF vê o dado do banco.
+>
+> Os trechos abaixo que ainda falam em hub ou PSI estão marcados como **(substituído)**. Cada dono atualiza a própria seção.
+
 ## O objetivo
 
 O júri tem que sair pensando: **"eles atacaram um problema gigante do Brasil com uma engenharia que ninguém tinha feito"**.
 
 - **O problema:** cerca de 2 milhões de BOs de estelionato por ano. Cada golpe de R$ 800 é tratado como caso isolado e vai para a gaveta. A rede por trás nunca aparece.
 - **Por que ninguém resolveu:** as peças já existem (MED 2.0, COAF, Sisbajud, SIMBA), mas polícia e banco não podem ver o dado um do outro. E o BO está em texto livre, que ninguém lê em escala.
-- **A nossa engenharia:** o Rastro atua **na polícia e no banco** e faz os dois lados se correlacionarem **sem que ninguém veja o dado de ninguém**. O cofre com os dados sigilosos só abre com a assinatura do juiz. Ou seja, engenharia **dentro** da lei (nunca dizer "brecha").
+- **A nossa engenharia:** o Rastro atua **na polícia e no banco**, e o dado só anda pelos canais que a lei já prevê. O banco comunica ao COAF; a polícia liga os BOs numa rede e, com ela, faz ao COAF o pedido certo, que devolve o RIF. O extrato só sai com a assinatura do juiz. Ou seja, engenharia **dentro** da lei (nunca dizer "brecha").
 
-**Frase central:**
-> "O Brasil já tem todas as peças. Elas não conversam porque a lei proíbe que uma veja o dado da outra. Nós fizemos elas conversarem sem que ninguém veja o dado de ninguém, e o cofre só abre com a assinatura do juiz."
+**Frase central (proposta, substitui a anterior):**
+> "A comunicação do golpe já chega ao COAF, e lá fica parada: menos de 1 em cada 400 vira relatório. O Rastro lê os BOs que ninguém lê, monta a rede e faz o pedido certo, que tira essa informação da gaveta. E o extrato só abre com a assinatura do juiz."
+
+~~"Nós fizemos elas conversarem sem que ninguém veja o dado de ninguém"~~ (substituído: no RIF, o COAF vê o dado do banco).
 
 ## O que o jurado vê: uma tela, três colunas
+
+> **(Substituído)** O desenho abaixo é do hub. Com o RIF, o fluxo é: polícia monta a rede → pede o RIF ao COAF simulado → o RIF aponta a conta central → juiz assina → cofre (ver Bloco 4 e Bloco 5).
 
 ```
   POLÍCIA                  HUB PÚBLICO (cego)               BANCO
@@ -32,7 +45,7 @@ O "uau" é **ver os dois lados sem trocar nenhum dado**, e o meio acendendo só 
 1. **Antes:** "Ana perdeu R$ 800 num anúncio falso de moto. Fez o BO. Arquivado."
 2. **Polícia:** o Rastro lê o BO bagunçado e destaca chave, conta e valor, com o trecho de onde tirou cada dado.
 3. **Banco:** do outro lado, o Rastro lê as contestações do MED e o comportamento das contas.
-4. **Hub cego:** a conta do BO da Ana aparece nos dois lados. Nenhum dos dois viu o dado do outro.
+4. **RIF:** a polícia pede o RIF ao COAF com a rede da Ana. As comunicações que os bancos já tinham feito, e que estavam paradas, voltam como RIF e apontam a conta central. ~~Hub cego~~ (substituído).
 5. **Cofre:** a zona vermelha está trancada. O "juiz" assina e ela abre. O extrato sintético confirma a rede.
 6. **Depois:** "Ana é a vítima nº 30 de uma rede de R$ 24 mil, que agora vale investigar."
 7. **Placar e projeção** (ver abaixo).
@@ -55,7 +68,7 @@ O "uau" é **ver os dois lados sem trocar nenhum dado**, e o meio acendendo só 
 | 1 | **Corpus dos dois lados + gabarito** | ~200 BOs sintéticos (texto bagunçado) + ~200 contestações do MED + comportamento das contas, todos com um **gabarito único** de redes. Armadilhas: homônimo honesto, chave com 1 dígito diferente, mesmo roteiro usado por grupos diferentes, texto padrão de escrivão. Golpe principal sugerido: **falso anúncio**. |
 | 2 | **Rastro Polícia** | IA lê cada BO e extrai só o que é do golpista (chave, conta, nome, banco, valor, telefone, E2E), com o trecho de origem. O código confere se o trecho existe, padroniza, liga (certa e provável), aplica a trava do homônimo e monta as redes. |
 | 3 | **Rastro Banco** | **A mesma IA leitora** lê a contestação (a vítima também conta o golpe com as palavras dela), soma os sinais da conta (conta nova, recebe de muitos, repassa em minutos) e aponta as contas suspeitas. |
-| 4 | **Hub cego + cofre** | **PSI real** (interseção privada de conjuntos, ECDH) entre a lista da polícia e a do banco: cada lado só descobre o que tem em comum. A zona vermelha (extrato) fica trancada e só abre com a **assinatura digital do "juiz"**. Todo evento vai para um **log encadeado por hash**. |
+| 4 | **RIF (COAF simulado) + cofre** | O banco comunica as contas suspeitas ao COAF simulado. A polícia pede o RIF pelo SEI-C simulado, com a rede já montada, e o COAF devolve o RIF ou "nada encontrado" (Bloco 5). A zona vermelha (extrato) fica trancada e só abre com a **assinatura digital do "juiz"**. Todo evento vai para um **log encadeado por hash**. ~~PSI entre as listas~~ (substituído). |
 | 5 | **Tela de três colunas** | Polícia, hub e banco lado a lado, o cofre e o placar. |
 | 6 | **Placar** | Contra o gabarito. Ver abaixo. |
 
@@ -66,7 +79,7 @@ O "uau" é **ver os dois lados sem trocar nenhum dado**, e o meio acendendo só 
 | Busca exata (regex sobre o texto cru) | o que já dá para fazer sem IA |
 | Só a polícia (Rastro Polícia sozinho) | o que a polícia acha lendo os BOs |
 | Só o banco (Rastro Banco sozinho) | o que o banco acha com as contestações |
-| **Polícia + banco cruzados no hub** | **o ganho da correlação**: é o número que prova a tese |
+| **Polícia + RIF** | **o ganho de juntar o RIF aos BOs**: é o número que prova a tese. O `sistema` continua se chamando `cruzado` no JSON, para não quebrar código. ~~Cruzados no hub~~ (substituído) |
 
 Em todos: acerto, alcance e **fusão errada nas armadilhas (tem que ser zero)**.
 
@@ -93,8 +106,9 @@ Em todos: acerto, alcance e **fusão errada nas armadilhas (tem que ser zero)**.
 |---|---|---|
 | **P1** | Corpus dos dois lados + gabarito + placar | Arquivos de BOs, contestações, contas e gabarito; script do placar. **Quem faz isso não mexe no motor** (para o corpus não ser circular). |
 | **P2** | Rastro Polícia | BO → dados extraídos com trecho → redes. |
-| **P3** | Rastro Banco + hub cego + cofre | Contestação + sinais → contas suspeitas → PSI → cofre com assinatura do juiz → log. |
-| **P4** | Plataforma do investigador + pitch | A plataforma (caixa de entrada, redes, dossiê, hub, juiz, auditoria), o roteiro do pitch e o ensaio. |
+| **P3** | Rastro Banco + cofre | Contestação + sinais → contas suspeitas → comunicação ao COAF simulado; cofre com assinatura do juiz → log. ~~PSI~~ (substituído). |
+| **P4** | Plataforma do investigador + pitch | A plataforma (caixa de entrada, redes, dossiê, pedido de RIF, juiz, auditoria), o roteiro do pitch e o ensaio. |
+| **P5 (Marcus)** | RIF e COAF simulado | O COAF simulado (base de comunicações, SEI-C e RIF) e o formato do RIF. Bloco 5. |
 
 ### O que cada bloco entrega para o outro (combinar às 9h20)
 
@@ -126,13 +140,13 @@ Cada um começa com **dados de exemplo pequenos** no formato combinado, sem espe
 
 ## A alinhar antes das 9h20
 
-1. **Carlos Eduardo:** este escopo adota o hub público com cruzamento cego (do PDF) no lugar das "duas instalações, sem cruzamento". Precisa do ok dele, que estudou a parte jurídica.
+1. **Carlos Eduardo:** ~~este escopo adota o hub público com cruzamento cego~~ (substituído: o RIF substitui o hub, o que volta ao canal das "duas instalações"). Os pontos jurídicos do RIF que precisam do ok dele estão no Bloco 5, em "A confirmar com o Carlos Eduardo".
 2. **Organização (8h):** prompts prontos e corpus sintético gerado antes são permitidos? Sem resposta clara, gerar tudo aqui, depois das 9h20.
 3. **Quem paga:** Estado (instalação da polícia), banco ou consórcio.
 4. **Nome:** Rastro ou outro (ex.: Novelo).
 5. **Tamanho do corpus:** ~200 de cada lado (sugestão) ou mais.
 6. **Golpe principal:** falso anúncio (sugestão). Falso parente é proibido como caso principal.
-7. **Quem descobre o quê no hub:** a sugestão (no Bloco 3, abaixo) é que a polícia descubra quais contas bateram e quantas contestações cada uma tem, e que o banco descubra só **quantas** bateram, sem saber quais, até a ordem do juiz.
+7. ~~**Quem descobre o quê no hub:**~~ (substituído pelo RIF; o banco nunca sabe se a comunicação dele virou RIF). A sugestão era (no Bloco 3, abaixo) é que a polícia descubra quais contas bateram e quantas contestações cada uma tem, e que o banco descubra só **quantas** bateram, sem saber quais, até a ordem do juiz.
 8. **Os números da história:** a R-1 tem 30 BOs e 9 contas laranja, e as 40 contestações do banco estão espalhadas nessas contas. A conta central, para onde vai o dinheiro, só aparece quando o cofre abre. Isso ajusta o "conta 4: 30 BOs + 40 contestações" do desenho acima.
 9. **Quem é P1, P2, P3 e P4**, e quem faz o "commit zero" às 9h20 (Parte 3).
 10. **Chave da API:** quem tem, qual o limite de uso e o orçamento do dia. A primeira coisa às 9h20 é uma chamada de teste.
@@ -183,7 +197,8 @@ rastro/
 │   ├── comum/              # P2 é dono: normalizar.py, citacao.py, ia.py
 │   ├── policia/            # P2
 │   ├── banco/              # P3
-│   └── hub/                # P3: psi.py, cofre.py, log.py
+│   ├── hub/                # P3: cofre.py, log.py (psi.py substituído)
+│   └── coaf/               # P5: COAF e SEI-C simulados (Bloco 5)
 ├── placar/                 # P1: busca_exata.py, placar.py
 ├── saidas/                 # resultado de cada etapa (JSON), que a tela lê
 └── cache/ia/               # saídas gravadas da IA (modo replay), commitadas
@@ -210,19 +225,32 @@ Tudo em UTF-8, com um objeto por linha nos `.jsonl`.
 
 **`contestacoes.jsonl`** (lado do banco: o que o MED já registra, mais o relato da vítima)
 ```json
-{"id": "MED-0001", "protocolo": "MED-2026-000123", "aberta_em": "2026-10-14T19:40",
+{"id": "MED-0001", "protocolo": "MED-2026-000123", "recuperacao_id": "RV-2026-000045",
+ "aberta_em": "2026-10-14T19:40", "situacao_tipo": "scam", "status": "em_analise",
  "e2e": "E...", "valor": 800.00, "pago_em": "2026-10-14T19:02",
  "conta_recebedora": "AUR-0001-0045123-9", "chave_pix": "83991234567",
- "texto": "relato da vítima ao banco, com as palavras dela"}
+ "texto": "relato da vítima ao banco, com as palavras dela (até 2.000 caracteres)"}
 ```
+
+Campos inspirados no MED 2.0 real (Guia MED v4.4 do BCB, seções 4.2.4 e 6):
+- `situacao_tipo` segue o `SituationType` do DICT: `scam` (golpe, inclusive compra em que o vendedor não envia o produto), `fraudulent_access`, `account_takeover` ou `coercion`. No corpus, quase tudo é `scam`.
+- `recuperacao_id` segue o `FundsRecoveryId`: uma por transação contestada.
+- `status`: `em_analise`, `aprovada`, `rejeitada` ou `cancelada` (o que o app mostra à vítima).
+- `texto`: no app real, o relato livre tem até 2.000 caracteres. O banco não pode exigir BO para abrir o MED, por isso há vítimas só com contestação.
+- A contestação só pode ser aberta até 80 dias depois do Pix: `aberta_em` − `pago_em` ≤ 80 dias.
 
 **`contas.jsonl`** (lado do banco: o comportamento das contas que recebem)
 ```json
 {"conta_id": "AUR-0001-0045123-9", "banco": "Banco Aurora", "aberta_em": "2026-10-08",
  "titular_nome": "MARCOS SILVA LIMA", "titular_cpf_mascarado": "***.123.456-**",
  "chaves_pix": ["83991234567"], "pagadores_distintos_30d": 41,
- "repasse_mediano_min": 3, "saldo_atual": 12.40}
+ "repasse_mediano_min": 3, "saldo_atual": 12.40,
+ "notificacoes_recebidas": 12, "marcacoes_fraude": 4}
 ```
+
+- `notificacoes_recebidas` e `marcacoes_fraude` imitam as estatísticas que o DICT já entrega aos bancos (`GetPersonStatistics` e `GetEntryStatistics`). O próprio BC recomenda usá-las como critério de suspeita (Guia MED v4.4, seção 4.3.2). É o sinal mais defensável da nota da conta.
+- O comerciante honesto pode ter 1 notificação recusada e 0 marcações.
+- Nos dois campos, o padrão `0` quer dizer tanto "zero" quanto "não veio". O corpus sempre traz os dois; se um registro vier sem eles, o P3 não deve tratar a conta como limpa só por isso.
 
 **`extratos.jsonl`** (zona vermelha: só o cofre abre)
 ```json
@@ -230,6 +258,9 @@ Tudo em UTF-8, com um objeto por linha nos `.jsonl`.
   {"em": "2026-10-14T19:02", "tipo": "entrada", "valor": 800.00, "contraparte": "pagador", "e2e": "E..."},
   {"em": "2026-10-14T19:05", "tipo": "saida", "valor": 790.00, "contraparte": "LIT-0002-0099881-1"}]}
 ```
+
+- Mesma linguagem do grafo de rastreamento do MED 2.0 (`TransactionDepth`): a conta que recebeu da vítima é a **camada 1**, e a conta central, para onde as laranjas repassam, é a **camada 2**.
+- O MED 2.0 já segue o dinheiro de **uma** vítima para frente. O que ele não faz, e o Rastro faz, é ligar **vítimas diferentes** entre si (BO + contestação). Não dizer que o Rastro "rastreia o dinheiro" como novidade.
 
 **`gabarito.json`** (só o placar lê)
 ```json
@@ -245,7 +276,7 @@ Tudo em UTF-8, com um objeto por linha nos `.jsonl`.
   "ligacoes": [{"a": "BO-0001", "b": "BO-0004", "tipo": "certa", "motivo": "...", "trechos": ["...", "..."]}]}]}
 ```
 
-**Identificador para o cruzamento:** `"chave:<chave padronizada>"` ou `"conta:<conta_id>"`. Sai sempre da mesma função de `rastro/comum/normalizar.py`; se cada lado padronizar de um jeito, nada bate no hub.
+**Identificador para o cruzamento:** `"chave:<chave padronizada>"` ou `"conta:<conta_id>"`. Sai sempre da mesma função de `rastro/comum/normalizar.py`; se cada lado padronizar de um jeito, o RIF não liga na rede.
 
 ## Bloco 1 (P1): corpus dos dois lados + gabarito + placar
 
@@ -290,7 +321,7 @@ Tudo em UTF-8, com um objeto por linha nos `.jsonl`.
   - **fusão errada nas armadilhas:** tem que ser zero;
   - **precisão das contas suspeitas:** das contas apontadas, quantas são de uma rede;
   - **alcance da R-1:** quantas vítimas da rede da Ana o sistema achou.
-- O sistema `cruzado` é montado pelo próprio placar, que une as saídas dos dois lados pelos identificadores que bateram no hub. **Só o placar enxerga os dois lados, e só para medir.** No produto, ninguém enxerga.
+- O sistema `cruzado` é montado pelo próprio placar, que une a saída da polícia com os RIFs recebidos (~~pelos identificadores que bateram no hub~~, substituído). **Só o placar enxerga os dois lados, e só para medir.** No produto, ninguém enxerga.
 - Saída: `saidas/placar.json` e uma tabela no terminal, com a projeção: 2,26 milhões de BOs por ano × a fração de BOs que caiu numa rede certa = BOs por ano que viram redes investigáveis.
 
 **Pronto quando:**
@@ -305,7 +336,7 @@ Tudo em UTF-8, com um objeto por linha nos `.jsonl`.
 **Sai:**
 - `saidas/policia_extracao.json`;
 - `saidas/grupos_policia.json`;
-- `saidas/policia_ids.json`, a lista que vai para o hub.
+- `saidas/policia_ids.json`, a lista de identificadores de cada rede, que vira os alvos do pedido de RIF (Bloco 5).
 
 **Esteira:**
 1. **Ler (IA).** Uma chamada por BO, com o texto e os anexos. Devolve uma lista de `{campo, valor_original, papel, trecho, fonte}`:
@@ -333,7 +364,7 @@ Tudo em UTF-8, com um objeto por linha nos `.jsonl`.
    - **trava do dado genérico:** vale só para telefone e e-mail, nunca para chave ou conta (regra completa na Parte 3);
    - cada ligação guarda tipo, motivo e os dois trechos.
 6. **Redes:** são os componentes conexos das ligações certas e prováveis. Cada rede tem BOs, contas, chaves, valor total e período.
-7. **Lista para o hub:** todos os identificadores (`chave:...`, `conta:...`) das redes com 2 BOs ou mais.
+7. **Lista para o pedido de RIF** (~~para o hub~~, substituído): todos os identificadores (`chave:...`, `conta:...`) das redes com 2 BOs ou mais.
 
 **Funções que a plataforma chama** (além dos arquivos acima; formato completo em "O que a plataforma lê e chama", no Bloco 4):
 - `rastro.policia.ler_bo(bo: dict, forcar_ao_vivo=False) -> dict`: lê **um** BO e devolve o item de `policia_extracao.json`. A plataforma chama BO a BO, 8 em paralelo, para mostrar o progresso ao vivo;
@@ -343,19 +374,21 @@ Tudo em UTF-8, com um objeto por linha nos `.jsonl`.
 - 11h30: roda nos dados de exemplo;
 - 13h30: roda no corpus inteiro, e a Ana aparece na R-1 com os trechos destacados.
 
-## Bloco 3 (P3): Rastro Banco + hub cego + cofre
+## Bloco 3 (P3): Rastro Banco + cofre
+
+> Com a mudança para o RIF: o passo 5 manda as contas suspeitas ao COAF simulado (Bloco 5) em vez de ao hub; o "Hub cego (PSI)" abaixo caiu; o cofre e o log continuam. O cofre passa a aceitar as contas da rede da polícia e as do RIF, no lugar das "que bateram no hub".
 
 **Rastro Banco.**
 - **Entra:** `contestacoes.jsonl` e `contas.jsonl`.
 - **Sai:** `saidas/banco_suspeitas.json`, `saidas/grupos_banco.json` e `saidas/banco_ids.json`.
 
 1. **Ler (IA, o mesmo leitor do P2).** A contestação já traz conta e E2E estruturados. A IA lê o `texto` do relato e extrai os mesmos campos (chave citada, nome, telefone, frases), com trecho e a mesma conferência.
-2. **Sinais da conta (código):** conta nova (menos de 30 dias), muitos pagadores distintos, repasse rápido (menos de 10 min), saldo zerado e número de contestações. A nota é a soma dos sinais, com os pesos à vista na tela, sem caixa-preta.
+2. **Sinais da conta (código):** conta nova (menos de 30 dias), muitos pagadores distintos, repasse rápido (menos de 10 min), saldo zerado e contestações contra a conta. As marcações de fraude no DICT (`marcacoes_fraude`) saem das mesmas contestações, por isso contam como **um sinal só** com o número de contestações, nunca somadas a ele, para não dar peso 2 ao mesmo indício. A nota é a soma dos sinais, com os pesos à vista na tela, sem caixa-preta. Na tela, dizer que marcações e notificações são o critério que o próprio BC recomenda; os outros sinais são escolha nossa, inspirada no estudo de contas laranja da Serasa Experian (mar/2026).
 3. **Suspeitas:** as contas acima do corte (sugestão: nota 3 ou mais, de 5). O comerciante honesto tem que ficar de fora.
 4. **Grupos do banco:** contestações ligadas pela mesma conta ou chave, com as mesmas regras do P2, importadas de `rastro/comum`.
-5. **Lista para o hub:** os identificadores das contas suspeitas, cada um com o número de contestações.
+5. **Comunicação ao COAF:** cada conta suspeita vira uma comunicação, enviada com `rastro.coaf.receber_comunicacao` (formato no Bloco 5). ~~Lista para o hub~~ (substituído).
 
-**Hub cego (PSI), em `rastro/hub/psi.py`.** Protocolo Diffie-Hellman comutativo sobre X25519 (detalhe e medição na Parte 3).
+**(Substituído) Hub cego (PSI), em `rastro/hub/psi.py`.** Protocolo Diffie-Hellman comutativo sobre X25519 (detalhe e medição na Parte 3).
 1. A polícia transforma cada identificador em `a·H(x)`, sendo `a` o segredo dela.
 2. O banco faz o mesmo com `b·H(y)` e põe ao lado de cada um o número de contestações.
 3. O hub devolve `b·(a·H(x))` à polícia, que calcula `a·(b·H(y))` e compara. O que for igual está nos dois lados.
@@ -369,7 +402,7 @@ Na tela, o hub mostra só os valores cifrados (o hex cortado), acendendo onde ba
 **Cofre (zona vermelha), em `rastro/hub/cofre.py`.**
 - O "juiz" tem um par de chaves Ed25519 (biblioteca `cryptography`), gerado no primeiro uso.
 - A polícia monta o pedido: `{inquerito, contas: [...], motivo}`.
-- **Só pode pedir conta que bateu no hub**, porque quebra genérica é anulada. O cofre recusa conta fora da interseção e mostra o motivo.
+- **Só pode pedir conta que está na rede da polícia ou no RIF dela** (~~que bateu no hub~~, substituído), porque quebra genérica é anulada. O cofre recusa conta fora da interseção e mostra o motivo.
 - O "juiz" assina, o cofre confere a assinatura e só então devolve o extrato daquelas contas. Com ele, a tela desenha o caminho do dinheiro: das 9 laranjas até a conta central.
 - Assinatura inválida, ou pedido alterado depois de assinado, é recusado.
 
@@ -379,7 +412,7 @@ Na tela, o hub mostra só os valores cifrados (o hex cortado), acendendo onde ba
 - `verificar()` aponta o primeiro evento adulterado, e a tela pode mostrar isso ao vivo.
 
 **Funções que a plataforma chama** (formato completo em "O que a plataforma lê e chama", no Bloco 4):
-- `rastro.hub.psi.cruzar(ids_policia: list[str], ids_banco: dict[str, int]) -> dict`, no formato de `hub_resultado`;
+- ~~`rastro.hub.psi.cruzar(...)`~~ (substituído pelas funções do Bloco 5);
 - `rastro.hub.cofre.criar_pedido(inquerito, contas, motivo) -> dict`, `assinar(pedido) -> dict` e `abrir(pedido_assinado, contas_que_bateram) -> list[dict]`, que levanta `CofreRecusado(motivo)`;
 - `rastro.hub.log.registrar(ator, acao, detalhe) -> dict`, `ler() -> list[dict]` e `verificar() -> dict`.
 
@@ -403,14 +436,15 @@ Na tela, o hub mostra só os valores cifrados (o hex cortado), acendendo onde ba
    - cada ligação com o tipo, o motivo e os dois trechos;
    - as travas à vista (homônimo barrado, mesmo roteiro só como sugestão);
    - qualquer BO abre com os trechos acesos.
-4. **"Consultar o banco pelo hub":** roda o PSI na hora com os identificadores da rede. A polícia vê quais bateram e quantas contestações cada um tem.
-5. **"Preparar pedido ao juiz":** o código junta os fatos conta por conta (BOs, trechos e contestações) e a IA escreve a minuta só com esses fatos. O código confere se todo BO citado existe. Só entram contas que bateram no hub.
+4. **"Pedir RIF ao COAF (simulado)":** o pedido sai montado da rede (procedimento, motivo, alvos e os BOs que já foram analisados). A tela mostra a recusa quando falta algo, e o RIF ou "nada encontrado" quando o COAF responde. Abrir o RIF fica registrado no log (Bloco 5). ~~Consultar o banco pelo hub~~ (substituído).
+5. **"Preparar pedido ao juiz":** o código junta os fatos conta por conta (BOs, trechos e o que veio no RIF) e a IA escreve a minuta só com esses fatos. O código confere se todo BO citado existe. Só entram contas da rede ou do RIF.
 6. **Pedidos:** depois da assinatura do juiz, o botão "abrir cofre" mostra o extrato e o caminho do dinheiro até a conta central.
 
 **Banco (analista):**
 - **contas suspeitas** com os sinais e os pesos à vista;
 - **contestações** com os trechos que a IA leu;
-- **hub:** o banco vê só "6 identificadores bateram", não quais.
+- **comunicações enviadas ao COAF.** O banco nunca sabe se uma comunicação virou RIF nem quem pediu. ~~Hub~~ (substituído).
+- Sugestão para o P4: um perfil **COAF (simulado)**, que mostra a base de comunicações e os pedidos chegando.
 
 **Juiz:** pedidos pendentes; lê a minuta, vê as contas e a fundamentação, e assina ou nega. A assinatura é Ed25519 de verdade.
 
@@ -440,13 +474,13 @@ Na tela, o hub mostra só os valores cifrados (o hex cortado), acendendo onde ba
 
 **`dados/lote_novo.json` (P1):** a lista de ids dos ~12 BOs que "chegaram hoje", com o `BO-0001` (Ana) dentro. O resto do corpus é o histórico da delegacia.
 
-**Formato de `hub_resultado` (o que `cruzar` devolve):** `{"policia": [hex], "banco": [hex], "batidas": [hex], "policia_ve": [{"cifrado", "identificador", "contestacoes"}], "banco_ve": {"quantos_bateram"}}`.
+**(Substituído) Formato de `hub_resultado` (o que `cruzar` devolve):** `{"policia": [hex], "banco": [hex], "batidas": [hex], "policia_ve": [{"cifrado", "identificador", "contestacoes"}], "banco_ve": {"quantos_bateram"}}`.
 
 **Identificador de cada rede:** `"chave:" + padronizado` ou `"conta:" + padronizado`, a partir dos dados aceitos de campo `chave_pix` ou `conta` dos BOs da rede.
 
 ### Pitch (3 min + 2 min de perguntas)
 
-O roteiro usa a plataforma, ao vivo, na ordem: caixa de entrada → rodar o lote → a Ana cai na rede → dossiê → hub → pedido → juiz assina → cofre → placar.
+O roteiro usa a plataforma, ao vivo, na ordem: caixa de entrada → rodar o lote → a Ana cai na rede → dossiê → pedido de RIF → RIF aponta a conta central → pedido ao juiz → juiz assina → cofre → placar.
 - **Números permitidos:**
   - "para cada 100 BOs de golpe, menos de 3 ações penais" (2,26 milhões de BOs em 2025 e 63,7 mil ações penais);
   - MED: só 13,4% do valor devolvido.
@@ -454,12 +488,141 @@ O roteiro usa a plataforma, ao vivo, na ordem: caixa de entrada → rodar o lote
 - **Respostas prontas:**
   - "é só um prompt?" → o placar;
   - "isso não é o Tentáculos?" → "o Tentáculos só enxerga o que o banco comunica; a outra metade está no BO, em texto livre, e o Rastro lê";
+  - "o MED 2.0 já não rastreia o dinheiro?" → "rastreia, para frente, a partir de uma vítima. O que ninguém faz é ligar a Ana às outras vítimas da mesma rede: isso está no BO, e o Rastro lê";
   - "vocês inventaram os dados?" → "dado real é sigiloso; montamos um teste difícil, com gabarito, e você pode testar agora: escreva um BO".
 
 **Pronto quando:**
 - 11h30: plataforma rodando de ponta a ponta no modo exemplo;
 - 13h30: trocada para as saídas reais;
 - 15h: ensaio do pitch.
+
+## Bloco 5 (P5): RIF e COAF simulado
+
+> Decidido em 28/11/2026: o RIF substitui o hub cego. O COAF e o SEI-C não estão disponíveis na demo, então são simulados e **declarados como simulados na tela**. Não existe layout público de RIF nem dado real vazado: o formato abaixo é inferido do que é público (Lei 9.613, Circular BCB 3.978 e as publicações do COAF).
+
+### Como funciona de verdade (pesquisado em 28/11/2026)
+
+- **O banco não manda RIF.** Ele manda uma **comunicação** ao COAF pelo Siscoaf: de operação suspeita, depois de analisar, ou automática, por valor. A Circular BCB 3.978/2020 dá até 45 dias para analisar a operação selecionada (art. 43) e exige a comunicação até o dia útil seguinte à decisão de comunicar (art. 48, §2º).
+- **A maior parte das comunicações nunca vira RIF.** Em 2024, foram ~7,5 milhões de comunicações e 18.762 RIFs (menos de 0,25%). O resto fica na base do COAF, que passa de 65 milhões de comunicações.
+- **Na prática, o RIF é pedido.** Existem dois jeitos:
+  - **de ofício:** o COAF manda por iniciativa própria (Lei 9.613, art. 15);
+  - **por intercâmbio:** a polícia ou o MP registra no SEI-C os alvos, o número do procedimento e o motivo da suspeita, e o COAF procura na base. Se não encontra nada, avisa e não produz RIF.
+  - Em 2023, **90,2%** dos 16.411 RIFs vieram de pedidos pelo SEI-C. Em 2025, a Polícia Civil fez 12.937 pedidos.
+- **Por que o RIF demora:** o prazo de análise do banco, mais a triagem do COAF, que é a etapa maior e menos previsível. Mesmo chegando tarde, o RIF traz o que o BO não tem: o titular, outras contas, pessoas ligadas, o volume movimentado e as contrapartes. É o que leva do laranja à conta central.
+- **O RIF é inteligência, não prova.** Ele orienta a investigação e o pedido ao juiz.
+
+**A situação jurídica do pedido sem juiz está aberta:**
+
+| Quem | O que decidiu |
+|---|---|
+| STF, Tema 990 (2019) | o envio de ofício, sem juiz, vale |
+| STF, 1ª Turma (Rcl 61.944, 2024) | o pedido da polícia sem juiz vale |
+| STJ, 3ª Seção (RHC 196.150/GO, maio de 2025) | o pedido direto sem juiz não vale |
+| Moraes, liminar no Tema 1404 (RE 1.537.165, 27/03/2026) | o pedido vale com 6 requisitos cumulativos; um deles, segundo as matérias, é que o RIF não pode ser a primeira nem a única medida da investigação |
+| Gilmar Mendes | até o Plenário julgar, o pedido exige juiz |
+| STF, 2ª Turma (nov/2026) | validou o pedido feito por delegado antes do inquérito |
+| Plenário do STF (Tema 1404) | ainda não julgou |
+
+**O desenho da demo segue o caminho mais exigente:** procedimento formal aberto, motivo escrito e a rede de BOs como medida anterior ao RIF. É exatamente o trabalho que o Rastro faz antes de pedir.
+
+### O fluxo
+
+```
+Rastro Banco ──comunicação──▶ base do COAF simulado ◀── histórico (P1)
+                                       ▲
+Rastro Polícia: rede montada ──pedido pelo SEI-C──┘
+                                       │
+                    RIF ou "nada encontrado" ──▶ consumidor do RIF (polícia)
+```
+
+### O que o COAF simulado faz (`rastro/coaf/`)
+
+**Funções:**
+- `receber_comunicacao(com: dict) -> dict`: guarda a comunicação na base e devolve o recibo.
+- `pedir_rif(pedido: dict) -> dict`: devolve `{"status": "rif" | "nada_encontrado" | "recusado", "rif": {...} | None, "motivo": "..."}`.
+- 🟡 `rifs_de_oficio() -> list[dict]`: o COAF manda um RIF por conta própria quando uma conta acumula muitas comunicações.
+
+**Regras do pedido (o código confere; a IA não decide):**
+- **recusa** se faltar o `procedimento` (tipo e número) ou o `motivo`;
+- **recusa** se `medidas_anteriores` vier vazio: o RIF não pode ser a primeira medida;
+- **recusa** pedido com mais alvos que o limite (sugestão: 20), porque pedido genérico é "pesca";
+- procura cada alvo na base. Se nenhuma comunicação bate, devolve **`nada_encontrado`, sem RIF**;
+- se bate, monta o RIF só com as comunicações dos alvos e das contas ligadas diretamente a eles (as contrapartes), nunca com a base inteira;
+- todo pedido, recusa e RIF entregue vai para o log (`rastro.hub.log.registrar`).
+
+**A base do COAF tem duas origens:**
+- o **histórico** (P1): `dados/coaf_comunicacoes.jsonl`, com o que os bancos já tinham comunicado antes, inclusive de bancos e contas que o Rastro Banco não vê. É o que torna o mock não circular;
+- as **comunicações novas** do Rastro Banco (P3), das contas que ele marcou como suspeitas.
+
+### Os formatos (a entrar no `modelos.py` depois do ok do time)
+
+**Comunicação** (`dados/coaf_comunicacoes.jsonl` e o que o Rastro Banco envia):
+```json
+{"id": "COM-AUR-0007", "banco": "AUR", "comunicada_em": "2026-10-20",
+ "tipo": "suspeita", "conta_id": "AUR-0001-0045123-9",
+ "titular_nome": "MARCOS SILVA LIMA", "titular_cpf_mascarado": "***.123.456-**",
+ "movimentacao": {"periodo": ["2026-10-08", "2026-10-19"], "creditos": 31200.0,
+                  "debitos": 31050.0, "pagadores_distintos": 41},
+ "contrapartes": [{"conta_id": "LIT-0002-0099881-1", "enviado": 29800.0}],
+ "descricao": "texto livre da atipicidade, escrito pelo banco"}
+```
+
+**Pedido pelo SEI-C:**
+```json
+{"id": "SEIC-0001", "delegacia": "DP Mangabeira",
+ "procedimento": {"tipo": "IP", "numero": "IP 123/2026"},
+ "motivo": "rede de golpe de falso anúncio: 30 BOs ligados às contas abaixo",
+ "alvos": ["conta:AUR-0001-0045123-9", "chave:83991234567"],
+ "medidas_anteriores": ["BO-0001", "BO-0004"]}
+```
+
+**RIF:**
+```json
+{"id": "RIF-0001", "modalidade": "intercambio", "pedido_id": "SEIC-0001",
+ "produzido_em": "2026-11-28", "destinatario": "DP Mangabeira",
+ "envolvidos": [{"nome": "MARCOS SILVA LIMA", "cpf_mascarado": "***.123.456-**",
+                 "contas": ["AUR-0001-0045123-9"], "papel": "titular"}],
+ "comunicacoes": ["COM-AUR-0007", "COM-LIT-0002"],
+ "movimentacao": {"periodo": ["2026-10-08", "2026-10-30"], "creditos": 31200.0,
+                  "debitos": 31050.0, "pagadores_distintos": 41},
+ "contrapartes_principais": [{"conta_id": "LIT-0002-0099881-1", "recebido": 29800.0}],
+ "narrativa": "texto livre do COAF consolidando as comunicações",
+ "aviso": "Relatório de inteligência. Não é prova. Uso restrito ao procedimento informado."}
+```
+
+- A movimentação vem **agregada**. O extrato continua só no cofre, com juiz.
+- Os identificadores saem do mesmo `rastro/comum/normalizar.py`, para o RIF ligar na rede pelas mesmas regras.
+- **A história da Ana muda um passo:** o RIF aponta a conta central como a principal contraparte das laranjas; o extrato, depois do juiz, confirma o caminho do dinheiro. Isso ajusta o item 8 de "A alinhar".
+
+### O consumidor do RIF (lado da polícia; dono a definir, provavelmente P2)
+
+- **Monta o pedido a partir da rede:** os alvos são os identificadores da rede; `medidas_anteriores`, os BOs; o motivo é escrito pelo código, com os números da rede.
+- **Liga o RIF à rede:** as contas e pessoas do RIF que já estão na rede reforçam a ligação; as que não estão (ex.: a conta central) viram **pistas novas**, marcadas como "veio do RIF".
+- 🟡 **Lê a `narrativa` com o mesmo leitor dos BOs**, com trecho citado e conferência.
+- **Saídas:** `saidas/coaf_pedidos.json` e `saidas/rifs.json`.
+
+### O RIF continua sigiloso dentro da polícia
+
+Sair do hub não acaba com o tratamento especial; ele muda de lugar. O Tema 990 exige que o destinatário preserve o sigilo, e o vazamento é crime (LC 105, art. 10). Na plataforma:
+- **cada vez que alguém abre um RIF, o log registra** quem abriu e quando;
+- o RIF **nunca aparece** no perfil Banco;
+- **não tem botão de exportar**;
+- a tela mostra o `aviso` do RIF e o selo "COAF e SEI-C simulados".
+
+### A confirmar com o Carlos Eduardo
+
+Não é o mock que precisa de ok, é **o que a demo e o pitch afirmam**:
+1. **Qual entendimento vale hoje para o pedido de RIF sem juiz**, e qual frase usar no pitch. O plenário ainda não julgou o Tema 1404.
+2. **Os 6 requisitos da liminar do Moraes**, conferidos no texto da decisão (aqui eles vieram de matérias), e se o pedido da demo cumpre todos.
+3. **Se o RIF pode ser processado por software de fornecedor privado** na infra da polícia. A LGPD (art. 4º, §2º) permite o tratamento por empresa privada "sob tutela de pessoa jurídica de direito público", com informe específico à ANPD e sem tratar a totalidade da base (§4º). O ACT é o instrumento dessa tutela; se houver pagamento, o caminho é contrato (ex.: CPSI da LC 182). Não achamos orientação da ANPD nem caso prático.
+
+**No pitch, até lá:** dizer "pelo canal oficial do COAF, com procedimento aberto e a rede já montada". Não dizer "a polícia pede RIF sem juiz" como se fosse pacífico.
+
+### Pronto quando
+
+- 11h30: `pedir_rif` responde com a base de exemplo (recusa, nada encontrado e RIF);
+- 13h30: roda com o histórico do P1 e com as comunicações do Rastro Banco, e o RIF da rede da Ana aponta a conta central;
+- testes: as três recusas, o "nada encontrado" e o RIF que nunca traz conta fora dos alvos e das contrapartes diretas.
 
 ## A IA: um ponto só para chamar e gravar
 
@@ -483,7 +646,10 @@ Cada um abre o agente na raiz do repositório e cola o seu.
 > Leia o `ESCOPO.md` inteiro, com atenção a "Regras que valem para todos", "Os formatos", "Bloco 2", "A IA: um ponto só para chamar e gravar" e a Parte 3. Você cuida do Bloco 2 (`rastro/policia/`) e de `rastro/comum/` (normalizar, citacao, ia), que o P3 também vai usar: entregue `normalizar.py` primeiro e avise. Nunca leia `dados/gabarito.json`. Comece por `dados/exemplo/bos.jsonl`; se ainda não existir, crie 3 BOs de teste seus em `rastro/policia/teste/`. Python 3.12, commits pequenos, `git pull --rebase` antes de cada push.
 
 **P3:**
-> Leia o `ESCOPO.md` inteiro, com atenção a "Regras que valem para todos", "Os formatos", "Bloco 3" e a Parte 3. Você cuida de `rastro/banco/` e `rastro/hub/` (PSI, cofre e log). Use `rastro/comum/` do P2 para padronizar e chamar a IA; enquanto ele não existir, use uma versão provisória sua e troque depois. Nunca leia `dados/gabarito.json`. Comece pelo PSI e pelo log com listas de teste, depois o cofre, e por último o Rastro Banco. Python 3.12, commits pequenos, `git pull --rebase` antes de cada push.
+> Leia o `ESCOPO.md` inteiro, com atenção a "Regras que valem para todos", "Os formatos", "Bloco 3", "Bloco 5" e a Parte 3. Você cuida de `rastro/banco/` e `rastro/hub/` (cofre e log; o PSI foi substituído pelo RIF). Use `rastro/comum/` do P2 para padronizar e chamar a IA; enquanto ele não existir, use uma versão provisória sua e troque depois. Nunca leia `dados/gabarito.json`. Comece pelo log, depois o cofre, e por último o Rastro Banco, que manda as contas suspeitas ao COAF simulado. Python 3.12, commits pequenos, `git pull --rebase` antes de cada push.
+
+**P5:**
+> Leia o `ESCOPO.md` inteiro, com atenção a "Regras que valem para todos", "Os formatos", "Bloco 5" e a Parte 3. Você cuida de `rastro/coaf/`: a base de comunicações, o pedido pelo SEI-C e o RIF, tudo simulado. Nunca leia `dados/gabarito.json` nem `dados/extratos.jsonl`. Comece com uma base de exemplo sua em `rastro/coaf/teste/` e com as três recusas do pedido; depois ligue ao histórico do P1 e às comunicações do Rastro Banco. Use os identificadores de `rastro/comum/normalizar.py` e registre cada pedido no log do P3. Python 3.12, commits pequenos, `git pull --rebase` antes de cada push.
 
 **P4:**
 > Leia o `ESCOPO.md` inteiro, com atenção a "Os formatos", "Bloco 4" e a Parte 3, e o `docs/IDEIA.md`. Você cuida de `app.py`, `tela/`, `rodar.py`, `README.md` e `PITCH.md`. A plataforma do investigador segue "Bloco 4". Enquanto as funções de P2 e P3 não existirem, a tela usa `saidas/exemplo/` (gerado por `python -m tela.gerar_exemplo`) e mostra o aviso "modo exemplo". Python 3.12, commits pequenos, `git pull --rebase` antes de cada push.
@@ -622,7 +788,7 @@ Usar `Literal` do Python nos campos com lista fechada, para o schema travar os v
 
 **Redes:** `networkx.connected_components` sobre as ligações certas e prováveis.
 
-**PSI** (substitui a sugestão do grupo MODP):
+**(Substituído pelo RIF) PSI** (substitui a sugestão do grupo MODP):
 - usa o X25519 da própria `cryptography`;
 - `H(x)` = sha256 de `"rastro-psi|" + identificador` (32 bytes);
 - para multiplicar por um segredo: `X25519PrivateKey.from_private_bytes(segredo).exchange(X25519PublicKey.from_public_bytes(ponto))`;
@@ -655,7 +821,8 @@ Usar `Literal` do Python nos campos com lista fechada, para o schema travar os v
 ## Testes mínimos (pytest, cada um os seus)
 
 - **P2:** padronização (telefone, conta e nome), ligação provável com troca de dígitos, trava do homônimo e citação inexistente descartada.
-- **P3:** o PSI acha exatamente a interseção; o cofre recusa conta fora do hub e pedido alterado; `verificar()` acha o evento adulterado.
+- **P3:** o cofre recusa conta fora da rede e do RIF e recusa pedido alterado; `verificar()` acha o evento adulterado. (~~PSI~~, substituído.)
+- **P5:** as três recusas do pedido, o "nada encontrado" e o RIF que nunca traz conta fora dos alvos e das contrapartes diretas.
 - **P1:** o gabarito bate com o corpus (todo id existe e cada armadilha aponta itens reais); o placar dá 100% quando recebe o próprio gabarito.
 
 Todos rodam `pytest` antes do congelamento das 14h.
@@ -667,7 +834,7 @@ Todos rodam `pytest` antes do congelamento das 14h.
 | o corpus completo não estiver pronto | integrar com o `exemplo/` ampliado à mão para ~40 BOs; o placar roda no que tiver |
 | o leitor errar muito | reduzir: só chave, conta, nome, banco e valor; frases e jeito saem |
 | a API estiver lenta ou fora do ar | usar o que já está no cache; o pitch roda em replay |
-| o PSI der problema | cruzar por sha256 com sal comum, declarado na tela como versão simplificada |
+| o COAF simulado não estiver pronto | RIF fixo da rede da Ana em `saidas/exemplo/`, declarado na tela (~~PSI~~, substituído) |
 | o cofre não estiver pronto | botão que simula a assinatura e mostra o extrato direto, declarado na tela |
 | a tela atrasar | uma coluna por vez, na ordem da história |
 

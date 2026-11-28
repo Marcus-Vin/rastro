@@ -1,0 +1,57 @@
+{
+ "id": "BO-0136",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Helena Rodrigues Barbosa",
+  "genero": "F"
+ },
+ "valor": 660.0,
+ "pago_em": "2026-10-20T22:57",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-10-30",
+ "estilo": [
+  "minusculo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "(83)982558722",
+  "nome": "Mariana Nascimento Santos",
+  "banco": "bco serra",
+  "valor": "R$ 660,00",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "faz a reserva hoje que eu bloqueio a data",
+  "a casa tem vista pro mar, só mais uma data livre"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83982558722"
+  ],
+  "conta": [
+   "SER-0020-0604523-9"
+  ],
+  "cpf": [
+   "***.678.129-**"
+  ],
+  "telefone_vitima": [
+   "83982010944"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

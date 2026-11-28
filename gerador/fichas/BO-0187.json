@@ -1,0 +1,54 @@
+{
+ "id": "BO-0187",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Eliane Pereira Moura",
+  "genero": "F"
+ },
+ "valor": 460.0,
+ "pago_em": "2026-11-27T10:38",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-11-27",
+ "estilo": [
+  "longo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "(83)998588228",
+  "nome": "FELIPE B. BARBOSA",
+  "valor": "460 reais"
+ },
+ "frases_golpista": [
+  "metade agora e metade na entrega das chaves"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83998588228"
+  ],
+  "conta": [
+   "LIT-0013-0477766-7"
+  ],
+  "cpf": [
+   "***.315.855-**"
+  ],
+  "telefone_vitima": [
+   "83986655950"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

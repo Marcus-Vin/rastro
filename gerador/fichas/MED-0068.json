@@ -1,0 +1,46 @@
+{
+ "id": "MED-0068",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Cláudia Carvalho Nascimento",
+  "genero": "F"
+ },
+ "valor": 220.0,
+ "pago_em": "2026-10-04T19:41",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 220",
+  "nome": "Roberto Barbosa"
+ },
+ "permitidos": {
+  "chave": [
+   "83984271611"
+  ],
+  "conta": [
+   "AUR-0006-0866602-4"
+  ],
+  "telefone_vitima": [
+   "83996315475"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.218.966-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

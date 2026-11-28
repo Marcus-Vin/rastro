@@ -1,0 +1,61 @@
+{
+ "id": "BO-0061",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Joana Melo Barbosa",
+  "genero": "F"
+ },
+ "valor": 1230.0,
+ "pago_em": "2026-11-11T20:17",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-12",
+ "estilo": [
+  "minusculo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "conta": "Banco Serra ag 15 cc 980784-8",
+  "nome": "Nelson Rocha",
+  "valor": "R$ 1230",
+  "telefone_vitima": "83988145784",
+  "sac_banco_vitima": "0800 721 0000"
+ },
+ "frases_golpista": [
+  "é o último lote do robô de investimento"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "84985847400"
+  ],
+  "conta": [
+   "SER-0015-0980784-8"
+  ],
+  "cpf": [
+   "***.649.222-**"
+  ],
+  "telefone_vitima": [
+   "83988145784"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 11/11/2026 20:17\nValor: R$ 1.230,00\nDestino: NELSON MEDEIROS ROCHA\nCPF: ***.649.222-**\nInstituição: BANCO SERRA\nChave Pix: 84985847400\nID: E99000002202611112017QLU5J4CD1WH"
+  }
+ ]
+}

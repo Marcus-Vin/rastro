@@ -1,0 +1,58 @@
+{
+ "id": "BO-0020",
+ "tipo": "bo",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Bruno Lima Santos",
+  "genero": "M"
+ },
+ "valor": 760.0,
+ "pago_em": "2026-11-24T22:00",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-11-26",
+ "estilo": [
+  "erros_digitacao"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "83.99090.7902",
+  "nome": "Diego",
+  "valor": "R$ 760",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "manda o sinal que eu seguro pra vc"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83990907902"
+  ],
+  "conta": [
+   "SER-0026-0951163-2"
+  ],
+  "cpf": [
+   "***.456.597-**"
+  ],
+  "telefone_vitima": [
+   "81995055535"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

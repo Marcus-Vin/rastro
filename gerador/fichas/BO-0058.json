@@ -1,0 +1,60 @@
+{
+ "id": "BO-0058",
+ "tipo": "bo",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Sandra Lima Souza",
+  "genero": "F"
+ },
+ "valor": 840.0,
+ "pago_em": "2026-09-12T16:24",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Tambaú",
+ "registrado_em": "2026-09-13",
+ "estilo": [
+  "hora_aproximada"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "f57d8df8-b9f5-2edb-5930-43789650c0f6",
+  "nome": "T. A. MEDEIROS",
+  "banco": "Banco Serra",
+  "valor": "R$ 840"
+ },
+ "frases_golpista": [
+  "oi mãe, troquei de número, salva esse"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "f57d8df8-b9f5-2edb-5930-43789650c0f6"
+  ],
+  "conta": [
+   "SER-0002-0923264-3"
+  ],
+  "cpf": [
+   "***.976.203-**"
+  ],
+  "telefone_vitima": [
+   "84993839453"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 12/09/2026 16:24\nValor: R$ 840,00\nDestino: THIAGO ALMEIDA MEDEIROS\nCPF: ***.976.203-**\nInstituição: BANCO SERRA\nChave Pix: f57d8df8-b9f5-2edb-5930-43789650c0f6\nID: E99000001202609121624DYMN8AH451K"
+  }
+ ]
+}

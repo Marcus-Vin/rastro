@@ -1,0 +1,57 @@
+{
+ "id": "BO-0035",
+ "tipo": "bo",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Beatriz Monteiro Almeida",
+  "genero": "F"
+ },
+ "valor": 730.0,
+ "pago_em": "2026-11-05T17:22",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-11-12",
+ "estilo": [
+  "erros_digitacao"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "3BA9E82D-9A37-79C0-EB8F-A1F133BF34A6",
+  "nome": "Ricardo Moura Barbosa",
+  "banco": "bc aurora",
+  "valor": "R$ 730,00",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "mando o ingresso por email assim que cair o pix",
+  "tem outro rapaz querendo, preciso confirmar agora"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "3ba9e82d-9a37-79c0-eb8f-a1f133bf34a6"
+  ],
+  "conta": [
+   "AUR-0003-0836363-8"
+  ],
+  "cpf": [
+   "***.249.300-**"
+  ],
+  "telefone_vitima": [
+   "83986412274"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

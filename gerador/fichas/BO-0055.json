@@ -1,0 +1,60 @@
+{
+ "id": "BO-0055",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": null,
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Paulo Rocha Correia",
+  "genero": "M"
+ },
+ "valor": 950.0,
+ "pago_em": "2026-11-20T11:32",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "Delegacia de Crimes Cibernéticos",
+ "registrado_em": "2026-11-21",
+ "estilo": [
+  "giria",
+  "curto"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "conta": "ag 6 conta 131738-1",
+  "nome": "RENATA ROCHA RODRIGUES",
+  "valor": "R$ 950,00"
+ },
+ "frases_golpista": [
+  "pra sacar precisa pagar o imposto da operação antes"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "renata.oficial99@caixapostal.example"
+  ],
+  "conta": [
+   "SER-0006-0131738-1"
+  ],
+  "cpf": [
+   "***.445.798-**"
+  ],
+  "telefone_vitima": [
+   "81990563769"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 20/11/2026 11:32\nValor: R$ 950,00\nDestino: RENATA ROCHA RODRIGUES\nCPF: ***.445.798-**\nInstituição: BANCO SERRA\nChave Pix: renata.oficial99@caixapostal.example\nID: E99000002202611201132L22U7UHYBTF"
+  }
+ ]
+}

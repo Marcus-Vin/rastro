@@ -1,0 +1,67 @@
+{
+ "id": "BO-0025",
+ "tipo": "bo",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Adriana Araújo Gomes",
+  "genero": "F"
+ },
+ "valor": 950.0,
+ "pago_em": "2026-09-22T11:21",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-09-27",
+ "estilo": [
+  "giria",
+  "formal"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "f1476fde-3c2a-7aeb-a84b-18d24c6099ac",
+  "nome": "mateus pereira rodrigues",
+  "banco": "Banco Serra",
+  "valor": "950 reais",
+  "telefone_vitima": "84 98942-4347",
+  "sac_banco_vitima": "0800 701 1100"
+ },
+ "frases_golpista": [
+  "só consigo mostrar depois do sinal, to viajando",
+  "faz o pix que amanhã cedo eu te entrego"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "f1476fde-3c2a-7aeb-a84b-18d24c6099ac"
+  ],
+  "conta": [
+   "SER-0029-0636427-4"
+  ],
+  "cpf": [
+   "***.293.115-**"
+  ],
+  "telefone_vitima": [
+   "84989424347"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 950,00\nData: 22/09/2026 11:21\nRecebedor: MATEUS PEREIRA RODRIGUES\nCPF/CNPJ: ***.293.115-**\nInstituição: Banco Serra\nChave: f1476fde-3c2a-7aeb-a84b-18d24c6099ac\nE2E: E990000012026092211211N29Z93N66A"
+  }
+ ]
+}

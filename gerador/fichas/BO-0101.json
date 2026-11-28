@@ -1,0 +1,59 @@
+{
+ "id": "BO-0101",
+ "tipo": "bo",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Natália Moura Freitas",
+  "genero": "F"
+ },
+ "valor": 710.0,
+ "pago_em": "2026-11-11T19:33",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-11-18",
+ "estilo": [
+  "erros_digitacao",
+  "hora_aproximada"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "EDUARDO.OFERTAS60@CAIXAPOSTAL.EXAMPLE",
+  "nome": "Eduardo",
+  "banco": "bco aurora",
+  "valor": "R$ 710",
+  "telefone_vitima": "83 9 8537 6345",
+  "sac_banco_vitima": "0800 721 0000"
+ },
+ "frases_golpista": [
+  "oi mãe, troquei de número, salva esse",
+  "amanhã cedo eu te devolvo"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "eduardo.ofertas60@caixapostal.example"
+  ],
+  "conta": [
+   "AUR-0016-0479234-9"
+  ],
+  "cpf": [
+   "***.151.821-**"
+  ],
+  "telefone_vitima": [
+   "83985376345"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

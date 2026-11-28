@@ -1,0 +1,60 @@
+{
+ "id": "BO-0148",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Beatriz Costa Farias",
+  "genero": "F"
+ },
+ "valor": 180.0,
+ "pago_em": "2026-10-21T17:26",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Cabedelo",
+ "registrado_em": "2026-10-22",
+ "estilo": [
+  "hora_aproximada"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "severino.pix7@correio.example",
+  "nome": "severino medeiros araujo",
+  "banco": "Banco Aurora",
+  "valor": "180 reais"
+ },
+ "frases_golpista": [
+  "falta só a última tarefa premium pra liberar tudo"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "severino.pix7@correio.example"
+  ],
+  "conta": [
+   "AUR-0030-0730826-5"
+  ],
+  "cpf": [
+   "***.225.541-**"
+  ],
+  "telefone_vitima": [
+   "83997233614"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 180,00\nPara: SEVERINO MEDEIROS ARAUJO\nBANCO AURORA\nAgência: 0030 Conta: 0730826-5\n21/10/2026 17:26\nID da transação: E99000002202610211726BZY9C7ETDEW"
+  }
+ ]
+}

@@ -2,17 +2,18 @@
 
 O Rastro lê BOs de golpe e contestações do MED e cruza os dois lados sem que um veja o dado do outro. É do Hack IA Brasil 2026, e os dados são 100% sintéticos. A especificação completa está no `ESCOPO.md`: **leia o escopo antes de escrever código**. Este arquivo não repete o escopo. Ele diz como trabalhar sem atrapalhar o resto do time.
 
-## Quatro pessoas trabalham neste repositório ao mesmo tempo
+## Várias pessoas trabalham neste repositório ao mesmo tempo
 
 Cada pessoa usa o próprio agente, na própria máquina, numa frente diferente. O repositório muda o tempo todo, e o que você leu há meia hora pode já estar desatualizado.
 
-**No começo da sessão, pergunte qual bloco a pessoa está fazendo (P1, P2, P3 ou P4)**, a não ser que ela já tenha dito. Tudo o que vem abaixo depende disso.
+**No começo da sessão, pergunte qual bloco a pessoa está fazendo (P1 a P5)**, a não ser que ela já tenha dito. Tudo o que vem abaixo depende disso.
 
 | Bloco | Dono de | Não mexe em |
 |---|---|---|
 | **P1**: corpus, gabarito e placar | `gerador/`, `dados/`, `placar/` | `rastro/policia/`, `rastro/banco/`, `rastro/hub/` (não lê nem altera: o corpus não pode ser feito olhando o motor) |
 | **P2**: Rastro Polícia | `rastro/policia/`, `rastro/comum/` (`normalizar.py`, `citacao.py`, `ia.py`, `genericos.py`, `prompts/`) | `dados/gabarito.json` (nunca lê) |
 | **P3**: Rastro Banco, hub e cofre | `rastro/banco/`, `rastro/hub/` | `dados/gabarito.json` (nunca lê) |
+| **P5**: RIF e COAF simulado | `rastro/coaf/` | `dados/gabarito.json` e `dados/extratos.jsonl` (nunca lê) |
 | **P4**: tela e pitch | `app.py`, `rodar.py`, `README.md`, `PITCH.md` | o motor; a tela só lê `saidas/` |
 
 Se a divisão real do time for diferente desta tabela, vale o que o time combinou. Atualize a tabela e avise.

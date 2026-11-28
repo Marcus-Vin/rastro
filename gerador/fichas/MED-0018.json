@@ -1,0 +1,46 @@
+{
+ "id": "MED-0018",
+ "tipo": "contestacao",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Gabriela Pereira Cavalcanti",
+  "genero": "F"
+ },
+ "valor": 90.58,
+ "pago_em": "2026-11-14T17:45",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 90,58",
+  "nome": "Juliana Correia"
+ },
+ "permitidos": {
+  "chave": [
+   "83993093546"
+  ],
+  "conta": [
+   "SER-0012-0568579-9"
+  ],
+  "telefone_vitima": [
+   "84988848984"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.826.147-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

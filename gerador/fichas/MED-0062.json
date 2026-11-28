@@ -1,0 +1,46 @@
+{
+ "id": "MED-0062",
+ "tipo": "contestacao",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Yasmin Oliveira Nascimento",
+  "genero": "F"
+ },
+ "valor": 1340.0,
+ "pago_em": "2026-10-09T13:44",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "1340 reais",
+  "nome": "nelson medeiros rocha"
+ },
+ "permitidos": {
+  "chave": [
+   "84985847400"
+  ],
+  "conta": [
+   "SER-0015-0980784-8"
+  ],
+  "telefone_vitima": [
+   "84984659751"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.649.222-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

@@ -1,0 +1,59 @@
+{
+ "id": "BO-0197",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Sérgio Araújo Oliveira",
+  "genero": "M"
+ },
+ "valor": 2770.0,
+ "pago_em": "2026-11-06T18:31",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-13",
+ "estilo": [
+  "formal"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "nome": "NELSON MEDEIROS ROCHA",
+  "banco": "bc serra",
+  "valor": "R$ 2.770"
+ },
+ "frases_golpista": [
+  "quanto mais você coloca, mais o robô rende"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "84985847400"
+  ],
+  "conta": [
+   "SER-0015-0980784-8"
+  ],
+  "cpf": [
+   "***.649.222-**"
+  ],
+  "telefone_vitima": [
+   "83989761841"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 06/11/2026 18:31\nValor: R$ 2.770,00\nDestino: NELSON MEDEIROS ROCHA\nCPF: ***.649.222-**\nInstituição: BANCO SERRA\nChave Pix: 84985847400\nID: E99000001202611061831NBQ81B2TKYV"
+  }
+ ]
+}

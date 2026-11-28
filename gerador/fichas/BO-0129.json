@@ -1,0 +1,62 @@
+{
+ "id": "BO-0129",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Bruno Oliveira Rocha",
+  "genero": "M"
+ },
+ "valor": 3260.0,
+ "pago_em": "2026-09-24T19:13",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-09-25",
+ "estilo": [
+  "giria",
+  "longo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "08f0ec3b-611c-e71d-a182-46f850271622",
+  "nome": "ROBERTO N LIMA",
+  "banco": "bc aurora",
+  "valor": "R$ 3260"
+ },
+ "frases_golpista": [
+  "é um procedimento padrão de segurança",
+  "não desligue, estou com o setor de fraudes na linha"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "08f0ec3b-611c-e71d-a182-46f850271622"
+  ],
+  "conta": [
+   "AUR-0022-0959032-5"
+  ],
+  "cpf": [
+   "***.169.764-**"
+  ],
+  "telefone_vitima": [
+   "83983827763"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 24/09/2026 19:13\nValor: R$ 3.260,00\nDestino: ROBERTO NASCIMENTO LIMA\nCPF: ***.169.764-**\nInstituição: BANCO AURORA\nChave Pix: 08f0ec3b-611c-e71d-a182-46f850271622\nID: E99000001202609241913VQW5M19TKA0"
+  }
+ ]
+}

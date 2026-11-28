@@ -1,0 +1,58 @@
+{
+ "id": "BO-0112",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "José Monteiro Freitas",
+  "genero": "M"
+ },
+ "valor": 1690.0,
+ "pago_em": "2026-10-20T10:15",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-10-27",
+ "estilo": [
+  "erros_digitacao",
+  "formal"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "GABRIELA.LOJA53@MAIL.EXAMPLE",
+  "nome": "Gabriela Lima",
+  "banco": "banco aurora",
+  "valor": "R$ 1.690,00",
+  "telefone_vitima": "+55 83 99425-2603",
+  "sac_banco_vitima": "0800 701 1100"
+ },
+ "frases_golpista": [
+  "pra sacar precisa pagar o imposto da operação antes"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "gabriela.loja53@mail.example"
+  ],
+  "conta": [
+   "AUR-0006-0041498-8"
+  ],
+  "cpf": [
+   "***.939.600-**"
+  ],
+  "telefone_vitima": [
+   "83994252603"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

@@ -1,0 +1,64 @@
+{
+ "id": "BO-0161",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Carlos Rocha Teixeira",
+  "genero": "M"
+ },
+ "valor": 1200.0,
+ "pago_em": "2026-11-02T22:46",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Tambaú",
+ "registrado_em": "2026-11-04",
+ "estilo": [
+  "formal"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "ced10a80-de3a-95eb-8173-de1b931ffa57",
+  "nome": "EDSON C FREITAS",
+  "banco": "serra",
+  "valor": "1200 reais",
+  "telefone_vitima": "83 9 9058 1061",
+  "sac_banco_vitima": "0800 733 2200",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "metade agora e metade na entrega das chaves",
+  "faz a reserva hoje que eu bloqueio a data"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "ced10a80-de3a-95eb-8173-de1b931ffa57"
+  ],
+  "conta": [
+   "SER-0025-0633639-1"
+  ],
+  "cpf": [
+   "***.380.383-**"
+  ],
+  "telefone_vitima": [
+   "83990581061"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 02/11/2026 22:46\nValor: R$ 1.200,00\nDestino: EDSON COSTA FREITAS\nCPF: ***.380.383-**\nInstituição: BANCO SERRA\nChave Pix: ced10a80-de3a-95eb-8173-de1b931ffa57\nID: E99000003202611022246SM9ULDW133W"
+  }
+ ]
+}

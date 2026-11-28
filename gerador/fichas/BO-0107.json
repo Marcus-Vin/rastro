@@ -1,0 +1,55 @@
+{
+ "id": "BO-0107",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Simone Ribeiro Brito",
+  "genero": "F"
+ },
+ "valor": 1080.0,
+ "pago_em": "2026-10-24T20:52",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-10-25",
+ "estilo": [
+  "curto"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "18bde9e0905ef6a6efa523c2f3d5a010",
+  "nome": "R. S. MONTEIRO",
+  "banco": "banco serra",
+  "valor": "1.080 reais"
+ },
+ "frases_golpista": [
+  "a casa tem vista pro mar, só mais uma data livre"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "18bde9e0-905e-f6a6-efa5-23c2f3d5a010"
+  ],
+  "conta": [
+   "SER-0019-0318835-6"
+  ],
+  "cpf": [
+   "***.881.227-**"
+  ],
+  "telefone_vitima": [
+   "81991274588"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

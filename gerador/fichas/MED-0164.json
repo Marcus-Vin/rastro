@@ -1,0 +1,46 @@
+{
+ "id": "MED-0164",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Márcio Cavalcanti Batista",
+  "genero": "M"
+ },
+ "valor": 320.0,
+ "pago_em": "2026-10-21T14:24",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "320 reais",
+  "nome": "severino medeiros araujo"
+ },
+ "permitidos": {
+  "chave": [
+   "severino.pix7@correio.example"
+  ],
+  "conta": [
+   "AUR-0030-0730826-5"
+  ],
+  "telefone_vitima": [
+   "83982006700"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.225.541-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}
