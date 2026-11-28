@@ -479,9 +479,22 @@ BO_CONTA = {
 }
 
 
-def test_conta_sem_banco_no_valor_usa_o_banco_do_trecho(ia_falsa):
-    (item,) = ler(ia_falsa, dado("conta", "ag 11 cc 161436-9", "Depositei na banco aurora ag 11 cc 161436-9"), bo=BO_CONTA)
-    assert (item["aceito"], item["identificador"]) == (True, "conta:AUR-0011-0161436-9")
+def test_conta_sem_banco_nao_le_banco_nem_agencia_do_trecho(ia_falsa):
+    bo = {"id": "BO-9011", "texto": "Paguei 3 vezes do meu banco serra para a conta 161436-9."}
+    (item,) = ler(ia_falsa, dado("conta", "conta 161436-9", "Paguei 3 vezes do meu banco serra para a conta 161436-9"), bo=bo)
+    assert (item["aceito"], item["motivo"]) == (False, "formato inválido")
+
+
+def test_conta_sem_banco_fica_recusada_quando_o_bo_tem_duas_contas(ia_falsa):
+    bo = {"id": "BO-9012", "texto": "Paguei no banco aurora ag 11 conta 161436-9 e depois na ag 22 conta 974425-4."}
+    itens = ler(
+        ia_falsa,
+        dado("banco", "banco aurora", "Paguei no banco aurora"),
+        dado("conta", "ag 11 conta 161436-9", "ag 11 conta 161436-9"),
+        dado("conta", "ag 22 conta 974425-4", "na ag 22 conta 974425-4"),
+        bo=bo,
+    )
+    assert [item["aceito"] for item in itens] == [True, False, False]
 
 
 def test_conta_sem_banco_usa_o_unico_banco_do_golpista_na_mesma_fonte(ia_falsa):

@@ -91,7 +91,18 @@ def _aproximada_no_trecho(dado: Dado) -> bool:
 
 
 def _bancos_do_golpista(dados: list[Dado], bo: dict) -> dict[str, set[str]]:
-    """Códigos dos bancos que a IA leu como do golpista, por fonte, com a citação conferida."""
+    """Códigos dos bancos que a IA leu como do golpista, por fonte, com a citação conferida.
+
+    Vazio quando o BO traz mais de uma conta diferente: não dá para saber de qual
+    delas é o banco.
+    """
+    contas = {
+        tuple(int(numero) for numero in re.findall(r"\d+", dado.valor_original))
+        for dado in dados
+        if dado.campo == "conta" and dado.papel == "golpista"
+    }
+    if len(contas) > 1:
+        return {}
     por_fonte: dict[str, set[str]] = {}
     for dado in dados:
         if dado.campo != "banco" or dado.papel != "golpista" or _conferir_citacao(dado, bo):
@@ -105,13 +116,9 @@ def _bancos_do_golpista(dados: list[Dado], bo: dict) -> dict[str, set[str]]:
 def _conta_com_banco_de_fora(dado: Dado, bancos: dict[str, set[str]]) -> str | None:
     """A IA pode copiar só agência e conta e deixar o banco fora do valor.
 
-    O banco vem do trecho citado ou, se não estiver lá, do único banco do golpista
-    lido na mesma fonte (ou no BO, quando a fonte não cita banco). Com mais de um
-    banco possível, a conta fica sem identificador.
+    O banco vem do único banco do golpista lido na mesma fonte (ou no BO, quando a
+    fonte não cita banco). Com mais de um banco possível, a conta fica sem identificador.
     """
-    conta = normalizar.conta(dado.trecho)
-    if conta:
-        return conta
     candidatos = bancos.get(dado.fonte) or set().union(*bancos.values())
     if len(candidatos) != 1:
         return None
