@@ -214,6 +214,7 @@ class Mundo:
         self.datas_de_registro()
         self.armadilhas_de_texto()
         self.montar_extratos()
+        self.sinais_fora_do_corpus()
         self.estatisticas_das_contas()
         return self
 
@@ -479,6 +480,31 @@ class Mundo:
                                    contraparte=fornecedor, e2e=None))
                     semana += timedelta(days=7)
             ls.sort(key=lambda l: (l["em"], l["tipo"]))
+
+    def sinais_fora_do_corpus(self):
+        """Contas de golpe solto que também parecem laranjas, para nenhum sinal sozinho separar as redes.
+
+        O DICT conta as notificações e marcações do Brasil inteiro, não só as das vítimas deste corpus, e o
+        golpista solto também repassa rápido. Sem isso, "notificações >= 2" achava as 19 laranjas com 1 conta
+        de fora (auditoria do placar). Sorteio à parte: não mexe no resto do mundo, nas fichas nem nos textos.
+        """
+        r = random.Random(SEMENTE + 3)
+        soltos = sorted(cid for cid, conta in self.contas.items() if conta["papel"] == "solto")
+        for cid in soltos:
+            if r.random() < 0.12:
+                n = r.randint(1, 4)
+                self.contas[cid]["notificacoes_antigas"] = n
+                self.contas[cid]["marcacoes_antigas"] = r.randint(0, min(n, 2))
+        # só contas sem contestação: o status do MED depende do saldo na hora em que ela foi aberta
+        com_med = {v["conta"] for v in self.vitimas if v["tem_med"]}
+        for cid in soltos:
+            if cid not in com_med and r.random() < 0.3:
+                ls = self.lancamentos[cid]
+                entradas = sorted(l["em"] for l in ls if l["tipo"] == "entrada")
+                saidas = sorted((l for l in ls if l["tipo"] == "saida"), key=lambda l: l["em"])
+                for quando, saida in zip(entradas, saidas):
+                    saida["em"] = quando + timedelta(minutes=r.randint(2, 9))
+                ls.sort(key=lambda l: (l["em"], l["tipo"]))
 
     def estatisticas_das_contas(self):
         ref = datetime.combine(DATA_REFERENCIA, datetime.min.time())
