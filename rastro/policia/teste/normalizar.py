@@ -1,0 +1,300 @@
+# PROVISÓRIO: trocar por rastro.comum.normalizar
+
+"""Padronização dos dados extraídos e identificador do cruzamento.
+
+ARQUIVO COMPARTILHADO (ESCOPO.md, Bloco 2, passo 4, e Parte 3, "Padronizar").
+A polícia (P2), o banco (P3) e o COAF simulado (P5) usam estas mesmas funções:
+mudar uma regra aqui quebra os outros sem eles perceberem. Avise o time antes.
+
+Cada função recebe o texto como a vítima escreveu e devolve o valor
+padronizado, ou None quando o texto não tem o formato do campo.
+Funções puras: sem I/O e sem IA.
+"""
+
+import re
+import unicodedata
+
+from rastro.comum.bancos import BANCOS
+
+_UUID = re.compile(r"[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}")
+_EMAIL = re.compile(r"[a-z0-9._%+\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)+")
+_CONTA_ID = re.compile(r"([A-Za-z]{3})\s*-\s*(\d{1,4})\s*-\s*(\d{1,7})\s*-\s*([\dxX])")
+_AGENCIA = re.compile(r"\bag(?:encia)?\b[\s.:]*(?:n[ro]?\b[\s.:]*)?(\d{1,4})(?:\s*-\s*[\dx](?![\d.-]))?(?!\d)")
+_MARCA_CONTA = r"\b(?:c\s*/\s*c|cc|ct|conta(?:\s+corrente)?|corrente)\b[\s.:]*(?:n[ro]?\b[\s.:]*)?"
+_CONTA_MARCADA = re.compile(
+    _MARCA_CONTA + r"(\d[\d.]*)(?:\s*[-/]\s*([\dx])(?![\w-]|/\d)|\s+([\dx])(?![\w/-]|[.,]\d))?(?![\d-])"
+)
+_CONTA_COM_DIGITO = re.compile(r"(?<![\d-])(\d[\d.]*)\s*-\s*([\dx])(?![\w-]|/\d)")
+_FORMATO_CPF = re.compile(r"\d{3}\.\d{3}\.\d{3}\s*[-/\u2010-\u2015]")
+_CPF = re.compile(r"(?<!\d)\d{3}[.\s]?\d{3}[.\s]?\d{3}\s*[-/\u2010-\u2015]?\s*\d{2}(?!\d)")
+_NUMERO = re.compile(r"\d[\d.,]*")
+_HORA_MINUTO = re.compile(r"(?<!\d)(\d{1,2})\s*(?::|h(?:oras?|rs?|s)?)\s*(\d{2})(?!\d)")
+_HORA_CHEIA = re.compile(
+    r"(?<![\d/:])(\d{1,2})\s*(?:h(?:oras?|rs?|s)?\b|(?=\s*(?:e\s+meia\s+)?d[aeo]\s+(?:manha|tarde|noite|madrugada)))"
+)
+_HORA_APOS_PREPOSICAO = re.compile(r"\b(?:a|d|pel)as?\s+(\d{1,2})(?![\d/:.,-])")
+_APROXIMADA = re.compile(
+    r"por\s+volta|cerca\s+de|aproximadamente|mais\s+ou\s+menos|\bumas?\b|\bpelas?\b"
+    r"|\bperto\b|\bquase\b|\bem\s+torno\b|\+\s*-|~"
+)
+
+
+def _sem_acento(texto: str) -> str:
+    decomposto = unicodedata.normalize("NFKD", texto)
+    return "".join(c for c in decomposto if not unicodedata.combining(c))
+
+
+def _sem_espaco(texto: str) -> str:
+    return re.sub(r"\s+", "", texto)
+
+
+def telefone(texto: str) -> str | None:
+    """Só dígitos, com DDD, sem +55. `(83) 99123-4567` -> `83991234567`."""
+    if _FORMATO_CPF.search(texto):
+        return None
+    digitos = re.sub(r"\D", "", texto)
+    if re.match(r"\s*\+\s*55", texto):
+        digitos = digitos[2:]
+    elif digitos.startswith("55") and len(digitos) in (12, 13):
+        digitos = digitos[2:]
+    if digitos.startswith(("0800", "0300", "0500")):
+        return digitos if len(digitos) == 11 else None
+    if digitos.startswith("0") and len(digitos) in (11, 12):
+        digitos = digitos[1:]
+    if len(digitos) not in (10, 11) or digitos[0] == "0":
+        return None
+    return digitos
+
+
+def cpf(texto: str) -> str | None:
+    """Os 11 dígitos, sem conferir o dígito verificador. `123.456.789-09` -> `12345678909`."""
+    digitos = re.sub(r"\D", "", texto)
+    if len(digitos) != 11 or not _CPF.search(texto):
+        return None
+    return digitos
+
+
+def cpf_mascarado(texto: str) -> str | None:
+    """Os 6 dígitos do meio. `***.123.456-**` -> `123456`."""
+    digitos = re.sub(r"\D", "", texto)
+    if len(digitos) == 6:
+        return digitos
+    if len(digitos) == 11:
+        return digitos[3:9]
+    return None
+
+
+def email(texto: str) -> str | None:
+    """Minúsculo, sem espaço."""
+    limpo = _sem_espaco(texto).lower()
+    return limpo if _EMAIL.fullmatch(limpo) else None
+
+
+def chave_aleatoria(texto: str) -> str | None:
+    """UUID em minúsculo, sem espaço, sempre com os hifens."""
+    limpo = _sem_espaco(texto).lower()
+    if not _UUID.fullmatch(limpo):
+        return None
+    h = limpo.replace("-", "")
+    return f"{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:]}"
+
+
+def chave_pix(texto: str) -> str | None:
+    """Descobre se é e-mail, aleatória, CPF ou telefone.
+
+    Só é CPF quando está escrito como CPF (`123.456.789-09` ou com a palavra
+    "CPF"). Onze dígitos sem pontuação são ambíguos e seguem a regra do telefone.
+    """
+    if "@" in texto:
+        return email(texto)
+    if _FORMATO_CPF.search(texto) or re.search(r"\bcpf\b", texto, re.IGNORECASE):
+        return cpf(texto)
+    return chave_aleatoria(texto) or telefone(texto)
+
+
+def nome(texto: str) -> str | None:
+    """Maiúsculo, sem acento, sem pontuação. `M. S. Lima` -> `M S LIMA`."""
+    letras = re.sub(r"[^A-Z]+", " ", _sem_acento(texto).upper()).strip()
+    return letras or None
+
+
+def _apelidos() -> list[tuple[str, str]]:
+    pares = []
+    for codigo, dados in BANCOS.items():
+        for apelido in [dados["nome"], *dados["apelidos"], codigo]:
+            pares.append((_chave_banco(apelido), codigo))
+    return sorted(set(pares), key=lambda par: -len(par[0]))
+
+
+def _chave_banco(texto: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", _sem_acento(texto).lower()).strip()
+
+
+def banco(texto: str) -> str | None:
+    """Apelido -> código, pela tabela de bancos.py. `bco aurora` -> `AUR`."""
+    chave = _chave_banco(texto)
+    for apelido, codigo in _apelidos():
+        if chave == apelido:
+            return codigo
+    return None
+
+
+def _banco_no_texto(texto: str) -> tuple[str, str] | None:
+    """Acha o banco dentro de um texto maior; devolve (código, texto sem o banco)."""
+    for apelido, codigo in _apelidos():
+        padrao = r"\b" + r"[\s.]+".join(map(re.escape, apelido.split())) + r"\b\.?"
+        achado = re.search(padrao, texto)
+        if achado:
+            return codigo, texto[: achado.start()] + " " + texto[achado.end() :]
+    return None
+
+
+def conta(texto: str) -> str | None:
+    """`<código do banco>-<agência 4>-<conta 7>-<dígito>`.
+
+    `banco aurora ag 1 cc 45123-9` -> `AUR-0001-0045123-9`. Aceita a conta já
+    no formato. Sem hífen antes do dígito, o último algarismo é o dígito.
+    """
+    texto = re.sub("[\u2010-\u2015\u2212]", "-", texto)
+    pronto = _CONTA_ID.fullmatch(texto.strip())
+    if pronto:
+        codigo = pronto.group(1).upper()
+        if codigo not in BANCOS:
+            return None
+        return _conta_id(codigo, pronto.group(2), pronto.group(3), pronto.group(4))
+
+    achado = _banco_no_texto(_sem_acento(texto).lower())
+    if not achado:
+        return None
+    codigo, resto = achado
+
+    agencia = _AGENCIA.search(resto)
+    if agencia:
+        resto = resto[: agencia.start()] + " " + resto[agencia.end() :]
+        numero_agencia = agencia.group(1)
+    else:
+        solta = re.search(r"(?<![\d.-])(\d{1,4})(?![\d.-])", resto)
+        if not solta:
+            return None
+        resto = resto[: solta.start()] + " " + resto[solta.end() :]
+        numero_agencia = solta.group(1)
+
+    numero = _CONTA_MARCADA.search(resto) or _CONTA_COM_DIGITO.search(resto)
+    if not numero:
+        return None
+    corpo = numero.group(1).replace(".", "")
+    digito = next((g for g in numero.groups()[1:] if g), None)
+    if digito is None:
+        if re.match(r"\s*[^\w\s,;]?\s*\d", resto[numero.end() :]):
+            return None
+        corpo, digito = corpo[:-1], corpo[-1]
+    if not corpo or len(corpo) > 7:
+        return None
+    return _conta_id(codigo, numero_agencia, corpo, digito)
+
+
+def _conta_id(codigo: str, agencia: str, numero: str, digito: str) -> str:
+    return f"{codigo}-{int(agencia):04d}-{int(numero):07d}-{digito.upper()}"
+
+
+def valor(texto: str) -> float | None:
+    """Número. `R$ 3.500,00` -> `3500.0`; `800 reais` -> `800.0`."""
+    achado = _NUMERO.search(texto)
+    if not achado:
+        return None
+    numero = achado.group().rstrip(".,")
+    if "," in numero:
+        numero = numero.replace(".", "").replace(",", ".")
+    elif re.fullmatch(r"\d{1,3}(\.\d{3})+", numero):
+        numero = numero.replace(".", "")
+    try:
+        resultado = float(numero)
+    except ValueError:
+        return None
+    if re.match(r"\s*mil\b", texto[achado.end() :].lower()):
+        resultado *= 1000
+    return resultado
+
+
+def data_hora(texto: str) -> tuple[str, bool] | None:
+    """(`HH:MM`, aproximada). `por volta das 7 da noite` -> `("19:00", True)`."""
+    limpo = _sem_acento(texto).lower()
+    aproximada = bool(_APROXIMADA.search(limpo))
+
+    if re.search(r"\bmeio[\s-]*dia\b", limpo):
+        hora, minuto, fim = 12, 0, len(limpo)
+    elif re.search(r"\bmeia[\s-]*noite\b", limpo):
+        return "00:00", aproximada
+    else:
+        achado = _HORA_MINUTO.search(limpo)
+        if achado:
+            hora, minuto = int(achado.group(1)), int(achado.group(2))
+        else:
+            achado = _HORA_CHEIA.search(limpo) or _HORA_APOS_PREPOSICAO.search(limpo)
+            if not achado:
+                return None
+            hora, minuto = int(achado.group(1)), 0
+        fim = achado.end()
+
+    depois = limpo[fim:]
+    if minuto == 0 and re.match(r"\s*e\s+meia\b", depois):
+        minuto = 30
+    periodo = re.search(r"\bd[aeo]\s+(manha|tarde|noite|madrugada)\b", depois)
+    if periodo and hora <= 12:
+        if periodo.group(1) in ("tarde", "noite") and hora < 12:
+            hora += 12
+        elif periodo.group(1) in ("manha", "madrugada") and hora == 12:
+            hora = 0
+        elif periodo.group(1) == "noite" and hora == 12:
+            hora = 0
+    if hora > 23 or minuto > 59:
+        return None
+    return f"{hora:02d}:{minuto:02d}", aproximada
+
+
+def e2e(texto: str) -> str | None:
+    """Maiúsculo, sem espaço. Começa com E e só tem letras e números."""
+    limpo = _sem_espaco(texto).upper()
+    return limpo if re.fullmatch(r"E[0-9A-Z]{8,}", limpo) else None
+
+
+def frase_golpista(texto: str) -> str | None:
+    """Sem regra de formato: só junta os espaços."""
+    return " ".join(texto.split()) or None
+
+
+_POR_CAMPO = {
+    "chave_pix": chave_pix,
+    "conta": conta,
+    "nome": nome,
+    "cpf_mascarado": cpf_mascarado,
+    "banco": banco,
+    "valor": valor,
+    "data_hora": data_hora,
+    "telefone": telefone,
+    "e2e": e2e,
+    "frase_golpista": frase_golpista,
+}
+
+
+def normalizar(campo: str, valor_original: str):
+    """Despacha pelo campo de modelos.Campo. Devolve o padronizado ou None."""
+    funcao = _POR_CAMPO.get(campo)
+    if funcao is None or not isinstance(valor_original, str):
+        return None
+    return funcao(valor_original)
+
+
+def identificador(campo: str, padronizado) -> str | None:
+    """`chave:<valor>` para chave_pix, `conta:<conta_id>` para conta, None para o resto.
+
+    É a única função do projeto que monta identificador. O formato não muda
+    sem acordo do time.
+    """
+    if not padronizado or not isinstance(padronizado, str):
+        return None
+    if campo == "chave_pix":
+        return f"chave:{padronizado}"
+    if campo == "conta":
+        return f"conta:{padronizado}"
+    return None
