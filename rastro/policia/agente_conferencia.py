@@ -31,6 +31,8 @@ MOTIVO_MALFORMADO = "achado malformado"
 MOTIVO_TIPO_DESCONHECIDO = "tipo de achado desconhecido"
 MOTIVO_SEM_REDE = "mesma_rede sem rede do grafo nas evidências"
 MOTIVO_SEM_IDENTIFICADOR = "mesma_rede sem identificador da rede citado pela entrada; nome igual não basta"
+MOTIVO_BO_FORA_DA_REDE = "BO citado não está na rede da evidência"
+MOTIVO_BO_NAO_CITA = "BO citado não traz o identificador nem o CPF da evidência"
 MOTIVO_CPF_NAO_LIGA = "CPF não sustenta ligação; o tipo para CPF é citado_em"
 MOTIVO_NOMES = "nomes incompatíveis: não dá para afirmar que é a mesma pessoa"
 MOTIVO_SEM_MESMA_PESSOA = "aceito sem a afirmação de mesma pessoa: nomes incompatíveis"
@@ -107,6 +109,8 @@ class _Fatos:
         self.cpf_meio = {bo: set(_textos(cpfs)) for bo, cpfs in _dict(fatos.get("cpf_meio")).items()}
         self.nomes = {bo: _textos(nomes) for bo, nomes in _dict(fatos.get("nomes")).items()}
         self.genericos = set(_textos(fatos.get("genericos")))
+        self.bos_conhecidos = set(self.citacoes) | set(self.cpf_meio) | set(self.nomes)
+        self.bos_conhecidos.update(*self.bos_da_rede.values())
 
         self.travas: dict[frozenset, list[dict]] = {}
         for trava in _lista(fatos.get("travas")):
@@ -185,6 +189,31 @@ def _conferir_mesma_rede(evidencias: list[str], f: _Fatos) -> str:
         if da_rede or set(evidencias) & f.genericos:
             return MOTIVO_GENERICO
         return MOTIVO_SEM_IDENTIFICADOR
+    # Um BO do grafo citado como prova tem de ser da rede citada; o BO consultado é o que se quer situar.
+    da_rede = set().union(*(f.bos_da_rede[rede] for rede in redes))
+    if any(e in f.bos_conhecidos and e != f.bo_entrada and e not in da_rede for e in evidencias):
+        return MOTIVO_BO_FORA_DA_REDE
+    return ""
+
+
+def _valor_de_contato(identificador: str) -> str:
+    """`chave:X` e `telefone:X` guardam o mesmo valor: a citação vale pelas duas formas."""
+    tipo, _, valor = identificador.partition(":")
+    return valor if tipo in ("chave", "telefone") else identificador
+
+
+def _conferir_citado_em(evidencias: list[str], f: _Fatos) -> str:
+    """Cada BO do grafo citado tem de trazer um dos identificadores (ou o CPF do meio) da evidência."""
+    ids = {e for e in evidencias if ":" in e}
+    if not ids:
+        return ""
+    procurados = {_valor_de_contato(i) for i in ids}
+    for bo in evidencias:
+        if bo not in f.bos_conhecidos or bo == f.bo_entrada:
+            continue
+        do_bo = {_valor_de_contato(i) for i in f.citacoes.get(bo, ())} | {f"cpf:{c}" for c in f.cpf_meio.get(bo, ())}
+        if not do_bo & procurados:
+            return MOTIVO_BO_NAO_CITA
     return ""
 
 
@@ -215,6 +244,7 @@ def _conferir_generico(evidencias: list[str], f: _Fatos) -> str:
 
 _POR_TIPO = {
     "mesma_rede": _conferir_mesma_rede,
+    "citado_em": _conferir_citado_em,
     "parecido": _conferir_parecido,
     "trava": _conferir_trava,
     "generico": _conferir_generico,
