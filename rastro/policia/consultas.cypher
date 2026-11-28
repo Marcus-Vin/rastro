@@ -49,7 +49,9 @@ RETURN a.id AS bo_a, b.id AS bo_b, l.tipo AS tipo, l.motivo AS motivo
 ORDER BY bo_a, bo_b;
 
 // As consultas 8 a 13 são para uso restrito na instalação da polícia.
-// Após montar as redes dos BOs, grave o RIF com:
+// No Neo4j Community, :Sigiloso é só uma convenção, sem controle de acesso
+// nem registro de quem lê. Por isso, RASTRO_NEO4J_RIF fica desligado na demo.
+// Para um teste local, após montar as redes dos BOs, grave o RIF com:
 // RASTRO_NEO4J_RIF=1 python -m rastro.policia.grafo_rif saidas/rifs.json
 
 // 8. O caminho da Ana: BO → conta laranja → RIF → conta central, uma pista nova.

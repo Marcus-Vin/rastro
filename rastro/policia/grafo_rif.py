@@ -1,4 +1,8 @@
-"""Ingestão opcional: python -m rastro.policia.grafo_rif saidas/rifs.json."""
+"""Ingestão opcional: python -m rastro.policia.grafo_rif saidas/rifs.json.
+
+No Neo4j Community, :Sigiloso é só uma convenção, sem controle de acesso
+nem registro de quem lê. Por isso, RASTRO_NEO4J_RIF fica desligado na demo.
+"""
 
 import argparse
 import json
