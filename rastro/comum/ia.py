@@ -175,8 +175,9 @@ def _ler_cache(arquivo: Path, tarefa: str, id_entrada: str) -> dict:
 def chamar(tarefa: str, entrada: dict, schema: type[BaseModel], forcar_ao_vivo: bool = False) -> dict:
     """Devolve a resposta da IA para `entrada`, validada contra `schema`.
 
-    Replay: lê o cache ou levanta `CacheAusente`. Ao vivo (`RASTRO_MODO=ao_vivo`
-    ou `forcar_ao_vivo=True`): chama a API e grava o arquivo do cache.
+    Replay: lê o cache ou levanta `CacheAusente`. `RASTRO_MODO=ao_vivo`: usa a
+    resposta já gravada e só chama a API (e grava) para o que falta ou está
+    inválido. `forcar_ao_vivo=True`: chama a API sempre e regrava.
     Recusa do modelo vira `{"dados": [], "recusa": True}`.
     """
     entrada = _lf(entrada)
@@ -193,6 +194,15 @@ def chamar(tarefa: str, entrada: dict, schema: type[BaseModel], forcar_ao_vivo: 
                 "para gravar."
             )
         return _ler_cache(arquivo, tarefa, id_entrada)
+
+    if not forcar_ao_vivo and arquivo.exists():
+        try:
+            return _ler_cache(arquivo, tarefa, id_entrada)
+        except CacheInvalido:
+            log.warning(
+                "Cache inválido da tarefa '%s' para a entrada '%s' (%s): chamando a API de novo.",
+                tarefa, id_entrada, arquivo.name,
+            )
 
     saida = _chamar_api(prompt, entrada, schema)
     if saida.get("recusa"):

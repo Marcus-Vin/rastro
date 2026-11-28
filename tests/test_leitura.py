@@ -246,6 +246,30 @@ def test_o_primeiro_motivo_que_falha_e_o_que_fica(ia_falsa):
     assert item["motivo"] == "trecho não existe na fonte"
 
 
+def test_conta_do_comprovante_com_o_banco_na_linha_de_cima(ia_falsa):
+    bo = {
+        "id": "BO-9003",
+        "texto": "Mandei para o banco aurora ag 11 cc 161436-9.",
+        "anexos": [{
+            "tipo": "comprovante_pix",
+            "texto": "Para: FERNANDA LIMA DIAS\nBANCO AURORA\nAgência: 0011 Conta: 0161436-9\nValor: R$ 800,00",
+        }],
+    }
+    duas_linhas = "BANCO AURORA\nAgência: 0011 Conta: 0161436-9"
+    relato, comprovante, so_a_conta = ler(
+        ia_falsa,
+        dado("conta", "banco aurora ag 11 cc 161436-9", "para o banco aurora ag 11 cc 161436-9"),
+        dado("conta", duas_linhas, duas_linhas, "comprovante_pix"),
+        dado("conta", "Agência: 0011 Conta: 0161436-9", "Agência: 0011 Conta: 0161436-9", "comprovante_pix"),
+        bo=bo,
+    )
+    assert comprovante["aceito"] is True
+    assert comprovante["identificador"] == "conta:AUR-0011-0161436-9"
+    assert relato["identificador"] == "conta:AUR-0011-0161436-9"
+    assert relato["comprovado"] is True
+    assert so_a_conta["aceito"] is False
+
+
 # ---------- comprovado ou sem comprovação ----------
 
 def marca(item):
