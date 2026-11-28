@@ -13,17 +13,25 @@ Métricas, por sistema:
   (sem o mapa `vitimas` no gabarito, conta itens).
 
 O `cruzado` é "polícia + RIF": une os grupos da polícia e do banco que o mesmo RIF
-liga. Lê `saidas/rifs.json` se o consumidor do RIF já gravou; senão, simula o COAF
-com `dados/coaf_comunicacoes.jsonl` e as contas que o banco comunicou.
+liga. Lê `saidas/rifs.json` se o consumidor do RIF já gravou (e casa cada RIF com a
+rede pelo pedido em `saidas/coaf_pedidos.json`, se houver); senão, simula o COAF
+com `dados/coaf_comunicacoes.jsonl` e as contas que o banco comunicou, pedindo com
+os identificadores de `saidas/policia_ids.json` (chave Pix incluída).
 Só o placar enxerga os dois lados, e só para medir. No produto, ninguém enxerga.
 
 Uso: python -m placar.placar
 """
 
+import re
 from itertools import combinations
 from pathlib import Path
 
 from placar.comum import Uniao, gravar_json, ler_json, ler_jsonl, pasta_dados, pasta_saidas
+
+try:
+    from rastro.comum.normalizar import chave_pix as _chave_pix_comum
+except ImportError:
+    _chave_pix_comum = None
 
 BOS_ANO = 2_260_000  # BOs de estelionato em 2025 (ESCOPO, "Números permitidos")
 SISTEMAS = ["busca_exata", "prompt_unico", "policia", "banco", "cruzado"]
@@ -115,6 +123,87 @@ def contas_do_rif(rif: dict) -> set[str]:
     return contas
 
 
+def _chave_minima(valor: str) -> str:
+    # PROVISÓRIO: trocar por rastro.comum.normalizar
+    limpo = re.sub(r"\s+", "", valor).lower()
+    if "@" in limpo or re.search(r"[a-z]", limpo):
+        return limpo  # e-mail ou chave aleatória: só minúsculas
+    return re.sub(r"\D", "", limpo)  # telefone e CPF: só dígitos
+
+
+def padronizar_chave(valor: str) -> str:
+    """A chave como o COAF compara: igual, sem busca aproximada."""
+    if _chave_pix_comum is not None:
+        padrao = _chave_pix_comum(valor)
+        if padrao:
+            return padrao
+    return _chave_minima(valor)
+
+
+def separar_alvos(alvos) -> tuple[set[str], set[str]]:
+    """`conta:...` e `chave:...` de um pedido viram (contas, chaves padronizadas)."""
+    contas, chaves = set(), set()
+    for alvo in alvos:
+        tipo, _, valor = str(alvo).partition(":")
+        if tipo == "conta" and valor.strip():
+            contas.add(valor.strip().upper())
+        elif tipo == "chave" and valor.strip():
+            chaves.add(padronizar_chave(valor))
+    return contas, chaves
+
+
+def alvos_da_rede(grupo: dict, policia_ids: dict | None) -> list[str]:
+    """Os identificadores da rede (`saidas/policia_ids.json`) mais as contas do grupo."""
+    alvos = list((policia_ids or {}).get(grupo["grupo_id"], []))
+    return alvos + [f"conta:{c}" for c in grupo.get("contas", [])]
+
+
+def bate(com: dict, contas: set[str], chaves: set[str]) -> bool:
+    """A comunicação bate com o pedido pela conta ou por uma das chaves Pix da conta."""
+    return com["conta_id"] in contas or any(padronizar_chave(k) in chaves for k in com.get("chaves_pix", []))
+
+
+def ler_policia_ids(saidas: Path) -> dict | None:
+    """`saidas/policia_ids.json` do P2: `{"G-1": ["chave:...", "conta:..."]}`."""
+    lido = ler_json(saidas / "policia_ids.json")
+    return lido if isinstance(lido, dict) else None
+
+
+def ler_pedidos(saidas: Path) -> list[dict] | None:
+    """`saidas/coaf_pedidos.json`, se o consumidor do RIF já gravou (lista ou {"pedidos": [...]})."""
+    lido = ler_json(saidas / "coaf_pedidos.json")
+    if lido is None:
+        return None
+    return lido.get("pedidos", []) if isinstance(lido, dict) else lido
+
+
+def ligar_rifs_aos_pedidos(rifs: list[dict], pedidos: list[dict], policia: list[dict],
+                           policia_ids: dict | None) -> list[dict]:
+    """Marca em cada RIF lido a rede da polícia que o pediu (`pedido_por`), pelos alvos do pedido.
+
+    O pedido aponta a rede pelo `grupo_id` (ou `rede_id`), se trouxer; senão, é a rede
+    cujos identificadores mais coincidem com os alvos dele.
+    """
+    ids = {g["grupo_id"] for g in policia}
+    rede_do_pedido = {}
+    for pedido in pedidos:
+        rede = pedido.get("grupo_id") or pedido.get("rede_id") or pedido.get("pedido_por")
+        if rede not in ids:
+            contas, chaves = separar_alvos(pedido.get("alvos", []))
+            melhor, maior = None, 0
+            for g in policia:
+                c_rede, k_rede = separar_alvos(alvos_da_rede(g, policia_ids))
+                comuns = len(contas & c_rede) + len(chaves & k_rede)
+                if comuns > maior:
+                    melhor, maior = g["grupo_id"], comuns
+            rede = melhor
+        if rede and pedido.get("id"):
+            rede_do_pedido[pedido["id"]] = rede
+    return [dict(rif, pedido_por=rede_do_pedido[rif["pedido_id"]])
+            if not rif.get("pedido_por") and rif.get("pedido_id") in rede_do_pedido else rif
+            for rif in rifs]
+
+
 def ler_rifs(saidas: Path) -> list[dict] | None:
     """`saidas/rifs.json`, se o consumidor do RIF já gravou (lista ou {"rifs": [...]})."""
     lido = ler_json(saidas / "rifs.json")
@@ -123,11 +212,14 @@ def ler_rifs(saidas: Path) -> list[dict] | None:
     return lido.get("rifs", []) if isinstance(lido, dict) else lido
 
 
-def rifs_simulados(policia: list[dict], comunicacoes: list[dict]) -> list[dict]:
+def rifs_simulados(policia: list[dict], comunicacoes: list[dict],
+                   policia_ids: dict | None = None) -> list[dict]:
     """Sem `saidas/rifs.json`, faz o que o COAF simulado faria (ESCOPO, Bloco 5).
 
-    Cada rede da polícia vira um pedido com as contas dela como alvos. Se nenhuma
-    comunicação bate, é "nada encontrado". Se bate, o RIF traz as contas
+    Cada rede da polícia vira um pedido com os identificadores dela como alvos
+    (`saidas/policia_ids.json`, chave incluída, mais as contas do grupo). Uma
+    comunicação bate pela conta ou por uma das chaves Pix da conta, sempre por
+    igualdade. Se nenhuma bate, é "nada encontrado". Se bate, o RIF traz as contas
     comunicadas e as contrapartes delas, e as comunicações dessas contrapartes.
     """
     por_conta: dict[str, list[dict]] = {}
@@ -135,7 +227,8 @@ def rifs_simulados(policia: list[dict], comunicacoes: list[dict]) -> list[dict]:
         por_conta.setdefault(com["conta_id"], []).append(com)
     rifs = []
     for g in policia:
-        achadas = [com for c in g.get("contas", []) for com in por_conta.get(c, [])]
+        contas, chaves = separar_alvos(alvos_da_rede(g, policia_ids))
+        achadas = [com for com in comunicacoes if bate(com, contas, chaves)]
         if not achadas:
             continue
         ligadas = {cp["conta_id"] for com in achadas for cp in com.get("contrapartes", [])}
@@ -150,7 +243,9 @@ def rifs_simulados(policia: list[dict], comunicacoes: list[dict]) -> list[dict]:
 def montar_cruzado(policia: list[dict], banco: list[dict], rifs: list[dict]) -> list[dict]:
     """Polícia + RIF: une os grupos que os RIFs ligam.
 
-    Um RIF liga as redes da polícia que têm conta nele, e RIFs que trazem a mesma
+    Um RIF liga as redes da polícia que têm conta nele e a rede que o pediu
+    (`pedido_por`), mesmo que ela não tenha conta própria (chegou pela chave Pix).
+    As contas do RIF passam a valer como contas da rede, e RIFs que trazem a mesma
     conta (ex.: a conta central que recebe de duas laranjas) ligam as redes que
     os pediram. Também traz os grupos do banco cujas contas ele mostra, porque foi
     pela comunicação do banco que o dado chegou ao COAF. RIF que não toca nenhuma
@@ -164,7 +259,8 @@ def montar_cruzado(policia: list[dict], banco: list[dict], rifs: list[dict]) -> 
         contas_do_grupo.setdefault(g["itens"][0], set()).update(g.get("contas", []))
     for rif in rifs:
         contas_rif = contas_do_rif(rif)
-        da_policia = [g for g in policia if set(g.get("contas", [])) & contas_rif]
+        da_policia = [g for g in policia
+                      if set(g.get("contas", [])) & contas_rif or g["grupo_id"] == rif.get("pedido_por")]
         if not da_policia:
             continue
         ancora = da_policia[0]["itens"][0]
@@ -204,13 +300,21 @@ def calcular(gabarito: dict, saidas: Path, dados: Path) -> dict:
         apontadas["banco"] = contas_banco
     rif = None
     if "policia" in grupos:
+        policia_ids = ler_policia_ids(saidas)
         rifs = ler_rifs(saidas)
         fonte = "rifs.json"
         if rifs is None:
-            # A base do COAF: o histórico (P1) mais o que o Rastro Banco comunicou.
+            # A base do COAF: o histórico (P1) mais o que o Rastro Banco comunicou,
+            # com as chaves Pix que o banco sabe de cada conta.
             base = ler_jsonl(dados / "coaf_comunicacoes.jsonl")
-            base += [{"conta_id": c, "contrapartes": []} for c in sorted(contas_banco)]
-            rifs, fonte = rifs_simulados(grupos["policia"], base), "simulado"
+            chaves = {c["conta_id"]: c.get("chaves_pix", []) for c in ler_jsonl(dados / "contas.jsonl")}
+            base += [{"conta_id": c, "chaves_pix": list(chaves.get(c, [])), "contrapartes": []}
+                     for c in sorted(contas_banco)]
+            rifs, fonte = rifs_simulados(grupos["policia"], base, policia_ids), "simulado"
+        else:
+            pedidos = ler_pedidos(saidas)
+            if pedidos:
+                rifs = ligar_rifs_aos_pedidos(rifs, pedidos, grupos["policia"], policia_ids)
         grupos["cruzado"] = montar_cruzado(grupos["policia"], grupos.get("banco", []), rifs)
         apontadas["cruzado"] = contas_banco | {c for g in grupos["cruzado"] for c in g["contas"]}
         rif = {"fonte": fonte, "rifs": len(rifs)}
