@@ -15,6 +15,7 @@ import unicodedata
 from rastro.comum.bancos import BANCOS
 
 _UUID = re.compile(r"[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}")
+_UUID_NO_TEXTO = re.compile(r"(?<![0-9a-z-])" + _UUID.pattern + r"(?![0-9a-z-])")
 _EMAIL = re.compile(r"[a-z0-9._%+\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)+")
 _CONTA_ID = re.compile(r"([A-Za-z]{3})\s*-\s*(\d{1,4})\s*-\s*(\d{1,7})\s*-\s*([\dxX])")
 _AGENCIA = re.compile(r"\bag(?:encia)?\b[\s.:]*(?:n[ro]?\b[\s.:]*)?(\d{1,4})(?:\s*-\s*[\dx](?![\d.-]))?(?!\d)")
@@ -84,17 +85,28 @@ def cpf_mascarado(texto: str) -> str | None:
     return None
 
 
+def _um_so(achados: list[str]) -> str | None:
+    distintos = set(achados)
+    return distintos.pop() if len(distintos) == 1 else None
+
+
 def email(texto: str) -> str | None:
-    """Minúsculo, sem espaço."""
-    limpo = _sem_espaco(texto).lower()
-    return limpo if _EMAIL.fullmatch(limpo) else None
+    """Minúsculo, sem espaço. Acha o e-mail dentro do texto (`pix: a@b.com.` -> `a@b.com`)."""
+    limpo = re.sub(r"\s*@\s*", "@", texto.strip()).lower()
+    achado = _um_so([m.group() for m in _EMAIL.finditer(limpo)])
+    if achado:
+        return achado
+    junto = _sem_espaco(texto).lower()
+    return junto if _EMAIL.fullmatch(junto) else None
 
 
 def chave_aleatoria(texto: str) -> str | None:
-    """UUID em minúsculo, sem espaço, sempre com os hifens."""
+    """UUID em minúsculo, sem espaço, sempre com os hifens. Acha o UUID dentro do texto."""
     limpo = _sem_espaco(texto).lower()
     if not _UUID.fullmatch(limpo):
-        return None
+        limpo = _um_so(_UUID_NO_TEXTO.findall(texto.lower()))
+        if not limpo:
+            return None
     h = limpo.replace("-", "")
     return f"{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:]}"
 
@@ -103,12 +115,16 @@ def chave_pix(texto: str) -> str | None:
     """Descobre se é e-mail, aleatória, CPF ou telefone.
 
     Só é CPF quando está escrito como CPF (`123.456.789-09` ou com a palavra
-    "CPF"). Onze dígitos sem pontuação são ambíguos e seguem a regra do telefone.
+    "CPF"). Onze dígitos sem pontuação são ambíguos e seguem a regra do telefone,
+    menos quando começam com zero: zero mais dez dígitos seria um fixo, e chave Pix de
+    telefone é celular. Aí é CPF, e `01234567890` casa com `012.345.678-90`.
     """
     if "@" in texto:
         return email(texto)
     if _FORMATO_CPF.search(texto) or re.search(r"\bcpf\b", texto, re.IGNORECASE):
         return cpf(texto)
+    if re.fullmatch(r"0\d{10}", _sem_espaco(texto)):
+        return _sem_espaco(texto)
     return chave_aleatoria(texto) or telefone(texto)
 
 
@@ -143,23 +159,50 @@ def _padrao_apelido(apelido: str) -> str:
     return r"\b" + r"[\s.]+".join(map(re.escape, apelido.split())) + r"\b\.?"
 
 
-def _bancos_citados(texto: str) -> set[str]:
-    """Códigos dos bancos citados. O código solto só vale em maiúsculas (`SER`, não o verbo `ser`)."""
+_JUNTO_DEPOIS = re.compile(r"[\s.:/-]*(?:\d|ag(?:encia)?\b|c\s*/\s*c\b|cc\b|ct\b|conta\b)")
+_JUNTO_ANTES = re.compile(r"(?:\b(?:conta|cc|c\s*/\s*c)\s+(?:[nd][oa]\s+)?|\d[\s.:/-]*)$")
+
+
+def _citacoes(texto: str) -> list[tuple[str, int, int]]:
+    """(código, início, fim) de cada banco citado; `texto` sem acento, na caixa original.
+
+    O nome com "banco/bco/bc" sempre vale. O apelido solto (`serra`) só vale colado à
+    agência ou à conta (antes ou depois), porque também é palavra comum. O código (`SER`) só vale em
+    maiúsculas, e num texto todo em maiúsculas também precisa estar colado à conta
+    (senão o verbo "SER" vira banco).
+    """
     minusculo = texto.lower()
-    citados = {codigo for codigo in BANCOS if re.search(rf"\b{codigo}\b", texto)}
+    caixa_alta = texto == texto.upper()
+    achados: list[tuple[str, int, int]] = []
     for apelido, codigo in _apelidos():
-        if apelido != codigo.lower() and re.search(_padrao_apelido(apelido), minusculo):
-            citados.add(codigo)
-    return citados
+        eh_codigo = apelido == codigo.lower()
+        for m in re.finditer(_padrao_apelido(apelido), minusculo):
+            if any(m.start() < fim and inicio < m.end() for _, inicio, fim in achados):
+                continue
+            junto = bool(_JUNTO_DEPOIS.match(minusculo, m.end()) or _JUNTO_ANTES.search(minusculo[: m.start()]))
+            if eh_codigo:
+                valido = texto[m.start() : m.start() + 3] == codigo and (junto or not caixa_alta)
+            else:
+                valido = " " in apelido or junto
+            if valido:
+                achados.append((codigo, m.start(), m.end()))
+    return achados
+
+
+def _bancos_citados(texto: str) -> set[str]:
+    """Códigos dos bancos citados (ver `_citacoes`)."""
+    return {codigo for codigo, _, _ in _citacoes(texto)}
 
 
 def _banco_no_texto(texto: str) -> tuple[str, str] | None:
-    """Acha o banco dentro de um texto maior; devolve (código, texto sem o banco)."""
-    for apelido, codigo in _apelidos():
-        achado = re.search(_padrao_apelido(apelido), texto)
-        if achado:
-            return codigo, texto[: achado.start()] + " " + texto[achado.end() :]
-    return None
+    """Acha o banco dentro de um texto maior; devolve (código, texto em minúsculas sem o banco)."""
+    citacoes = _citacoes(texto)
+    if not citacoes:
+        return None
+    resto = texto
+    for _, inicio, fim in sorted(citacoes, key=lambda c: -c[1]):
+        resto = resto[:inicio] + " " + resto[fim:]
+    return citacoes[0][0], resto.lower()
 
 
 def conta(texto: str) -> str | None:
@@ -179,7 +222,7 @@ def conta(texto: str) -> str | None:
     texto = _sem_acento(texto)
     if len(_bancos_citados(texto)) > 1:
         return None
-    achado = _banco_no_texto(texto.lower())
+    achado = _banco_no_texto(texto)
     if not achado:
         return None
     codigo, resto = achado
