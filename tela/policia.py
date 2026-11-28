@@ -292,11 +292,11 @@ def _rif(g: dict):
         st.markdown(f'<div class="rs-pista"><span class="rs-tag rs-alerta">pista nova: veio do RIF</span>'
                     f'<b>{html.escape(pista["conta"])}</b><span>recebeu {reais(pista["recebido"])} das contas da rede'
                     f'{titular}. Nenhum BO cita esta conta.</span></div>', unsafe_allow_html=True)
-    _reforcos_do_rif(g, rif)
     if gid not in ss.rif_aberto:
         st.button(f"Abrir o {rif['id']} (o acesso fica registrado)", key=f"abrir_rif_{gid}", on_click=_abrir_rif,
                   args=(gid, rif["id"]))
     else:
+        _reforcos_do_rif(g, rif)
         _mostrar_rif(rif)
         st.button("Fechar o RIF", key=f"fechar_rif_{gid}", on_click=ss.rif_aberto.discard, args=(gid,))
     st.caption("Sigiloso: sem exportação, cada acesso vai para a auditoria.")
