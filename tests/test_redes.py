@@ -386,6 +386,20 @@ def test_par_ligado_por_dois_dados_fica_com_o_comprovado():
     assert ligacao["comprovada"] is True and ligacao["motivo"] == "mesma conta AUR-0001-0045123-9"
 
 
+def test_telefone_generico_comprovado_nao_comprova_a_chave_pix():
+    r = montar_redes([bo(n, dado("chave_pix", "08007210000"), dado("telefone", "08007210000", comprovado=True)) for n in (1, 2)])
+    (ligacao,) = _ligacoes(r)
+    assert ligacao["motivo"] == "mesma chave Pix 08007210000" and ligacao["comprovada"] is False
+
+
+def test_arvore_do_mesmo_valor_liga_primeiro_os_bos_comprovados():
+    r = montar_redes([bo(1, dado("chave_pix", CHAVE)), bo(2, dado("chave_pix", CHAVE, comprovado=True)),
+                      bo(3, dado("chave_pix", CHAVE, comprovado=True))])
+    assert grupos(r) == [["BO-0001", "BO-0002", "BO-0003"]]
+    assert [(l["a"], l["b"], l["comprovada"]) for l in _ligacoes(r)] == [
+        ("BO-0001", "BO-0002", False), ("BO-0002", "BO-0003", True)]
+
+
 # ---------------- duas chaves do mesmo campo no mesmo BO ----------------
 
 DUAS_CHAVES = (dado("chave_pix", CHAVE_TROCADA, trecho="relato com erro"),

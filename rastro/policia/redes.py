@@ -221,6 +221,7 @@ def _ligar_certas(c: _Calculo, genericos: dict[tuple[str, str], str]) -> None:
     # Chave Pix, telefone e e-mail dividem o mesmo espaço de valores: a chave
     # pode ser o próprio telefone do golpista. Conta e E2E têm cada um o seu.
     donos: dict[tuple[int, str], dict[str, str]] = {}
+    campos_de: dict[tuple[int, str, str], list[str]] = {}  # só os campos que ligam (genérico fica fora)
     barrados: dict[tuple[str, str], list[str]] = {}
     for bo in c.bos.values():
         for campo in _CAMPOS_QUE_LIGAM:
@@ -230,9 +231,10 @@ def _ligar_certas(c: _Calculo, genericos: dict[tuple[str, str], str]) -> None:
                     barrados.setdefault((campo, valor), []).append(bo.id)
                 else:
                     donos.setdefault((espaco, valor), {}).setdefault(bo.id, campo)
+                    campos_de.setdefault((espaco, valor, bo.id), []).append(campo)
 
     for (espaco, valor), campo_de in sorted(donos.items()):
-        campos = _CAMPOS_CONTATO if espaco == 0 else (_CAMPOS_QUE_LIGAM[espaco],)
+        comprovado = {bo_id: c.bos[bo_id].comprovado(valor, *campos_de[(espaco, valor, bo_id)]) for bo_id in campo_de}
         # Dentro de um mesmo valor, liga só o que falta para juntar (árvore), sem
         # passar por cima da trava do homônimo: o resultado é o mesmo de ligar
         # todos os pares, com muito menos arestas.
@@ -245,7 +247,9 @@ def _ligar_certas(c: _Calculo, genericos: dict[tuple[str, str], str]) -> None:
 
         for bo_id in campo_de:
             grupo[bo_id] = bo_id
-        for a, b in combinations(sorted(campo_de), 2):
+        # Primeiro os BOs em que o dado é comprovado, para a árvore não trocar uma
+        # ligação comprovada por duas que não são.
+        for a, b in map(sorted, combinations(sorted(campo_de, key=lambda bo_id: (not comprovado[bo_id], bo_id)), 2)):
             motivo = _motivo_certa(campo_de[a], campo_de[b], valor)
             if _cpf_diferente(c.bos[a], c.bos[b]):
                 c.travar_homonimo(a, b, motivo)
@@ -254,7 +258,7 @@ def _ligar_certas(c: _Calculo, genericos: dict[tuple[str, str], str]) -> None:
                 continue
             grupo[raiz(b)] = raiz(a)
             c.ligar(a, b, "certa", motivo, c.bos[a].trecho(campo_de[a], valor), c.bos[b].trecho(campo_de[b], valor),
-                    c.bos[a].comprovado(valor, *campos) and c.bos[b].comprovado(valor, *campos))
+                    comprovado[a] and comprovado[b])
 
     for (campo, valor), quem in sorted(barrados.items()):
         for a, b in zip(sorted(quem), sorted(quem)[1:]):
