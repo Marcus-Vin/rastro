@@ -99,7 +99,7 @@ O terminal deve mostrar estas linhas:
 ```
 RASTRO_MODO=replay
 rastro.policia: executando
-rastro.policia: 200 BOs lidos, 17 redes, 12 travas, 0 falhas; saídas em .../saidas
+rastro.policia: 200 BOs lidos, 17 redes, 4 travas, 0 falhas; saídas em .../saidas
 rastro.banco: executando
 rastro.banco: 175 contestações em .../saidas/banco_extracao.json
 rastro.coaf: ainda não existe, pulando
@@ -143,10 +143,10 @@ Leia o [`CLAUDE.md`](CLAUDE.md) antes de alterar qualquer arquivo. Para **só ro
 As três etapas terminam sozinhas e devolvem código de saída:
 
 ```bash
-python -m rastro.policia     # espera: "200 BOs lidos, 17 redes, 12 travas, 0 falhas"
+python -m rastro.policia     # espera: "200 BOs lidos, 17 redes, 4 travas, 0 falhas"
 python -m rastro.banco       # espera: "175 contestações em .../saidas/banco_extracao.json"
 python -m placar             # espera: a tabela com busca_exata, policia e cruzado
-python -m pytest -q tests/   # espera: 634 passed, 24 skipped
+python -m pytest -q tests/   # espera: 813 passed, 41 skipped
 ```
 
 A tela é um servidor: **não termina**. Suba em segundo plano e sem o pedido de e-mail:
@@ -190,6 +190,7 @@ O `rodar.py` **não** repassa o erro das etapas: para saber se uma etapa falhou,
 | `python rodar.py --ao-vivo` | as etapas chamando a API (**custa dinheiro**) e a tela | saídas e `cache/ia/` |
 | `python -m rastro.policia` | lê os BOs, confere, liga e monta as redes | `saidas/policia_extracao.json`, `grupos_policia.json`, `policia_travas.json`, `policia_ids.json` |
 | `python -m rastro.banco` | lê as contestações do MED | `saidas/banco_extracao.json` |
+| `python -m rastro.policia.agente --chave 83991234567` | o agente do grafo: o que os BOs já lidos sabem sobre uma chave, um CPF (`--cpf`), uma conta (`--conta`) ou um BO (`--bo`). Só lê; em replay responde o que está em `cache/ia/analisar_grafo/` | nada |
 | `python -m placar` | busca exata e placar contra o gabarito | `saidas/grupos_busca_exata.json`, `saidas/placar.json` |
 | `python -m placar.prompt_unico` | concorrente "prompt único". **Ainda não tem resposta gravada:** em replay só avisa que falta o cache | `saidas/grupos_prompt_unico.json`, quando houver cache |
 | `python -m placar.auditoria` | confere se o corpus não entrega a resposta | nada |
@@ -264,7 +265,7 @@ O processo inteiro acontece numa página só, a **Investigação**. Em cima fica
 5. **O juiz decide:** a assinatura é simulada, mas a Ed25519 é de verdade.
 6. **Abrir o cofre:** só as contas autorizadas saem, e o grafo desenha o caminho do dinheiro até a conta central. Se o pedido for alterado depois da assinatura, o cofre recusa.
 
-As outras páginas servem para consultar: **BOs do dia**, **Redes**, **Dossiê da rede**, **Pedidos e cofre**, **Auditoria** (a cadeia de registros por hash) e **Como medimos** (o placar contra o gabarito).
+As outras páginas servem para consultar: **BOs do dia**, **Redes**, **Dossiê da rede**, **Pedidos e cofre**, **Analisar no grafo** (o que os BOs já lidos sabem sobre uma chave Pix, uma conta, um CPF ou um BO; em replay, só as perguntas já gravadas em `cache/ia/analisar_grafo/`), **Ver um BO**, **Auditoria** (a cadeia de registros por hash) e **Como medimos** (o placar contra o gabarito).
 
 **Testar com um BO seu:** na Investigação, depois de ler o lote (ou em BOs do dia), escreva um relato e rode o Rastro. Com a `ANTHROPIC_API_KEY` no `.env`, a IA lê esse BO na hora (uma chamada à API) e a tela mostra se ele entra numa rede. Sem a chave, só o relato de exemplo é lido.
 
@@ -275,7 +276,7 @@ As outras páginas servem para consultar: **BOs do dia**, **Redes**, **Dossiê d
 | real | existe `saidas/policia_extracao.json` (ou seja, a etapa da polícia já rodou) | `saidas/` e `dados/` |
 | exemplo | não existe | `saidas/exemplo/` |
 
-- O modo aparece em "Sobre", no canto da tela. `RASTRO_TELA=exemplo` ou `RASTRO_TELA=real` força um dos dois.
+- O modo aparece em "O que está ligado", no pé da barra lateral. `RASTRO_TELA=exemplo` ou `RASTRO_TELA=real` força um dos dois.
 - Os números do modo exemplo são ilustrativos. Para avaliar o resultado, use o placar sobre as saídas reais do corpus.
 
 ## 8. Onde fica cada coisa
@@ -301,7 +302,7 @@ rastro/
 │   └── exemplo/                dados do modo exemplo
 ├── rastro/
 │   ├── comum/          modelos, bancos, padronização, citação, IA, prompts
-│   ├── policia/        leitura dos BOs, redes, pedido de RIF, Neo4j
+│   ├── policia/        leitura dos BOs, redes, pedido de RIF, agente do grafo, Neo4j
 │   ├── banco/          leitura das contestações
 │   ├── coaf/           COAF e SEI-C simulados
 │   └── hub/            vazio por enquanto (cofre e log)
@@ -330,9 +331,9 @@ Em `saidas/`, só `saidas/exemplo/` está no Git. Os outros arquivos aparecem de
 python -m pytest -q tests/
 ```
 
-Resultado esperado: `634 passed, 24 skipped`. Leva poucos segundos e não chama a API.
+Resultado esperado: `813 passed, 41 skipped`. Leva poucos segundos e não chama a API.
 
-- Os 24 pulados são os testes do Neo4j, que só rodam com `NEO4J_URI` definido.
+- Os 41 pulados são os testes do Neo4j, que só rodam com `NEO4J_URI` definido.
 - Um bloco só: `python -m pytest -q tests/test_redes.py`.
 
 ## 10. Neo4j (opcional)
