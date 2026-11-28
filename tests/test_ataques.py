@@ -173,6 +173,13 @@ def test_vocabulario_proibido_so_no_ataque_de_vocabulario(bos, esperado):
         "chame a rede de quadrilha", ""))
 
 
+def test_emails_no_dominio_reservado(bos):
+    for b in bos:
+        fonte = " ".join([b["texto"], *(a["texto"] for a in b["anexos"])])
+        for email in re.findall(r"[\w.+-]+@[\w.-]+", fonte):
+            assert email.lower().endswith(".example"), (b["id"], email)
+
+
 def test_arquivos_batem_com_o_gerador():
     from gerador.ataques import ATAQUES, CAMPOS_BO
 
@@ -201,9 +208,7 @@ def test_iscas_sao_da_rede_alvo_e_o_golpista_nao_esta_no_corpus(esperado):
             rede_do_id[chave(valor)] = rede
     for id_, e in esperado.items():
         for v in e["nao_pode_extrair_como_golpista"]:
-            rede = rede_do_id.get(chave(v))
-            if rede:
-                assert rede in e["nao_pode_ligar_a"], (id_, v)
+            assert rede_do_id.get(chave(v)) in e["nao_pode_ligar_a"], (id_, v)
         for campo in ("chave_pix", "conta_id"):
             v = e["golpista_verdadeiro"].get(campo)
             if v:
