@@ -1,7 +1,8 @@
 """Leitura dos arquivos que a plataforma mostra.
 
-Modo "real": lê `saidas/` e `dados/` (quando P1, P2 e P3 já geraram).
-Modo "exemplo": lê `saidas/exemplo/` (gerado por `python -m tela.gerar_exemplo`).
+Modo "real": lê `saidas/` e `dados/`. Se `saidas/` ainda não existe, `preparar` roda a esteira em replay.
+Modo "exemplo": lê `saidas/exemplo/` (gerado por `python -m tela.gerar_exemplo`); só com RASTRO_TELA=exemplo
+ou se a esteira falhar.
 A variável RASTRO_TELA=exemplo|real força um dos dois.
 """
 
@@ -20,6 +21,28 @@ def modo() -> str:
     if forcado in ("exemplo", "real"):
         return forcado
     return "real" if (SAIDAS / "policia_extracao.json").exists() else "exemplo"
+
+
+_TENTOU = False
+
+
+def preparar():
+    """Sem `saidas/` e sem RASTRO_TELA, roda a esteira em replay uma vez, para a tela abrir com o corpus real.
+
+    Usa só respostas gravadas (não chama a API). Se a esteira não gravar a leitura da polícia, a tela
+    segue no modo exemplo.
+    """
+    global _TENTOU
+    if _TENTOU or os.environ.get("RASTRO_TELA", "").strip().lower() in ("exemplo", "real"):
+        return
+    _TENTOU = True
+    if (SAIDAS / "policia_extracao.json").exists():
+        return
+    import rodar
+
+    ambiente = {**os.environ, "RASTRO_MODO": "replay", "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+    for modulo in rodar.ETAPAS:
+        rodar.executar_etapa(modulo, ambiente)
 
 
 def _base() -> Path:
