@@ -106,7 +106,7 @@ def test_grafo_gravado_tem_os_nos_e_as_arestas(driver):
 def test_dado_generico_fica_marcado_e_fora_dos_centrais(driver):
     montar_redes(ITENS)
     assert _contar(driver, "MATCH (i:Identificador {id:'telefone:08007210000'}) WHERE i.generico RETURN count(i)") == 1
-    assert _contar(driver, f"MATCH (i:Identificador {{id:'chave_pix:{CHAVE}'}}) WHERE NOT i.generico RETURN count(i)") == 1
+    assert _contar(driver, f"MATCH (i:Identificador {{id:'chave:{CHAVE}'}}) WHERE NOT i.generico RETURN count(i)") == 1
     consulta = (Path(__file__).resolve().parents[1] / "rastro/policia/consultas.cypher").read_text(encoding="utf-8")
     centrais = [q for q in consulta.split(";") if "// 6." in q][0]
     with driver.session() as sessao:
@@ -181,7 +181,7 @@ def test_bo_relido_refaz_so_as_arestas_dele(driver):
     assert ligados == [{"a": "BO-0005", "b": "BO-0006"}]
     # BO-0005/6 não vieram nas duas últimas chamadas: a ligação fica, a rede (da chamada) não
     assert set(rede_de.values()) == {None}
-    assert _contar(driver, f"MATCH (i:Identificador {{id: 'chave_pix:{CHAVE}'}})<-[:CITA]-(b:BO) RETURN count(b)") == 1
+    assert _contar(driver, f"MATCH (i:Identificador {{id: 'chave:{CHAVE}'}})<-[:CITA]-(b:BO) RETURN count(b)") == 1
 
 
 def test_sem_nenhuma_ligacao_nao_ha_rede(driver):

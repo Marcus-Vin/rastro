@@ -416,7 +416,8 @@ def _citacoes(bos: dict[str, _BO]) -> list[dict]:
         for campo in _CAMPOS_QUE_LIGAM:
             for valor in bo.de(campo):
                 dado = bo.valores[campo][valor]
-                citacoes.append({"bo": bo.id, "id": f"{campo}:{valor}", "campo": campo, "valor": valor,
+                citacoes.append({"bo": bo.id, "id": identificador(campo, valor) or f"{campo}:{valor}",
+                                 "campo": campo, "valor": valor,
                                  "trecho": dado.get("trecho", ""), "fonte": dado.get("fonte", ""),
                                  "comprovado": bo.comprovado(valor, campo),
                                  "generico": (campo, valor) in genericos})
