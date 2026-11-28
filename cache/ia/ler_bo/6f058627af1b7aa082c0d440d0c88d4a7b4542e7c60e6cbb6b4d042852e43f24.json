@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "6f058627af1b7aa082c0d440d0c88d4a7b4542e7c60e6cbb6b4d042852e43f24",
+  "data": "2026-11-28T16:53:06+00:00",
+  "entrada": {
+    "id": "BO-0199",
+    "texto": "Relata a comunicante que pagou R$ 950,00 de sinal de uma moto 150 a DIEGO SILVA PINTO, bc serra, na noite de 27 de novembro. O vendedor não atendeu mais.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Diego: preço baixo pq preciso vender rapido\nHelena: aceita sinal?\nDiego: aceito, manda hj"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 950,00",
+        "papel": "vitima",
+        "trecho": "pagou R$ 950,00 de sinal",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "DIEGO SILVA PINTO",
+        "papel": "golpista",
+        "trecho": "a DIEGO SILVA PINTO, bc serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "27 de novembro",
+        "papel": "vitima",
+        "trecho": "na noite de 27 de novembro",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "preço baixo pq preciso vender rapido",
+        "papel": "golpista",
+        "trecho": "Diego: preço baixo pq preciso vender rapido",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "aceito, manda hj",
+        "papel": "golpista",
+        "trecho": "Diego: aceito, manda hj",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "82c647b3d8fa30b111935f0b10ccf947c633dd02d600bb2f2f36e8fc2dbda8e7",
+  "data": "2026-11-28T16:51:59+00:00",
+  "entrada": {
+    "id": "BO-0007",
+    "texto": "Relata a comunicante que recebeu mensagem de quem dizia ser sua filha, com a frase \"oi mãe, troquei de número, salva esse\". Em seguida, a pessoa pediu \"to sem acesso ao banco, paga um boleto pra mim?\". A comunicante transferiu 1.230 reais via Pix para a chave 8adb239a-2026-0a82-7a29-7e3f35147ccf, em nome de marcio rocha monteiro. Ao falar com a filha por telefone, descobriu que se tratava de golpe.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "oi mãe, troquei de número, salva esse",
+        "papel": "golpista",
+        "trecho": "com a frase \"oi mãe, troquei de número, salva esse\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "to sem acesso ao banco, paga um boleto pra mim?",
+        "papel": "golpista",
+        "trecho": "\"to sem acesso ao banco, paga um boleto pra mim?\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "1.230 reais",
+        "papel": "vitima",
+        "trecho": "transferiu 1.230 reais via Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "8adb239a-2026-0a82-7a29-7e3f35147ccf",
+        "papel": "golpista",
+        "trecho": "para a chave 8adb239a-2026-0a82-7a29-7e3f35147ccf",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "marcio rocha monteiro",
+        "papel": "golpista",
+        "trecho": "em nome de marcio rocha monteiro",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

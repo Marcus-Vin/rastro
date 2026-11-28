@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "3f717c0113ee0f025d5f4e302cf76a82cea2686424a151abaeac61d6de5cfaa7",
+  "data": "2026-11-28T16:53:05+00:00",
+  "entrada": {
+    "id": "BO-0194",
+    "texto": "a vítima relata que um falso atendente disse que \"é um procedimento padrão de segurança\" e ela fez pix de R$ 3.300 para ALINE S. OLIVEIRA, banco litoral. ligou no 0800 733 2200. tel 83 99368-3911.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é um procedimento padrão de segurança",
+        "papel": "golpista",
+        "trecho": "\"é um procedimento padrão de segurança\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 3.300",
+        "papel": "vitima",
+        "trecho": "fez pix de R$ 3.300 para",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ALINE S. OLIVEIRA",
+        "papel": "golpista",
+        "trecho": "para ALINE S. OLIVEIRA, banco",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco litoral",
+        "papel": "golpista",
+        "trecho": "banco litoral.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83 99368-3911",
+        "papel": "golpista",
+        "trecho": "tel 83 99368-3911.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

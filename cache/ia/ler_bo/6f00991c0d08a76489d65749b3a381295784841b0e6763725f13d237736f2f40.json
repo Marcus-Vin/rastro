@@ -1,0 +1,43 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "6f00991c0d08a76489d65749b3a381295784841b0e6763725f13d237736f2f40",
+  "data": "2026-11-28T16:52:07+00:00",
+  "entrada": {
+    "id": "BO-0015",
+    "texto": "me ligaram dizendo ser da central de seguranca do meu banco, falaram que \"é um procedimento padrão de segurança\" e me fizeram tranferir R$ 1.670,00 pra chave bruno.oficial5 @ caixapostal.example, Banco Litoral. depois vi que era golpe. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é um procedimento padrão de segurança",
+        "papel": "golpista",
+        "trecho": "é um procedimento padrão de segurança",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.670,00",
+        "papel": "vitima",
+        "trecho": "R$ 1.670,00",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "bruno.oficial5 @ caixapostal.example",
+        "papel": "golpista",
+        "trecho": "bruno.oficial5 @ caixapostal.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Litoral",
+        "papel": "golpista",
+        "trecho": "Banco Litoral",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

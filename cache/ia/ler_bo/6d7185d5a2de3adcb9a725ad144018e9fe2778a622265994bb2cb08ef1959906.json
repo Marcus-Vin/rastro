@@ -1,0 +1,62 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "6d7185d5a2de3adcb9a725ad144018e9fe2778a622265994bb2cb08ef1959906",
+  "data": "2026-11-28T16:52:55+00:00",
+  "entrada": {
+    "id": "BO-0164",
+    "texto": "a vitima comprou uma bicicleta eletrica de SERGIO OLIVEIRA LIMA, que dizia \"preço baixo pq preciso vender rapido\". pagou 650 reais na chave Sergio.pix63@mail.example, bc litoral. a bicicleta nunca chegou e ele sumio.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Sergio: preço baixo pq preciso vender rapido\nSergio: pix Sergio.pix63@mail.example\nLuciana: ta"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "SERGIO OLIVEIRA LIMA",
+        "papel": "golpista",
+        "trecho": "comprou uma bicicleta eletrica de SERGIO OLIVEIRA LIMA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "Sergio.pix63@mail.example",
+        "papel": "golpista",
+        "trecho": "pagou 650 reais na chave Sergio.pix63@mail.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "650 reais",
+        "papel": "vitima",
+        "trecho": "pagou 650 reais na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc litoral",
+        "papel": "instituicao",
+        "trecho": "bc litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "preço baixo pq preciso vender rapido",
+        "papel": "golpista",
+        "trecho": "preço baixo pq preciso vender rapido",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "Sergio.pix63@mail.example",
+        "papel": "golpista",
+        "trecho": "Sergio: pix Sergio.pix63@mail.example",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

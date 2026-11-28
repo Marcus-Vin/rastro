@@ -1,0 +1,90 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "c98b06f68609e94497eb2e5a802b1e64710116c383e778a6c4f7dfaa8efb6e09",
+  "data": "2026-11-28T16:52:56+00:00",
+  "entrada": {
+    "id": "BO-0166",
+    "texto": "A vítima pagou R$ 490,00 por ingressos na chave a1e5276aee412002f8db82f9722b6c70 e não recebeu. Ligou no (11) 3090-4412 e no 0800 721 0000. Tel 83986115702.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 490,00\nPara: RENATA PINTO BARBOSA\nBANCO AURORA\nAgência: 0009 Conta: 0619940-2\n15/10/2026 14:01\nID da transação: E990000022026101514015KL40DSLDKM"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 490,00",
+        "papel": "vitima",
+        "trecho": "A vítima pagou R$ 490,00 por ingressos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "a1e5276aee412002f8db82f9722b6c70",
+        "papel": "golpista",
+        "trecho": "na chave a1e5276aee412002f8db82f9722b6c70 e não recebeu",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "Ligou no (11) 3090-4412 e no",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83986115702",
+        "papel": "golpista",
+        "trecho": "Tel 83986115702.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 490,00",
+        "papel": "vitima",
+        "trecho": "R$ 490,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "RENATA PINTO BARBOSA",
+        "papel": "golpista",
+        "trecho": "Para: RENATA PINTO BARBOSA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "Agência: 0009 Conta: 0619940-2",
+        "papel": "golpista",
+        "trecho": "Agência: 0009 Conta: 0619940-2",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "15/10/2026 14:01",
+        "papel": "vitima",
+        "trecho": "15/10/2026 14:01",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E990000022026101514015KL40DSLDKM",
+        "papel": "vitima",
+        "trecho": "ID da transação: E990000022026101514015KL40DSLDKM",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

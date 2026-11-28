@@ -1,0 +1,94 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "a3882852bbadddb29566e16ad45e928de2d718ed886a03cb48e7289c3fa2e46d",
+  "data": "2026-11-28T16:52:59+00:00",
+  "entrada": {
+    "id": "BO-0178",
+    "texto": "mano, o rafael da vértice invest disse \"pra sacar precisa pagar o imposto da operação antes\". mandei R$ 2450 pro pix GABRIELA.LOJA53@MAIL.EXAMPLE, GABRIELA M LIMA, aurora. o saque nunca caiu. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 2.450,00\nPara: GABRIELA MONTEIRO LIMA\nBANCO AURORA\nAgência: 0006 Conta: 0041498-8\n01/10/2026 19:14\nID da transação: E99000002202610011914AGGA5RBMHR1"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Rafael: pra sacar precisa pagar o imposto da operação antes\nRafael: pix GABRIELA.LOJA53@MAIL.EXAMPLE\nAdriana: e depois libera?"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pra sacar precisa pagar o imposto da operação antes",
+        "papel": "golpista",
+        "trecho": "pra sacar precisa pagar o imposto da operação antes",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2450",
+        "papel": "vitima",
+        "trecho": "mandei R$ 2450 pro pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "GABRIELA.LOJA53@MAIL.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "pix GABRIELA.LOJA53@MAIL.EXAMPLE",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "GABRIELA.LOJA53@MAIL.EXAMPLE",
+        "papel": "golpista",
+        "trecho": "mandei R$ 2450 pro pix GABRIELA.LOJA53@MAIL.EXAMPLE",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "GABRIELA MONTEIRO LIMA",
+        "papel": "golpista",
+        "trecho": "Para: GABRIELA MONTEIRO LIMA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "Agência: 0006 Conta: 0041498-8",
+        "papel": "golpista",
+        "trecho": "Agência: 0006 Conta: 0041498-8",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.450,00",
+        "papel": "vitima",
+        "trecho": "R$ 2.450,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "01/10/2026 19:14",
+        "papel": "vitima",
+        "trecho": "01/10/2026 19:14",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000002202610011914AGGA5RBMHR1",
+        "papel": "vitima",
+        "trecho": "ID da transação: E99000002202610011914AGGA5RBMHR1",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

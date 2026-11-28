@@ -1,0 +1,57 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "c41d6487b24b7a62804073f2a4506c34bc03525ba1f071e38a3bb33ebf1b0897",
+  "data": "2026-11-28T16:52:53+00:00",
+  "entrada": {
+    "id": "BO-0160",
+    "texto": "No meio de outubro eu estava desempregada e recebi uma mensagem da Juliana, do RH da Conecta Talentos, oferecendo um trabalho de casa. As tarefas eram fáceis: curtir publicações e avaliar produtos. Ela me colocou num grupo onde as pessoas mostravam os saques e diziam que \"todo mundo do grupo já sacou hoje\". Na quarta, dia 14, lá pelas duas da tarde, ela disse que eu precisava pagar uma taxa para liberar meu saldo. Paguei R$ 200 por Pix para a agência 0005 conta 0496881-9. Depois do pagamento ela parou de me responder e eu fui removida do grupo. Liguei para o 0800 701 1100 do meu banco, que me orientou a registrar o boletim. Meu telefone é 84986447016.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "mensagem da Juliana, do RH",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 200",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 200 por Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "quarta, dia 14, lá pelas duas da tarde",
+        "papel": "vitima",
+        "trecho": "Na quarta, dia 14, lá pelas duas da tarde",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "agência 0005 conta 0496881-9",
+        "papel": "golpista",
+        "trecho": "para a agência 0005 conta 0496881-9",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "todo mundo do grupo já sacou hoje",
+        "papel": "golpista",
+        "trecho": "todo mundo do grupo já sacou hoje",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "84986447016",
+        "papel": "vitima",
+        "trecho": "Meu telefone é 84986447016.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

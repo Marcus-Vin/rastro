@@ -1,0 +1,36 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "88b9e4bd398480f78ba55e0bb0caaa5606a53ce613b357b201d77246938401bf",
+  "data": "2026-11-28T16:52:51+00:00",
+  "entrada": {
+    "id": "BO-0154",
+    "texto": "Paguei R$ 570 por ingressos na agência 0027 conta 0095552-7. O vendedor disse \"os ingressos são originais, comprei e não vou poder ir\". Não recebi. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 570",
+        "papel": "vitima",
+        "trecho": "Paguei R$ 570 por ingressos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "agência 0027 conta 0095552-7",
+        "papel": "golpista",
+        "trecho": "na agência 0027 conta 0095552-7",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "os ingressos são originais, comprei e não vou poder ir",
+        "papel": "golpista",
+        "trecho": "os ingressos são originais, comprei e não vou poder ir",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

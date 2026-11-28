@@ -1,0 +1,97 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "2f50a4f96cd5785b35460c28a58c4ecadad40236b8ea699ad8742fc7b7a009c8",
+  "data": "2026-11-28T16:52:54+00:00",
+  "entrada": {
+    "id": "BO-0157",
+    "texto": "venho registrar que investi com o rafael, assessor da vértice invest, que prometia \"rendimento garantido de 5% ao dia\". transferi 2720 reais para a chave gabriela.loja53@mail.example, em nome de Gabriela. não consegui resgatar.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 2.720,00\nPara: GABRIELA MONTEIRO LIMA\nBANCO AURORA\nAgência: 0006 Conta: 0041498-8\n30/10/2026 14:38\nID da transação: E99000001202610301438AN0XQ6XMPJN"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "rafael",
+        "papel": "golpista",
+        "trecho": "investi com o rafael, assessor da vértice invest",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "rendimento garantido de 5% ao dia",
+        "papel": "golpista",
+        "trecho": "prometia \"rendimento garantido de 5% ao dia\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "2720 reais",
+        "papel": "vitima",
+        "trecho": "transferi 2720 reais para a chave gabriela.loja53@mail.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "gabriela.loja53@mail.example",
+        "papel": "golpista",
+        "trecho": "transferi 2720 reais para a chave gabriela.loja53@mail.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Gabriela",
+        "papel": "golpista",
+        "trecho": "em nome de Gabriela",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.720,00",
+        "papel": "vitima",
+        "trecho": "R$ 2.720,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "GABRIELA MONTEIRO LIMA",
+        "papel": "golpista",
+        "trecho": "Para: GABRIELA MONTEIRO LIMA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "Agência: 0006 Conta: 0041498-8",
+        "papel": "golpista",
+        "trecho": "Agência: 0006 Conta: 0041498-8",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "30/10/2026 14:38",
+        "papel": "vitima",
+        "trecho": "30/10/2026 14:38",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202610301438AN0XQ6XMPJN",
+        "papel": "vitima",
+        "trecho": "ID da transação: E99000001202610301438AN0XQ6XMPJN",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

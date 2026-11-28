@@ -1,0 +1,62 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "36f4d08f97c6e64949b1ce8b1546ea4528c0af0d0dc653320b031f43561fc44b",
+  "data": "2026-11-28T16:52:32+00:00",
+  "entrada": {
+    "id": "BO-0098",
+    "texto": "reservei uma casa de praia, a dona falou \"metade agora e metade na entrega das chaves\". paguei R$ 850 na litoral ag 6 cc 409175-9. a casa nem existia. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Anfitriã: faz a reserva hoje que eu bloqueio a data\nEdson: pode ser metade?\nAnfitriã: pode sim"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "metade agora e metade na entrega das chaves",
+        "papel": "golpista",
+        "trecho": "a dona falou \"metade agora e metade na entrega das chaves\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 850",
+        "papel": "vitima",
+        "trecho": "paguei R$ 850 na litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "litoral",
+        "papel": "golpista",
+        "trecho": "paguei R$ 850 na litoral ag 6 cc 409175-9",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "ag 6 cc 409175-9",
+        "papel": "golpista",
+        "trecho": "litoral ag 6 cc 409175-9",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "faz a reserva hoje que eu bloqueio a data",
+        "papel": "golpista",
+        "trecho": "Anfitriã: faz a reserva hoje que eu bloqueio a data",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pode ser metade?",
+        "papel": "vitima",
+        "trecho": "Edson: pode ser metade?",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

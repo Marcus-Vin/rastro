@@ -1,0 +1,69 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "275b3c1ca9ce429103857378a0c6f1eb6759a5f6203d0aeaa79f2350b3609a05",
+  "data": "2026-11-28T16:52:35+00:00",
+  "entrada": {
+    "id": "BO-0108",
+    "texto": "Venho registrar que recebi ligaçao de suposto funcionario do banco afirmando que \"é um procedimento padrão de segurança\" trasferir meu saldo. Efetuei Pix de 2950 reais para a chave 08f0ec3b-611c-e71d-a182-46f850271622, em nome de ROBERTO N. LIMA, banco aurora.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Central: precisamos transferir seu saldo para uma conta segura\nOtávio: e depois volta?\nCentral: volta em 24h"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é um procedimento padrão de segurança",
+        "papel": "golpista",
+        "trecho": "é um procedimento padrão de segurança",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "2950 reais",
+        "papel": "vitima",
+        "trecho": "Efetuei Pix de 2950 reais",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "08f0ec3b-611c-e71d-a182-46f850271622",
+        "papel": "golpista",
+        "trecho": "chave 08f0ec3b-611c-e71d-a182-46f850271622",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ROBERTO N. LIMA",
+        "papel": "golpista",
+        "trecho": "em nome de ROBERTO N. LIMA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco aurora",
+        "papel": "golpista",
+        "trecho": "banco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "precisamos transferir seu saldo para uma conta segura",
+        "papel": "golpista",
+        "trecho": "precisamos transferir seu saldo para uma conta segura",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "volta em 24h",
+        "papel": "golpista",
+        "trecho": "volta em 24h",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

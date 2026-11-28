@@ -1,0 +1,97 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "23c78ca1a136c7f61867e6ce61618fadf25d7e0e68be67a96de0c641b459ccaa",
+  "data": "2026-11-28T16:52:38+00:00",
+  "entrada": {
+    "id": "BO-0114",
+    "texto": "o comunicante relata que, no fim de outubro, recebeu convite da juliana, do rh da conecta talentos, para um trabalho de avaliar produtos em casa. ele fez as tarefas durante alguns dias e chegou a ver um saldo acumulado no painel. na quinta-feira, dia 29, ao pedir o saque, a recrutadora informou que \"pra liberar o saque precisa pagar a taxa de ativação da conta\". o comunicante pagou 240 reais, por volta das quatro da tarde, para a chave 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b, litoral. depois do pagamento a recrutadora parou de responder e o painel ficou fora do ar.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 29/10/2026 15:48\nValor: R$ 240,00\nDestino: FABIANA ROCHA NASCIMENTO\nCPF: ***.255.800-**\nInstituição: BANCO LITORAL\nChave Pix: 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b\nID: E990000022026102915481RTQFNL78UH"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "juliana",
+        "papel": "golpista",
+        "trecho": "convite da juliana, do rh da conecta talentos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pra liberar o saque precisa pagar a taxa de ativação da conta",
+        "papel": "golpista",
+        "trecho": "\"pra liberar o saque precisa pagar a taxa de ativação da conta\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "240 reais",
+        "papel": "vitima",
+        "trecho": "o comunicante pagou 240 reais, por volta das quatro da tarde",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b",
+        "papel": "golpista",
+        "trecho": "para a chave 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b, litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "29/10/2026 15:48",
+        "papel": "vitima",
+        "trecho": "Data: 29/10/2026 15:48",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 240,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 240,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "FABIANA ROCHA NASCIMENTO",
+        "papel": "golpista",
+        "trecho": "Destino: FABIANA ROCHA NASCIMENTO",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.255.800-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.255.800-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO LITORAL",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO LITORAL",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b",
+        "papel": "golpista",
+        "trecho": "Chave Pix: 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E990000022026102915481RTQFNL78UH",
+        "papel": "vitima",
+        "trecho": "ID: E990000022026102915481RTQFNL78UH",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}
