@@ -114,6 +114,8 @@ def test_bo_chega_ao_agente_como_valor_com_o_bo_inteiro(subir):
     {"tipo": "chave"},
     {"tipo": "bo", "texto": "x" * 8001},
     {"tipo": "bo", "texto": "curto"},
+    {"tipo": "bo", "texto": " " * 30},
+    {"tipo": "bo", "texto": "curto" + "\n" * 30},
     {"tipo": "bo", "texto": TEXTO, "valor": "83991234567"},
     {"tipo": "bo", "texto": TEXTO, "anexos": [{"tipo": "conversa", "texto": "a"}] * 3},
     {"tipo": "bo", "texto": TEXTO, "anexos": [{"tipo": "foto", "texto": "a"}]},

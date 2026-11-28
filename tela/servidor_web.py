@@ -64,7 +64,7 @@ class Anexo(_Formato):
 
 class PedidoDeBo(_Formato):
     tipo: Literal["bo"]
-    texto: str = Field(min_length=20, max_length=8000)
+    texto: Annotated[str, StringConstraints(strip_whitespace=True, min_length=20, max_length=8000)]
     anexos: list[Anexo] = Field(default_factory=list, max_length=2)
 
 
