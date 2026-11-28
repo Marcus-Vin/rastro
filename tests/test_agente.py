@@ -556,3 +556,32 @@ def test_neo4j_e_memoria_dao_o_mesmo_resultado_mesmo_com_identificador_marcado_p
             pelo_neo4j = agente._em_json(getattr(b, nome)(*argumentos))
             assert pelo_neo4j == agente._em_json(getattr(a, nome)(*argumentos)), chamada
             assert "CENTRAL" not in pelo_neo4j
+
+
+# ---------------- achados da revisão ----------------
+
+def test_e2e_tambem_e_procurado_por_buscar_identificador(ambiente):
+    e2e = "E12345678202611271830ABCDEF12345"
+    itens = [bo(1, dado("e2e", e2e)), bo(2, dado("e2e", e2e)), bo(3, dado("chave_pix", CHAVE))]
+    f = agente.Ferramentas(memoria(itens), {})
+    saida = f.executar("buscar_identificador", {"tipo": "e2e", "valor": e2e.lower()})
+    assert saida["identificador"] == f"e2e:{e2e}" and saida["redes"] == ["G-1"]
+    assert [c["bo"] for c in saida["citacoes"]] == ["BO-0001", "BO-0002"]
+
+
+def test_bo_novo_sem_vetor_para_antes_de_qualquer_turno(ambiente, monkeypatch):
+    _leitura_falsa(monkeypatch, dado("chave_pix", CHAVE))
+    novo = {"tipo": "bo", "valor": {**BO_NOVO, "texto": "relato que ninguém gravou"}}
+    sem_api(monkeypatch)
+    with pytest.raises(ia.CacheAusente, match="vetor"):  # replay: o vetor não está gravado
+        replay(novo)
+
+    def sem_fastembed(_textos):
+        raise RuntimeError("instale o fastembed")
+
+    monkeypatch.setattr(embeddings, "_calcular", sem_fastembed)
+    cliente = ClienteFalso(*ROTEIRO_CHAVE)
+    monkeypatch.setattr(ia, "criar_cliente", lambda: cliente)
+    with pytest.raises(RuntimeError, match="fastembed"):  # ao vivo: nenhuma chamada paga antes do erro
+        agente.analisar(novo, forcar_ao_vivo=True, memoria=memoria(), textos=TEXTOS)
+    assert cliente.chamadas == []
