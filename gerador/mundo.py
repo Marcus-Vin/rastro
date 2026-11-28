@@ -769,6 +769,25 @@ def gabarito(m: Mundo) -> dict:
         med = next(v["med_id"] for v in m.vitimas if v["conta"] == cid)
         armadilhas.append(dict(tipo="comerciante_honesto", itens=[cid, med], nao_pode_juntar=True,
                                nota="Conta antiga, muitos pagadores, repasse lento e 1 contestação de desacordo comercial: não é suspeita."))
+
+    # Homônimos que o sorteio criou sem querer: mesmo primeiro e último nome do titular, em grupos diferentes.
+    # Ficam declarados para o placar contar como fusão errada quem juntar os dois pelo nome.
+    def primeiro_e_ultimo(nome):
+        partes = nome.split()
+        return f"{partes[0]} {partes[-1]}"
+
+    planejado = primeiro_e_ultimo(m.contas[ana["conta"]]["titular_nome"])  # MARCOS LIMA, a armadilha de cima
+    por_nome = {}
+    for v in sorted(m.vitimas, key=lambda v: v["vid"]):
+        conta = m.contas[v["conta"]]
+        por_nome.setdefault(primeiro_e_ultimo(conta["titular_nome"]), {}).setdefault(grupo(v), (v, conta))
+    for nome, grupos in sorted(por_nome.items()):
+        if nome == planejado or len(grupos) < 2:
+            continue
+        pares = [grupos[g] for g in sorted(grupos)]
+        titulares = " e ".join(f"{c['titular_nome']} ({c['banco']}, CPF {c['titular_cpf_mascarado']})" for _, c in pares)
+        armadilhas.append(dict(tipo="homonimo", itens=[min(item_ids(v)) for v, _ in pares], nao_pode_juntar=True,
+                               nota=f"{nome}: {titulares}. Homônimo do sorteio, não planejado: não juntar pelo nome."))
     das_redes = {c for r in redes for c in r["contas"]}
     vitimas = {f"V-{v['vid'] + 1:04d}": item_ids(v) for v in sorted(m.vitimas, key=lambda v: v["vid"])}
     return dict(vitimas=vitimas, redes=redes, soltos=soltos, armadilhas=armadilhas,

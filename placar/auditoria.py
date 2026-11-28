@@ -234,9 +234,12 @@ def auditar_armadilhas(r: Relatorio, c: Corpus) -> None:
         itens = [i for i in arm["itens"] if i in c.por_id]
         textos = [texto_completo(c.por_id[i]) for i in itens]
         if tipo == "homonimo" and itens:
-            r.checar(any(CPF_MASCARADO.search(t) for t in textos),
-                     "homônimo: o BO traz o CPF mascarado (a trava tem como agir)",
-                     "homônimo: nenhum BO da armadilha cita CPF; a trava do homônimo não tem como agir")
+            # A trava separa pelo CPF mascarado ou, sem ele, porque cada item mostra uma chave ou conta diferente.
+            ids = [ids_do_golpista(c, i) for i in itens]
+            separados = all(ids) and all(not (a & b) for a, b in combinations(ids, 2))
+            r.checar(any(CPF_MASCARADO.search(t) for t in textos) or separados,
+                     f"homônimo {itens}: o texto traz o CPF mascarado ou chaves e contas diferentes (a trava tem como agir)",
+                     f"homônimo {itens}: sem CPF e sem chave ou conta diferente no texto; a trava do homônimo não tem como agir")
             nomes = [nomes_do_golpista(c, i) for i in itens]
             if all(nomes):
                 r.checar(bool(set.intersection(*nomes)), f"homônimo: os BOs citam o mesmo nome ({sorted(set.intersection(*nomes))[0]})",
