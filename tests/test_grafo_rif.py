@@ -143,6 +143,26 @@ def test_regravar_refaz_so_as_arestas_do_rif(driver, rif):
     assert _dados(driver, "MATCH (:BO)-[r:CITA]->() RETURN count(r) AS n") == citas == [{"n": 3}]
 
 
+def test_regravar_remove_so_nos_orfaos_do_rif(driver, rif):
+    _montar_bos()
+    chave_orfa = "chave:eaec33be-1187-4a63-a423-df480538c20b"
+    rif["nos"].append({**rif["nos"][2], "id": chave_orfa, "bos": [],
+                       "achado": "pista_nova", "origem": "veio do RIF"})
+    grafo.gravar_rifs(driver, [rif])
+    outro = {**rif, "rif_id": "RIF-0002", "nos": [{**rif["nos"][1], "rif_id": "RIF-0002"}],
+             "titulares": [], "fluxos": [], "travas": []}
+    grafo.gravar_rifs(driver, [outro])
+    grafo.gravar_rifs(driver, [{**rif, "nos": [], "titulares": [], "fluxos": [], "travas": []}])
+
+    assert _dados(driver, "MATCH (n) WHERE n:Identificador OR n:Pessoa "
+                  "RETURN n.id AS id, n.rifs AS rifs ORDER BY id") == [
+        {"id": CHAVE, "rifs": []},
+        {"id": LARANJA, "rifs": []},
+        {"id": CENTRAL, "rifs": ["RIF-0002"]},
+    ]
+    assert _arestas(driver, outro)
+
+
 @pytest.mark.parametrize("hipotese", [False, True])
 def test_valor_some_so_da_contraparte_com_varias_origens(driver, rif, hipotese):
     outra_origem = "conta:AUR-0002-0045123-9"
