@@ -11,6 +11,7 @@ import unicodedata
 from pydantic import ValidationError
 
 from rastro.comum import citacao, genericos, ia, normalizar
+from rastro.comum.bancos import BANCOS
 from rastro.comum.modelos import Dado, Leitura
 
 AVISO_RECUSA = "a IA recusou este BO; tratado como não sei"
@@ -89,7 +90,36 @@ def _aproximada_no_trecho(dado: Dado) -> bool:
     return bool(_APROXIMADA_ANTES.search(antes))
 
 
-def _conferir(dado: Dado, bo: dict) -> DadoConferido:
+def _bancos_do_golpista(dados: list[Dado], bo: dict) -> dict[str, set[str]]:
+    """Códigos dos bancos que a IA leu como do golpista, por fonte, com a citação conferida."""
+    por_fonte: dict[str, set[str]] = {}
+    for dado in dados:
+        if dado.campo != "banco" or dado.papel != "golpista" or _conferir_citacao(dado, bo):
+            continue
+        codigo = normalizar.banco(dado.valor_original)
+        if codigo:
+            por_fonte.setdefault(dado.fonte, set()).add(codigo)
+    return por_fonte
+
+
+def _conta_com_banco_de_fora(dado: Dado, bancos: dict[str, set[str]]) -> str | None:
+    """A IA pode copiar só agência e conta e deixar o banco fora do valor.
+
+    O banco vem do trecho citado ou, se não estiver lá, do único banco do golpista
+    lido na mesma fonte (ou no BO, quando a fonte não cita banco). Com mais de um
+    banco possível, a conta fica sem identificador.
+    """
+    conta = normalizar.conta(dado.trecho)
+    if conta:
+        return conta
+    candidatos = bancos.get(dado.fonte) or set().union(*bancos.values())
+    if len(candidatos) != 1:
+        return None
+    (codigo,) = candidatos
+    return normalizar.conta(f"{BANCOS[codigo]['nome']} {dado.valor_original}")
+
+
+def _conferir(dado: Dado, bo: dict, bancos: dict[str, set[str]] | None = None) -> DadoConferido:
     conferido = DadoConferido(**dado.model_dump())
     if not dado.valor_original.strip():
         conferido.motivo = "valor vazio"
@@ -98,6 +128,8 @@ def _conferir(dado: Dado, bo: dict) -> DadoConferido:
     if conferido.motivo:
         return conferido
     padronizado = normalizar.normalizar(dado.campo, dado.valor_original)
+    if padronizado is None and dado.campo == "conta":
+        padronizado = _conta_com_banco_de_fora(dado, bancos or {})
     if padronizado is None:
         conferido.motivo = "formato inválido"
         return conferido
@@ -168,14 +200,18 @@ def ler_bo(bo: dict, forcar_ao_vivo: bool = False) -> dict:
     if resposta.get("recusa"):
         return {"id": bo["id"], "dados": [], "aviso": AVISO_RECUSA, "recusa": True}
 
-    itens: list[DadoConferido | dict] = []
+    propostos: list[Dado | dict] = []
     for bruto in resposta.get("dados") or []:
         try:
-            itens.append(_conferir(Dado.model_validate(bruto), bo))
+            propostos.append(Dado.model_validate(bruto))
         except ValidationError:
             recusado = _fora_do_formato(bruto)
             if recusado:
-                itens.append(recusado)
+                propostos.append(recusado)
+    bancos = _bancos_do_golpista([item for item in propostos if isinstance(item, Dado)], bo)
+    itens: list[DadoConferido | dict] = [
+        _conferir(item, bo, bancos) if isinstance(item, Dado) else item for item in propostos
+    ]
 
     conferidos = [item for item in itens if isinstance(item, DadoConferido)]
     _marcar_comprovados(conferidos)
