@@ -20,9 +20,9 @@ _CONTA_ID = re.compile(r"([A-Za-z]{3})\s*-\s*(\d{1,4})\s*-\s*(\d{1,7})\s*-\s*([\
 _AGENCIA = re.compile(r"\bag(?:encia)?\b[\s.:]*(?:n[ro]?\b[\s.:]*)?(\d{1,4})(?:\s*-\s*[\dx](?![\d.-]))?(?!\d)")
 _MARCA_CONTA = r"\b(?:c\s*/\s*c|cc|ct|conta(?:\s+corrente)?|corrente)\b[\s.:]*(?:n[ro]?\b[\s.:]*)?"
 _CONTA_MARCADA = re.compile(
-    _MARCA_CONTA + r"(\d[\d.]*)(?:\s*[-/]\s*([\dx])(?![\w-])|\s+(\d)(?![\w/-]|[.,]\d))?(?![\d-])"
+    _MARCA_CONTA + r"(\d[\d.]*)(?:\s*[-/]\s*([\dx])(?![\w-]|/\d)|\s+([\dx])(?![\w/-]|[.,]\d))?(?![\d-])"
 )
-_CONTA_COM_DIGITO = re.compile(r"(?<![\d-])(\d[\d.]*)\s*-\s*([\dx])(?![\w-])")
+_CONTA_COM_DIGITO = re.compile(r"(?<![\d-])(\d[\d.]*)\s*-\s*([\dx])(?![\w-]|/\d)")
 _FORMATO_CPF = re.compile(r"\d{3}\.\d{3}\.\d{3}\s*[-/\u2010-\u2015]")
 _CPF = re.compile(r"(?<!\d)\d{3}[.\s]?\d{3}[.\s]?\d{3}\s*[-/\u2010-\u2015]?\s*\d{2}(?!\d)")
 _NUMERO = re.compile(r"\d[\d.,]*")
