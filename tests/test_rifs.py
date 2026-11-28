@@ -151,3 +151,16 @@ def test_paridade_rifs_prontos_e_simulados(pasta):
     simulado = montar_cruzado(policia, banco, rifs_simulados(policia, base, ids))
     pronto = montar_cruzado(policia, banco, buscar_rifs(policia, prontos + rifs_do_banco(banco_contas, chaves), ids))
     assert pronto == simulado
+
+
+@pytest.mark.parametrize("pasta", PASTAS, ids=lambda p: p.relative_to(RAIZ).as_posix())
+def test_a_chave_do_bo_da_ana_tem_rif_que_aponta_a_conta_central(pasta):
+    # O BO da Ana só cita a chave Pix do golpista: o pedido de RIF da rede dela sai só com chaves.
+    chave = "83991234567"
+    bo_da_ana = next(b for b in ler_jsonl(pasta / "bos.jsonl") if b["id"] == "BO-0001")
+    assert chave in "".join(ch for ch in json.dumps(bo_da_ana) if ch.isdigit())
+    gabarito = json.loads((pasta / "gabarito.json").read_text(encoding="utf-8"))
+    central = next(r["conta_central"] for r in gabarito["redes"] if r["rede_id"] == "R-1")
+    do_titular = [r for r in ler_jsonl(pasta / "rifs.jsonl") if chave in r["envolvidos"][0]["chaves_pix"]]
+    assert do_titular, "nenhuma comunicação do histórico do COAF traz a chave que o BO da Ana cita"
+    assert all(central in {cp["conta_id"] for cp in r["contrapartes_principais"]} for r in do_titular)
