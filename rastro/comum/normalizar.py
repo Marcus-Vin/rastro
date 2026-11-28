@@ -133,6 +133,7 @@ def conta(texto: str) -> str | None:
     `banco aurora ag 1 cc 45123-9` -> `AUR-0001-0045123-9`. Aceita a conta já
     no formato. Sem hífen antes do dígito, o último algarismo é o dígito.
     """
+    texto = re.sub("[\u2010-\u2015\u2212]", "-", texto)
     pronto = _CONTA_ID.fullmatch(texto.strip())
     if pronto:
         codigo = pronto.group(1).upper()
