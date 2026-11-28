@@ -102,26 +102,24 @@ def criar_cliente():
     return Anthropic(max_retries=5)
 
 
-_MARCA_FONTE = re.compile(r"<(/?)\s*(fonte|parte)(?=[\s>/])", re.IGNORECASE)
-
-
-def _como_dado(texto: str) -> str:
-    # O texto não pode fechar o <fonte> nem abrir uma <parte> (um "comprovante") por conta própria.
-    return _MARCA_FONTE.sub(r"<\1 \2", texto)
+def _marca(entrada: dict) -> str:
+    texto = json.dumps(_lf(entrada), sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(texto.encode("utf-8")).hexdigest()[:16]
 
 
 def montar_fonte(entrada: dict) -> str:
-    """Mensagem do usuário: a fonte como dado, dentro de <fonte>...</fonte>."""
+    """Mensagem do usuário: a fonte como dado, entre marcas com código."""
+    marca = _marca(entrada)
     if isinstance(entrada.get("texto"), str):
         partes = [("texto", entrada["texto"])]
         for anexo in entrada.get("anexos") or []:
             partes.append((re.sub(r"[^\w-]", "_", str(anexo.get("tipo"))), anexo.get("texto") or ""))
         corpo = "\n".join(
-            f'<parte fonte="{nome}">\n{_como_dado(texto)}\n</parte>' for nome, texto in partes
+            f'<parte-{marca} fonte="{nome}">\n{texto}\n</parte-{marca}>' for nome, texto in partes
         )
     else:
-        corpo = _como_dado(json.dumps(entrada, ensure_ascii=False, indent=2))
-    return f"<fonte>\n{corpo}\n</fonte>"
+        corpo = json.dumps(entrada, ensure_ascii=False, indent=2)
+    return f"<fonte-{marca}>\n{corpo}\n</fonte-{marca}>"
 
 
 def _chamar_api(prompt: str, entrada: dict, schema: type[BaseModel]) -> dict:
