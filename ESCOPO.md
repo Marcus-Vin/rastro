@@ -609,6 +609,8 @@ Rastro Polícia: rede montada ──pedido pelo SEI-C──┘
 - o **histórico** (P1): `dados/coaf_comunicacoes.jsonl`, com o que os bancos já tinham comunicado antes, inclusive de bancos e contas que o Rastro Banco não vê. É o que torna o mock não circular;
 - as **comunicações novas** do Rastro Banco (P3), das contas que ele marcou como suspeitas.
 
+> **RIFs pré-calculados (P1, issue #43):** na demo, as respostas do COAF são pré-calculadas em `dados/rifs.jsonl` (P1), um RIF por conta comunicada, gerado só do histórico de comunicações. O `pedir_rif` (P5) mantém as recusas e passa a buscar nesse arquivo os RIFs cuja conta ou chave bate com os alvos, preenchendo `pedido_id` e `destinatario`. O pitch não muda.
+
 **O placar já simula o COAF.** Enquanto não existe `saidas/rifs.json`, o `placar/placar.py` monta os RIFs sozinho (`rifs_simulados`), com as mesmas regras deste bloco. **O `rastro.coaf.pedir_rif` tem que dar o mesmo resultado**: os mesmos alvos casados (conta pelo `conta_id`, chave pelas `chaves_pix`, issue #28) e as mesmas contas no RIF (alvos mais contrapartes diretas). Senão o placar mede uma coisa e a tela mostra outra. Mudou a regra num lado? Mude no outro, e avise o P1. Quando o `rastro/coaf/` existir, o placar passa a ler o `saidas/rifs.json`.
 
 ### Os formatos (a entrar no `modelos.py` depois do ok do time)
