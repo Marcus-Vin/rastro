@@ -46,6 +46,8 @@ No topo de toda página, um guia mostra o passo atual e o botão que faz o passo
 7. **Pedidos e cofre:** o cofre abre só as contas autorizadas e mostra o caminho do dinheiro até a conta central. Se o pedido for alterado depois da assinatura, o cofre recusa.
 8. **Auditoria** e **Como medimos:** a cadeia de registros por hash e o placar contra o gabarito.
 
+**Testar com um BO seu:** na Caixa de entrada, escreva um relato e rode o Rastro. Com a `ANTHROPIC_API_KEY` no `.env`, a IA lê esse BO na hora (uma chamada à API) e a tela mostra se ele entra numa rede. Sem a chave, só o relato de exemplo é lido.
+
 ## Iniciar a plataforma
 
 Com o ambiente acima instalado, execute na raiz do repositório:
