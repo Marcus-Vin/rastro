@@ -640,8 +640,12 @@ def fichas(m: Mundo) -> list[dict]:
             if v["comprovante"]:
                 anexos.append(dict(tipo="comprovante_pix", texto=comprovante(v, conta, r)))
             if v["conversa"]:
+                # na conversa, o golpista escreve a chave certa, mesmo quando a vítima errou no BO
+                chave_conversa = obrig.get("chave")
+                if v.get("armadilha") == "chave_digitada_errada":
+                    chave_conversa = r.choice(formas_chave(v["chave"])[:3])
                 anexos.append(dict(tipo="conversa", escrever=True,
-                                   obrigatorias=[r.choice(kit["frases"])] + ([obrig["chave"]] if "chave" in obrig and r.random() < 0.5 else [])))
+                                   obrigatorias=[r.choice(kit["frases"])] + ([chave_conversa] if chave_conversa and r.random() < 0.5 else [])))
             delegacia = "DP Mangabeira" if v.get("fixa") == "ana" else r.choice(DELEGACIAS)
             saida.append(dict(id=v["bo_id"], tipo="bo", **base, delegacia=delegacia,
                               registrado_em=v["registrado_em"].isoformat(), estilo=estilo,
