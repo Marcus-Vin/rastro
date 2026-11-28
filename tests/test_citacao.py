@@ -75,6 +75,7 @@ def test_valor_inteiro_com_pontuacao_em_volta_aceito():
     assert conferir("tel:83991234567;", "83991234567", "contato tel:83991234567; sem resposta") == (True, "")
     assert conferir("Pix de R$ 1.850,00", "R$ 1.850,00", FONTE) == (True, "")
     assert conferir("Pix de R$ 1.850,00", "1.850,00", FONTE) == (True, "")
+    assert conferir("joao.silva@email.com, em nome", "joao.silva@email.com", FONTE) == (True, "")
 
 
 def test_valor_repetido_vale_se_uma_ocorrencia_esta_inteira():
@@ -84,3 +85,20 @@ def test_valor_repetido_vale_se_uma_ocorrencia_esta_inteira():
 
 def test_valor_vazio_recusado():
     assert conferir("em nome de João da Silva", "", FONTE) == (False, "valor não está no trecho")
+
+
+def test_trecho_cortado_no_meio_do_dado_nao_vira_dado_inteiro():
+    cortado = (False, "valor é pedaço de um dado maior")
+    fonte = "pix na chave fulano@mail.com hoje"
+    assert conferir("ano@mail.com", "ano@mail.com", fonte) == cortado
+    assert conferir("chave fulano@mail", "fulano@mail", fonte) == cortado
+    assert conferir("fulano@mail.com", "fulano@mail.com", fonte) == (True, "")
+
+
+def test_valor_sem_os_centavos_recusado():
+    cortado = (False, "valor é pedaço de um dado maior")
+    fonte = "Valor: R$ 154,42"
+    assert conferir("Valor: R$ 154", "R$ 154", fonte) == cortado
+    assert conferir(fonte, "154", fonte) == cortado
+    assert conferir(fonte, "R$ 154,42", fonte) == (True, "")
+    assert conferir("Pix de R$ 1.850,00", "1.850", FONTE) == cortado
