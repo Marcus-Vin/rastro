@@ -37,7 +37,7 @@ _DONO = {"vitima": "da vítima", "instituicao": "de instituição"}
 # Em "cerca de R$ 800 às 19:02", o "cerca de" é do valor e não da hora.
 _APROXIMADA_ANTES = re.compile(
     r"(?:\bpor\s+volta|\bcerca|\baproximadamente|\bmais\s+ou\s+menos|\bumas?|\bpelas?"
-    r"|\bperto|\bquase|\bem\s+torno|\+\s*-|~)(?:\s+(?:de|das?|as|a))*\s*$"
+    r"|\bperto|\bquase|\bem\s+torno|\+\s*-|~)(?:\s+(?:de|d[ao]s?|as|ao?|o))*\s*$"
 )
 _CHAVES_DA_IA = ("campo", "valor_original", "papel", "trecho", "fonte")
 
