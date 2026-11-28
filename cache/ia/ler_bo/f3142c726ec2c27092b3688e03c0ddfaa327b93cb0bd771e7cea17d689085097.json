@@ -1,0 +1,90 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "f3142c726ec2c27092b3688e03c0ddfaa327b93cb0bd771e7cea17d689085097",
+  "data": "2026-11-28T17:33:11+00:00",
+  "entrada": {
+    "id": "BO-0047",
+    "texto": "Relata a vítima que, por volta das 7 da noite, recebeu ligação de falso atendente que dizia \"não desligue, estou com o setor de fraudes na linha\". Durante a ligação, o falso atendente obteve acesso à conta da vítima, e saiu um Pix de R$ 2090 para a chave 21b2c119-e45f-f2f6-1394-8d5d1b077587, em nome de antonio moura rodrigues, bco litoral. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Pix enviado\nR$ 2.090,00\nPara: ANTONIO MOURA RODRIGUES\nBANCO LITORAL\nAgência: 0003 Conta: 0800479-8\n25/11/2026 19:23\nID da transação: E990000022026112519230LAA7TY867M"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2090",
+        "papel": "vitima",
+        "trecho": "saiu um Pix de R$ 2090 para a chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "21b2c119-e45f-f2f6-1394-8d5d1b077587",
+        "papel": "golpista",
+        "trecho": "para a chave 21b2c119-e45f-f2f6-1394-8d5d1b077587, em nome",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "antonio moura rodrigues",
+        "papel": "golpista",
+        "trecho": "em nome de antonio moura rodrigues, bco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco litoral",
+        "papel": "golpista",
+        "trecho": "em nome de antonio moura rodrigues, bco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "por volta das 7 da noite",
+        "papel": "vitima",
+        "trecho": "por volta das 7 da noite, recebeu ligação",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.090,00",
+        "papel": "vitima",
+        "trecho": "R$ 2.090,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ANTONIO MOURA RODRIGUES",
+        "papel": "golpista",
+        "trecho": "Para: ANTONIO MOURA RODRIGUES",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "BANCO LITORAL\nAgência: 0003 Conta: 0800479-8",
+        "papel": "golpista",
+        "trecho": "BANCO LITORAL\nAgência: 0003 Conta: 0800479-8",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "25/11/2026 19:23",
+        "papel": "vitima",
+        "trecho": "25/11/2026 19:23",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E990000022026112519230LAA7TY867M",
+        "papel": "vitima",
+        "trecho": "ID da transação: E990000022026112519230LAA7TY867M",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

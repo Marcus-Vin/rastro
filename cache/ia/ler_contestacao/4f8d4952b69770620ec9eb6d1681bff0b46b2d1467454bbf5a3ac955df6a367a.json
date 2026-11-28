@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "4f8d4952b69770620ec9eb6d1681bff0b46b2d1467454bbf5a3ac955df6a367a",
+  "data": "2026-11-28T17:32:28+00:00",
+  "entrada": {
+    "id": "MED-0077",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei R$ 180,00 pro Severino na quinta, taxa de trampo online. nada caiu até agora"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 180,00",
+        "papel": "vitima",
+        "trecho": "paguei R$ 180,00 pro Severino na quinta",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Severino",
+        "papel": "golpista",
+        "trecho": "pro Severino na quinta",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "na quinta",
+        "papel": "vitima",
+        "trecho": "paguei R$ 180,00 pro Severino na quinta",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

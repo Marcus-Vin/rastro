@@ -1,0 +1,83 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "fa4fbf48dd51cbf48620c9129de290ff6f851f713c758c19818673db7e1d0595",
+  "data": "2026-11-28T17:33:59+00:00",
+  "entrada": {
+    "id": "BO-0128",
+    "texto": "Relata o comunicante que, num sábado de setembro, tava procurando um videogame com dois controles pro filho e achou um anúncio no FeiraJá bem mais barato que nas lojas. O vendedor falou que era \"preço baixo pq preciso vender rapido\", porque ia viajar, e pediu o pagamento adiantado. O comunicante achou estranho, ligou pro (11) 3090-4412, que aparece no site, e disseram que não tinham como confirmar o vendedor. Mesmo assim, como o cara mandou vídeo do aparelho funcionando, ele pagou R$ 720 na chave 8774187e-3c66-dc90-ef6b-b28c3de1d94f, perto das três da tarde. O vendedor disse \"faz o pix que amanhã cedo eu te entrego\". No outro dia não apareceu ninguém. O comunicante ligou no 0800 721 0000 do banco dele, que mandou fazer o boletim. Telefone: 84 98756-2296.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Vendedor: manda o sinal que eu seguro pra vc\nOtávio: e o resto na entrega?\nVendedor: isso"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "preço baixo pq preciso vender rapido",
+        "papel": "golpista",
+        "trecho": "\"preço baixo pq preciso vender rapido\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 720",
+        "papel": "vitima",
+        "trecho": "ele pagou R$ 720 na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "8774187e-3c66-dc90-ef6b-b28c3de1d94f",
+        "papel": "golpista",
+        "trecho": "na chave 8774187e-3c66-dc90-ef6b-b28c3de1d94f, perto",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "perto das três da tarde",
+        "papel": "vitima",
+        "trecho": "perto das três da tarde",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "golpista",
+        "trecho": "ligou pro (11) 3090-4412, que aparece no site",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "faz o pix que amanhã cedo eu te entrego",
+        "papel": "golpista",
+        "trecho": "faz o pix que amanhã cedo eu te entrego",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "84 98756-2296",
+        "papel": "vitima",
+        "trecho": "Telefone: 84 98756-2296",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco dele",
+        "papel": "instituicao",
+        "trecho": "ligou no 0800 721 0000 do banco dele",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "manda o sinal que eu seguro pra vc",
+        "papel": "golpista",
+        "trecho": "Vendedor: manda o sinal que eu seguro pra vc",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "201c0d6d4465d155eef5e5638c344e05d318a6433f71545d6ea56d23b49fc71e",
+  "data": "2026-11-28T17:32:27+00:00",
+  "entrada": {
+    "id": "MED-0068",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a devolução de R$ 220 pagos há quase duas semanas a Roberto Barbosa, como taxa de um trabalho online que não foi pago."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 220",
+        "papel": "vitima",
+        "trecho": "devolução de R$ 220 pagos",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "há quase duas semanas",
+        "papel": "vitima",
+        "trecho": "pagos há quase duas semanas a Roberto Barbosa",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Roberto Barbosa",
+        "papel": "golpista",
+        "trecho": "a Roberto Barbosa, como taxa",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

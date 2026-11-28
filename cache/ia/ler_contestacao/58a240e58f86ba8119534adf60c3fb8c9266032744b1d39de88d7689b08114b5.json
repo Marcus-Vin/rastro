@@ -1,0 +1,27 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "58a240e58f86ba8119534adf60c3fb8c9266032744b1d39de88d7689b08114b5",
+  "data": "2026-11-28T17:32:15+00:00",
+  "entrada": {
+    "id": "MED-0001",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei 760 reais de sinal numa bicicleta elétrica anunciada no FeiraJá e o vendedor sumiu. Quero contestar o Pix."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "760 reais",
+        "papel": "vitima",
+        "trecho": "Paguei 760 reais de sinal",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

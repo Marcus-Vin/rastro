@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "151cf677fdfcd3a79d513261954faee21b9e8fd30b52c69bcbcebc23a2834c57",
+  "data": "2026-11-28T17:32:32+00:00",
+  "entrada": {
+    "id": "MED-0101",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei 630 reais num notebook pra ana ribeiro araujo hoje e ela sumiu"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "630 reais",
+        "papel": "vitima",
+        "trecho": "paguei 630 reais num notebook",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ana ribeiro araujo",
+        "papel": "golpista",
+        "trecho": "pra ana ribeiro araujo hoje",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje",
+        "papel": "vitima",
+        "trecho": "pra ana ribeiro araujo hoje e ela sumiu",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

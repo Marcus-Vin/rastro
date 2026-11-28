@@ -1,0 +1,43 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "c015c4e36ff6b89fcc85abc779b1d0910bc66256378b80467e80c160591c037d",
+  "data": "2026-11-28T17:34:18+00:00",
+  "entrada": {
+    "id": "BO-0185",
+    "texto": "efetuei pagamento de 470 reais por ingressos na chave 792287c6-0d6a-bf25-218b-8c4701f5a2bc. o vendedor afirmou \"mando o ingresso por email assim que cair o pix\". o anúncio estava no feiraja, cujo telefone (11) 3090-4412 não deu retorno. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "792287c6-0d6a-bf25-218b-8c4701f5a2bc",
+        "papel": "golpista",
+        "trecho": "na chave 792287c6-0d6a-bf25-218b-8c4701f5a2bc.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "470 reais",
+        "papel": "vitima",
+        "trecho": "efetuei pagamento de 470 reais por ingressos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "mando o ingresso por email assim que cair o pix",
+        "papel": "golpista",
+        "trecho": "mando o ingresso por email assim que cair o pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "cujo telefone (11) 3090-4412 não deu retorno",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

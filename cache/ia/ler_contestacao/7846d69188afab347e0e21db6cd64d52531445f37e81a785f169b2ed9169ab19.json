@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "7846d69188afab347e0e21db6cd64d52531445f37e81a785f169b2ed9169ab19",
+  "data": "2026-11-28T17:32:21+00:00",
+  "entrada": {
+    "id": "MED-0037",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a devolução de R$ 270 pagos na quinta-feira a Otavio Carvalho Farias por ingressos que não foram entregues."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 270",
+        "papel": "vitima",
+        "trecho": "Solicito a devolução de R$ 270 pagos na quinta-feira",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "quinta-feira",
+        "papel": "vitima",
+        "trecho": "pagos na quinta-feira a Otavio",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Otavio Carvalho Farias",
+        "papel": "golpista",
+        "trecho": "a Otavio Carvalho Farias por ingressos",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

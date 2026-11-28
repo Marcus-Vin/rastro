@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "cd52dd38fc8f77f80b9fbe71b34cb6a91e74f05e635dc750c27453ee0a97f642",
+  "data": "2026-11-28T17:32:46+00:00",
+  "entrada": {
+    "id": "MED-0174",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "véi, no domingo paguei R$ 680 de reserva duma casa pro Sergio. a casa não existe"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 680",
+        "papel": "vitima",
+        "trecho": "paguei R$ 680 de reserva",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Sergio",
+        "papel": "golpista",
+        "trecho": "pro Sergio",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "domingo",
+        "papel": "vitima",
+        "trecho": "no domingo paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

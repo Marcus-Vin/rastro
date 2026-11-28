@@ -10,8 +10,8 @@ dataframeBorderColor = "#e2dfd3"
 dataframeHeaderBackgroundColor = "#ecebe4"
 showWidgetBorder = true
 showSidebarBorder = false
-baseRadius = "4px"
-buttonRadius = "4px"
+baseRadius = "12px"
+buttonRadius = "999px"
 font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap, sans-serif"
 headingFont = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap, sans-serif"
 codeFont = "Geist Mono:https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap, monospace"
@@ -22,6 +22,11 @@ yellowColor = "#e0b100"
 redColor = "#b42318"
 greenColor = "#1d7a46"
 chartCategoricalColors = ["#1b1c1f", "#e0b100", "#8a877c", "#b42318", "#1d7a46"]
+
+[theme.sidebar]
+backgroundColor = "#efeee8"
+secondaryBackgroundColor = "#e4e2d9"
+borderColor = "#d9d7cd"
 
 [browser]
 gatherUsageStats = false

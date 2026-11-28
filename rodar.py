@@ -9,7 +9,7 @@ import sys
 
 
 RAIZ = Path(__file__).resolve().parent
-ETAPAS = ("rastro.policia", "rastro.banco", "rastro.hub", "placar")
+ETAPAS = ("rastro.policia", "rastro.banco", "rastro.coaf", "rastro.hub", "placar")
 
 
 def executar_etapa(modulo: str, ambiente: dict[str, str]) -> None:
@@ -64,10 +64,18 @@ def main() -> int:
         for modulo in ETAPAS:
             executar_etapa(modulo, ambiente)
 
+    # A abertura (web/index.html) é uma página estática; o botão Entrar leva à plataforma, sem login.
+    abertura = subprocess.Popen(
+        [sys.executable, "-m", "http.server", "8000", "--bind", "127.0.0.1", "--directory", str(RAIZ / "web")],
+        cwd=RAIZ,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    print("Abertura: http://localhost:8000  |  Plataforma: http://localhost:8501", flush=True)
     print("Abrindo a plataforma do investigador...", flush=True)
     try:
         subprocess.run(
-            [sys.executable, "-m", "streamlit", "run", "app.py"],
+            [sys.executable, "-m", "streamlit", "run", "app.py", "--server.port", "8501"],
             cwd=RAIZ,
             env=ambiente,
             check=True,
@@ -75,6 +83,8 @@ def main() -> int:
     except (subprocess.CalledProcessError, OSError) as erro:
         print(f"Não foi possível abrir a tela: {erro}", flush=True)
         return 1
+    finally:
+        abertura.terminate()
     return 0
 
 

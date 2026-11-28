@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "2a6fa26d7aadfb31770eeedf88c881bf6f079a3f31ddf8bb779a9179f91a3d24",
+  "data": "2026-11-28T17:32:14+00:00",
+  "entrada": {
+    "id": "MED-0007",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Olá. Hoje de manhã recebi uma ligação de alguém que dizia ser do meu banco e falava que havia uma compra suspeita no meu cartão. A pessoa me manteve na linha, disse que estava com o setor de fraudes e me orientou a transferir meu saldo para uma conta segura. Fiz um Pix de R$ 4850 para a chave 08F0EC3B-611C-E71D-A182-46F850271622 por volta das dez e quarenta. Logo depois a ligação caiu, e quando liguei para o número do meu cartão me disseram que ninguém do banco tinha falado comigo. Estou abrindo esta contestação poucas horas depois do ocorrido, na esperança de que o valor ainda esteja na conta de destino. Peço o bloqueio e a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 4850",
+        "papel": "vitima",
+        "trecho": "Fiz um Pix de R$ 4850 para a chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "08F0EC3B-611C-E71D-A182-46F850271622",
+        "papel": "golpista",
+        "trecho": "para a chave 08F0EC3B-611C-E71D-A182-46F850271622 por volta",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "por volta das dez e quarenta",
+        "papel": "vitima",
+        "trecho": "por volta das dez e quarenta.",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "transferir meu saldo para uma conta segura",
+        "papel": "golpista",
+        "trecho": "me orientou a transferir meu saldo para uma conta segura.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

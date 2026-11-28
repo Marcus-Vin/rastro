@@ -1,0 +1,111 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "17224f0fe12c1f52ce5ff895c4974d1923febfde39a2482adcdb4490faa220c7",
+  "data": "2026-11-28T17:34:16+00:00",
+  "entrada": {
+    "id": "BO-0175",
+    "texto": "Recebi \"oi mãe, troquei de número, salva esse\" e depois \"to sem acesso ao banco, paga um boleto pra mim?\". Mandei R$ 1210 pro pix 83.99707.6279, Debora Araujo, bc litoral. Era golpe.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 1.210,00\nData: 08/10/2026 11:29\nRecebedor: DEBORA FARIAS ARAUJO\nCPF/CNPJ: ***.592.445-**\nInstituição: Banco Litoral\nChave: 83997076279\nE2E: E99000001202610081129P9FMJU8E9BW"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "oi mãe, troquei de número, salva esse",
+        "papel": "golpista",
+        "trecho": "Recebi \"oi mãe, troquei de número, salva esse\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "to sem acesso ao banco, paga um boleto pra mim?",
+        "papel": "golpista",
+        "trecho": "to sem acesso ao banco, paga um boleto pra mim?",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1210",
+        "papel": "vitima",
+        "trecho": "Mandei R$ 1210 pro pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83.99707.6279",
+        "papel": "golpista",
+        "trecho": "pro pix 83.99707.6279",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Debora Araujo",
+        "papel": "golpista",
+        "trecho": "Debora Araujo, bc litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc litoral",
+        "papel": "golpista",
+        "trecho": "Debora Araujo, bc litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.210,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 1.210,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "08/10/2026 11:29",
+        "papel": "vitima",
+        "trecho": "Data: 08/10/2026 11:29",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "DEBORA FARIAS ARAUJO",
+        "papel": "golpista",
+        "trecho": "Recebedor: DEBORA FARIAS ARAUJO",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.592.445-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.592.445-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Litoral",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Litoral",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83997076279",
+        "papel": "golpista",
+        "trecho": "Chave: 83997076279",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202610081129P9FMJU8E9BW",
+        "papel": "vitima",
+        "trecho": "E2E: E99000001202610081129P9FMJU8E9BW",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

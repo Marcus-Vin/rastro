@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "6bb752757339578c621ac87822626323fccf18e1df83b0b05805329df8e8d529",
+  "data": "2026-11-28T17:32:28+00:00",
+  "entrada": {
+    "id": "MED-0080",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "na terça paguei R$ 1.690,00 pra Gabriela Lima num investimento. não consigo sacar e o assessor sumiu. quero contestar"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.690,00",
+        "papel": "vitima",
+        "trecho": "paguei R$ 1.690,00 pra Gabriela Lima",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Gabriela Lima",
+        "papel": "golpista",
+        "trecho": "pra Gabriela Lima num investimento",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "na terça",
+        "papel": "vitima",
+        "trecho": "na terça paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}
