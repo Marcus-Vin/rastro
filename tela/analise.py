@@ -2,7 +2,7 @@
 
 "Analisar no grafo": o investigador informa uma chave Pix, uma conta, um CPF do meio ou um BO, e o
 agente do P2 diz o que o grafo já sabe. A IA só consulta; o código confere cada afirmação, e a
-recusada fica na tela, riscada, com o motivo. Nada aqui liga BO nem junta rede.
+recusada fica na tela, marcada como não confirmada, com o motivo. Nada aqui liga BO nem junta rede.
 
 "Ver um BO": o relato e os anexos com cada dado lido grifado, a rede, as ligações e as travas.
 O texto do BO e o texto da IA são dados não confiáveis: tudo passa por html.escape.
@@ -32,8 +32,11 @@ ESTILO = """<style>
 .rs-achado {border:1px solid #d9d7cd; border-radius:6px; padding:10px 14px; margin:0 0 10px; background:#fffdf8;}
 .rs-achado.recusado {background:#faf3f1; border-color:#ecc3bb;}
 .rs-achado p {margin:6px 0 4px;}
-.rs-achado.recusado p.afirmacao {text-decoration:line-through; color:#8a877c;}
-.rs-achado .motivo {color:#8a1c12; font-size:.9rem;}
+.rs-achado .rotulo {font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; color:#6b695f; margin:10px 0 2px;}
+.rs-achado.recusado .motivo {color:#8a1c12; font-weight:600; margin:0 0 2px;}
+.rs-achado.recusado p.afirmacao {color:#4a4943; border-left:3px solid #ecc3bb; padding-left:10px; margin:0 0 4px;}
+.rs-achado .motivo {color:#8a1c12; font-size:.95rem;}
+.rs-achado .tecnico {font-size:.8rem; color:#6b695f;}
 .rs-achado .evid {font-family:'Geist Mono', ui-monospace, monospace; font-size:.8rem; color:#4a4943;}
 </style>"""
 
@@ -131,16 +134,52 @@ def _abrir_bo(bid: str):
     nav.ir_depois("bo")
 
 
+# O motivo que o código devolve, dito para quem investiga. Motivo fora da lista aparece como veio.
+MOTIVO_CLARO = {
+    "evidência não veio do grafo": "A IA citou um dado que nenhuma consulta ao grafo devolveu nesta análise.",
+    "homônimo: CPF do meio diferente": "Os nomes são iguais, mas o CPF do meio é diferente: são pessoas distintas.",
+    "dado genérico não liga": "O dado é genérico (um 0800, por exemplo): muitos BOs o citam, então ele não liga ninguém.",
+    "achado sem evidência": "A IA não apontou nenhum BO, rede ou dado que sustente a afirmação.",
+    "achado malformado": "A resposta da IA veio fora do formato combinado e não pôde ser conferida.",
+    "tipo de achado desconhecido": "A IA usou um tipo de achado que não existe.",
+    "mesma_rede sem rede do grafo nas evidências": "A IA disse que é da mesma rede, mas não apontou nenhuma rede do grafo.",
+    "mesma_rede sem identificador da rede citado pela entrada; nome igual não basta":
+        "O que foi consultado não traz chave Pix, conta, telefone nem código do Pix que algum BO dessa rede "
+        "cite. Nome igual não basta para dizer que é da mesma rede.",
+    "BO citado não está na rede da evidência": "O BO que a IA citou não faz parte da rede que ela apontou.",
+    "BO citado não traz o identificador nem o CPF da evidência": "O BO que a IA citou não traz o dado que ela apontou.",
+    "CPF não sustenta ligação; o tipo para CPF é citado_em":
+        "Os 6 dígitos do meio do CPF não bastam para ligar a uma rede. O que dá para afirmar é só em quais BOs eles aparecem.",
+    "nomes incompatíveis: não dá para afirmar que é a mesma pessoa":
+        "Os nomes não batem: não dá para afirmar que é a mesma pessoa.",
+    "par sem score de semelhança nesta conversa": "A IA disse que os relatos são parecidos, mas não mediu a semelhança nesta análise.",
+    "trava não consta no grafo": "A IA citou uma trava que o grafo não tem.",
+    "o dado não consta como genérico no grafo": "A IA chamou o dado de genérico, mas o grafo não o trata assim.",
+    "o grafo tem contexto para esta entrada": "A IA disse que não achou nada, mas o grafo tem informação sobre o que foi consultado.",
+}
+
+
 def _achado(a: dict) -> str:
     nome, cor = NOME_DO_ACHADO.get(a["tipo"], (a["tipo"] or "achado", "neutro"))
     recusado = not a["aceito"]
     partes = [f'<div class="rs-achado{" recusado" if recusado else ""}">', chip(nome, cor),
-              chip("recusado pelo código", "perigo") if recusado else chip("conferido", "ok"),
-              f'<p class="afirmacao">{html.escape(a["afirmacao"])}</p>']
-    if a.get("motivo"):
-        partes.append(f'<div class="motivo">{"Recusado" if recusado else "Observação"}: {html.escape(a["motivo"])}</div>')
+              chip("recusado pelo código", "perigo") if recusado else chip("conferido", "ok")]
+    afirmacao = f'<p class="afirmacao">{html.escape(a["afirmacao"])}</p>'
+    motivo = a.get("motivo") or ""
+    if recusado:
+        claro = MOTIVO_CLARO.get(motivo)
+        partes += ['<div class="rotulo">Por que não vale</div>',
+                   f'<div class="motivo">{html.escape(claro or motivo or "O código não confirmou esta afirmação no grafo.")}</div>']
+        if claro:
+            partes.append(f'<div class="tecnico">Regra da conferência: {html.escape(motivo)}</div>')
+        partes += ['<div class="rotulo">O que a IA afirmou (não confirmado)</div>', afirmacao]
+    else:
+        partes.append(afirmacao)
+        if motivo:
+            partes.append(f'<div class="motivo">Observação: {html.escape(motivo)}</div>')
     if a["evidencias"]:
-        partes.append('<div class="evid">Evidências: ' + html.escape(" · ".join(a["evidencias"])) + "</div>")
+        rotulo = "Evidências que a IA citou" if recusado else "Evidências"
+        partes.append(f'<div class="evid">{rotulo}: ' + html.escape(" · ".join(a["evidencias"])) + "</div>")
     return "".join(partes) + "</div>"
 
 
@@ -166,7 +205,7 @@ def _resultado(r: dict):
     c1, c2, c3 = st.columns(3)
     c1.metric("Achados conferidos", len(aceitos))
     c2.metric("Recusados pelo código", len(achados) - len(aceitos),
-              help="A IA afirmou, mas o grafo não sustenta. Fica à mostra, riscado, com o motivo.")
+              help="A IA afirmou, mas o grafo não sustenta. Fica à mostra, marcado como não confirmado, com o motivo.")
     c3.metric("Sugestões ao investigador", len(saida["sugestoes"]),
               help="Relato parecido: é só para olhar. Não liga BO nem junta rede.")
     if not achados:
