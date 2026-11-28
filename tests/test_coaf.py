@@ -109,6 +109,26 @@ def test_comunicacao_recebida_amplia_base_sem_expandir_para_segundo_salto():
     }
 
 
+def test_alvo_por_chave_traz_contraparte_de_comunicacao_da_conta_sem_chave():
+    receber_comunicacao({
+        "id": "COM-AUR-SEM-CHAVE",
+        "conta_id": CONTA_A,
+        "titular_nome": "MARCOS SILVA LIMA",
+        "titular_cpf_mascarado": "***.123.456-**",
+        "contrapartes": [{"conta_id": FORA_DA_REDE, "enviado": 700.0}],
+    })
+
+    resposta = pedir_rif(_pedido("chave:83991234567"))
+
+    assert resposta["status"] == "rif"
+    rif = resposta["rif"]
+    assert set(rif["comunicacoes"]) == {"COM-AUR-0001", "COM-AUR-SEM-CHAVE", "COM-SER-0002", "COM-LIT-0002"}
+    assert rif["contrapartes_principais"] == [
+        {"conta_id": CENTRAL, "recebido": 4530.0, "de": [CONTA_A]},
+        {"conta_id": FORA_DA_REDE, "recebido": 700.0, "de": [CONTA_A]},
+    ]
+
+
 def test_log_registra_apenas_eventos_sem_conteudo():
     ped = _pedido(f"conta:{CONTA_A}")
     pedir_rif(ped)

@@ -75,12 +75,15 @@ def _selecionar(alvos: list[str], base: list[dict]) -> tuple[list[dict], set[str
             contas.add(conta)
         elif tipo == "chave" and (chave := _chave(valor)):
             chaves.add(chave)
-    achadas = [
-        com for com in base
-        if com["conta_id"] in contas or chaves.intersection(map(_chave, com.get("chaves_pix", [])))
-    ]
-    diretas = {cp["conta_id"] for com in achadas for cp in com.get("contrapartes", [])}
-    contas.update(com["conta_id"] for com in achadas)
+    contas.update(
+        com["conta_id"] for com in base
+        if chaves.intersection(map(_chave, com.get("chaves_pix", [])))
+    )
+    diretas = {
+        cp["conta_id"] for com in base
+        if com["conta_id"] in contas
+        for cp in com.get("contrapartes", [])
+    }
     permitidas = contas | diretas
     return [com for com in base if com["conta_id"] in permitidas], diretas
 
