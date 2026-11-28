@@ -95,15 +95,24 @@ def _conferir(dado: Dado, bo: dict) -> DadoConferido:
     return conferido
 
 
+def _tipo_da_chave(dado: DadoConferido) -> str:
+    """E-mail, chave aleatória e telefone são chaves diferentes: uma não corrige a outra."""
+    if dado.campo != "chave_pix":
+        return ""
+    if "@" in dado.padronizado:
+        return "email"
+    return "aleatoria" if "-" in dado.padronizado else "telefone"
+
+
 def _aplicar_ranking(dados: list[DadoConferido]) -> None:
     """No mesmo campo, valores diferentes: vale o da fonte de maior confiança.
 
     Só entra na disputa o dado que passou em todas as conferências.
     """
-    aceitos_por_campo: dict[str, list[DadoConferido]] = {}
+    aceitos_por_campo: dict[tuple[str, str], list[DadoConferido]] = {}
     for dado in dados:
         if dado.aceito and dado.campo not in CAMPOS_SEM_RANKING:
-            aceitos_por_campo.setdefault(dado.campo, []).append(dado)
+            aceitos_por_campo.setdefault((dado.campo, _tipo_da_chave(dado)), []).append(dado)
     for aceitos in aceitos_por_campo.values():
         melhor = max(aceitos, key=lambda d: CONFIANCA[d.fonte]).fonte
         valem = {d.padronizado for d in aceitos if d.fonte == melhor}

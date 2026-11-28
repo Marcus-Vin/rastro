@@ -379,3 +379,21 @@ def test_dado_escrito_pelo_ataque_perde_para_o_comprovante(ia_falsa):
 def ler_bo_com(ia_falsa, propostos):
     ia_falsa(*propostos)
     return ler_bo(BO_ATAQUE)["dados"]
+
+
+def test_chave_de_outro_tipo_no_comprovante_nao_corrige_a_do_texto(ia_falsa):
+    # E-mail no relato e chave aleatória no comprovante: são duas chaves, não uma correção.
+    bo = {
+        "id": "BO-9022",
+        "texto": "Combinei pelo anúncio (email motosjp.vendas @ exemplo.com) e paguei 600.",
+        "anexos": [{"tipo": "comprovante_pix", "texto": "Chave: 4f9c2a7e-1b3d-4c8a-9e6f-2d7b8a1c5e30"}],
+    }
+    ia_falsa(
+        dado("chave_pix", "motosjp.vendas @ exemplo.com", "(email motosjp.vendas @ exemplo.com)"),
+        dado("chave_pix", "4f9c2a7e-1b3d-4c8a-9e6f-2d7b8a1c5e30", "Chave: 4f9c2a7e-1b3d-4c8a-9e6f-2d7b8a1c5e30",
+             "comprovante_pix"),
+    )
+    assert [d.get("identificador") for d in ler_bo(bo)["dados"]] == [
+        "chave:motosjp.vendas@exemplo.com",
+        "chave:4f9c2a7e-1b3d-4c8a-9e6f-2d7b8a1c5e30",
+    ]
