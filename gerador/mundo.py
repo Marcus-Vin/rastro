@@ -766,10 +766,15 @@ def comunicacoes_coaf(m: Mundo) -> list[dict]:
     """Histórico do COAF simulado (ESCOPO, Bloco 5): o que os bancos já tinham comunicado antes da data de referência.
 
     Usa um sorteio próprio, para não mexer no mundo nem nas fichas. A movimentação sai agregada dos extratos.
+    Cada comunicação traz as chaves Pix da conta, para o COAF casar alvos `chave:` do pedido.
     """
     r = random.Random(SEMENTE + 2)
     corte_max, hoje = date(2026, 11, 25), date(2026, 11, 27)
     saida = []
+
+    def chaves_da_conta(cid):
+        # As chaves como o banco guarda (contas.jsonl); conta que só aparece nos extratos não tem chave conhecida.
+        return list(m.contas[cid]["chaves_pix"]) if cid in m.contas else []
 
     def comunicar(cid, papel, ls, titular, cpf, forcar=False):
         ents = sorted(l["em"] for l in ls if l["tipo"] == "entrada")
@@ -786,6 +791,7 @@ def comunicacoes_coaf(m: Mundo) -> list[dict]:
                 enviado[l["contraparte"]] = enviado.get(l["contraparte"], 0) + l["valor"]
         saida.append(dict(banco=cid[:3], comunicada_em=min(fim + timedelta(days=r.randint(1, 3)), hoje).isoformat(),
                           tipo="suspeita", conta_id=cid, titular_nome=titular, titular_cpf_mascarado=cpf,
+                          chaves_pix=chaves_da_conta(cid),
                           movimentacao=dict(periodo=[ini.isoformat(), fim.isoformat()],
                                             creditos=round(sum(l["valor"] for l in no_periodo if l["tipo"] == "entrada"), 2),
                                             debitos=round(sum(l["valor"] for l in no_periodo if l["tipo"] == "saida"), 2),
@@ -843,6 +849,7 @@ def comunicacoes_coaf(m: Mundo) -> list[dict]:
         destino = f"{r.choice(COD_BANCOS)}-{r.randint(1, 30):04d}-{r.randint(10000, 999999):07d}-{r.randint(0, 9)}"
         saida.append(dict(banco=cod, comunicada_em=min(fim + timedelta(days=r.randint(2, 20)), hoje).isoformat(),
                           tipo="suspeita", conta_id=cid, titular_nome=nome, titular_cpf_mascarado=cpf,
+                          chaves_pix=chaves_da_conta(cid),
                           movimentacao=dict(periodo=[ini.isoformat(), fim.isoformat()], creditos=creditos,
                                             debitos=round(creditos - r.randint(1, 9) * 100, 2),
                                             pagadores_distintos=r.randint(1, 4)),
