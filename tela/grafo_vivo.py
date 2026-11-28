@@ -79,7 +79,7 @@ def montar(foco: str | None = None, citados: list[str] | None = None, sugestoes:
     # comum não ganha traço próprio (desenhar=False), mas continua unindo a rede.
     conjuntos = {b["id"]: set(b["ids"]) for b in bos}
     ligacoes = []
-    for g in redes:
+    for g in ss.redes:  # todas as redes: o BO citado de outra rede entra com as ligações que tem
         for lig in g.get("ligacoes", []):
             a, b = lig["a"], lig["b"]
             if a in conjuntos and b in conjuntos:
@@ -147,7 +147,9 @@ def _processo(gid: str | None, ids: dict) -> dict:
         pistas = [{"id": conta(cp["conta_id"], True), "recebido": cp["recebido"], "de": de,
                    "titular": (quem.get(cp["conta_id"]) or {}).get("nome", "")}
                   for cp in r.get("contrapartes_principais", []) if cp["conta_id"] not in g.get("contas", [])]
-        resumo = motor.resumo_do_rif(r, g, ss.lidos) or {"reforcos": [], "travas": []}
+        # O que o RIF diz sobre pessoas e dados da rede só aparece depois de aberto: abrir é o que vai para a auditoria.
+        aberto = gid in ss.get("rif_aberto", ())
+        resumo = (motor.resumo_do_rif(r, g, ss.lidos) if aberto else None) or {"reforcos": [], "travas": []}
         rif = {"id": r.get("id", "RIF"), "status": "rif", "comunicacoes": len(r.get("comunicacoes", [])), "pistas": pistas,
                "reforcos": [n["id"] for n in resumo["reforcos"] if n["id"] in ids],
                "homonimos": [{"bo": t["bo"], "nome": t["pessoa"].split(":", 1)[1].split("|")[0]} for t in resumo["travas"]]}
