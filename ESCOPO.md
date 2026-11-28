@@ -677,6 +677,7 @@ pytest==9.2.0
 ```
 
 - **Nada fora dessa lista sem avisar o time.** O grafo é desenhado no navegador pelo `st.graphviz_chart`, sem instalar o Graphviz.
+- **Exceção combinada:** `neo4j==5.28.8` entra com o PR #26, para a visualização e as consultas Cypher (ver "Redes e Neo4j", em "Algoritmos"). O driver só é importado quando `NEO4J_URI` está definido. O Neo4j roda em Docker (`rastro/policia/docker-compose.neo4j.yml`) e é opcional para rodar a demo.
 - **Ambiente virtual:**
   - Windows: `python -m venv .venv` e `.venv\Scripts\activate`;
   - Mac/Linux: `python3 -m venv .venv` e `source .venv/bin/activate`;
@@ -786,7 +787,13 @@ Usar `Literal` do Python nos campos com lista fechada, para o schema travar os v
 - a trava vale só para telefone e e-mail que aparecem em mais de 15% dos BOs **e** em BOs de tipos de golpe diferentes;
 - vale também uma lista fixa em `rastro/comum/genericos.py`, com as centrais de marketplace e os 0800.
 
-**Redes:** `networkx.connected_components` sobre as ligações certas e prováveis.
+**Redes e Neo4j** (decidido pelo Marcus em 28/11/2026; issue #30, PR #26):
+- **As redes saem do `networkx.connected_components`** sobre as ligações certas e prováveis. As regras de ligação e as travas ficam só no `rastro/policia/redes.py`.
+- **O Neo4j fica no projeto como a camada de visualização e consulta:** o investigador e o jurado abrem o Neo4j Browser (http://localhost:7474) e veem os BOs, os identificadores, as ligações e as travas, com consultas Cypher prontas em `rastro/policia/consultas.cypher`.
+- **O Neo4j não decide nada:** recebe o resultado do Python e guarda. A ingestão é por `MERGE`, sem apagar o grafo a cada chamada, para ele persistir e poder ser consultado. Sem o plugin GDS.
+- **É opcional para rodar a demo:** sem `NEO4J_URI` no `.env`, tudo funciona sem Docker, como antes. Com o banco fora do ar, cai no networkx com um aviso.
+- **Grafo:** `(:BO {id, rede})`, `(:Identificador {id, campo, valor})`, `(:BO)-[:CITA]->(:Identificador)`, `(:BO)-[:LIGADO]->(:BO)` e `(:BO)-[:TRAVA]->(:BO)`. Rótulo novo de outro bloco se combina antes. Depois, o RIF pode entrar como `:Conta`, `:Pessoa` e `ENVIOU_PARA` (#18).
+- **Nunca entra extrato no Neo4j:** o extrato continua só no cofre, com juiz.
 
 **(Substituído pelo RIF) PSI** (substitui a sugestão do grupo MODP):
 - usa o X25519 da própria `cryptography`;
