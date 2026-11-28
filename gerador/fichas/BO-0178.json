@@ -19,7 +19,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "GABRIELA.LOJA53@MAIL.COM",
+  "chave": "GABRIELA.LOJA53@MAIL.EXAMPLE",
   "nome": "GABRIELA M LIMA",
   "banco": "aurora",
   "valor": "R$ 2450"
@@ -31,7 +31,7 @@
  "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "gabriela.loja53@mail.com"
+   "gabriela.loja53@mail.example"
   ],
   "conta": [
    "AUR-0006-0041498-8"
@@ -61,7 +61,7 @@
    "escrever": true,
    "obrigatorias": [
     "pra sacar precisa pagar o imposto da operação antes",
-    "GABRIELA.LOJA53@MAIL.COM"
+    "GABRIELA.LOJA53@MAIL.EXAMPLE"
    ]
   }
  ]

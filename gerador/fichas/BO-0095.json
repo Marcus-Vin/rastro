@@ -35,7 +35,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "fabio.vendas31@mail.com"
+   "fabio.vendas31@mail.example"
   ],
   "conta": [
    "AUR-0016-0275050-2"

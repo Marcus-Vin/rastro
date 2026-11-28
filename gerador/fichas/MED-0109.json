@@ -19,11 +19,11 @@
  "formas_obrigatorias": {
   "valor": "R$ 2.160",
   "nome": "aline santos oliveira",
-  "chave": "ALINE.OFERTAS19@CAIXAPOSTAL.COM"
+  "chave": "ALINE.OFERTAS19@CAIXAPOSTAL.EXAMPLE"
  },
  "permitidos": {
   "chave": [
-   "aline.ofertas19@caixapostal.com"
+   "aline.ofertas19@caixapostal.example"
   ],
   "conta": [
    "LIT-0026-0032464-7"

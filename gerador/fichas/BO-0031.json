@@ -23,7 +23,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "otavio.negocios77@mail.com",
+  "chave": "otavio.negocios77@mail.example",
   "nome": "O. M. BARBOSA",
   "banco": "Banco Litoral",
   "valor": "R$ 820,00"
@@ -35,7 +35,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "otavio.negocios77@mail.com"
+   "otavio.negocios77@mail.example"
   ],
   "conta": [
    "LIT-0028-0171798-9"
@@ -58,7 +58,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 820,00\nData: 11/10/2026 19:10\nRecebedor: OTAVIO MONTEIRO BARBOSA\nCPF/CNPJ: ***.839.892-**\nInstituição: Banco Litoral\nChave: otavio.negocios77@mail.com\nE2E: E99000001202610111910H6TP6WDZS17"
+   "texto": "Comprovante Pix\nValor: R$ 820,00\nData: 11/10/2026 19:10\nRecebedor: OTAVIO MONTEIRO BARBOSA\nCPF/CNPJ: ***.839.892-**\nInstituição: Banco Litoral\nChave: otavio.negocios77@mail.example\nE2E: E99000001202610111910H6TP6WDZS17"
   }
  ]
 }

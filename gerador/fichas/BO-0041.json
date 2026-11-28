@@ -19,7 +19,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "sandra.1127@correio.net",
+  "chave": "sandra.1127@correio.example",
   "nome": "S. P. MEDEIROS",
   "valor": "R$ 2.900"
  },
@@ -30,7 +30,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "sandra.1127@correio.net"
+   "sandra.1127@correio.example"
   ],
   "conta": [
    "AUR-0023-0030031-0"

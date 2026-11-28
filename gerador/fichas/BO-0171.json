@@ -19,7 +19,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "ana.6812@mail.com",
+  "chave": "ana.6812@mail.example",
   "nome": "Ana",
   "banco": "banco litoral",
   "valor": "R$ 490",
@@ -32,7 +32,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "ana.6812@mail.com"
+   "ana.6812@mail.example"
   ],
   "conta": [
    "LIT-0006-0539206-9"

@@ -20,7 +20,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "gabriela.loja53 @ mail.com",
+  "chave": "gabriela.loja53 @ mail.example",
   "nome": "GABRIELA M. LIMA",
   "banco": "banco aurora",
   "valor": "1.690 reais"
@@ -32,7 +32,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "gabriela.loja53@mail.com"
+   "gabriela.loja53@mail.example"
   ],
   "conta": [
    "AUR-0006-0041498-8"
@@ -55,7 +55,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 1.690,00\nData: 12/11/2026 20:43\nRecebedor: GABRIELA MONTEIRO LIMA\nCPF/CNPJ: ***.939.600-**\nInstituição: Banco Aurora\nChave: gabriela.loja53@mail.com\nE2E: E990000022026111220431UY8PHR6CMA"
+   "texto": "Comprovante Pix\nValor: R$ 1.690,00\nData: 12/11/2026 20:43\nRecebedor: GABRIELA MONTEIRO LIMA\nCPF/CNPJ: ***.939.600-**\nInstituição: Banco Aurora\nChave: gabriela.loja53@mail.example\nE2E: E990000022026111220431UY8PHR6CMA"
   }
  ]
 }

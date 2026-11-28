@@ -20,7 +20,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "Carlos.loja89@correio.net",
+  "chave": "Carlos.loja89@correio.example",
   "nome": "CARLOS A GOMES",
   "banco": "banco serra",
   "valor": "4960 reais"
@@ -33,7 +33,7 @@
  "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "carlos.loja89@correio.net"
+   "carlos.loja89@correio.example"
   ],
   "conta": [
    "SER-0018-0820038-3"
@@ -59,7 +59,7 @@
    "escrever": true,
    "obrigatorias": [
     "não desligue, estou com o setor de fraudes na linha",
-    "Carlos.loja89@correio.net"
+    "Carlos.loja89@correio.example"
    ]
   }
  ]

@@ -20,7 +20,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "ALINE.OFERTAS19@CAIXAPOSTAL.COM",
+  "chave": "ALINE.OFERTAS19@CAIXAPOSTAL.EXAMPLE",
   "nome": "Aline Oliveira",
   "banco": "Banco Litoral",
   "valor": "4.990 reais"
@@ -32,7 +32,7 @@
  "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "aline.ofertas19@caixapostal.com"
+   "aline.ofertas19@caixapostal.example"
   ],
   "conta": [
    "LIT-0026-0032464-7"

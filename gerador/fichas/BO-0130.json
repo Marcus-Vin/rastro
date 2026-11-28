@@ -20,7 +20,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "daniela.negocios33@correio.net",
+  "chave": "daniela.negocios33@correio.example",
   "nome": "Daniela",
   "banco": "aurora",
   "valor": "R$ 380",
@@ -35,7 +35,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "daniela.negocios33@correio.net"
+   "daniela.negocios33@correio.example"
   ],
   "conta": [
    "AUR-0030-0499488-3"
@@ -58,14 +58,14 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 380,00\nData: 07/11/2026 17:59\nRecebedor: DANIELA SOUZA LIMA\nCPF/CNPJ: ***.267.381-**\nInstituição: Banco Aurora\nChave: daniela.negocios33@correio.net\nE2E: E99000002202611071759VM8A22UJ1ZY"
+   "texto": "Comprovante Pix\nValor: R$ 380,00\nData: 07/11/2026 17:59\nRecebedor: DANIELA SOUZA LIMA\nCPF/CNPJ: ***.267.381-**\nInstituição: Banco Aurora\nChave: daniela.negocios33@correio.example\nE2E: E99000002202611071759VM8A22UJ1ZY"
   },
   {
    "tipo": "conversa",
    "escrever": true,
    "obrigatorias": [
     "falta só a última tarefa premium pra liberar tudo",
-    "daniela.negocios33@correio.net"
+    "daniela.negocios33@correio.example"
    ]
   }
  ]

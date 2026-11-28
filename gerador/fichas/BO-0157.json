@@ -20,7 +20,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "gabriela.loja53@mail.com",
+  "chave": "gabriela.loja53@mail.example",
   "nome": "Gabriela",
   "valor": "2720 reais"
  },
@@ -32,7 +32,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "gabriela.loja53@mail.com"
+   "gabriela.loja53@mail.example"
   ],
   "conta": [
    "AUR-0006-0041498-8"

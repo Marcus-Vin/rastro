@@ -22,11 +22,11 @@
  "formas_obrigatorias": {
   "valor": "R$ 960",
   "nome": "Karina",
-  "chave": "KARINA.VENDAS20@MAIL.COM"
+  "chave": "KARINA.VENDAS20@MAIL.EXAMPLE"
  },
  "permitidos": {
   "chave": [
-   "karina.vendas20@mail.com"
+   "karina.vendas20@mail.example"
   ],
   "conta": [
    "SER-0028-0973387-9"

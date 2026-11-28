@@ -32,7 +32,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "severino.pix7@correio.net"
+   "severino.pix7@correio.example"
   ],
   "conta": [
    "AUR-0030-0730826-5"
@@ -55,7 +55,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 05/11/2026 16:16\nValor: R$ 230,00\nDestino: SEVERINO MEDEIROS ARAUJO\nCPF: ***.225.541-**\nInstituição: BANCO AURORA\nChave Pix: severino.pix7@correio.net\nID: E99000002202611051616PAMJUFYFK4S"
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 05/11/2026 16:16\nValor: R$ 230,00\nDestino: SEVERINO MEDEIROS ARAUJO\nCPF: ***.225.541-**\nInstituição: BANCO AURORA\nChave Pix: severino.pix7@correio.example\nID: E99000002202611051616PAMJUFYFK4S"
   }
  ]
 }

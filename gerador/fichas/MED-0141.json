@@ -19,11 +19,11 @@
  "formas_obrigatorias": {
   "valor": "R$ 630",
   "nome": "marcos ferreira lima",
-  "chave": "marcos.ingressos@mail.com"
+  "chave": "marcos.ingressos@mail.example"
  },
  "permitidos": {
   "chave": [
-   "marcos.ingressos@mail.com"
+   "marcos.ingressos@mail.example"
   ],
   "conta": [
    "SER-0002-0054410-6"

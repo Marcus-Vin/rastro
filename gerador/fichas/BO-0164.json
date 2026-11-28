@@ -23,7 +23,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "Sergio.pix63@mail.com",
+  "chave": "Sergio.pix63@mail.example",
   "nome": "SERGIO OLIVEIRA LIMA",
   "banco": "bc litoral",
   "valor": "650 reais"
@@ -35,7 +35,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "sergio.pix63@mail.com"
+   "sergio.pix63@mail.example"
   ],
   "conta": [
    "LIT-0022-0469505-3"
@@ -61,7 +61,7 @@
    "escrever": true,
    "obrigatorias": [
     "preço baixo pq preciso vender rapido",
-    "Sergio.pix63@mail.com"
+    "Sergio.pix63@mail.example"
    ]
   }
  ]

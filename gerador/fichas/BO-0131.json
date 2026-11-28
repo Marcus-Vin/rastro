@@ -19,7 +19,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "DANIELA.NEGOCIOS33@CORREIO.NET",
+  "chave": "DANIELA.NEGOCIOS33@CORREIO.EXAMPLE",
   "valor": "R$ 110,00"
  },
  "frases_golpista": [
@@ -29,7 +29,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "daniela.negocios33@correio.net"
+   "daniela.negocios33@correio.example"
   ],
   "conta": [
    "AUR-0030-0499488-3"

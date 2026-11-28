@@ -20,7 +20,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "aline.ofertas19 @ caixapostal.com",
+  "chave": "aline.ofertas19 @ caixapostal.example",
   "nome": "A. S. OLIVEIRA",
   "banco": "litoral",
   "valor": "R$ 2900",
@@ -34,7 +34,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "aline.ofertas19@caixapostal.com"
+   "aline.ofertas19@caixapostal.example"
   ],
   "conta": [
    "LIT-0026-0032464-7"

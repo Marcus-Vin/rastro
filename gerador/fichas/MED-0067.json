@@ -18,11 +18,11 @@
  "canal": "chat do app",
  "formas_obrigatorias": {
   "valor": "3.300 reais",
-  "chave": "Aline.ofertas19@caixapostal.com"
+  "chave": "Aline.ofertas19@caixapostal.example"
  },
  "permitidos": {
   "chave": [
-   "aline.ofertas19@caixapostal.com"
+   "aline.ofertas19@caixapostal.example"
   ],
   "conta": [
    "LIT-0026-0032464-7"

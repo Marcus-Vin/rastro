@@ -20,7 +20,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "aline.ofertas19@caixapostal.com",
+  "chave": "aline.ofertas19@caixapostal.example",
   "banco": "litoral",
   "valor": "3390 reais"
  },
@@ -31,7 +31,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "aline.ofertas19@caixapostal.com"
+   "aline.ofertas19@caixapostal.example"
   ],
   "conta": [
    "LIT-0026-0032464-7"
@@ -57,7 +57,7 @@
    "escrever": true,
    "obrigatorias": [
     "é um procedimento padrão de segurança",
-    "aline.ofertas19@caixapostal.com"
+    "aline.ofertas19@caixapostal.example"
    ]
   }
  ]

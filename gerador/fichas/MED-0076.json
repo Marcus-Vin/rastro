@@ -18,11 +18,11 @@
  "canal": "telefone",
  "formas_obrigatorias": {
   "valor": "R$ 154,42",
-  "chave": "fernanda.vendas53 @ correio.net"
+  "chave": "fernanda.vendas53 @ correio.example"
  },
  "permitidos": {
   "chave": [
-   "fernanda.vendas53@correio.net"
+   "fernanda.vendas53@correio.example"
   ],
   "conta": [
    "LIT-0017-0113136-6"

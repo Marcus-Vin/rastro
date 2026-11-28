@@ -19,7 +19,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "JOSE.PIX73@CORREIO.NET",
+  "chave": "JOSE.PIX73@CORREIO.EXAMPLE",
   "nome": "Jose Almeida",
   "banco": "bco serra",
   "valor": "99,52"
@@ -31,7 +31,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "jose.pix73@correio.net"
+   "jose.pix73@correio.example"
   ],
   "conta": [
    "SER-0013-0163492-3"

@@ -23,7 +23,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "BEATRIZ.NEGOCIOS67@CORREIO.NET",
+  "chave": "BEATRIZ.NEGOCIOS67@CORREIO.EXAMPLE",
   "nome": "BEATRIZ L. SOUZA",
   "banco": "Banco Aurora",
   "valor": "780 reais",
@@ -38,7 +38,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "beatriz.negocios67@correio.net"
+   "beatriz.negocios67@correio.example"
   ],
   "conta": [
    "AUR-0014-0428456-7"
@@ -61,7 +61,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 08/09/2026 11:07\nValor: R$ 780,00\nDestino: BEATRIZ LIMA SOUZA\nCPF: ***.612.253-**\nInstituição: BANCO AURORA\nChave Pix: beatriz.negocios67@correio.net\nID: E99000003202609081107ES7QMZ5ET0N"
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 08/09/2026 11:07\nValor: R$ 780,00\nDestino: BEATRIZ LIMA SOUZA\nCPF: ***.612.253-**\nInstituição: BANCO AURORA\nChave Pix: beatriz.negocios67@correio.example\nID: E99000003202609081107ES7QMZ5ET0N"
   }
  ]
 }

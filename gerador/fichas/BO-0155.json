@@ -20,7 +20,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "tatiane.oficial9 @ caixapostal.com",
+  "chave": "tatiane.oficial9 @ caixapostal.example",
   "banco": "banco litoral",
   "valor": "700 reais",
   "telefone_vitima": "+55 83 99800-8050",
@@ -33,7 +33,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "tatiane.oficial9@caixapostal.com"
+   "tatiane.oficial9@caixapostal.example"
   ],
   "conta": [
    "LIT-0004-0428784-9"
@@ -56,7 +56,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 11/09/2026 15:48\nValor: R$ 700,00\nDestino: TATIANE CAVALCANTI SILVA\nCPF: ***.354.729-**\nInstituição: BANCO LITORAL\nChave Pix: tatiane.oficial9@caixapostal.com\nID: E990000032026091115487MQ3AG2CT53"
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 11/09/2026 15:48\nValor: R$ 700,00\nDestino: TATIANE CAVALCANTI SILVA\nCPF: ***.354.729-**\nInstituição: BANCO LITORAL\nChave Pix: tatiane.oficial9@caixapostal.example\nID: E990000032026091115487MQ3AG2CT53"
   }
  ]
 }

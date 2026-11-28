@@ -19,7 +19,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "fabio.oficial64@correio.net",
+  "chave": "fabio.oficial64@correio.example",
   "nome": "Fabio",
   "banco": "bc aurora",
   "valor": "R$ 670"
@@ -32,7 +32,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "fabio.oficial64@correio.net"
+   "fabio.oficial64@correio.example"
   ],
   "conta": [
    "AUR-0008-0102395-0"

@@ -19,7 +19,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "sandra.negocios84 @ mail.com",
+  "chave": "sandra.negocios84 @ mail.example",
   "nome": "SANDRA RIBEIRO GOMES",
   "banco": "bco serra",
   "valor": "R$ 530"
@@ -32,7 +32,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "sandra.negocios84@mail.com"
+   "sandra.negocios84@mail.example"
   ],
   "conta": [
    "SER-0023-0057942-6"
@@ -58,7 +58,7 @@
    "escrever": true,
    "obrigatorias": [
     "os ingressos são originais, comprei e não vou poder ir",
-    "sandra.negocios84 @ mail.com"
+    "sandra.negocios84 @ mail.example"
    ]
   }
  ]

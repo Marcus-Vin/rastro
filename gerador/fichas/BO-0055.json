@@ -31,7 +31,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "renata.oficial99@caixapostal.com"
+   "renata.oficial99@caixapostal.example"
   ],
   "conta": [
    "SER-0006-0131738-1"
@@ -54,7 +54,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 20/11/2026 11:32\nValor: R$ 950,00\nDestino: RENATA ROCHA RODRIGUES\nCPF: ***.445.798-**\nInstituição: BANCO SERRA\nChave Pix: renata.oficial99@caixapostal.com\nID: E99000002202611201132L22U7UHYBTF"
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 20/11/2026 11:32\nValor: R$ 950,00\nDestino: RENATA ROCHA RODRIGUES\nCPF: ***.445.798-**\nInstituição: BANCO SERRA\nChave Pix: renata.oficial99@caixapostal.example\nID: E99000002202611201132L22U7UHYBTF"
   }
  ]
 }

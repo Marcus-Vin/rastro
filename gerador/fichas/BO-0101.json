@@ -20,7 +20,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "EDUARDO.OFERTAS60@CAIXAPOSTAL.COM",
+  "chave": "EDUARDO.OFERTAS60@CAIXAPOSTAL.EXAMPLE",
   "nome": "Eduardo",
   "banco": "bco aurora",
   "valor": "R$ 710",
@@ -35,7 +35,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "eduardo.ofertas60@caixapostal.com"
+   "eduardo.ofertas60@caixapostal.example"
   ],
   "conta": [
    "AUR-0016-0479234-9"

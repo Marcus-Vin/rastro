@@ -19,11 +19,11 @@
  "formas_obrigatorias": {
   "valor": "R$ 490,00",
   "nome": "Ana",
-  "chave": "ANA.6812@MAIL.COM"
+  "chave": "ANA.6812@MAIL.EXAMPLE"
  },
  "permitidos": {
   "chave": [
-   "ana.6812@mail.com"
+   "ana.6812@mail.example"
   ],
   "conta": [
    "LIT-0006-0539206-9"

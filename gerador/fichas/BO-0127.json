@@ -20,7 +20,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "Fabio.3752@mail.com",
+  "chave": "Fabio.3752@mail.example",
   "banco": "serra",
   "valor": "2270 reais"
  },
@@ -32,7 +32,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "fabio.3752@mail.com"
+   "fabio.3752@mail.example"
   ],
   "conta": [
    "SER-0017-0359738-9"
@@ -55,7 +55,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 22/10/2026 19:25\nValor: R$ 2.270,00\nDestino: FABIO LIMA TEIXEIRA\nCPF: ***.596.317-**\nInstituição: BANCO SERRA\nChave Pix: fabio.3752@mail.com\nID: E99000003202610221925P2HKGQPCXX5"
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 22/10/2026 19:25\nValor: R$ 2.270,00\nDestino: FABIO LIMA TEIXEIRA\nCPF: ***.596.317-**\nInstituição: BANCO SERRA\nChave Pix: fabio.3752@mail.example\nID: E99000003202610221925P2HKGQPCXX5"
   }
  ]
 }

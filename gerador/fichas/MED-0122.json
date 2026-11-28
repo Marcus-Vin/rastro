@@ -18,11 +18,11 @@
  "canal": "telefone",
  "formas_obrigatorias": {
   "valor": "1.290 reais",
-  "chave": "gabriela.loja53 @ mail.com"
+  "chave": "gabriela.loja53 @ mail.example"
  },
  "permitidos": {
   "chave": [
-   "gabriela.loja53@mail.com"
+   "gabriela.loja53@mail.example"
   ],
   "conta": [
    "AUR-0006-0041498-8"

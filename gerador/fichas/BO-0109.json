@@ -23,7 +23,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "jp.ofertas.vendas @ mail.com",
+  "chave": "jp.ofertas.vendas @ mail.example",
   "nome": "Joao",
   "banco": "bco litoral",
   "valor": "R$ 800",
@@ -36,7 +36,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "jp.ofertas.vendas@mail.com"
+   "jp.ofertas.vendas@mail.example"
   ],
   "conta": [
    "LIT-0002-0099881-1"
@@ -59,7 +59,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 800,00\nData: 14/11/2026 15:51\nRecebedor: JOAO PEREIRA SOUZA\nCPF/CNPJ: ***.554.210-**\nInstituição: Banco Litoral\nChave: jp.ofertas.vendas@mail.com\nE2E: E99000003202611141551M0L6D3ZHJVZ"
+   "texto": "Comprovante Pix\nValor: R$ 800,00\nData: 14/11/2026 15:51\nRecebedor: JOAO PEREIRA SOUZA\nCPF/CNPJ: ***.554.210-**\nInstituição: Banco Litoral\nChave: jp.ofertas.vendas@mail.example\nE2E: E99000003202611141551M0L6D3ZHJVZ"
   }
  ]
 }
