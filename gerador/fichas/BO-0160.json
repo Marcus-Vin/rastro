@@ -1,0 +1,56 @@
+{
+ "id": "BO-0160",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Tatiane Rodrigues Cavalcanti",
+  "genero": "F"
+ },
+ "valor": 200.0,
+ "pago_em": "2026-10-14T13:58",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-10-19",
+ "estilo": [
+  "longo",
+  "hora_aproximada"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "conta": "agência 0005 conta 0496881-9",
+  "valor": "R$ 200",
+  "telefone_vitima": "84986447016",
+  "sac_banco_vitima": "0800 701 1100"
+ },
+ "frases_golpista": [
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b"
+  ],
+  "conta": [
+   "LIT-0005-0496881-9"
+  ],
+  "cpf": [
+   "***.255.800-**"
+  ],
+  "telefone_vitima": [
+   "84986447016"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

@@ -1,36 +1,34 @@
 {
  "id": "MED-0062",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
- },
- "persona": null,
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Ana Almeida Moura",
+  "nome": "Yasmin Oliveira Nascimento",
   "genero": "F"
  },
- "valor": 970.0,
- "pago_em": "2026-11-20T16:42",
- "banco_recebedor": "Banco Aurora",
+ "valor": 1340.0,
+ "pago_em": "2026-10-09T13:44",
+ "banco_recebedor": "Banco Serra",
  "estilo": [
-  "longo"
+  "minusculo"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 970,00"
+  "valor": "1340 reais",
+  "nome": "nelson medeiros rocha"
  },
  "permitidos": {
   "chave": [
-   "83983884209"
+   "84985847400"
   ],
   "conta": [
-   "AUR-0026-0401506-3"
+   "SER-0015-0980784-8"
   ],
   "telefone_vitima": [
-   "81983779995"
+   "84984659751"
   ],
   "sac": [
    "0800 701 1100",
@@ -41,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.889.197-**"
+   "***.649.222-**"
   ]
  },
  "limite_caracteres": 2000

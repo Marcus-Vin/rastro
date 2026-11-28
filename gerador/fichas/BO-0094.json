@@ -4,49 +4,45 @@
  "golpe": "anuncio_falso",
  "rede": "R-1",
  "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
  },
  "persona": null,
  "vitima": {
-  "nome": "Patrícia Medeiros Melo",
-  "genero": "F"
+  "nome": "Márcio Rodrigues Carvalho",
+  "genero": "M"
  },
- "valor": 1000.0,
- "pago_em": "2026-11-18T16:54",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Tambaú",
- "registrado_em": "2026-11-27",
+ "valor": 780.0,
+ "pago_em": "2026-11-01T20:58",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-11-08",
  "estilo": [
-  "erros_digitacao",
-  "longo"
+  "formal"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "conta": "agência 0020 conta 0390801-1",
-  "valor": "R$ 1.000,00",
-  "telefone_vitima": "(83) 99852-1517",
-  "sac_banco_vitima": "0800 701 1100",
+  "chave": "17b3f6f8-b137-ddda-52a7-6d045cc89778",
+  "valor": "R$ 780,00",
   "central_feiraja": "(11) 3090-4412"
  },
  "frases_golpista": [
-  "preço baixo pq preciso vender rapido",
-  "só consigo mostrar depois do sinal, to viajando"
+  "faz o pix que amanhã cedo eu te entrego"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83994536202"
+   "17b3f6f8-b137-ddda-52a7-6d045cc89778"
   ],
   "conta": [
-   "LIT-0020-0390801-1"
+   "AUR-0001-0680839-6"
   ],
   "cpf": [
-   "***.720.670-**"
+   "***.971.583-**"
   ],
   "telefone_vitima": [
-   "83998521517"
+   "83993548368"
   ],
   "sac": [
    "0800 701 1100",
@@ -57,17 +53,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 1.000,00\nData: 18/11/2026 16:54\nRecebedor: MARIANA PINTO MONTEIRO\nCPF/CNPJ: ***.720.670-**\nInstituição: Banco Litoral\nChave: 83994536202\nE2E: E99000001202611181654ARDT5SGWKD1"
-  },
-  {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "tenho mais 3 interessado, se mandar o sinal hj ela é sua"
-   ]
-  }
- ]
+ "anexos": []
 }

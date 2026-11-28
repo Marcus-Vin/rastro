@@ -1,48 +1,45 @@
 {
  "id": "BO-0103",
  "tipo": "bo",
- "golpe": "falsa_central",
- "rede": "R-2",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
  "historia": {},
- "persona": null,
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Renata Farias Almeida",
+  "nome": "Rosângela Oliveira Santos",
   "genero": "F"
  },
- "valor": 3130.0,
- "pago_em": "2026-09-29T12:21",
- "banco_recebedor": "Banco Litoral",
+ "valor": 340.0,
+ "pago_em": "2026-10-20T22:46",
+ "banco_recebedor": "Banco Aurora",
  "delegacia": "DP Bancários",
- "registrado_em": "2026-10-01",
+ "registrado_em": "2026-10-20",
  "estilo": [
-  "hora_aproximada",
-  "longo"
+  "formal"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "aline.ofertas19@caixapostal.com",
-  "nome": "ALINE S OLIVEIRA",
-  "valor": "3.130 reais",
-  "telefone_vitima": "81991949091",
-  "sac_banco_vitima": "0800 701 1100"
+  "banco": "bco aurora",
+  "nome": "SEVERINO MEDEIROS ARAUJO",
+  "valor": "340 reais"
  },
  "frases_golpista": [
-  "é um procedimento padrão de segurança"
+  "falta só a última tarefa premium pra liberar tudo"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "aline.ofertas19@caixapostal.com"
+   "severino.pix7@correio.net"
   ],
   "conta": [
-   "LIT-0026-0032464-7"
+   "AUR-0030-0730826-5"
   ],
   "cpf": [
-   "***.449.261-**"
+   "***.225.541-**"
   ],
   "telefone_vitima": [
-   "81991949091"
+   "83992076327"
   ],
   "sac": [
    "0800 701 1100",
@@ -53,5 +50,13 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "falta só a última tarefa premium pra liberar tudo"
+   ]
+  }
+ ]
 }

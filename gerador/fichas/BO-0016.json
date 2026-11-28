@@ -1,52 +1,49 @@
 {
  "id": "BO-0016",
  "tipo": "bo",
- "golpe": "falso_aluguel",
- "rede": null,
- "historia": {},
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
  "persona": null,
  "vitima": {
-  "nome": "Sérgio Rocha Dias",
+  "nome": "Edson Gomes Carvalho",
   "genero": "M"
  },
- "valor": 970.0,
- "pago_em": "2026-10-04T12:55",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Torre",
- "registrado_em": "2026-10-09",
+ "valor": 940.0,
+ "pago_em": "2026-11-05T16:48",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-15",
  "estilo": [
   "longo",
-  "giria"
+  "curto"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "nome": "FELIPE F MOURA",
-  "banco": "bc litoral",
-  "valor": "R$ 940,00",
-  "telefone_vitima": "83982101908",
-  "sac_banco_vitima": "0800 721 0000",
-  "central_feiraja": "(11) 3090-4412"
+  "conta": "agência 0026 conta 0401506-3",
+  "nome": "fernanda rodrigues almeida",
+  "valor": "R$ 940,00"
  },
  "frases_golpista": [
-  "metade agora e metade na entrega das chaves"
+  "preço baixo pq preciso vender rapido"
  ],
- "erro_corrigido_pelo_comprovante": {
-  "campo": "valor",
-  "escrito_no_texto": "940.0"
- },
+ "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "65ec716a-93f4-e5c8-1761-0776b60022a1"
+   "83983884209"
   ],
   "conta": [
-   "LIT-0023-0864491-5"
+   "AUR-0026-0401506-3"
   ],
   "cpf": [
-   "***.566.402-**"
+   "***.889.197-**"
   ],
   "telefone_vitima": [
-   "83982101908"
+   "84997691893"
   ],
   "sac": [
    "0800 701 1100",
@@ -59,8 +56,11 @@
  },
  "anexos": [
   {
-   "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 970,00\nData: 04/10/2026 12:55\nRecebedor: FELIPE FREITAS MOURA\nCPF/CNPJ: ***.566.402-**\nInstituição: Banco Litoral\nChave: 65ec716a-93f4-e5c8-1761-0776b60022a1\nE2E: E99000002202610041255PFMPU91YKP7"
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "preço baixo pq preciso vender rapido"
+   ]
   }
  ]
 }

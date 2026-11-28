@@ -1,46 +1,48 @@
 {
  "id": "BO-0045",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-3",
+ "golpe": "falso_investimento",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Fernanda Silva Lima",
+  "nome": "Adriana Dias Lima",
   "genero": "F"
  },
- "valor": 270.0,
- "pago_em": "2026-09-16T18:43",
+ "valor": 1050.0,
+ "pago_em": "2026-11-05T17:09",
  "banco_recebedor": "Banco Serra",
- "delegacia": "DP Valentina",
- "registrado_em": "2026-09-17",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-11-08",
  "estilo": [
-  "hora_aproximada"
+  "curto"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "2f2a7707-a36f-6f1b-7362-36c903dd07ff",
-  "nome": "E. L. FARIAS",
-  "banco": "bc serra",
-  "valor": "270 reais"
+  "chave": "(83) 98518-1849",
+  "banco": "banco serra",
+  "valor": "R$ 1050",
+  "telefone_vitima": "(83) 99459-5533",
+  "sac_banco_vitima": "0800 701 1100"
  },
  "frases_golpista": [
-  "falta só a última tarefa premium pra liberar tudo"
+  "quanto mais você coloca, mais o robô rende",
+  "rendimento garantido de 5% ao dia"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "83985181849"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "SER-0029-0445146-0"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.730.809-**"
   ],
   "telefone_vitima": [
-   "84993076579"
+   "83994595533"
   ],
   "sac": [
    "0800 701 1100",

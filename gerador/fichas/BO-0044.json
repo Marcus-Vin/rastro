@@ -2,45 +2,46 @@
  "id": "BO-0044",
  "tipo": "bo",
  "golpe": "falsa_central",
- "rede": "R-2",
+ "rede": null,
  "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Larissa Brito Melo",
-  "genero": "F"
+  "nome": "Paulo Araújo Vieira",
+  "genero": "M"
  },
- "valor": 4000.0,
- "pago_em": "2026-09-05T14:09",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Santa Rita",
- "registrado_em": "2026-09-15",
+ "valor": 3400.0,
+ "pago_em": "2026-11-05T14:57",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-11-06",
  "estilo": [
-  "erros_digitacao"
+  "hora_aproximada"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "08F0EC3B-611C-E71D-A182-46F850271622",
-  "banco": "banco aurora",
-  "valor": "R$ 4.000"
+  "chave": "83 98387-6656",
+  "nome": "RENATA ALMEIDA SILVA",
+  "banco": "Banco Serra",
+  "valor": "R$ 3.400,00"
  },
  "frases_golpista": [
-  "não desligue, estou com o setor de fraudes na linha",
-  "precisamos transferir seu saldo para uma conta segura"
+  "detectamos uma compra suspeita no seu cartão",
+  "não desligue, estou com o setor de fraudes na linha"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "08f0ec3b-611c-e71d-a182-46f850271622"
+   "83983876656"
   ],
   "conta": [
-   "AUR-0022-0959032-5"
+   "SER-0026-0845323-1"
   ],
   "cpf": [
-   "***.169.764-**"
+   "***.365.739-**"
   ],
   "telefone_vitima": [
-   "83981163332"
+   "84993409623"
   ],
   "sac": [
    "0800 701 1100",

@@ -1,49 +1,47 @@
 {
  "id": "BO-0003",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-4",
+ "golpe": "falso_parente",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Tatiane Pereira Melo",
-  "genero": "F"
+  "nome": "Gustavo Pereira Oliveira",
+  "genero": "M"
  },
- "valor": 100.0,
- "pago_em": "2026-11-06T16:00",
+ "valor": 980.0,
+ "pago_em": "2026-10-22T13:23",
  "banco_recebedor": "Banco Serra",
- "delegacia": "Central de Flagrantes",
- "registrado_em": "2026-11-13",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-10-29",
  "estilo": [
-  "curto",
-  "erros_digitacao"
+  "formal",
+  "giria"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "banco": "bco serra",
-  "nome": "KARINA L FARIAS",
-  "valor": "R$ 100",
-  "telefone_vitima": "(83) 98653-9381",
-  "sac_banco_vitima": "0800 733 2200"
+  "chave": "Ricardo.6477@mail.com",
+  "nome": "R. C. GOMES",
+  "banco": "serra",
+  "valor": "R$ 980,00"
  },
  "frases_golpista": [
-  "todo mundo do grupo já sacou hoje",
-  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
+  "oi mãe, troquei de número, salva esse"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "karina.ofertas55@caixapostal.com"
+   "ricardo.6477@mail.com"
   ],
   "conta": [
-   "SER-0017-0555471-4"
+   "SER-0007-0124464-2"
   ],
   "cpf": [
-   "***.918.266-**"
+   "***.988.875-**"
   ],
   "telefone_vitima": [
-   "83986539381"
+   "84985650907"
   ],
   "sac": [
    "0800 701 1100",

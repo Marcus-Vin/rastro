@@ -1,44 +1,49 @@
 {
  "id": "BO-0020",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-4",
- "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
- "vitima": {
-  "nome": "Rosângela Farias Silva",
-  "genero": "F"
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
  },
- "valor": 130.0,
- "pago_em": "2026-10-07T09:23",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Santa Rita",
- "registrado_em": "2026-10-12",
+ "persona": null,
+ "vitima": {
+  "nome": "Bruno Lima Santos",
+  "genero": "M"
+ },
+ "valor": 760.0,
+ "pago_em": "2026-11-24T22:00",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-11-26",
  "estilo": [
-  "minusculo"
+  "erros_digitacao"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "conta": "aurora ag 4 cc 930734-3",
-  "valor": "R$ 130,00"
+  "chave": "83.99090.7902",
+  "nome": "Diego",
+  "valor": "R$ 760",
+  "central_feiraja": "(11) 3090-4412"
  },
  "frases_golpista": [
-  "todo mundo do grupo já sacou hoje"
+  "manda o sinal que eu seguro pra vc"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "joana.9625@caixapostal.com"
+   "83990907902"
   ],
   "conta": [
-   "AUR-0004-0930734-3"
+   "SER-0026-0951163-2"
   ],
   "cpf": [
-   "***.926.287-**"
+   "***.456.597-**"
   ],
   "telefone_vitima": [
-   "83990615127"
+   "81995055535"
   ],
   "sac": [
    "0800 701 1100",
@@ -49,10 +54,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 07/10/2026 09:23\nValor: R$ 130,00\nDestino: JOANA DIAS OLIVEIRA\nCPF: ***.926.287-**\nInstituição: BANCO AURORA\nChave Pix: joana.9625@caixapostal.com\nID: E9900000120261007092378SZ2FQPRNP"
-  }
- ]
+ "anexos": []
 }

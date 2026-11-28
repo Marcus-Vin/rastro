@@ -1,37 +1,33 @@
 {
  "id": "MED-0113",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "celular top de linha",
-  "preco_anunciado": 1900
- },
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Karina Melo Santos",
+  "nome": "Sandra Lima Souza",
   "genero": "F"
  },
- "valor": 800.0,
- "pago_em": "2026-11-06T14:57",
+ "valor": 840.0,
+ "pago_em": "2026-09-12T16:24",
  "banco_recebedor": "Banco Serra",
  "estilo": [
-  "longo"
+  "curto"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "800 reais",
-  "nome": "Juliana Teixeira"
+  "valor": "840 reais"
  },
  "permitidos": {
   "chave": [
-   "c7ec02e5-f2a2-5212-efce-f3c4647d7e4a"
+   "f57d8df8-b9f5-2edb-5930-43789650c0f6"
   ],
   "conta": [
-   "SER-0012-0763615-2"
+   "SER-0002-0923264-3"
   ],
   "telefone_vitima": [
-   "83990910039"
+   "84993839453"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.403.822-**"
+   "***.976.203-**"
   ]
  },
  "limite_caracteres": 2000

@@ -1,35 +1,33 @@
 {
  "id": "MED-0054",
  "tipo": "contestacao",
- "golpe": "falsa_central",
- "rede": "R-2",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
  "historia": {},
- "persona": null,
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Paulo Silva Nascimento",
-  "genero": "M"
+  "nome": "Fabiana Rodrigues Rocha",
+  "genero": "F"
  },
- "valor": 3850.0,
- "pago_em": "2026-10-03T20:38",
+ "valor": 170.0,
+ "pago_em": "2026-11-03T21:53",
  "banco_recebedor": "Banco Aurora",
  "estilo": [
   "giria"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "3.850 reais",
-  "nome": "R. N. LIMA",
-  "chave": "08f0ec3b-611c-e71d-a182-46f850271622"
+  "valor": "170 reais"
  },
  "permitidos": {
   "chave": [
-   "08f0ec3b-611c-e71d-a182-46f850271622"
+   "severino.pix7@correio.net"
   ],
   "conta": [
-   "AUR-0022-0959032-5"
+   "AUR-0030-0730826-5"
   ],
   "telefone_vitima": [
-   "83997445673"
+   "83985095074"
   ],
   "sac": [
    "0800 701 1100",
@@ -40,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.169.764-**"
+   "***.225.541-**"
   ]
  },
  "limite_caracteres": 2000

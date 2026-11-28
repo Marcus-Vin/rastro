@@ -1,0 +1,48 @@
+{
+ "id": "MED-0126",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Jorge Ribeiro Correia",
+  "genero": "M"
+ },
+ "valor": 660.0,
+ "pago_em": "2026-11-07T09:11",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 660"
+ },
+ "permitidos": {
+  "chave": [
+   "jp.ofertas.vendas@mail.com"
+  ],
+  "conta": [
+   "LIT-0002-0099881-1"
+  ],
+  "telefone_vitima": [
+   "84982672831"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.554.210-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

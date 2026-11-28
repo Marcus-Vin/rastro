@@ -1,37 +1,34 @@
 {
  "id": "MED-0026",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
- },
- "persona": null,
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Natália Vieira Batista",
-  "genero": "F"
+  "nome": "Otávio Moura Silva",
+  "genero": "M"
  },
- "valor": 830.0,
- "pago_em": "2026-11-17T10:59",
- "banco_recebedor": "Banco Aurora",
+ "valor": 290.0,
+ "pago_em": "2026-10-07T17:05",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "curto"
+  "giria"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "830 reais",
-  "chave": "(83)983884209"
+  "valor": "290 reais",
+  "chave": "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b"
  },
  "permitidos": {
   "chave": [
-   "83983884209"
+   "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b"
   ],
   "conta": [
-   "AUR-0026-0401506-3"
+   "LIT-0005-0496881-9"
   ],
   "telefone_vitima": [
-   "83987214619"
+   "81986020495"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.889.197-**"
+   "***.255.800-**"
   ]
  },
  "limite_caracteres": 2000

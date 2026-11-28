@@ -1,34 +1,36 @@
 {
  "id": "MED-0073",
  "tipo": "contestacao",
- "golpe": "falso_ingresso",
- "rede": null,
- "historia": {},
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "videogame com dois controles",
+  "preco_anunciado": 1500
+ },
  "persona": null,
  "vitima": {
-  "nome": "Priscila Freitas Cavalcanti",
-  "genero": "F"
+  "nome": "Roberto Rodrigues Medeiros",
+  "genero": "M"
  },
- "valor": 240.0,
- "pago_em": "2026-09-13T22:30",
- "banco_recebedor": "Banco Serra",
+ "valor": 750.0,
+ "pago_em": "2026-11-09T22:58",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
   "formal"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "240 reais",
-  "nome": "Karina Cavalcanti Costa"
+  "valor": "750 reais"
  },
  "permitidos": {
   "chave": [
-   "83990306629"
+   "83983884209"
   ],
   "conta": [
-   "SER-0016-0750938-6"
+   "AUR-0026-0401506-3"
   ],
   "telefone_vitima": [
-   "83994056498"
+   "84989368416"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +41,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.862.228-**"
+   "***.889.197-**"
   ]
  },
  "limite_caracteres": 2000

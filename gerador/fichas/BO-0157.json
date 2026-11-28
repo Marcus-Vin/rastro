@@ -1,0 +1,61 @@
+{
+ "id": "BO-0157",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Eduardo Moura Batista",
+  "genero": "M"
+ },
+ "valor": 2720.0,
+ "pago_em": "2026-10-30T14:38",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-10-31",
+ "estilo": [
+  "formal",
+  "minusculo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "gabriela.loja53@mail.com",
+  "nome": "Gabriela",
+  "valor": "2720 reais"
+ },
+ "frases_golpista": [
+  "rendimento garantido de 5% ao dia",
+  "quanto mais você coloca, mais o robô rende"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "gabriela.loja53@mail.com"
+  ],
+  "conta": [
+   "AUR-0006-0041498-8"
+  ],
+  "cpf": [
+   "***.939.600-**"
+  ],
+  "telefone_vitima": [
+   "81982003971"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 2.720,00\nPara: GABRIELA MONTEIRO LIMA\nBANCO AURORA\nAgência: 0006 Conta: 0041498-8\n30/10/2026 14:38\nID da transação: E99000001202610301438AN0XQ6XMPJN"
+  }
+ ]
+}

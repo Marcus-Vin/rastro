@@ -1,47 +1,53 @@
 {
  "id": "BO-0028",
  "tipo": "bo",
- "golpe": "falsa_central",
- "rede": "R-2",
- "historia": {},
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
  "persona": null,
  "vitima": {
-  "nome": "André Freitas Correia",
+  "nome": "Carlos Pereira Almeida",
   "genero": "M"
  },
- "valor": 2910.0,
- "pago_em": "2026-09-30T16:06",
+ "valor": 780.0,
+ "pago_em": "2026-09-08T11:07",
  "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Cabedelo",
- "registrado_em": "2026-10-01",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-09-11",
  "estilo": [
-  "minusculo",
-  "curto"
+  "giria",
+  "longo"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "conta": "agência 22, conta 959032-5",
-  "nome": "Roberto",
-  "valor": "2.910 reais"
+  "chave": "BEATRIZ.NEGOCIOS67@CORREIO.NET",
+  "nome": "BEATRIZ L. SOUZA",
+  "banco": "Banco Aurora",
+  "valor": "780 reais",
+  "telefone_vitima": "83 98848-9486",
+  "sac_banco_vitima": "0800 733 2200",
+  "central_feiraja": "(11) 3090-4412"
  },
  "frases_golpista": [
-  "é um procedimento padrão de segurança",
-  "precisamos transferir seu saldo para uma conta segura"
+  "preço baixo pq preciso vender rapido"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "08f0ec3b-611c-e71d-a182-46f850271622"
+   "beatriz.negocios67@correio.net"
   ],
   "conta": [
-   "AUR-0022-0959032-5"
+   "AUR-0014-0428456-7"
   ],
   "cpf": [
-   "***.169.764-**"
+   "***.612.253-**"
   ],
   "telefone_vitima": [
-   "83989370721"
+   "83988489486"
   ],
   "sac": [
    "0800 701 1100",
@@ -52,5 +58,10 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 08/09/2026 11:07\nValor: R$ 780,00\nDestino: BEATRIZ LIMA SOUZA\nCPF: ***.612.253-**\nInstituição: BANCO AURORA\nChave Pix: beatriz.negocios67@correio.net\nID: E99000003202609081107ES7QMZ5ET0N"
+  }
+ ]
 }

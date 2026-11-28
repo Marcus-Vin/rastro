@@ -1,53 +1,46 @@
 {
  "id": "BO-0107",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
- },
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Edson Gomes Carvalho",
-  "genero": "M"
+  "nome": "Simone Ribeiro Brito",
+  "genero": "F"
  },
- "valor": 940.0,
- "pago_em": "2026-11-05T16:48",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Jaguaribe",
- "registrado_em": "2026-11-10",
+ "valor": 1080.0,
+ "pago_em": "2026-10-24T20:52",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-10-25",
  "estilo": [
   "curto"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "nome": "FERNANDA R ALMEIDA",
-  "banco": "bco aurora",
-  "valor": "940 reais",
-  "hora": "15:48",
-  "central_feiraja": "(11) 3090-4412"
+  "chave": "18bde9e0905ef6a6efa523c2f3d5a010",
+  "nome": "R. S. MONTEIRO",
+  "banco": "banco serra",
+  "valor": "1.080 reais"
  },
  "frases_golpista": [
-  "só consigo mostrar depois do sinal, to viajando"
+  "a casa tem vista pro mar, só mais uma data livre"
  ],
- "erro_corrigido_pelo_comprovante": {
-  "campo": "hora",
-  "escrito_no_texto": "15:48"
- },
+ "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83983884209"
+   "18bde9e0-905e-f6a6-efa5-23c2f3d5a010"
   ],
   "conta": [
-   "AUR-0026-0401506-3"
+   "SER-0019-0318835-6"
   ],
   "cpf": [
-   "***.889.197-**"
+   "***.881.227-**"
   ],
   "telefone_vitima": [
-   "84997691893"
+   "81991274588"
   ],
   "sac": [
    "0800 701 1100",
@@ -58,10 +51,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "Pix enviado\nR$ 940,00\nPara: FERNANDA RODRIGUES ALMEIDA\nBANCO AURORA\nAgência: 0026 Conta: 0401506-3\n05/11/2026 16:48\nID da transação: E99000002202611051648X48J7SL1138"
-  }
- ]
+ "anexos": []
 }

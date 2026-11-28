@@ -1,33 +1,36 @@
 {
  "id": "MED-0055",
  "tipo": "contestacao",
- "golpe": "falso_parente",
- "rede": null,
- "historia": {},
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "celular top de linha",
+  "preco_anunciado": 1900
+ },
  "persona": null,
  "vitima": {
-  "nome": "Antônio Batista Correia",
+  "nome": "Paulo Souza Barbosa",
   "genero": "M"
  },
- "valor": 1450.0,
- "pago_em": "2026-10-02T14:13",
+ "valor": 780.0,
+ "pago_em": "2026-11-25T19:34",
  "banco_recebedor": "Banco Serra",
  "estilo": [
-  "formal"
+  "minusculo"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 1.450"
+  "valor": "R$ 780"
  },
  "permitidos": {
   "chave": [
-   "84982630290"
+   "83990907902"
   ],
   "conta": [
-   "SER-0027-0983662-2"
+   "SER-0026-0951163-2"
   ],
   "telefone_vitima": [
-   "84988246392"
+   "83984750320"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +41,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.435.673-**"
+   "***.456.597-**"
   ]
  },
  "limite_caracteres": 2000

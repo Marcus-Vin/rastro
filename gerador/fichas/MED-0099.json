@@ -1,37 +1,33 @@
 {
  "id": "MED-0099",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 160 cilindradas 2019",
-  "preco_anunciado": 3500
- },
- "persona": null,
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Aline Melo Rodrigues",
-  "genero": "F"
+  "nome": "Paulo Vieira Dias",
+  "genero": "M"
  },
- "valor": 760.0,
- "pago_em": "2026-11-09T14:59",
- "banco_recebedor": "Banco Aurora",
+ "valor": 110.0,
+ "pago_em": "2026-09-18T16:47",
+ "banco_recebedor": "Banco Serra",
  "estilo": [
-  "longo"
+  "formal"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 760,00",
-  "chave": "+55 83 98388-4209"
+  "valor": "110 reais"
  },
  "permitidos": {
   "chave": [
-   "83983884209"
+   "83987024856"
   ],
   "conta": [
-   "AUR-0026-0401506-3"
+   "SER-0022-0974425-4"
   ],
   "telefone_vitima": [
-   "83994981558"
+   "83997418475"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.889.197-**"
+   "***.877.320-**"
   ]
  },
  "limite_caracteres": 2000

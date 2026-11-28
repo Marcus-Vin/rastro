@@ -2,36 +2,35 @@
  "id": "MED-0003",
  "tipo": "contestacao",
  "golpe": "anuncio_falso",
- "rede": "R-1",
+ "rede": null,
  "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
+  "produto": "bicicleta elétrica",
+  "preco_anunciado": 2100
  },
  "persona": null,
  "vitima": {
-  "nome": "Rosângela Souza Almeida",
+  "nome": "Luciana Nascimento Souza",
   "genero": "F"
  },
- "valor": 620.0,
- "pago_em": "2026-11-24T22:20",
- "banco_recebedor": "Banco Serra",
+ "valor": 650.0,
+ "pago_em": "2026-10-02T10:36",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "formal"
+  "minusculo"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "620 reais",
-  "chave": "83 99090-7902"
+  "valor": "R$ 650"
  },
  "permitidos": {
   "chave": [
-   "83990907902"
+   "sergio.pix63@mail.com"
   ],
   "conta": [
-   "SER-0026-0951163-2"
+   "LIT-0022-0469505-3"
   ],
   "telefone_vitima": [
-   "84984125118"
+   "83991023087"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +41,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.456.597-**"
+   "***.525.413-**"
   ]
  },
  "limite_caracteres": 2000

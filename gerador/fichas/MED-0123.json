@@ -1,0 +1,45 @@
+{
+ "id": "MED-0123",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Joana Souza Almeida",
+  "genero": "F"
+ },
+ "valor": 1810.0,
+ "pago_em": "2026-10-31T12:42",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 1810"
+ },
+ "permitidos": {
+  "chave": [
+   "83983429912"
+  ],
+  "conta": [
+   "AUR-0001-0154116-4"
+  ],
+  "telefone_vitima": [
+   "83997315851"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.461.835-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

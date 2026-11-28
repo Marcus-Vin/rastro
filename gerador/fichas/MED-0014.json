@@ -1,36 +1,34 @@
 {
  "id": "MED-0014",
  "tipo": "contestacao",
- "golpe": "desacordo_comercial",
+ "golpe": "falso_aluguel",
  "rede": null,
- "historia": {
-  "produto": "ventilador",
-  "loja": "JOSE CARLOS ARAUJO"
- },
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Isabela Dias Rocha",
+  "nome": "Isabela Rodrigues Vieira",
   "genero": "F"
  },
- "valor": 240.0,
- "pago_em": "2026-10-22T21:22",
+ "valor": 750.0,
+ "pago_em": "2026-11-15T19:38",
  "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "formal"
+  "minusculo"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 240"
+  "valor": "R$ 750",
+  "chave": "Ricardo.loja21@correio.net"
  },
  "permitidos": {
   "chave": [
-   "jose.negocios82@correio.net"
+   "ricardo.loja21@correio.net"
   ],
   "conta": [
-   "AUR-0029-0749257-2"
+   "AUR-0026-0508111-3"
   ],
   "telefone_vitima": [
-   "84984616203"
+   "81997408071"
   ],
   "sac": [
    "0800 701 1100",
@@ -41,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.480.233-**"
+   "***.831.518-**"
   ]
  },
  "limite_caracteres": 2000

@@ -4,34 +4,35 @@
  "golpe": "anuncio_falso",
  "rede": "R-1",
  "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
  },
  "persona": null,
  "vitima": {
-  "nome": "Antônio Barbosa Pereira",
+  "nome": "José Costa Batista",
   "genero": "M"
  },
- "valor": 760.0,
- "pago_em": "2026-11-14T18:41",
- "banco_recebedor": "Banco Litoral",
+ "valor": 980.0,
+ "pago_em": "2026-11-07T19:23",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "giria"
+  "curto"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "760 reais",
-  "nome": "Mariana Monteiro"
+  "valor": "R$ 980",
+  "nome": "Marcos Silva Lima",
+  "chave": "83.99123.4567"
  },
  "permitidos": {
   "chave": [
-   "83994536202"
+   "83991234567"
   ],
   "conta": [
-   "LIT-0020-0390801-1"
+   "AUR-0001-0045123-9"
   ],
   "telefone_vitima": [
-   "83985106874"
+   "83986604861"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +43,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.720.670-**"
+   "***.123.456-**"
   ]
  },
  "limite_caracteres": 2000

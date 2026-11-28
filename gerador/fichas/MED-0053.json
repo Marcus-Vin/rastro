@@ -1,34 +1,37 @@
 {
  "id": "MED-0053",
  "tipo": "contestacao",
- "golpe": "falsa_central",
- "rede": "R-2",
- "historia": {},
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
  "persona": null,
  "vitima": {
-  "nome": "José Ribeiro Costa",
-  "genero": "M"
+  "nome": "Gabriela Carvalho Monteiro",
+  "genero": "F"
  },
- "valor": 2160.0,
- "pago_em": "2026-10-08T13:06",
- "banco_recebedor": "Banco Aurora",
+ "valor": 900.0,
+ "pago_em": "2026-11-13T21:07",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "longo"
+  "curto"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "2160 reais",
-  "nome": "R. N. LIMA"
+  "valor": "900 reais",
+  "nome": "beatriz pinto vieira"
  },
  "permitidos": {
   "chave": [
-   "08f0ec3b-611c-e71d-a182-46f850271622"
+   "7366cdcf-1ba1-cde1-1df5-1cf198d4af11"
   ],
   "conta": [
-   "AUR-0022-0959032-5"
+   "LIT-0029-0397765-5"
   ],
   "telefone_vitima": [
-   "84993262893"
+   "83998430894"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +42,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.169.764-**"
+   "***.947.190-**"
   ]
  },
  "limite_caracteres": 2000

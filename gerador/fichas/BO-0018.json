@@ -1,52 +1,45 @@
 {
  "id": "BO-0018",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": null,
- "historia": {
-  "produto": "notebook gamer",
-  "preco_anunciado": 2400
- },
- "persona": null,
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Fábio Medeiros Carvalho",
-  "genero": "M"
+  "nome": "Joana Souza Monteiro",
+  "genero": "F"
  },
- "valor": 910.0,
- "pago_em": "2026-10-18T15:36",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Santa Rita",
- "registrado_em": "2026-10-20",
+ "valor": 190.0,
+ "pago_em": "2026-10-28T20:54",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-10-30",
  "estilo": [
-  "minusculo"
+  "hora_aproximada",
+  "formal"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "D9F5DD9F-93B0-82D3-A682-165EDC26C8DF",
-  "nome": "thiago correia costa",
-  "banco": "serra",
-  "valor": "910 reais",
-  "telefone_vitima": "84 9 9044 7763",
-  "sac_banco_vitima": "0800 701 1100",
-  "central_feiraja": "(11) 3090-4412"
+  "conta": "agência 5, conta 496881-9",
+  "valor": "R$ 190"
  },
  "frases_golpista": [
-  "faz o pix que amanhã cedo eu te entrego"
+  "pra liberar o saque precisa pagar a taxa de ativação da conta"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "d9f5dd9f-93b0-82d3-a682-165edc26c8df"
+   "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b"
   ],
   "conta": [
-   "SER-0029-0866920-4"
+   "LIT-0005-0496881-9"
   ],
   "cpf": [
-   "***.321.619-**"
+   "***.255.800-**"
   ],
   "telefone_vitima": [
-   "84990447763"
+   "83991317373"
   ],
   "sac": [
    "0800 701 1100",

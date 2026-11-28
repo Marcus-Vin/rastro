@@ -1,36 +1,33 @@
 {
  "id": "MED-0047",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "bicicleta elétrica",
-  "preco_anunciado": 2100
- },
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Larissa Araújo Almeida",
-  "genero": "F"
+  "nome": "Luiz Dias Pereira",
+  "genero": "M"
  },
- "valor": 860.0,
- "pago_em": "2026-11-26T18:14",
- "banco_recebedor": "Banco Serra",
+ "valor": 1210.0,
+ "pago_em": "2026-10-08T11:29",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "formal"
+  "curto"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 860"
+  "valor": "1.210 reais"
  },
  "permitidos": {
   "chave": [
-   "83990907902"
+   "83997076279"
   ],
   "conta": [
-   "SER-0026-0951163-2"
+   "LIT-0011-0946124-7"
   ],
   "telefone_vitima": [
-   "83995434275"
+   "84982437518"
   ],
   "sac": [
    "0800 701 1100",
@@ -41,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.456.597-**"
+   "***.592.445-**"
   ]
  },
  "limite_caracteres": 2000

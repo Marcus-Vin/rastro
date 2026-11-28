@@ -1,50 +1,47 @@
 {
  "id": "BO-0021",
  "tipo": "bo",
- "golpe": "encomenda",
- "rede": null,
+ "golpe": "falsa_central",
+ "rede": "R-2",
  "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Edson Rocha Batista",
-  "genero": "M"
+  "nome": "Rosângela Medeiros Pereira",
+  "genero": "F"
  },
- "valor": 110.05,
- "pago_em": "2026-09-01T15:47",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Tambaú",
- "registrado_em": "2026-09-04",
+ "valor": 2470.0,
+ "pago_em": "2026-09-23T11:25",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-09-25",
  "estilo": [
-  "curto"
+  "formal"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "conta": "banco serra ag 12 cc 834472-6",
-  "nome": "OTAVIO A TEIXEIRA",
-  "valor": "110,05",
-  "hora": "13:47"
+  "chave": "aline.ofertas19 @ caixapostal.com",
+  "nome": "ALINE SANTOS OLIVEIRA",
+  "banco": "bc litoral",
+  "valor": "R$ 2470"
  },
  "frases_golpista": [
-  "sua encomenda está retida, pague a taxa de liberação",
-  "após o pagamento a entrega é feita em 24 horas"
+  "é um procedimento padrão de segurança",
+  "não desligue, estou com o setor de fraudes na linha"
  ],
- "erro_corrigido_pelo_comprovante": {
-  "campo": "hora",
-  "escrito_no_texto": "13:47"
- },
+ "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "otavio.negocios97@mail.com"
+   "aline.ofertas19@caixapostal.com"
   ],
   "conta": [
-   "SER-0012-0834472-6"
+   "LIT-0026-0032464-7"
   ],
   "cpf": [
-   "***.543.277-**"
+   "***.449.261-**"
   ],
   "telefone_vitima": [
-   "83996526597"
+   "83994345250"
   ],
   "sac": [
    "0800 701 1100",
@@ -55,10 +52,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "Pix enviado\nR$ 110,05\nPara: OTAVIO ARAUJO TEIXEIRA\nBANCO SERRA\nAgência: 0012 Conta: 0834472-6\n01/09/2026 15:47\nID da transação: E99000001202609011547DF3HYSTBU7Z"
-  }
- ]
+ "anexos": []
 }

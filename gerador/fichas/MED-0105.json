@@ -1,36 +1,33 @@
 {
  "id": "MED-0105",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "celular top de linha",
-  "preco_anunciado": 1900
- },
- "persona": null,
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Paulo Souza Barbosa",
-  "genero": "M"
+  "nome": "Helena Freitas Costa",
+  "genero": "F"
  },
- "valor": 780.0,
- "pago_em": "2026-11-25T19:34",
- "banco_recebedor": "Banco Serra",
+ "valor": 2900.0,
+ "pago_em": "2026-09-26T17:06",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "formal"
+  "minusculo"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 780,00"
+  "valor": "R$ 2900"
  },
  "permitidos": {
   "chave": [
-   "83990907902"
+   "83987073792"
   ],
   "conta": [
-   "SER-0026-0951163-2"
+   "AUR-0011-0161436-9"
   ],
   "telefone_vitima": [
-   "83984750320"
+   "83987536347"
   ],
   "sac": [
    "0800 701 1100",
@@ -41,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.456.597-**"
+   "***.697.706-**"
   ]
  },
  "limite_caracteres": 2000

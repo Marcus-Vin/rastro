@@ -1,0 +1,49 @@
+{
+ "id": "MED-0127",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Adriana Araújo Gomes",
+  "genero": "F"
+ },
+ "valor": 950.0,
+ "pago_em": "2026-09-22T11:21",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 950",
+  "chave": "f1476fde-3c2a-7aeb-a84b-18d24c6099ac"
+ },
+ "permitidos": {
+  "chave": [
+   "f1476fde-3c2a-7aeb-a84b-18d24c6099ac"
+  ],
+  "conta": [
+   "SER-0029-0636427-4"
+  ],
+  "telefone_vitima": [
+   "84989424347"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.293.115-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

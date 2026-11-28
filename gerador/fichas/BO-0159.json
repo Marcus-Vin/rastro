@@ -1,0 +1,54 @@
+{
+ "id": "BO-0159",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Natália Barbosa Cavalcanti",
+  "genero": "F"
+ },
+ "valor": 890.0,
+ "pago_em": "2026-11-07T13:00",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Cabedelo",
+ "registrado_em": "2026-11-17",
+ "estilo": [
+  "hora_aproximada"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "conta": "ag 11 conta 161436-9",
+  "valor": "890 reais"
+ },
+ "frases_golpista": [
+  "rendimento garantido de 5% ao dia",
+  "é o último lote do robô de investimento"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83987073792"
+  ],
+  "conta": [
+   "AUR-0011-0161436-9"
+  ],
+  "cpf": [
+   "***.697.706-**"
+  ],
+  "telefone_vitima": [
+   "83981485786"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

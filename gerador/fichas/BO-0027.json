@@ -6,41 +6,40 @@
  "historia": {},
  "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Daniela Brito Rocha",
-  "genero": "F"
+  "nome": "Leonardo Brito Silva",
+  "genero": "M"
  },
- "valor": 1760.0,
- "pago_em": "2026-11-11T20:48",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Bayeux",
- "registrado_em": "2026-11-12",
+ "valor": 2110.0,
+ "pago_em": "2026-10-20T18:08",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-10-30",
  "estilo": [
-  "longo"
+  "formal"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "f48cec787265f93a37bc1b99d2b193d1",
-  "nome": "Vanessa",
-  "banco": "Banco Litoral",
-  "valor": "R$ 1.760"
+  "chave": "Gabriela.loja53@mail.com",
+  "nome": "G. M. LIMA",
+  "valor": "2110 reais"
  },
  "frases_golpista": [
-  "pra sacar precisa pagar o imposto da operação antes"
+  "rendimento garantido de 5% ao dia"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "f48cec78-7265-f93a-37bc-1b99d2b193d1"
+   "gabriela.loja53@mail.com"
   ],
   "conta": [
-   "LIT-0012-0959082-2"
+   "AUR-0006-0041498-8"
   ],
   "cpf": [
-   "***.965.666-**"
+   "***.939.600-**"
   ],
   "telefone_vitima": [
-   "81991047871"
+   "84999338803"
   ],
   "sac": [
    "0800 701 1100",
@@ -51,10 +50,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 11/11/2026 20:48\nValor: R$ 1.760,00\nDestino: VANESSA MONTEIRO RODRIGUES\nCPF: ***.965.666-**\nInstituição: BANCO LITORAL\nChave Pix: f48cec78-7265-f93a-37bc-1b99d2b193d1\nID: E99000002202611112048QMPPKYHPW5F"
-  }
- ]
+ "anexos": []
 }

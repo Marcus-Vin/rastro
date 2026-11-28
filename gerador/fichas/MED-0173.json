@@ -1,0 +1,46 @@
+{
+ "id": "MED-0173",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Otávio Nascimento Cavalcanti",
+  "genero": "M"
+ },
+ "valor": 2950.0,
+ "pago_em": "2026-10-10T22:54",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "2.950 reais",
+  "chave": "08f0ec3b-611c-e71d-a182-46f850271622"
+ },
+ "permitidos": {
+  "chave": [
+   "08f0ec3b-611c-e71d-a182-46f850271622"
+  ],
+  "conta": [
+   "AUR-0022-0959032-5"
+  ],
+  "telefone_vitima": [
+   "83986276042"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.169.764-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

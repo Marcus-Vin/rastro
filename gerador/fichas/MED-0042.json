@@ -1,37 +1,36 @@
 {
  "id": "MED-0042",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
+ "golpe": "desacordo_comercial",
  "rede": null,
  "historia": {
-  "produto": "videogame com dois controles",
-  "preco_anunciado": 1500
+  "produto": "kit de panelas",
+  "loja": "MARIA DAS GRACAS FARIAS"
  },
  "persona": null,
  "vitima": {
-  "nome": "Leonardo Brito Silva",
-  "genero": "M"
+  "nome": "Patrícia Dias Barbosa",
+  "genero": "F"
  },
- "valor": 1000.0,
- "pago_em": "2026-10-27T09:53",
+ "valor": 380.0,
+ "pago_em": "2026-11-07T16:53",
  "banco_recebedor": "Banco Serra",
  "estilo": [
   "formal"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "1000 reais",
-  "nome": "Eduardo Dias Medeiros"
+  "valor": "380 reais"
  },
  "permitidos": {
   "chave": [
-   "eduardo.pix39@caixapostal.com"
+   "maria.vendas58@caixapostal.com"
   ],
   "conta": [
-   "SER-0001-0769624-6"
+   "SER-0010-0405306-5"
   ],
   "telefone_vitima": [
-   "84981498533"
+   "84984485648"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +41,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.705.943-**"
+   "***.558.122-**"
   ]
  },
  "limite_caracteres": 2000

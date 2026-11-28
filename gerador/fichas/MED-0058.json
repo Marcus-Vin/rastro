@@ -1,33 +1,34 @@
 {
  "id": "MED-0058",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-3",
+ "golpe": "falsa_central",
+ "rede": "R-2",
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Natália Vieira Brito",
+  "nome": "Rosângela Medeiros Pereira",
   "genero": "F"
  },
- "valor": 330.0,
- "pago_em": "2026-09-22T20:23",
- "banco_recebedor": "Banco Serra",
+ "valor": 2470.0,
+ "pago_em": "2026-09-23T11:25",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "longo"
+  "giria"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 330,00"
+  "valor": "R$ 2470",
+  "nome": "A. S. OLIVEIRA"
  },
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "aline.ofertas19@caixapostal.com"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "LIT-0026-0032464-7"
   ],
   "telefone_vitima": [
-   "83997536928"
+   "83994345250"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.449.261-**"
   ]
  },
  "limite_caracteres": 2000

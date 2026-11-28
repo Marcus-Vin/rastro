@@ -1,0 +1,61 @@
+{
+ "id": "BO-0163",
+ "tipo": "bo",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Felipe Araújo Cavalcanti",
+  "genero": "M"
+ },
+ "valor": 86.53,
+ "pago_em": "2026-10-29T10:40",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-10-30",
+ "estilo": [
+  "erros_digitacao",
+  "hora_aproximada"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "fba5d385-0a41-a963-10b4-d2c6832161ac",
+  "nome": "Joana",
+  "banco": "bc litoral",
+  "valor": "R$ 86,53"
+ },
+ "frases_golpista": [
+  "sua encomenda está retida, pague a taxa de liberação"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "fba5d385-0a41-a963-10b4-d2c6832161ac"
+  ],
+  "conta": [
+   "LIT-0019-0274591-4"
+  ],
+  "cpf": [
+   "***.249.938-**"
+  ],
+  "telefone_vitima": [
+   "83982401541"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 29/10/2026 10:40\nValor: R$ 86,53\nDestino: JOANA MOURA MEDEIROS\nCPF: ***.249.938-**\nInstituição: BANCO LITORAL\nChave Pix: fba5d385-0a41-a963-10b4-d2c6832161ac\nID: E99000003202610291040BN2JARJ8TLB"
+  }
+ ]
+}

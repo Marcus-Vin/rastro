@@ -2,37 +2,36 @@
  "id": "MED-0078",
  "tipo": "contestacao",
  "golpe": "anuncio_falso",
- "rede": "R-1",
+ "rede": null,
  "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
  },
  "persona": null,
  "vitima": {
-  "nome": "Henrique Carvalho Brito",
+  "nome": "Jorge Rodrigues Souza",
   "genero": "M"
  },
- "valor": 910.0,
- "pago_em": "2026-11-02T19:52",
- "banco_recebedor": "Banco Serra",
+ "valor": 1000.0,
+ "pago_em": "2026-10-29T22:20",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
   "longo"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 910",
-  "nome": "Vanessa Freitas",
-  "chave": "83 9 9538 2758"
+  "valor": "R$ 1.000",
+  "chave": "B9A75E78-CB4D-5E00-1ACA-1E3162A070D2"
  },
  "permitidos": {
   "chave": [
-   "83995382758"
+   "b9a75e78-cb4d-5e00-1aca-1e3162a070d2"
   ],
   "conta": [
-   "SER-0020-0742878-3"
+   "AUR-0015-0775893-3"
   ],
   "telefone_vitima": [
-   "83984511006"
+   "83999515857"
   ],
   "sac": [
    "0800 701 1100",
@@ -43,7 +42,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.549.339-**"
+   "***.116.665-**"
   ]
  },
  "limite_caracteres": 2000

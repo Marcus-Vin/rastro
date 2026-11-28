@@ -1,34 +1,34 @@
 {
  "id": "MED-0009",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-3",
+ "golpe": "encomenda",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Bruno Costa Rocha",
-  "genero": "M"
+  "nome": "Vanessa Medeiros Cavalcanti",
+  "genero": "F"
  },
- "valor": 250.0,
- "pago_em": "2026-09-29T20:00",
- "banco_recebedor": "Banco Serra",
+ "valor": 125.01,
+ "pago_em": "2026-10-20T10:28",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
   "longo"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 250",
-  "nome": "edson lima farias"
+  "valor": "125,01",
+  "nome": "F. P. RIBEIRO"
  },
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "83991070592"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "LIT-0024-0224015-8"
   ],
   "telefone_vitima": [
-   "83994140158"
+   "81991882052"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.157.531-**"
   ]
  },
  "limite_caracteres": 2000

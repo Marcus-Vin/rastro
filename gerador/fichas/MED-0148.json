@@ -1,0 +1,48 @@
+{
+ "id": "MED-0148",
+ "tipo": "contestacao",
+ "golpe": "desacordo_comercial",
+ "rede": null,
+ "historia": {
+  "produto": "ventilador",
+  "loja": "JOSE CARLOS ARAUJO"
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Aline Barbosa Rodrigues",
+  "genero": "F"
+ },
+ "valor": 100.0,
+ "pago_em": "2026-11-04T18:29",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 100,00"
+ },
+ "permitidos": {
+  "chave": [
+   "jose.vendas86@correio.net"
+  ],
+  "conta": [
+   "AUR-0007-0914225-7"
+  ],
+  "telefone_vitima": [
+   "83990251594"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.532.219-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

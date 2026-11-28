@@ -1,37 +1,34 @@
 {
  "id": "MED-0070",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 160 cilindradas 2019",
-  "preco_anunciado": 3500
- },
- "persona": null,
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Nelson Melo Freitas",
+  "nome": "Igor Carvalho Rocha",
   "genero": "M"
  },
- "valor": 830.0,
- "pago_em": "2026-11-13T10:25",
+ "valor": 1920.0,
+ "pago_em": "2026-10-23T14:45",
  "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "giria"
+  "longo"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "830 reais",
-  "nome": "Mateus"
+  "valor": "R$ 1.920",
+  "nome": "Fernanda"
  },
  "permitidos": {
   "chave": [
-   "17b3f6f8-b137-ddda-52a7-6d045cc89778"
+   "83987073792"
   ],
   "conta": [
-   "AUR-0001-0680839-6"
+   "AUR-0011-0161436-9"
   ],
   "telefone_vitima": [
-   "81994616324"
+   "81990290666"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.971.583-**"
+   "***.697.706-**"
   ]
  },
  "limite_caracteres": 2000

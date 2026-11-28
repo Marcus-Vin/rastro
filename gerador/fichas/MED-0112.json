@@ -1,36 +1,33 @@
 {
  "id": "MED-0112",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
- },
- "persona": null,
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Aline Farias Carvalho",
-  "genero": "F"
+  "nome": "Gustavo Souza Almeida",
+  "genero": "M"
  },
- "valor": 860.0,
- "pago_em": "2026-11-20T22:28",
- "banco_recebedor": "Banco Litoral",
+ "valor": 230.0,
+ "pago_em": "2026-11-05T16:16",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
   "curto"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 860"
+  "valor": "230 reais"
  },
  "permitidos": {
   "chave": [
-   "7366cdcf-1ba1-cde1-1df5-1cf198d4af11"
+   "severino.pix7@correio.net"
   ],
   "conta": [
-   "LIT-0029-0397765-5"
+   "AUR-0030-0730826-5"
   ],
   "telefone_vitima": [
-   "84995000409"
+   "81988159237"
   ],
   "sac": [
    "0800 701 1100",
@@ -41,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.947.190-**"
+   "***.225.541-**"
   ]
  },
  "limite_caracteres": 2000

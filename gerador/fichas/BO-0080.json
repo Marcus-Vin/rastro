@@ -1,47 +1,51 @@
 {
  "id": "BO-0080",
  "tipo": "bo",
- "golpe": "falso_investimento",
- "rede": null,
- "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
  "vitima": {
-  "nome": "Wagner Nascimento Farias",
+  "nome": "Eduardo Nascimento Melo",
   "genero": "M"
  },
- "valor": 2710.0,
- "pago_em": "2026-11-21T20:30",
+ "valor": 600.0,
+ "pago_em": "2026-10-30T21:16",
  "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Mangabeira",
- "registrado_em": "2026-11-26",
+ "delegacia": "DP Cristo Redentor",
+ "registrado_em": "2026-11-01",
  "estilo": [
-  "erros_digitacao",
-  "hora_aproximada"
+  "curto"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "f43c2d25-607b-1ce5-c0f6-2428832a3c5c",
-  "nome": "JOANA S RIBEIRO",
-  "banco": "litoral",
-  "valor": "2.710 reais"
+  "chave": "JP.OFERTAS.VENDAS@MAIL.COM",
+  "nome": "Joao Pereira Souza",
+  "banco": "bc litoral",
+  "valor": "R$ 600",
+  "central_feiraja": "(11) 3090-4412"
  },
  "frases_golpista": [
-  "rendimento garantido de 5% ao dia"
+  "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+  "manda o sinal que eu seguro pra vc"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "f43c2d25-607b-1ce5-c0f6-2428832a3c5c"
+   "jp.ofertas.vendas@mail.com"
   ],
   "conta": [
-   "LIT-0004-0352837-9"
+   "LIT-0002-0099881-1"
   ],
   "cpf": [
-   "***.365.630-**"
+   "***.554.210-**"
   ],
   "telefone_vitima": [
-   "83992544368"
+   "81986526629"
   ],
   "sac": [
    "0800 701 1100",
@@ -55,7 +59,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Pix enviado\nR$ 2.710,00\nPara: JOANA SOUZA RIBEIRO\nBANCO LITORAL\nAgência: 0004 Conta: 0352837-9\n21/11/2026 20:30\nID da transação: E990000012026112120306UWK1Y5CRSK"
+   "texto": "Comprovante Pix\nValor: R$ 600,00\nData: 30/10/2026 21:16\nRecebedor: JOAO PEREIRA SOUZA\nCPF/CNPJ: ***.554.210-**\nInstituição: Banco Litoral\nChave: jp.ofertas.vendas@mail.com\nE2E: E99000002202610302116VJ44GXD6WH9"
   }
  ]
 }

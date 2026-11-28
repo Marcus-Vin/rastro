@@ -1,46 +1,46 @@
 {
  "id": "BO-0004",
  "tipo": "bo",
- "golpe": "falso_investimento",
- "rede": "R-6",
+ "golpe": "encomenda",
+ "rede": null,
  "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "persona": null,
  "vitima": {
-  "nome": "Karina Brito Pinto",
-  "genero": "F"
+  "nome": "Francisco Souza Almeida",
+  "genero": "M"
  },
- "valor": 2900.0,
- "pago_em": "2026-09-24T09:26",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Tambaú",
- "registrado_em": "2026-09-29",
+ "valor": 154.42,
+ "pago_em": "2026-10-17T19:29",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-10-22",
  "estilo": [
-  "longo",
-  "minusculo"
+  "formal"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "karina.oficial34@mail.com",
-  "banco": "aurora",
-  "valor": "2.900 reais"
+  "chave": "fernanda.vendas53@correio.net",
+  "banco": "bco litoral",
+  "valor": "R$ 154,42"
  },
  "frases_golpista": [
-  "é o último lote do robô de investimento"
+  "após o pagamento a entrega é feita em 24 horas",
+  "sua encomenda está retida, pague a taxa de liberação"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "karina.oficial34@mail.com"
+   "fernanda.vendas53@correio.net"
   ],
   "conta": [
-   "AUR-0028-0255469-1"
+   "LIT-0017-0113136-6"
   ],
   "cpf": [
-   "***.947.132-**"
+   "***.100.887-**"
   ],
   "telefone_vitima": [
-   "83995827076"
+   "83989485796"
   ],
   "sac": [
    "0800 701 1100",
@@ -53,11 +53,8 @@
  },
  "anexos": [
   {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "rendimento garantido de 5% ao dia"
-   ]
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 154,42\nData: 17/10/2026 19:29\nRecebedor: FERNANDA OLIVEIRA SILVA\nCPF/CNPJ: ***.100.887-**\nInstituição: Banco Litoral\nChave: fernanda.vendas53@correio.net\nE2E: E99000002202610171929KSXHK1CNKMA"
   }
  ]
 }

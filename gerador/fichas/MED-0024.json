@@ -6,28 +6,30 @@
  "historia": {},
  "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Rosângela Farias Silva",
+  "nome": "Joana Souza Monteiro",
   "genero": "F"
  },
- "valor": 130.0,
- "pago_em": "2026-10-07T09:23",
- "banco_recebedor": "Banco Aurora",
+ "valor": 190.0,
+ "pago_em": "2026-10-28T20:54",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "curto"
+  "giria"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 130"
+  "valor": "190 reais",
+  "nome": "Fabiana",
+  "chave": "880DDB67-4F91-9F5C-2B30-7EBFB0BEFF0B"
  },
  "permitidos": {
   "chave": [
-   "joana.9625@caixapostal.com"
+   "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b"
   ],
   "conta": [
-   "AUR-0004-0930734-3"
+   "LIT-0005-0496881-9"
   ],
   "telefone_vitima": [
-   "83990615127"
+   "83991317373"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +40,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.926.287-**"
+   "***.255.800-**"
   ]
  },
  "limite_caracteres": 2000

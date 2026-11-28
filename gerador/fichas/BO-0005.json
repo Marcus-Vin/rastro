@@ -1,50 +1,47 @@
 {
  "id": "BO-0005",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 160 cilindradas 2019",
-  "preco_anunciado": 3500
- },
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Eduardo Moura Rodrigues",
-  "genero": "M"
+  "nome": "Fernanda Almeida Souza",
+  "genero": "F"
  },
- "valor": 750.0,
- "pago_em": "2026-11-08T15:48",
+ "valor": 2600.0,
+ "pago_em": "2026-09-30T11:09",
  "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Jaguaribe",
- "registrado_em": "2026-11-13",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-09-30",
  "estilo": [
-  "hora_aproximada",
-  "minusculo"
+  "formal",
+  "longo"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "17b3f6f8-b137-ddda-52a7-6d045cc89778",
-  "nome": "MATEUS MONTEIRO ROCHA",
-  "banco": "aurora",
-  "valor": "750 reais"
+  "chave": "83 9 9368 6811",
+  "nome": "ANDRE R ALMEIDA",
+  "banco": "Banco Aurora",
+  "valor": "R$ 2.600"
  },
  "frases_golpista": [
-  "faz o pix que amanhã cedo eu te entrego"
+  "precisamos transferir seu saldo para uma conta segura"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "17b3f6f8-b137-ddda-52a7-6d045cc89778"
+   "83993686811"
   ],
   "conta": [
-   "AUR-0001-0680839-6"
+   "AUR-0019-0999200-1"
   ],
   "cpf": [
-   "***.971.583-**"
+   "***.379.127-**"
   ],
   "telefone_vitima": [
-   "81995324480"
+   "83998300074"
   ],
   "sac": [
    "0800 701 1100",

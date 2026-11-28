@@ -2,33 +2,32 @@
  "id": "MED-0081",
  "tipo": "contestacao",
  "golpe": "falso_investimento",
- "rede": "R-6",
+ "rede": null,
  "historia": {},
  "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Gabriela Pinto Cavalcanti",
+  "nome": "Sandra Costa Pinto",
   "genero": "F"
  },
- "valor": 1110.0,
- "pago_em": "2026-10-28T16:25",
+ "valor": 1970.0,
+ "pago_em": "2026-11-09T20:51",
  "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "curto"
+  "giria"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 1110",
-  "nome": "vanessa monteiro rodrigues"
+  "valor": "R$ 1970"
  },
  "permitidos": {
   "chave": [
-   "f48cec78-7265-f93a-37bc-1b99d2b193d1"
+   "81988447286"
   ],
   "conta": [
-   "LIT-0012-0959082-2"
+   "LIT-0012-0783821-3"
   ],
   "telefone_vitima": [
-   "83989497046"
+   "83994637756"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.965.666-**"
+   "***.313.342-**"
   ]
  },
  "limite_caracteres": 2000

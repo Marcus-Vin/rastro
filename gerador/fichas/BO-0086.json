@@ -6,23 +6,24 @@
  "historia": {},
  "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Adriana Dias Costa",
+  "nome": "Vanessa Souza Melo",
   "genero": "F"
  },
- "valor": 110.0,
- "pago_em": "2026-10-22T18:20",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Cabedelo",
- "registrado_em": "2026-10-27",
+ "valor": 180.0,
+ "pago_em": "2026-11-05T17:04",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-11-06",
  "estilo": [
-  "formal"
+  "minusculo",
+  "longo"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "tatiane.ofertas5@caixapostal.com",
-  "nome": "Tatiane Costa Nascimento",
-  "banco": "Banco Serra",
-  "valor": "R$ 110,00"
+  "chave": "Severino.pix7@correio.net",
+  "nome": "Severino Araujo",
+  "banco": "bco aurora",
+  "valor": "R$ 180"
  },
  "frases_golpista": [
   "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
@@ -31,16 +32,16 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "tatiane.ofertas5@caixapostal.com"
+   "severino.pix7@correio.net"
   ],
   "conta": [
-   "SER-0017-0033283-4"
+   "AUR-0030-0730826-5"
   ],
   "cpf": [
-   "***.642.757-**"
+   "***.225.541-**"
   ],
   "telefone_vitima": [
-   "83999307956"
+   "83985202291"
   ],
   "sac": [
    "0800 701 1100",
@@ -54,7 +55,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 22/10/2026 18:20\nValor: R$ 110,00\nDestino: TATIANE COSTA NASCIMENTO\nCPF: ***.642.757-**\nInstituição: BANCO SERRA\nChave Pix: tatiane.ofertas5@caixapostal.com\nID: E99000001202610221820N6MKY27R99S"
+   "texto": "Comprovante Pix\nValor: R$ 180,00\nData: 05/11/2026 17:04\nRecebedor: SEVERINO MEDEIROS ARAUJO\nCPF/CNPJ: ***.225.541-**\nInstituição: Banco Aurora\nChave: severino.pix7@correio.net\nE2E: E99000002202611051704H0A2E6MFDMN"
   }
  ]
 }

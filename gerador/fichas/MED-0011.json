@@ -1,34 +1,36 @@
 {
  "id": "MED-0011",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-5",
- "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
- "vitima": {
-  "nome": "José Rodrigues Cavalcanti",
-  "genero": "M"
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
  },
- "valor": 330.0,
- "pago_em": "2026-11-23T14:11",
- "banco_recebedor": "Banco Serra",
+ "persona": null,
+ "vitima": {
+  "nome": "Aline Melo Rodrigues",
+  "genero": "F"
+ },
+ "valor": 760.0,
+ "pago_em": "2026-11-09T14:59",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "minusculo"
+  "formal"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 330",
-  "nome": "Tatiane Costa Nascimento"
+  "valor": "R$ 760"
  },
  "permitidos": {
   "chave": [
-   "tatiane.ofertas5@caixapostal.com"
+   "83983884209"
   ],
   "conta": [
-   "SER-0017-0033283-4"
+   "AUR-0026-0401506-3"
   ],
   "telefone_vitima": [
-   "83984633092"
+   "83994981558"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +41,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.642.757-**"
+   "***.889.197-**"
   ]
  },
  "limite_caracteres": 2000

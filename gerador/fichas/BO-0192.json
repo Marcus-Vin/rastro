@@ -1,0 +1,69 @@
+{
+ "id": "BO-0192",
+ "tipo": "bo",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Tatiane Nascimento Santos",
+  "genero": "F"
+ },
+ "valor": 105.17,
+ "pago_em": "2026-09-16T11:08",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-09-17",
+ "estilo": [
+  "longo",
+  "formal"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "ricardo.negocios38 @ correio.net",
+  "nome": "RICARDO A TEIXEIRA",
+  "banco": "bc aurora",
+  "valor": "105,17"
+ },
+ "frases_golpista": [
+  "o prazo para pagamento vence hoje",
+  "sua encomenda está retida, pague a taxa de liberação"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "ricardo.negocios38@correio.net"
+  ],
+  "conta": [
+   "AUR-0014-0017770-7"
+  ],
+  "cpf": [
+   "***.656.270-**"
+  ],
+  "telefone_vitima": [
+   "83999790448"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 105,17\nData: 16/09/2026 11:08\nRecebedor: RICARDO ALMEIDA TEIXEIRA\nCPF/CNPJ: ***.656.270-**\nInstituição: Banco Aurora\nChave: ricardo.negocios38@correio.net\nE2E: E99000001202609161108ZB8BMS8LV4A"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "o prazo para pagamento vence hoje"
+   ]
+  }
+ ]
+}

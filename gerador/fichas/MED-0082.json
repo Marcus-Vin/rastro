@@ -4,33 +4,34 @@
  "golpe": "anuncio_falso",
  "rede": "R-1",
  "historia": {
-  "produto": "moto 160 cilindradas 2019",
-  "preco_anunciado": 3500
+  "produto": "videogame com dois controles",
+  "preco_anunciado": 1500
  },
  "persona": null,
  "vitima": {
-  "nome": "Thiago Freitas Araújo",
-  "genero": "M"
+  "nome": "Vanessa Melo Brito",
+  "genero": "F"
  },
- "valor": 620.0,
- "pago_em": "2026-11-16T16:17",
- "banco_recebedor": "Banco Litoral",
+ "valor": 640.0,
+ "pago_em": "2026-11-27T17:58",
+ "banco_recebedor": "Banco Serra",
  "estilo": [
-  "formal"
+  "longo"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 620,00"
+  "valor": "R$ 640",
+  "nome": "Diego Pinto"
  },
  "permitidos": {
   "chave": [
-   "7366cdcf-1ba1-cde1-1df5-1cf198d4af11"
+   "83990907902"
   ],
   "conta": [
-   "LIT-0029-0397765-5"
+   "SER-0026-0951163-2"
   ],
   "telefone_vitima": [
-   "83982111141"
+   "83985429743"
   ],
   "sac": [
    "0800 701 1100",
@@ -41,7 +42,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.947.190-**"
+   "***.456.597-**"
   ]
  },
  "limite_caracteres": 2000

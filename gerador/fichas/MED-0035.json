@@ -1,34 +1,34 @@
 {
  "id": "MED-0035",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-3",
+ "golpe": "falso_ingresso",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Henrique Teixeira Carvalho",
-  "genero": "M"
+  "nome": "Mariana Farias Gomes",
+  "genero": "F"
  },
- "valor": 280.0,
- "pago_em": "2026-09-16T10:49",
- "banco_recebedor": "Banco Serra",
+ "valor": 540.0,
+ "pago_em": "2026-09-09T14:00",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "minusculo"
+  "longo"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "280 reais",
-  "nome": "E. L. FARIAS"
+  "valor": "R$ 540",
+  "nome": "J. P. MELO"
  },
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "juliana.oficial71@caixapostal.com"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "LIT-0017-0659441-7"
   ],
   "telefone_vitima": [
-   "83987767553"
+   "81990847054"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.491.776-**"
   ]
  },
  "limite_caracteres": 2000

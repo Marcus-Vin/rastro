@@ -1,51 +1,48 @@
 {
  "id": "BO-0051",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 160 cilindradas 2019",
-  "preco_anunciado": 3500
- },
- "persona": null,
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "José Costa Batista",
-  "genero": "M"
+  "nome": "Débora Batista Farias",
+  "genero": "F"
  },
- "valor": 980.0,
- "pago_em": "2026-11-07T19:23",
+ "valor": 240.0,
+ "pago_em": "2026-10-25T22:28",
  "banco_recebedor": "Banco Aurora",
- "delegacia": "Central de Flagrantes",
- "registrado_em": "2026-11-10",
+ "delegacia": "DP Cabedelo",
+ "registrado_em": "2026-10-25",
  "estilo": [
-  "formal"
+  "longo",
+  "erros_digitacao"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "83 99123-4567",
-  "nome": "marcos silva lima",
-  "banco": "bc aurora",
-  "valor": "R$ 980",
-  "telefone_vitima": "83986604861",
-  "sac_banco_vitima": "0800 733 2200"
+  "conta": "agência 0030 conta 0730826-5",
+  "nome": "S. M. ARAUJO",
+  "valor": "R$ 240,00",
+  "telefone_vitima": "84 98163-5661",
+  "sac_banco_vitima": "0800 721 0000"
  },
  "frases_golpista": [
-  "só consigo mostrar depois do sinal, to viajando"
+  "pra liberar o saque precisa pagar a taxa de ativação da conta"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83991234567"
+   "severino.pix7@correio.net"
   ],
   "conta": [
-   "AUR-0001-0045123-9"
+   "AUR-0030-0730826-5"
   ],
   "cpf": [
-   "***.123.456-**"
+   "***.225.541-**"
   ],
   "telefone_vitima": [
-   "83986604861"
+   "84981635661"
   ],
   "sac": [
    "0800 701 1100",
@@ -59,14 +56,13 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 07/11/2026 19:23\nValor: R$ 980,00\nDestino: MARCOS SILVA LIMA\nCPF: ***.123.456-**\nInstituição: BANCO AURORA\nChave Pix: 83991234567\nID: E99000003202611071923LFHWHMAYF89"
+   "texto": "Comprovante Pix\nValor: R$ 240,00\nData: 25/10/2026 22:28\nRecebedor: SEVERINO MEDEIROS ARAUJO\nCPF/CNPJ: ***.225.541-**\nInstituição: Banco Aurora\nChave: severino.pix7@correio.net\nE2E: E99000002202610252228H3K0Y2N6ME1"
   },
   {
    "tipo": "conversa",
    "escrever": true,
    "obrigatorias": [
-    "só consigo mostrar depois do sinal, to viajando",
-    "83 99123-4567"
+    "todo mundo do grupo já sacou hoje"
    ]
   }
  ]

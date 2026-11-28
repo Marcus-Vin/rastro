@@ -1,47 +1,49 @@
 {
  "id": "BO-0037",
  "tipo": "bo",
- "golpe": "falsa_central",
- "rede": "R-2",
- "historia": {},
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "notebook gamer",
+  "preco_anunciado": 2400
+ },
  "persona": null,
  "vitima": {
-  "nome": "Mateus Pereira Dias",
+  "nome": "Gustavo Nascimento Brito",
   "genero": "M"
  },
- "valor": 2910.0,
- "pago_em": "2026-09-30T10:10",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Tambaú",
- "registrado_em": "2026-10-05",
+ "valor": 910.0,
+ "pago_em": "2026-09-24T20:17",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-09-29",
  "estilo": [
-  "curto",
+  "erros_digitacao",
   "giria"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "ALINE.OFERTAS19@CAIXAPOSTAL.COM",
-  "nome": "A. S. OLIVEIRA",
-  "banco": "Banco Litoral",
-  "valor": "R$ 2.910"
+  "chave": "B889C507-CC08-908D-C574-BC47B71FB5A4",
+  "banco": "aurora",
+  "valor": "R$ 910"
  },
  "frases_golpista": [
-  "não desligue, estou com o setor de fraudes na linha"
+  "só consigo mostrar depois do sinal, to viajando"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "aline.ofertas19@caixapostal.com"
+   "b889c507-cc08-908d-c574-bc47b71fb5a4"
   ],
   "conta": [
-   "LIT-0026-0032464-7"
+   "AUR-0019-0123279-3"
   ],
   "cpf": [
-   "***.449.261-**"
+   "***.957.637-**"
   ],
   "telefone_vitima": [
-   "81997569676"
+   "84981764804"
   ],
   "sac": [
    "0800 701 1100",

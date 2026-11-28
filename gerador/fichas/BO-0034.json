@@ -1,47 +1,50 @@
 {
  "id": "BO-0034",
  "tipo": "bo",
- "golpe": "falso_ingresso",
- "rede": null,
+ "golpe": "falso_emprego",
+ "rede": "R-3",
  "historia": {},
- "persona": null,
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Fabiana Pinto Rocha",
-  "genero": "F"
+  "nome": "Paulo Vieira Dias",
+  "genero": "M"
  },
- "valor": 770.0,
- "pago_em": "2026-11-10T12:56",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "Delegacia de Crimes Cibernéticos",
- "registrado_em": "2026-11-15",
+ "valor": 110.0,
+ "pago_em": "2026-09-18T16:47",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-09-20",
  "estilo": [
+  "minusculo",
   "hora_aproximada"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "81987106540",
-  "nome": "SANDRA R SANTOS",
-  "banco": "aurora",
-  "valor": "R$ 770,00"
+  "conta": "agência 22, conta 974425-4",
+  "valor": "110 reais",
+  "hora": "18:47"
  },
  "frases_golpista": [
-  "os ingressos são originais, comprei e não vou poder ir",
-  "mando o ingresso por email assim que cair o pix"
+  "todo mundo do grupo já sacou hoje",
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
  ],
- "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": null,
+ "erro_corrigido_pelo_comprovante": {
+  "campo": "hora",
+  "escrito_no_texto": "18:47"
+ },
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "81987106540"
+   "83987024856"
   ],
   "conta": [
-   "AUR-0029-0197645-1"
+   "SER-0022-0974425-4"
   ],
   "cpf": [
-   "***.645.580-**"
+   "***.877.320-**"
   ],
   "telefone_vitima": [
-   "83990542280"
+   "83997418475"
   ],
   "sac": [
    "0800 701 1100",
@@ -52,5 +55,10 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 110,00\nData: 18/09/2026 16:47\nRecebedor: FELIPE CORREIA VIEIRA\nCPF/CNPJ: ***.877.320-**\nInstituição: Banco Serra\nChave: 83987024856\nE2E: E99000001202609181647LT36VA7DULL"
+  }
+ ]
 }

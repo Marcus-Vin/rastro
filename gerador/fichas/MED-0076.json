@@ -1,34 +1,34 @@
 {
  "id": "MED-0076",
  "tipo": "contestacao",
- "golpe": "falso_investimento",
- "rede": "R-6",
+ "golpe": "encomenda",
+ "rede": null,
  "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "persona": null,
  "vitima": {
-  "nome": "Karina Brito Pinto",
-  "genero": "F"
+  "nome": "Francisco Souza Almeida",
+  "genero": "M"
  },
- "valor": 2900.0,
- "pago_em": "2026-09-24T09:26",
- "banco_recebedor": "Banco Aurora",
+ "valor": 154.42,
+ "pago_em": "2026-10-17T19:29",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
   "giria"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 2.900,00",
-  "nome": "Karina"
+  "valor": "R$ 154,42",
+  "chave": "fernanda.vendas53 @ correio.net"
  },
  "permitidos": {
   "chave": [
-   "karina.oficial34@mail.com"
+   "fernanda.vendas53@correio.net"
   ],
   "conta": [
-   "AUR-0028-0255469-1"
+   "LIT-0017-0113136-6"
   ],
   "telefone_vitima": [
-   "83995827076"
+   "83989485796"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.947.132-**"
+   "***.100.887-**"
   ]
  },
  "limite_caracteres": 2000

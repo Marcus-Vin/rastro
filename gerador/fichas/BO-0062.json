@@ -1,46 +1,48 @@
 {
  "id": "BO-0062",
  "tipo": "bo",
- "golpe": "falso_investimento",
- "rede": "R-6",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
  "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Nelson Freitas Moura",
-  "genero": "M"
+  "nome": "Simone Melo Nascimento",
+  "genero": "F"
  },
- "valor": 3000.0,
- "pago_em": "2026-09-18T15:17",
+ "valor": 370.0,
+ "pago_em": "2026-10-29T21:29",
  "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Valentina",
- "registrado_em": "2026-09-20",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-11-03",
  "estilo": [
   "hora_aproximada"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "Karina.oficial34@mail.com",
-  "nome": "KARINA SILVA FREITAS",
-  "banco": "bco aurora",
-  "valor": "R$ 3000"
+  "chave": "SEVERINO.PIX7@CORREIO.NET",
+  "nome": "severino medeiros araujo",
+  "banco": "aurora",
+  "valor": "370 reais",
+  "telefone_vitima": "84984496937",
+  "sac_banco_vitima": "0800 733 2200"
  },
  "frases_golpista": [
-  "quanto mais você coloca, mais o robô rende"
+  "todo mundo do grupo já sacou hoje"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "karina.oficial34@mail.com"
+   "severino.pix7@correio.net"
   ],
   "conta": [
-   "AUR-0028-0255469-1"
+   "AUR-0030-0730826-5"
   ],
   "cpf": [
-   "***.947.132-**"
+   "***.225.541-**"
   ],
   "telefone_vitima": [
-   "83985758234"
+   "84984496937"
   ],
   "sac": [
    "0800 701 1100",
@@ -53,11 +55,8 @@
  },
  "anexos": [
   {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "rendimento garantido de 5% ao dia"
-   ]
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 370,00\nData: 29/10/2026 21:29\nRecebedor: SEVERINO MEDEIROS ARAUJO\nCPF/CNPJ: ***.225.541-**\nInstituição: Banco Aurora\nChave: severino.pix7@correio.net\nE2E: E99000003202610292129TUYJFQ9J4U0"
   }
  ]
 }

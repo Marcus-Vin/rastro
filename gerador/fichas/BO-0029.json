@@ -1,51 +1,46 @@
 {
  "id": "BO-0029",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "bicicleta elétrica",
-  "preco_anunciado": 2100
- },
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Larissa Araújo Almeida",
+  "nome": "Luciana Costa Araújo",
   "genero": "F"
  },
- "valor": 860.0,
- "pago_em": "2026-11-26T18:14",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Torre",
- "registrado_em": "2026-11-26",
+ "valor": 1100.0,
+ "pago_em": "2026-11-16T22:16",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-11-17",
  "estilo": [
-  "longo",
-  "formal"
+  "giria",
+  "curto"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "(83) 99090-7902",
-  "nome": "Diego Silva Pinto",
-  "banco": "serra",
-  "valor": "R$ 860"
+  "conta": "bc aurora ag 2 cc 245059-9",
+  "nome": "Aline",
+  "valor": "R$ 1.100"
  },
  "frases_golpista": [
-  "manda o sinal que eu seguro pra vc",
-  "preço baixo pq preciso vender rapido"
+  "amanhã cedo eu te devolvo"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83990907902"
+   "81984425933"
   ],
   "conta": [
-   "SER-0026-0951163-2"
+   "AUR-0002-0245059-9"
   ],
   "cpf": [
-   "***.456.597-**"
+   "***.528.945-**"
   ],
   "telefone_vitima": [
-   "83995434275"
+   "83990268297"
   ],
   "sac": [
    "0800 701 1100",
@@ -59,7 +54,14 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Pix enviado\nR$ 860,00\nPara: DIEGO SILVA PINTO\nBANCO SERRA\nAgência: 0026 Conta: 0951163-2\n26/11/2026 18:14\nID da transação: E99000001202611261814DGN2K803F1K"
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 16/11/2026 22:16\nValor: R$ 1.100,00\nDestino: ALINE COSTA RODRIGUES\nCPF: ***.528.945-**\nInstituição: BANCO AURORA\nChave Pix: 81984425933\nID: E99000002202611162216LZ2TD58ENL5"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "to sem acesso ao banco, paga um boleto pra mim?"
+   ]
   }
  ]
 }

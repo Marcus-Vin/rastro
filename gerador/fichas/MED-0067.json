@@ -6,28 +6,29 @@
  "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Antônio Dias Rodrigues",
+  "nome": "Thiago Monteiro Santos",
   "genero": "M"
  },
- "valor": 2580.0,
- "pago_em": "2026-10-14T14:14",
- "banco_recebedor": "Banco Aurora",
+ "valor": 3300.0,
+ "pago_em": "2026-09-03T11:04",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "minusculo"
+  "curto"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "2.580 reais"
+  "valor": "3.300 reais",
+  "chave": "Aline.ofertas19@caixapostal.com"
  },
  "permitidos": {
   "chave": [
-   "08f0ec3b-611c-e71d-a182-46f850271622"
+   "aline.ofertas19@caixapostal.com"
   ],
   "conta": [
-   "AUR-0022-0959032-5"
+   "LIT-0026-0032464-7"
   ],
   "telefone_vitima": [
-   "83992492207"
+   "83993683911"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.169.764-**"
+   "***.449.261-**"
   ]
  },
  "limite_caracteres": 2000

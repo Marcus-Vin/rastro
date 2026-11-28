@@ -1,47 +1,47 @@
 {
  "id": "BO-0033",
  "tipo": "bo",
- "golpe": "falso_ingresso",
+ "golpe": "falso_parente",
  "rede": null,
  "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Simone Lima Costa",
+  "nome": "Sandra Rocha Pinto",
   "genero": "F"
  },
- "valor": 750.0,
- "pago_em": "2026-10-03T15:04",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Tambaú",
- "registrado_em": "2026-10-04",
+ "valor": 670.0,
+ "pago_em": "2026-10-13T19:09",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-10-14",
  "estilo": [
-  "giria"
+  "longo"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "MARCOS.INGRESSOS@MAIL.COM",
-  "banco": "Banco Serra",
-  "nome": "MARCOS LIMA",
-  "cpf": "***.987.654-**",
-  "valor": "R$ 750"
+  "chave": "fabio.oficial64@correio.net",
+  "nome": "Fabio",
+  "banco": "bc aurora",
+  "valor": "R$ 670"
  },
  "frases_golpista": [
-  "os ingressos são originais, comprei e não vou poder ir"
+  "amanhã cedo eu te devolvo",
+  "oi mãe, troquei de número, salva esse"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "marcos.ingressos@mail.com"
+   "fabio.oficial64@correio.net"
   ],
   "conta": [
-   "SER-0002-0054410-6"
+   "AUR-0008-0102395-0"
   ],
   "cpf": [
-   "***.987.654-**"
+   "***.545.814-**"
   ],
   "telefone_vitima": [
-   "83998256137"
+   "84998101136"
   ],
   "sac": [
    "0800 701 1100",

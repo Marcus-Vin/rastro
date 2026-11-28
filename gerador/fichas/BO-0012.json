@@ -1,46 +1,51 @@
 {
  "id": "BO-0012",
  "tipo": "bo",
- "golpe": "falsa_central",
- "rede": "R-2",
- "historia": {},
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
  "persona": null,
  "vitima": {
-  "nome": "José Ribeiro Costa",
-  "genero": "M"
+  "nome": "Eliane Nascimento Araújo",
+  "genero": "F"
  },
- "valor": 2160.0,
- "pago_em": "2026-10-08T13:06",
+ "valor": 610.0,
+ "pago_em": "2026-11-27T19:00",
  "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Torre",
- "registrado_em": "2026-10-09",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-11-28",
  "estilo": [
-  "giria"
+  "giria",
+  "formal"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "nome": "ROBERTO NASCIMENTO LIMA",
-  "banco": "bc aurora",
-  "valor": "R$ 2.160"
+  "chave": "17b3f6f8-b137-ddda-52a7-6d045cc89778",
+  "nome": "MATEUS M ROCHA",
+  "banco": "bco aurora",
+  "valor": "R$ 610,00",
+  "central_feiraja": "(11) 3090-4412"
  },
  "frases_golpista": [
-  "não desligue, estou com o setor de fraudes na linha",
-  "precisamos transferir seu saldo para uma conta segura"
+  "manda o sinal que eu seguro pra vc"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "08f0ec3b-611c-e71d-a182-46f850271622"
+   "17b3f6f8-b137-ddda-52a7-6d045cc89778"
   ],
   "conta": [
-   "AUR-0022-0959032-5"
+   "AUR-0001-0680839-6"
   ],
   "cpf": [
-   "***.169.764-**"
+   "***.971.583-**"
   ],
   "telefone_vitima": [
-   "84993262893"
+   "83992765915"
   ],
   "sac": [
    "0800 701 1100",
@@ -54,7 +59,15 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 08/10/2026 13:06\nValor: R$ 2.160,00\nDestino: ROBERTO NASCIMENTO LIMA\nCPF: ***.169.764-**\nInstituição: BANCO AURORA\nChave Pix: 08f0ec3b-611c-e71d-a182-46f850271622\nID: E99000001202610081306QQEXU9QV74A"
+   "texto": "Comprovante Pix\nValor: R$ 610,00\nData: 27/11/2026 19:00\nRecebedor: MATEUS MONTEIRO ROCHA\nCPF/CNPJ: ***.971.583-**\nInstituição: Banco Aurora\nChave: 17b3f6f8-b137-ddda-52a7-6d045cc89778\nE2E: E99000003202611271900X6KXQ2Y5Y19"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "preço baixo pq preciso vender rapido",
+    "17b3f6f8-b137-ddda-52a7-6d045cc89778"
+   ]
   }
  ]
 }

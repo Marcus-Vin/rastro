@@ -1,0 +1,63 @@
+{
+ "id": "BO-0167",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Antônio Dias Rodrigues",
+  "genero": "M"
+ },
+ "valor": 2580.0,
+ "pago_em": "2026-10-14T14:14",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-10-14",
+ "estilo": [
+  "minusculo",
+  "giria"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "ALINE.OFERTAS19@CAIXAPOSTAL.COM",
+  "nome": "ALINE S OLIVEIRA",
+  "banco": "bc litoral",
+  "valor": "R$ 2.580",
+  "telefone_vitima": "+55 83 99249-2207",
+  "sac_banco_vitima": "0800 721 0000"
+ },
+ "frases_golpista": [
+  "não desligue, estou com o setor de fraudes na linha"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "aline.ofertas19@caixapostal.com"
+  ],
+  "conta": [
+   "LIT-0026-0032464-7"
+  ],
+  "cpf": [
+   "***.449.261-**"
+  ],
+  "telefone_vitima": [
+   "83992492207"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 2.580,00\nPara: ALINE SANTOS OLIVEIRA\nBANCO LITORAL\nAgência: 0026 Conta: 0032464-7\n14/10/2026 14:14\nID da transação: E99000002202610141414YZ0JPHGASZE"
+  }
+ ]
+}

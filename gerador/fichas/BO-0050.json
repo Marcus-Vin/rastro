@@ -1,50 +1,48 @@
 {
  "id": "BO-0050",
  "tipo": "bo",
- "golpe": "falsa_central",
- "rede": "R-2",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
  "historia": {},
- "persona": null,
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Fabiana Pereira Souza",
+  "nome": "Daniela Vieira Almeida",
   "genero": "F"
  },
- "valor": 2300.0,
- "pago_em": "2026-09-25T11:02",
+ "valor": 200.0,
+ "pago_em": "2026-10-21T18:10",
  "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Tambaú",
- "registrado_em": "2026-09-25",
+ "delegacia": "DP Cristo Redentor",
+ "registrado_em": "2026-10-31",
  "estilo": [
-  "giria",
-  "hora_aproximada"
+  "longo"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "08f0ec3b-611c-e71d-a182-46f850271622",
-  "nome": "ROBERTO N LIMA",
-  "banco": "bc aurora",
-  "valor": "R$ 2300",
-  "telefone_vitima": "83 9 9376 9181",
+  "nome": "SEVERINO MEDEIROS ARAUJO",
+  "banco": "aurora",
+  "valor": "R$ 200,00",
+  "telefone_vitima": "+55 83 98494-9574",
   "sac_banco_vitima": "0800 733 2200"
  },
  "frases_golpista": [
-  "não desligue, estou com o setor de fraudes na linha",
-  "precisamos transferir seu saldo para uma conta segura"
+  "todo mundo do grupo já sacou hoje",
+  "pra liberar o saque precisa pagar a taxa de ativação da conta"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "08f0ec3b-611c-e71d-a182-46f850271622"
+   "severino.pix7@correio.net"
   ],
   "conta": [
-   "AUR-0022-0959032-5"
+   "AUR-0030-0730826-5"
   ],
   "cpf": [
-   "***.169.764-**"
+   "***.225.541-**"
   ],
   "telefone_vitima": [
-   "83993769181"
+   "83984949574"
   ],
   "sac": [
    "0800 701 1100",
@@ -55,10 +53,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 25/09/2026 11:02\nValor: R$ 2.300,00\nDestino: ROBERTO NASCIMENTO LIMA\nCPF: ***.169.764-**\nInstituição: BANCO AURORA\nChave Pix: 08f0ec3b-611c-e71d-a182-46f850271622\nID: E99000003202609251102HP0U6PBFYP2"
-  }
- ]
+ "anexos": []
 }

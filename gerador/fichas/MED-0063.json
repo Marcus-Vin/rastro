@@ -1,33 +1,35 @@
 {
  "id": "MED-0063",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-3",
+ "golpe": "falso_parente",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Fernanda Silva Lima",
-  "genero": "F"
+  "nome": "Otávio Farias Rodrigues",
+  "genero": "M"
  },
- "valor": 270.0,
- "pago_em": "2026-09-16T18:43",
+ "valor": 770.0,
+ "pago_em": "2026-11-09T09:52",
  "banco_recebedor": "Banco Serra",
  "estilo": [
-  "minusculo"
+  "curto"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 270"
+  "valor": "770 reais",
+  "nome": "luiz dias brito",
+  "chave": "83 98815-1153"
  },
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "83988151153"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "SER-0016-0963926-9"
   ],
   "telefone_vitima": [
-   "84993076579"
+   "83982195483"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +40,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.448.787-**"
   ]
  },
  "limite_caracteres": 2000

@@ -1,34 +1,33 @@
 {
  "id": "MED-0060",
  "tipo": "contestacao",
- "golpe": "falso_ingresso",
- "rede": null,
+ "golpe": "falso_emprego",
+ "rede": "R-3",
  "historia": {},
- "persona": null,
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Renata Brito Monteiro",
-  "genero": "F"
+  "nome": "Sérgio Barbosa Medeiros",
+  "genero": "M"
  },
- "valor": 710.0,
- "pago_em": "2026-09-21T21:04",
+ "valor": 310.0,
+ "pago_em": "2026-09-29T18:34",
  "banco_recebedor": "Banco Serra",
  "estilo": [
-  "giria"
+  "formal"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 710",
-  "nome": "yasmin cavalcanti rodrigues"
+  "valor": "R$ 310"
  },
  "permitidos": {
   "chave": [
-   "yasmin.ofertas56@mail.com"
+   "83987024856"
   ],
   "conta": [
-   "SER-0011-0839477-7"
+   "SER-0022-0974425-4"
   ],
   "telefone_vitima": [
-   "83989140243"
+   "81984660770"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.910.444-**"
+   "***.877.320-**"
   ]
  },
  "limite_caracteres": 2000

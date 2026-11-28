@@ -4,47 +4,49 @@
  "golpe": "anuncio_falso",
  "rede": "R-1",
  "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
+  "produto": "celular top de linha",
+  "preco_anunciado": 1900
  },
  "persona": null,
  "vitima": {
-  "nome": "Bruno Lima Santos",
-  "genero": "M"
+  "nome": "Tatiane Santos Moura",
+  "genero": "F"
  },
- "valor": 760.0,
- "pago_em": "2026-11-24T22:00",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Santa Rita",
- "registrado_em": "2026-11-26",
+ "valor": 810.0,
+ "pago_em": "2026-11-19T19:06",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-22",
  "estilo": [
-  "curto"
+  "longo",
+  "minusculo"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "(83) 99090-7902",
-  "banco": "Banco Serra",
-  "valor": "R$ 760,00",
+  "chave": "83991234576",
+  "nome": "MARCOS S. LIMA",
+  "banco": "bc aurora",
+  "valor": "810 reais",
   "central_feiraja": "(11) 3090-4412"
  },
  "frases_golpista": [
-  "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
   "faz o pix que amanhã cedo eu te entrego"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83990907902"
+   "83991234567",
+   "83991234576"
   ],
   "conta": [
-   "SER-0026-0951163-2"
+   "AUR-0001-0045123-9"
   ],
   "cpf": [
-   "***.456.597-**"
+   "***.123.456-**"
   ],
   "telefone_vitima": [
-   "81995055535"
+   "81998205897"
   ],
   "sac": [
    "0800 701 1100",
@@ -57,11 +59,8 @@
  },
  "anexos": [
   {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "tenho mais 3 interessado, se mandar o sinal hj ela é sua"
-   ]
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 19/11/2026 19:06\nValor: R$ 810,00\nDestino: MARCOS SILVA LIMA\nCPF: ***.123.456-**\nInstituição: BANCO AURORA\nChave Pix: 83991234567\nID: E99000001202611191906R8FMZZHQ57W"
   }
  ]
 }

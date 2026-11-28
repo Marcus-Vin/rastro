@@ -1,34 +1,34 @@
 {
  "id": "MED-0085",
  "tipo": "contestacao",
- "golpe": "falsa_central",
- "rede": "R-2",
+ "golpe": "falso_ingresso",
+ "rede": null,
  "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Aline Pereira Almeida",
+  "nome": "Luciana Barbosa Santos",
   "genero": "F"
  },
- "valor": 3190.0,
- "pago_em": "2026-09-05T09:33",
+ "valor": 510.0,
+ "pago_em": "2026-11-15T20:35",
  "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "minusculo"
+  "longo"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 3.190,00",
-  "nome": "Aline Santos Oliveira"
+  "valor": "510 reais",
+  "nome": "Carlos Teixeira"
  },
  "permitidos": {
   "chave": [
-   "aline.ofertas19@caixapostal.com"
+   "carlos.ofertas58@mail.com"
   ],
   "conta": [
-   "LIT-0026-0032464-7"
+   "LIT-0005-0791224-5"
   ],
   "telefone_vitima": [
-   "83981422903"
+   "83997097311"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.449.261-**"
+   "***.491.267-**"
   ]
  },
  "limite_caracteres": 2000

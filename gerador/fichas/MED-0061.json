@@ -1,35 +1,35 @@
 {
  "id": "MED-0061",
  "tipo": "contestacao",
- "golpe": "falso_investimento",
- "rede": "R-6",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
  "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Felipe Oliveira Ribeiro",
-  "genero": "M"
+  "nome": "Tatiane Rodrigues Cavalcanti",
+  "genero": "F"
  },
- "valor": 2970.0,
- "pago_em": "2026-10-24T15:42",
- "banco_recebedor": "Banco Aurora",
+ "valor": 200.0,
+ "pago_em": "2026-10-14T13:58",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
   "giria"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "2970 reais",
-  "nome": "Karina Silva Freitas",
-  "chave": "Karina.oficial34@mail.com"
+  "valor": "R$ 200,00",
+  "nome": "Fabiana Nascimento",
+  "chave": "880DDB67-4F91-9F5C-2B30-7EBFB0BEFF0B"
  },
  "permitidos": {
   "chave": [
-   "karina.oficial34@mail.com"
+   "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b"
   ],
   "conta": [
-   "AUR-0028-0255469-1"
+   "LIT-0005-0496881-9"
   ],
   "telefone_vitima": [
-   "83987895301"
+   "84986447016"
   ],
   "sac": [
    "0800 701 1100",
@@ -40,7 +40,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.947.132-**"
+   "***.255.800-**"
   ]
  },
  "limite_caracteres": 2000

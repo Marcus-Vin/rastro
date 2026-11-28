@@ -1,48 +1,47 @@
 {
  "id": "BO-0108",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "notebook gamer",
-  "preco_anunciado": 2400
- },
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Tatiane Dias Oliveira",
-  "genero": "F"
+  "nome": "Otávio Nascimento Cavalcanti",
+  "genero": "M"
  },
- "valor": 940.0,
- "pago_em": "2026-11-16T18:00",
+ "valor": 2950.0,
+ "pago_em": "2026-10-10T22:54",
  "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Bancários",
- "registrado_em": "2026-11-17",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-10-10",
  "estilo": [
-  "minusculo"
+  "formal",
+  "erros_digitacao"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "83.98388.4209",
-  "nome": "FERNANDA R ALMEIDA",
-  "valor": "940 reais"
+  "chave": "08f0ec3b-611c-e71d-a182-46f850271622",
+  "nome": "ROBERTO N. LIMA",
+  "banco": "banco aurora",
+  "valor": "2950 reais"
  },
  "frases_golpista": [
-  "preço baixo pq preciso vender rapido"
+  "é um procedimento padrão de segurança"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83983884209"
+   "08f0ec3b-611c-e71d-a182-46f850271622"
   ],
   "conta": [
-   "AUR-0026-0401506-3"
+   "AUR-0022-0959032-5"
   ],
   "cpf": [
-   "***.889.197-**"
+   "***.169.764-**"
   ],
   "telefone_vitima": [
-   "81981884261"
+   "83986276042"
   ],
   "sac": [
    "0800 701 1100",
@@ -58,7 +57,7 @@
    "tipo": "conversa",
    "escrever": true,
    "obrigatorias": [
-    "preço baixo pq preciso vender rapido"
+    "precisamos transferir seu saldo para uma conta segura"
    ]
   }
  ]

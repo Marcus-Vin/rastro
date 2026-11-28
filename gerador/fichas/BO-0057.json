@@ -2,45 +2,47 @@
  "id": "BO-0057",
  "tipo": "bo",
  "golpe": "falso_emprego",
- "rede": "R-3",
+ "rede": "R-5",
  "historia": {},
  "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Ricardo Pinto Nascimento",
-  "genero": "M"
+  "nome": "Fabiana Rodrigues Rocha",
+  "genero": "F"
  },
- "valor": 290.0,
- "pago_em": "2026-10-09T19:56",
- "banco_recebedor": "Banco Serra",
+ "valor": 170.0,
+ "pago_em": "2026-11-03T21:53",
+ "banco_recebedor": "Banco Aurora",
  "delegacia": "DP Jaguaribe",
- "registrado_em": "2026-10-19",
+ "registrado_em": "2026-11-04",
  "estilo": [
-  "erros_digitacao"
+  "erros_digitacao",
+  "formal"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "2f2a7707-a36f-6f1b-7362-36c903dd07ff",
-  "nome": "Edson",
-  "valor": "R$ 290"
+  "chave": "Severino.pix7@correio.net",
+  "banco": "banco aurora",
+  "valor": "R$ 170",
+  "telefone_vitima": "83 9 8509 5074",
+  "sac_banco_vitima": "0800 701 1100"
  },
  "frases_golpista": [
-  "falta só a última tarefa premium pra liberar tudo",
   "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "severino.pix7@correio.net"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "AUR-0030-0730826-5"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.225.541-**"
   ],
   "telefone_vitima": [
-   "83982901054"
+   "83985095074"
   ],
   "sac": [
    "0800 701 1100",
@@ -51,5 +53,13 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "todo mundo do grupo já sacou hoje"
+   ]
+  }
+ ]
 }

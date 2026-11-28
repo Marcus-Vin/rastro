@@ -1,48 +1,49 @@
 {
  "id": "BO-0096",
  "tipo": "bo",
- "golpe": "falsa_central",
+ "golpe": "anuncio_falso",
  "rede": null,
- "historia": {},
+ "historia": {
+  "produto": "bicicleta elétrica",
+  "preco_anunciado": 2100
+ },
  "persona": null,
  "vitima": {
-  "nome": "Nelson Batista Freitas",
-  "genero": "M"
+  "nome": "Vanessa Carvalho Farias",
+  "genero": "F"
  },
- "valor": 4410.0,
- "pago_em": "2026-09-22T13:23",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Bayeux",
- "registrado_em": "2026-09-23",
+ "valor": 940.0,
+ "pago_em": "2026-09-24T20:05",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-09-25",
  "estilo": [
-  "formal"
+  "hora_aproximada"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "(81) 99026-1768",
-  "nome": "Severino",
-  "banco": "Banco Aurora",
-  "valor": "R$ 4.410",
-  "telefone_vitima": "83 9 8145 6752",
-  "sac_banco_vitima": "0800 701 1100"
+  "conta": "agência 10, conta 479835-7",
+  "nome": "OTAVIO ARAUJO FREITAS",
+  "valor": "R$ 940"
  },
  "frases_golpista": [
-  "detectamos uma compra suspeita no seu cartão"
+  "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+  "faz o pix que amanhã cedo eu te entrego"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "81990261768"
+   "ce88653b-39cb-c5bd-589e-e8f0f9d43147"
   ],
   "conta": [
-   "AUR-0001-0580798-7"
+   "SER-0010-0479835-7"
   ],
   "cpf": [
-   "***.759.388-**"
+   "***.270.984-**"
   ],
   "telefone_vitima": [
-   "83981456752"
+   "83990071148"
   ],
   "sac": [
    "0800 701 1100",

@@ -1,33 +1,33 @@
 {
  "id": "MED-0071",
  "tipo": "contestacao",
- "golpe": "falsa_central",
- "rede": "R-2",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
  "historia": {},
- "persona": null,
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Ana Lima Oliveira",
-  "genero": "F"
+  "nome": "Nelson Pinto Farias",
+  "genero": "M"
  },
- "valor": 2910.0,
- "pago_em": "2026-09-28T22:24",
- "banco_recebedor": "Banco Litoral",
+ "valor": 180.0,
+ "pago_em": "2026-10-24T15:45",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "formal"
+  "longo"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "2.910 reais"
+  "valor": "180 reais"
  },
  "permitidos": {
   "chave": [
-   "aline.ofertas19@caixapostal.com"
+   "daniela.negocios33@correio.net"
   ],
   "conta": [
-   "LIT-0026-0032464-7"
+   "AUR-0030-0499488-3"
   ],
   "telefone_vitima": [
-   "83982860241"
+   "83987468364"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.449.261-**"
+   "***.267.381-**"
   ]
  },
  "limite_caracteres": 2000

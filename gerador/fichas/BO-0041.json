@@ -1,46 +1,45 @@
 {
  "id": "BO-0041",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-5",
+ "golpe": "falso_investimento",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Márcio Lima Pereira",
+  "nome": "Thiago Barbosa Teixeira",
   "genero": "M"
  },
- "valor": 360.0,
- "pago_em": "2026-11-19T09:55",
- "banco_recebedor": "Banco Serra",
+ "valor": 2900.0,
+ "pago_em": "2026-10-21T11:49",
+ "banco_recebedor": "Banco Aurora",
  "delegacia": "DP Bayeux",
- "registrado_em": "2026-11-27",
+ "registrado_em": "2026-10-22",
  "estilo": [
-  "erros_digitacao",
-  "longo"
+  "giria"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "conta": "ag 17 conta 33283-4",
-  "nome": "tatiane costa nascimento",
-  "valor": "360 reais"
+  "chave": "sandra.1127@correio.net",
+  "nome": "S. P. MEDEIROS",
+  "valor": "R$ 2.900"
  },
  "frases_golpista": [
-  "pra liberar o saque precisa pagar a taxa de ativação da conta"
+  "rendimento garantido de 5% ao dia"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "tatiane.ofertas5@caixapostal.com"
+   "sandra.1127@correio.net"
   ],
   "conta": [
-   "SER-0017-0033283-4"
+   "AUR-0023-0030031-0"
   ],
   "cpf": [
-   "***.642.757-**"
+   "***.203.804-**"
   ],
   "telefone_vitima": [
-   "83985425348"
+   "81991178445"
   ],
   "sac": [
    "0800 701 1100",

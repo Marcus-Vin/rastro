@@ -1,37 +1,34 @@
 {
  "id": "MED-0046",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": null,
- "historia": {
-  "produto": "moto 160 cilindradas 2019",
-  "preco_anunciado": 3500
- },
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Mateus Moura Rocha",
+  "nome": "Antônio Dias Rodrigues",
   "genero": "M"
  },
- "valor": 990.0,
- "pago_em": "2026-09-19T11:48",
- "banco_recebedor": "Banco Serra",
+ "valor": 2580.0,
+ "pago_em": "2026-10-14T14:14",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
   "longo"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 990",
-  "nome": "fabiana rodrigues barbosa"
+  "valor": "R$ 2580",
+  "nome": "aline santos oliveira"
  },
  "permitidos": {
   "chave": [
-   "2e81d0cf-a936-75c8-9259-b3245a4e036d"
+   "aline.ofertas19@caixapostal.com"
   ],
   "conta": [
-   "SER-0003-0248142-6"
+   "LIT-0026-0032464-7"
   ],
   "telefone_vitima": [
-   "83986268052"
+   "83992492207"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.849.868-**"
+   "***.449.261-**"
   ]
  },
  "limite_caracteres": 2000

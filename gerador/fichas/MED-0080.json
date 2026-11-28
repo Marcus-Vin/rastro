@@ -1,33 +1,34 @@
 {
  "id": "MED-0080",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-3",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Severino Oliveira Brito",
+  "nome": "José Monteiro Freitas",
   "genero": "M"
  },
- "valor": 320.0,
- "pago_em": "2026-10-02T17:05",
- "banco_recebedor": "Banco Serra",
+ "valor": 1690.0,
+ "pago_em": "2026-10-20T10:15",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "curto"
+  "minusculo"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "320 reais"
+  "valor": "R$ 1.690,00",
+  "nome": "Gabriela Lima"
  },
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "gabriela.loja53@mail.com"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "AUR-0006-0041498-8"
   ],
   "telefone_vitima": [
-   "81989308652"
+   "83994252603"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.939.600-**"
   ]
  },
  "limite_caracteres": 2000

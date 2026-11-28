@@ -1,33 +1,34 @@
 {
  "id": "MED-0019",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-4",
+ "golpe": "falso_parente",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Tatiane Pereira Melo",
+  "nome": "Karina Vieira Nascimento",
   "genero": "F"
  },
- "valor": 100.0,
- "pago_em": "2026-11-06T16:00",
- "banco_recebedor": "Banco Serra",
+ "valor": 660.0,
+ "pago_em": "2026-09-24T10:51",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "curto"
+  "minusculo"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "100 reais"
+  "valor": "660 reais",
+  "nome": "rosangela vieira almeida"
  },
  "permitidos": {
   "chave": [
-   "karina.ofertas55@caixapostal.com"
+   "7caff66a-fc86-6385-d0a4-70eed2ae4a1c"
   ],
   "conta": [
-   "SER-0017-0555471-4"
+   "AUR-0015-0930628-3"
   ],
   "telefone_vitima": [
-   "83986539381"
+   "81996001461"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.918.266-**"
+   "***.223.220-**"
   ]
  },
  "limite_caracteres": 2000

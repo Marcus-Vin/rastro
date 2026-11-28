@@ -1,47 +1,45 @@
 {
  "id": "BO-0038",
  "tipo": "bo",
- "golpe": "falso_investimento",
- "rede": "R-6",
+ "golpe": "falso_ingresso",
+ "rede": null,
  "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "persona": null,
  "vitima": {
-  "nome": "Vinícius Correia Gomes",
-  "genero": "M"
+  "nome": "Sandra Medeiros Lima",
+  "genero": "F"
  },
- "valor": 2960.0,
- "pago_em": "2026-11-07T14:42",
+ "valor": 330.0,
+ "pago_em": "2026-11-16T20:44",
  "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Cabedelo",
- "registrado_em": "2026-11-07",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-17",
  "estilo": [
-  "hora_aproximada",
-  "formal"
+  "hora_aproximada"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "karina.oficial34 @ mail.com",
-  "nome": "Karina Silva Freitas",
-  "banco": "bc aurora",
-  "valor": "2.960 reais"
+  "nome": "RENATA B. SOUZA",
+  "banco": "Banco Aurora",
+  "valor": "R$ 330,00"
  },
  "frases_golpista": [
-  "pra sacar precisa pagar o imposto da operação antes"
+  "tem outro rapaz querendo, preciso confirmar agora"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "karina.oficial34@mail.com"
+   "83991879549"
   ],
   "conta": [
-   "AUR-0028-0255469-1"
+   "AUR-0023-0542412-4"
   ],
   "cpf": [
-   "***.947.132-**"
+   "***.548.154-**"
   ],
   "telefone_vitima": [
-   "83999546330"
+   "83996987174"
   ],
   "sac": [
    "0800 701 1100",
@@ -52,10 +50,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "Pix enviado\nR$ 2.960,00\nPara: KARINA SILVA FREITAS\nBANCO AURORA\nAgência: 0028 Conta: 0255469-1\n07/11/2026 14:42\nID da transação: E9900000120261107144271TQDRSCUKG"
-  }
- ]
+ "anexos": []
 }

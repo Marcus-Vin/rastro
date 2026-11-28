@@ -1,37 +1,34 @@
 {
  "id": "MED-0018",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 160 cilindradas 2019",
-  "preco_anunciado": 3500
- },
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Ana Beatriz Cavalcanti",
+  "nome": "Gabriela Pereira Cavalcanti",
   "genero": "F"
  },
- "valor": 800.0,
- "pago_em": "2026-11-26T19:02",
- "banco_recebedor": "Banco Aurora",
+ "valor": 90.58,
+ "pago_em": "2026-11-14T17:45",
+ "banco_recebedor": "Banco Serra",
  "estilo": [
-  "curto"
+  "formal"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "800 reais",
-  "nome": "Marcos"
+  "valor": "R$ 90,58",
+  "nome": "Juliana Correia"
  },
  "permitidos": {
   "chave": [
-   "83991234567"
+   "83993093546"
   ],
   "conta": [
-   "AUR-0001-0045123-9"
+   "SER-0012-0568579-9"
   ],
   "telefone_vitima": [
-   "83988776655"
+   "84988848984"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.123.456-**"
+   "***.826.147-**"
   ]
  },
  "limite_caracteres": 2000

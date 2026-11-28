@@ -1,49 +1,52 @@
 {
  "id": "BO-0013",
  "tipo": "bo",
- "golpe": "falso_parente",
- "rede": null,
- "historia": {},
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
  "persona": null,
  "vitima": {
-  "nome": "Helena Carvalho Melo",
+  "nome": "Joana Souza Medeiros",
   "genero": "F"
  },
- "valor": 710.0,
- "pago_em": "2026-10-13T12:41",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Bancários",
- "registrado_em": "2026-10-18",
+ "valor": 830.0,
+ "pago_em": "2026-11-05T13:00",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-11-06",
  "estilo": [
-  "erros_digitacao"
+  "minusculo",
+  "curto"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "7abdc896-890b-3ae1-467d-cfda92b78486",
-  "banco": "serra",
-  "valor": "R$ 710,00",
-  "hora": "13:41"
+  "chave": "jp.ofertas.vendas @ mail.com",
+  "nome": "Joao",
+  "banco": "litoral",
+  "valor": "830 reais",
+  "central_feiraja": "(11) 3090-4412"
  },
  "frases_golpista": [
-  "oi mãe, troquei de número, salva esse"
+  "manda o sinal que eu seguro pra vc",
+  "só consigo mostrar depois do sinal, to viajando"
  ],
- "erro_corrigido_pelo_comprovante": {
-  "campo": "hora",
-  "escrito_no_texto": "13:41"
- },
+ "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "7abdc896-890b-3ae1-467d-cfda92b78486"
+   "jp.ofertas.vendas@mail.com"
   ],
   "conta": [
-   "SER-0001-0380103-1"
+   "LIT-0002-0099881-1"
   ],
   "cpf": [
-   "***.629.612-**"
+   "***.554.210-**"
   ],
   "telefone_vitima": [
-   "81995061528"
+   "84990957023"
   ],
   "sac": [
    "0800 701 1100",
@@ -54,10 +57,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 710,00\nData: 13/10/2026 12:41\nRecebedor: YASMIN TEIXEIRA CAVALCANTI\nCPF/CNPJ: ***.629.612-**\nInstituição: Banco Serra\nChave: 7abdc896-890b-3ae1-467d-cfda92b78486\nE2E: E99000001202610131241W6BJMNFVL15"
-  }
- ]
+ "anexos": []
 }

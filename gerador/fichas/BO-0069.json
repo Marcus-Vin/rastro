@@ -1,47 +1,49 @@
 {
  "id": "BO-0069",
  "tipo": "bo",
- "golpe": "falso_investimento",
- "rede": null,
- "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
+ "persona": null,
  "vitima": {
-  "nome": "Vinícius Correia Rodrigues",
+  "nome": "André Brito Nascimento",
   "genero": "M"
  },
- "valor": 1940.0,
- "pago_em": "2026-11-19T19:59",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "Central de Flagrantes",
- "registrado_em": "2026-11-27",
+ "valor": 790.0,
+ "pago_em": "2026-10-30T21:53",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-10-31",
  "estilo": [
-  "longo"
+  "giria"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "8751C97C-EB66-90BF-3D84-F7287D578111",
-  "banco": "Banco Aurora",
-  "valor": "R$ 1940",
-  "telefone_vitima": "(84) 98911-4663",
-  "sac_banco_vitima": "0800 733 2200"
+  "chave": "83995382758",
+  "nome": "Vanessa Freitas",
+  "banco": "serra",
+  "valor": "R$ 790,00"
  },
  "frases_golpista": [
-  "rendimento garantido de 5% ao dia"
+  "tenho mais 3 interessado, se mandar o sinal hj ela é sua"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "8751c97c-eb66-90bf-3d84-f7287d578111"
+   "83995382758"
   ],
   "conta": [
-   "AUR-0008-0013660-2"
+   "SER-0020-0742878-3"
   ],
   "cpf": [
-   "***.347.522-**"
+   "***.549.339-**"
   ],
   "telefone_vitima": [
-   "84989114663"
+   "81981264250"
   ],
   "sac": [
    "0800 701 1100",
@@ -55,7 +57,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Pix enviado\nR$ 1.940,00\nPara: HENRIQUE SOUZA MEDEIROS\nBANCO AURORA\nAgência: 0008 Conta: 0013660-2\n19/11/2026 19:59\nID da transação: E99000003202611191959F8FSWXRRGY5"
+   "texto": "Comprovante Pix\nValor: R$ 790,00\nData: 30/10/2026 21:53\nRecebedor: VANESSA NASCIMENTO FREITAS\nCPF/CNPJ: ***.549.339-**\nInstituição: Banco Serra\nChave: 83995382758\nE2E: E990000032026103021538LYA3P78Q13"
   }
  ]
 }

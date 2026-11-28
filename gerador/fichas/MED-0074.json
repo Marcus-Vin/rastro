@@ -1,34 +1,36 @@
 {
  "id": "MED-0074",
  "tipo": "contestacao",
- "golpe": "falso_emprego",
- "rede": "R-3",
- "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
+ "persona": null,
  "vitima": {
-  "nome": "Fabiana Melo Moura",
+  "nome": "Gabriela Freitas Ribeiro",
   "genero": "F"
  },
- "valor": 110.0,
- "pago_em": "2026-09-20T15:28",
- "banco_recebedor": "Banco Serra",
+ "valor": 610.0,
+ "pago_em": "2026-11-19T10:37",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "minusculo"
+  "giria"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 110",
-  "nome": "edson lima farias"
+  "valor": "610 reais"
  },
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "83994536202"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "LIT-0020-0390801-1"
   ],
   "telefone_vitima": [
-   "83993497823"
+   "84992441776"
   ],
   "sac": [
    "0800 701 1100",
@@ -39,7 +41,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.720.670-**"
   ]
  },
  "limite_caracteres": 2000

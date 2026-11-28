@@ -1,47 +1,47 @@
 {
  "id": "BO-0011",
  "tipo": "bo",
- "golpe": "falso_investimento",
- "rede": "R-6",
+ "golpe": "falsa_central",
+ "rede": "R-2",
  "historia": {},
- "persona": "Rafael, assessor da Vértice Invest",
+ "persona": null,
  "vitima": {
-  "nome": "Felipe Oliveira Ribeiro",
+  "nome": "André Freitas Correia",
   "genero": "M"
  },
- "valor": 2970.0,
- "pago_em": "2026-10-24T15:42",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Bancários",
- "registrado_em": "2026-10-25",
+ "valor": 2910.0,
+ "pago_em": "2026-09-30T16:06",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-10-05",
  "estilo": [
-  "formal"
+  "erros_digitacao",
+  "curto"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "karina.oficial34 @ mail.com",
-  "banco": "Banco Aurora",
-  "valor": "2.970 reais",
-  "telefone_vitima": "(83) 98789-5301",
-  "sac_banco_vitima": "0800 721 0000"
+  "chave": "Aline.ofertas19@caixapostal.com",
+  "nome": "ALINE SANTOS OLIVEIRA",
+  "valor": "R$ 2.910"
  },
  "frases_golpista": [
-  "quanto mais você coloca, mais o robô rende"
+  "não desligue, estou com o setor de fraudes na linha",
+  "detectamos uma compra suspeita no seu cartão"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "karina.oficial34@mail.com"
+   "aline.ofertas19@caixapostal.com"
   ],
   "conta": [
-   "AUR-0028-0255469-1"
+   "LIT-0026-0032464-7"
   ],
   "cpf": [
-   "***.947.132-**"
+   "***.449.261-**"
   ],
   "telefone_vitima": [
-   "83987895301"
+   "83989370721"
   ],
   "sac": [
    "0800 701 1100",
@@ -52,10 +52,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 24/10/2026 15:42\nValor: R$ 2.970,00\nDestino: KARINA SILVA FREITAS\nCPF: ***.947.132-**\nInstituição: BANCO AURORA\nChave Pix: karina.oficial34@mail.com\nID: E99000002202610241542L9TLDGFAAM8"
-  }
- ]
+ "anexos": []
 }

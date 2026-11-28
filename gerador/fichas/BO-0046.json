@@ -1,47 +1,47 @@
 {
  "id": "BO-0046",
  "tipo": "bo",
- "golpe": "falso_parente",
+ "golpe": "falso_investimento",
  "rede": null,
  "historia": {},
- "persona": null,
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Mateus Monteiro Moura",
+  "nome": "Márcio Correia Araújo",
   "genero": "M"
  },
- "valor": 1430.0,
- "pago_em": "2026-10-29T18:45",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Bayeux",
- "registrado_em": "2026-10-29",
+ "valor": 820.0,
+ "pago_em": "2026-10-18T10:01",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-10-19",
  "estilo": [
-  "formal"
+  "giria",
+  "erros_digitacao"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "81 98114-9343",
-  "valor": "R$ 1430",
-  "telefone_vitima": "+55 81 98637-5602",
-  "sac_banco_vitima": "0800 733 2200"
+  "chave": "83 99020-1614",
+  "nome": "BEATRIZ R. OLIVEIRA",
+  "banco": "banco serra",
+  "valor": "R$ 820"
  },
  "frases_golpista": [
-  "oi mãe, troquei de número, salva esse",
-  "to sem acesso ao banco, paga um boleto pra mim?"
+  "pra sacar precisa pagar o imposto da operação antes"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "81981149343"
+   "83990201614"
   ],
   "conta": [
-   "AUR-0025-0983184-3"
+   "SER-0014-0837385-0"
   ],
   "cpf": [
-   "***.357.495-**"
+   "***.214.280-**"
   ],
   "telefone_vitima": [
-   "81986375602"
+   "81986413646"
   ],
   "sac": [
    "0800 701 1100",

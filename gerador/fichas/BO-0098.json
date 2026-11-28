@@ -1,49 +1,44 @@
 {
  "id": "BO-0098",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-5",
+ "golpe": "falso_aluguel",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Patrícia Gomes Moura",
-  "genero": "F"
+  "nome": "Edson Ribeiro Correia",
+  "genero": "M"
  },
- "valor": 360.0,
- "pago_em": "2026-10-27T15:53",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Cabedelo",
- "registrado_em": "2026-10-29",
+ "valor": 850.0,
+ "pago_em": "2026-10-04T21:19",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "Delegacia de Crimes Cibernéticos",
+ "registrado_em": "2026-10-06",
  "estilo": [
-  "formal",
-  "hora_aproximada"
+  "minusculo"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "tatiane.ofertas5 @ caixapostal.com",
-  "nome": "Tatiane",
-  "banco": "serra",
-  "valor": "R$ 360",
-  "telefone_vitima": "(81) 98818-5566",
-  "sac_banco_vitima": "0800 733 2200"
+  "conta": "litoral ag 6 cc 409175-9",
+  "valor": "R$ 850"
  },
  "frases_golpista": [
-  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
+  "metade agora e metade na entrega das chaves"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "tatiane.ofertas5@caixapostal.com"
+   "priscila.ofertas23@caixapostal.com"
   ],
   "conta": [
-   "SER-0017-0033283-4"
+   "LIT-0006-0409175-9"
   ],
   "cpf": [
-   "***.642.757-**"
+   "***.661.204-**"
   ],
   "telefone_vitima": [
-   "81988185566"
+   "83989135353"
   ],
   "sac": [
    "0800 701 1100",
@@ -59,8 +54,7 @@
    "tipo": "conversa",
    "escrever": true,
    "obrigatorias": [
-    "falta só a última tarefa premium pra liberar tudo",
-    "tatiane.ofertas5 @ caixapostal.com"
+    "faz a reserva hoje que eu bloqueio a data"
    ]
   }
  ]

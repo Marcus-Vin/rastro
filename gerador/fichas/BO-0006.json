@@ -1,45 +1,46 @@
 {
  "id": "BO-0006",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-3",
+ "golpe": "encomenda",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Vinícius Costa Monteiro",
+  "nome": "Severino Farias Costa",
   "genero": "M"
  },
- "valor": 180.0,
- "pago_em": "2026-10-11T10:08",
+ "valor": 99.52,
+ "pago_em": "2026-11-03T22:46",
  "banco_recebedor": "Banco Serra",
- "delegacia": "DP Santa Rita",
- "registrado_em": "2026-10-12",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-10",
  "estilo": [
-  "erros_digitacao",
-  "curto"
+  "giria"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "conta": "agência 0004 conta 0866430-1",
-  "valor": "R$ 180,00"
+  "chave": "JOSE.PIX73@CORREIO.NET",
+  "nome": "Jose Almeida",
+  "banco": "bco serra",
+  "valor": "99,52"
  },
  "frases_golpista": [
-  "pra liberar o saque precisa pagar a taxa de ativação da conta"
+  "após o pagamento a entrega é feita em 24 horas"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "jose.pix73@correio.net"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "SER-0013-0163492-3"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.580.963-**"
   ],
   "telefone_vitima": [
-   "81990608028"
+   "84994154181"
   ],
   "sac": [
    "0800 701 1100",
@@ -50,10 +51,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 180,00\nData: 11/10/2026 10:08\nRecebedor: EDSON LIMA FARIAS\nCPF/CNPJ: ***.244.696-**\nInstituição: Banco Serra\nChave: 2f2a7707-a36f-6f1b-7362-36c903dd07ff\nE2E: E99000002202610111008GVS82AEUCP0"
-  }
- ]
+ "anexos": []
 }

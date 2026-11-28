@@ -1,0 +1,54 @@
+{
+ "id": "BO-0154",
+ "tipo": "bo",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Mateus Freitas Rodrigues",
+  "genero": "M"
+ },
+ "valor": 570.0,
+ "pago_em": "2026-10-28T21:33",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-11-04",
+ "estilo": [
+  "curto",
+  "formal"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "conta": "agência 0027 conta 0095552-7",
+  "valor": "R$ 570"
+ },
+ "frases_golpista": [
+  "os ingressos são originais, comprei e não vou poder ir"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "2275653b-2d60-4433-3b71-3ccb8ea3ffba"
+  ],
+  "conta": [
+   "AUR-0027-0095552-7"
+  ],
+  "cpf": [
+   "***.771.677-**"
+  ],
+  "telefone_vitima": [
+   "83993536709"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

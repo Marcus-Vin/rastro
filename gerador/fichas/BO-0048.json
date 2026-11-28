@@ -1,52 +1,47 @@
 {
  "id": "BO-0048",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 160 cilindradas 2019",
-  "preco_anunciado": 3500
- },
- "persona": null,
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Eduardo Nascimento Melo",
-  "genero": "M"
+  "nome": "Gabriela Monteiro Nascimento",
+  "genero": "F"
  },
- "valor": 600.0,
- "pago_em": "2026-10-30T21:16",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Jaguaribe",
- "registrado_em": "2026-11-06",
+ "valor": 130.0,
+ "pago_em": "2026-09-14T10:42",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-09-17",
  "estilo": [
-  "curto"
+  "hora_aproximada",
+  "giria"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "JP.OFERTAS.VENDAS@MAIL.COM",
-  "nome": "Joao Pereira Souza",
-  "banco": "bc litoral",
-  "valor": "R$ 600",
-  "telefone_vitima": "81 98652-6629",
-  "sac_banco_vitima": "0800 721 0000",
-  "central_feiraja": "(11) 3090-4412"
+  "chave": "83.98427.1611",
+  "nome": "R. R. BARBOSA",
+  "banco": "Banco Aurora",
+  "valor": "R$ 130"
  },
  "frases_golpista": [
-  "manda o sinal que eu seguro pra vc"
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "jp.ofertas.vendas@mail.com"
+   "83984271611"
   ],
   "conta": [
-   "LIT-0002-0099881-1"
+   "AUR-0006-0866602-4"
   ],
   "cpf": [
-   "***.554.210-**"
+   "***.218.966-**"
   ],
   "telefone_vitima": [
-   "81986526629"
+   "83994305761"
   ],
   "sac": [
    "0800 701 1100",
@@ -57,5 +52,14 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "todo mundo do grupo já sacou hoje",
+    "83.98427.1611"
+   ]
+  }
+ ]
 }

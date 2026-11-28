@@ -2,46 +2,45 @@
  "id": "BO-0092",
  "tipo": "bo",
  "golpe": "falsa_central",
- "rede": "R-2",
+ "rede": null,
  "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Diego Pinto Batista",
-  "genero": "M"
+  "nome": "Joana Souza Almeida",
+  "genero": "F"
  },
- "valor": 4850.0,
- "pago_em": "2026-10-10T10:46",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Valentina",
- "registrado_em": "2026-10-15",
+ "valor": 1810.0,
+ "pago_em": "2026-10-31T12:42",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-05",
  "estilo": [
-  "formal"
+  "giria"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "Aline.ofertas19@caixapostal.com",
-  "nome": "ALINE SANTOS OLIVEIRA",
-  "banco": "Banco Litoral",
-  "valor": "4850 reais"
+  "conta": "banco aurora ag 1 cc 154116-4",
+  "nome": "fernanda freitas pereira",
+  "valor": "R$ 1810"
  },
  "frases_golpista": [
-  "é um procedimento padrão de segurança",
-  "não desligue, estou com o setor de fraudes na linha"
+  "precisamos transferir seu saldo para uma conta segura",
+  "é um procedimento padrão de segurança"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "aline.ofertas19@caixapostal.com"
+   "83983429912"
   ],
   "conta": [
-   "LIT-0026-0032464-7"
+   "AUR-0001-0154116-4"
   ],
   "cpf": [
-   "***.449.261-**"
+   "***.461.835-**"
   ],
   "telefone_vitima": [
-   "83989406400"
+   "83997315851"
   ],
   "sac": [
    "0800 701 1100",
@@ -54,10 +53,14 @@
  },
  "anexos": [
   {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 1.810,00\nPara: FERNANDA FREITAS PEREIRA\nBANCO AURORA\nAgência: 0001 Conta: 0154116-4\n31/10/2026 12:42\nID da transação: E99000003202610311242C3QK66MS7D2"
+  },
+  {
    "tipo": "conversa",
    "escrever": true,
    "obrigatorias": [
-    "é um procedimento padrão de segurança"
+    "detectamos uma compra suspeita no seu cartão"
    ]
   }
  ]

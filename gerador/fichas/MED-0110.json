@@ -1,37 +1,33 @@
 {
  "id": "MED-0110",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "videogame com dois controles",
-  "preco_anunciado": 1500
- },
- "persona": null,
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Vanessa Melo Brito",
-  "genero": "F"
+  "nome": "Henrique Rodrigues Teixeira",
+  "genero": "M"
  },
- "valor": 640.0,
- "pago_em": "2026-11-27T17:58",
- "banco_recebedor": "Banco Serra",
+ "valor": 380.0,
+ "pago_em": "2026-11-07T17:59",
+ "banco_recebedor": "Banco Aurora",
  "estilo": [
   "formal"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "640 reais",
-  "chave": "83990907902"
+  "valor": "380 reais"
  },
  "permitidos": {
   "chave": [
-   "83990907902"
+   "daniela.negocios33@correio.net"
   ],
   "conta": [
-   "SER-0026-0951163-2"
+   "AUR-0030-0499488-3"
   ],
   "telefone_vitima": [
-   "83985429743"
+   "83986466431"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.456.597-**"
+   "***.267.381-**"
   ]
  },
  "limite_caracteres": 2000

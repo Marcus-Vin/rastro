@@ -1,49 +1,53 @@
 {
  "id": "BO-0043",
  "tipo": "bo",
- "golpe": "falsa_central",
- "rede": null,
- "historia": {},
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
  "persona": null,
  "vitima": {
-  "nome": "Luciana Farias Correia",
-  "genero": "F"
+  "nome": "Eduardo Moura Rodrigues",
+  "genero": "M"
  },
- "valor": 4770.0,
- "pago_em": "2026-10-14T09:08",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Valentina",
- "registrado_em": "2026-10-15",
+ "valor": 750.0,
+ "pago_em": "2026-11-08T15:48",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-11-15",
  "estilo": [
+  "hora_aproximada",
   "minusculo"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "(83) 99221-8748",
-  "nome": "BRUNO S. SILVA",
-  "banco": "bc serra",
-  "valor": "R$ 4770",
-  "telefone_vitima": "83981686492",
-  "sac_banco_vitima": "0800 701 1100"
+  "chave": "17b3f6f8-b137-ddda-52a7-6d045cc89778",
+  "nome": "MATEUS MONTEIRO ROCHA",
+  "banco": "aurora",
+  "valor": "750 reais",
+  "telefone_vitima": "81 9 9532 4480",
+  "sac_banco_vitima": "0800 721 0000"
  },
  "frases_golpista": [
-  "não desligue, estou com o setor de fraudes na linha",
-  "precisamos transferir seu saldo para uma conta segura"
+  "faz o pix que amanhã cedo eu te entrego",
+  "tenho mais 3 interessado, se mandar o sinal hj ela é sua"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83992218748"
+   "17b3f6f8-b137-ddda-52a7-6d045cc89778"
   ],
   "conta": [
-   "SER-0029-0852772-8"
+   "AUR-0001-0680839-6"
   ],
   "cpf": [
-   "***.285.721-**"
+   "***.971.583-**"
   ],
   "telefone_vitima": [
-   "83981686492"
+   "81995324480"
   ],
   "sac": [
    "0800 701 1100",
@@ -54,14 +58,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "não desligue, estou com o setor de fraudes na linha",
-    "(83) 99221-8748"
-   ]
-  }
- ]
+ "anexos": []
 }

@@ -1,0 +1,47 @@
+{
+ "id": "MED-0141",
+ "tipo": "contestacao",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Nelson Carvalho Santos",
+  "genero": "M"
+ },
+ "valor": 630.0,
+ "pago_em": "2026-09-26T09:23",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 630",
+  "nome": "marcos ferreira lima",
+  "chave": "marcos.ingressos@mail.com"
+ },
+ "permitidos": {
+  "chave": [
+   "marcos.ingressos@mail.com"
+  ],
+  "conta": [
+   "SER-0002-0054410-6"
+  ],
+  "telefone_vitima": [
+   "83992967988"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.987.654-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

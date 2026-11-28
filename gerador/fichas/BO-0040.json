@@ -4,49 +4,45 @@
  "golpe": "anuncio_falso",
  "rede": "R-1",
  "historia": {
-  "produto": "moto 160 cilindradas 2019",
-  "preco_anunciado": 3500
+  "produto": "celular top de linha",
+  "preco_anunciado": 1900
  },
  "persona": null,
  "vitima": {
-  "nome": "Aline Melo Rodrigues",
-  "genero": "F"
+  "nome": "Paulo Souza Barbosa",
+  "genero": "M"
  },
- "valor": 760.0,
- "pago_em": "2026-11-09T14:59",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Cabedelo",
- "registrado_em": "2026-11-19",
+ "valor": 780.0,
+ "pago_em": "2026-11-25T19:34",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Tambaú",
+ "registrado_em": "2026-11-26",
  "estilo": [
-  "formal"
+  "erros_digitacao"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "83983884209",
-  "nome": "Fernanda Rodrigues Almeida",
-  "valor": "760 reais",
-  "telefone_vitima": "83 99498-1558",
-  "sac_banco_vitima": "0800 721 0000",
-  "central_feiraja": "(11) 3090-4412"
+  "chave": "83.99090.7902",
+  "nome": "Diego Pinto",
+  "valor": "R$ 780"
  },
  "frases_golpista": [
-  "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
-  "só consigo mostrar depois do sinal, to viajando"
+  "faz o pix que amanhã cedo eu te entrego"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83983884209"
+   "83990907902"
   ],
   "conta": [
-   "AUR-0026-0401506-3"
+   "SER-0026-0951163-2"
   ],
   "cpf": [
-   "***.889.197-**"
+   "***.456.597-**"
   ],
   "telefone_vitima": [
-   "83994981558"
+   "83984750320"
   ],
   "sac": [
    "0800 701 1100",

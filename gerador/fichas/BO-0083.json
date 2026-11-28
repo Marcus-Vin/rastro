@@ -1,46 +1,47 @@
 {
  "id": "BO-0083",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-3",
+ "golpe": "falso_investimento",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Paulo Ribeiro Gomes",
-  "genero": "M"
+  "nome": "Sandra Costa Pinto",
+  "genero": "F"
  },
- "valor": 110.0,
- "pago_em": "2026-10-02T20:57",
- "banco_recebedor": "Banco Serra",
- "delegacia": "DP Valentina",
- "registrado_em": "2026-10-09",
+ "valor": 1970.0,
+ "pago_em": "2026-11-09T20:51",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-11-14",
  "estilo": [
-  "formal"
+  "curto",
+  "longo"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "2F2A7707-A36F-6F1B-7362-36C903DD07FF",
-  "banco": "serra",
-  "valor": "110 reais"
+  "nome": "ADRIANA B ARAUJO",
+  "banco": "bc litoral",
+  "valor": "R$ 1.970,00"
  },
  "frases_golpista": [
-  "falta só a última tarefa premium pra liberar tudo",
-  "todo mundo do grupo já sacou hoje"
+  "é o último lote do robô de investimento",
+  "rendimento garantido de 5% ao dia"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "81988447286"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "LIT-0012-0783821-3"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.313.342-**"
   ],
   "telefone_vitima": [
-   "83988622275"
+   "83994637756"
   ],
   "sac": [
    "0800 701 1100",
@@ -53,11 +54,8 @@
  },
  "anexos": [
   {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "falta só a última tarefa premium pra liberar tudo"
-   ]
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 1.970,00\nData: 09/11/2026 20:51\nRecebedor: ADRIANA BARBOSA ARAUJO\nCPF/CNPJ: ***.313.342-**\nInstituição: Banco Litoral\nChave: 81988447286\nE2E: E99000001202611092051XD7UCKW7R66"
   }
  ]
 }

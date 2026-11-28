@@ -1,50 +1,46 @@
 {
  "id": "BO-0058",
  "tipo": "bo",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 160 cilindradas 2019",
-  "preco_anunciado": 3500
- },
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Henrique Santos Almeida",
-  "genero": "M"
+  "nome": "Sandra Lima Souza",
+  "genero": "F"
  },
- "valor": 690.0,
- "pago_em": "2026-11-12T20:54",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Santa Rita",
- "registrado_em": "2026-11-22",
+ "valor": 840.0,
+ "pago_em": "2026-09-12T16:24",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Tambaú",
+ "registrado_em": "2026-09-13",
  "estilo": [
-  "curto"
+  "hora_aproximada"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "+55 83 98388-4209",
-  "nome": "Fernanda Almeida",
-  "banco": "bco aurora",
-  "valor": "R$ 690",
-  "central_feiraja": "(11) 3090-4412"
+  "chave": "f57d8df8-b9f5-2edb-5930-43789650c0f6",
+  "nome": "T. A. MEDEIROS",
+  "banco": "Banco Serra",
+  "valor": "R$ 840"
  },
  "frases_golpista": [
-  "manda o sinal que eu seguro pra vc"
+  "oi mãe, troquei de número, salva esse"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "83983884209"
+   "f57d8df8-b9f5-2edb-5930-43789650c0f6"
   ],
   "conta": [
-   "AUR-0026-0401506-3"
+   "SER-0002-0923264-3"
   ],
   "cpf": [
-   "***.889.197-**"
+   "***.976.203-**"
   ],
   "telefone_vitima": [
-   "83993471475"
+   "84993839453"
   ],
   "sac": [
    "0800 701 1100",
@@ -55,5 +51,10 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 12/09/2026 16:24\nValor: R$ 840,00\nDestino: THIAGO ALMEIDA MEDEIROS\nCPF: ***.976.203-**\nInstituição: BANCO SERRA\nChave Pix: f57d8df8-b9f5-2edb-5930-43789650c0f6\nID: E99000001202609121624DYMN8AH451K"
+  }
+ ]
 }

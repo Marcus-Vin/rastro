@@ -1,45 +1,47 @@
 {
  "id": "BO-0066",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-3",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Mateus Costa Santos",
-  "genero": "M"
+  "nome": "Karina Moura Santos",
+  "genero": "F"
  },
- "valor": 140.0,
- "pago_em": "2026-09-22T17:27",
+ "valor": 1270.0,
+ "pago_em": "2026-10-17T20:48",
  "banco_recebedor": "Banco Serra",
- "delegacia": "DP Jaguaribe",
- "registrado_em": "2026-09-27",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-10-17",
  "estilo": [
-  "curto",
-  "minusculo"
+  "minusculo",
+  "hora_aproximada"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "2f2a7707-a36f-6f1b-7362-36c903dd07ff",
-  "valor": "R$ 140"
+  "chave": "(84) 98584-7400",
+  "nome": "NELSON M. ROCHA",
+  "banco": "Banco Serra",
+  "valor": "1270 reais"
  },
  "frases_golpista": [
-  "falta só a última tarefa premium pra liberar tudo"
+  "rendimento garantido de 5% ao dia"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+   "84985847400"
   ],
   "conta": [
-   "SER-0004-0866430-1"
+   "SER-0015-0980784-8"
   ],
   "cpf": [
-   "***.244.696-**"
+   "***.649.222-**"
   ],
   "telefone_vitima": [
-   "83983977764"
+   "83993834757"
   ],
   "sac": [
    "0800 701 1100",
@@ -53,13 +55,14 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Pix enviado\nR$ 140,00\nPara: EDSON LIMA FARIAS\nBANCO SERRA\nAgência: 0004 Conta: 0866430-1\n22/09/2026 17:27\nID da transação: E990000012026092217275EMA1SWA860"
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 17/10/2026 20:48\nValor: R$ 1.270,00\nDestino: NELSON MEDEIROS ROCHA\nCPF: ***.649.222-**\nInstituição: BANCO SERRA\nChave Pix: 84985847400\nID: E990000032026101720486JG0E2ELPAR"
   },
   {
    "tipo": "conversa",
    "escrever": true,
    "obrigatorias": [
-    "falta só a última tarefa premium pra liberar tudo"
+    "pra sacar precisa pagar o imposto da operação antes",
+    "(84) 98584-7400"
    ]
   }
  ]

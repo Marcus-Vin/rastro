@@ -6,40 +6,41 @@
  "historia": {},
  "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Jorge Teixeira Rodrigues",
+  "nome": "Gustavo Freitas Santos",
   "genero": "M"
  },
- "valor": 210.0,
- "pago_em": "2026-10-09T20:40",
+ "valor": 190.0,
+ "pago_em": "2026-11-09T18:14",
  "banco_recebedor": "Banco Aurora",
- "delegacia": "Central de Flagrantes",
- "registrado_em": "2026-10-19",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-11-16",
  "estilo": [
-  "curto"
+  "minusculo"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "conta": "ag 4 conta 930734-3",
-  "nome": "J. D. OLIVEIRA",
-  "valor": "210 reais"
+  "chave": "DANIELA.NEGOCIOS33@CORREIO.NET",
+  "nome": "Daniela Souza Lima",
+  "banco": "banco aurora",
+  "valor": "R$ 190"
  },
  "frases_golpista": [
-  "todo mundo do grupo já sacou hoje"
+  "falta só a última tarefa premium pra liberar tudo"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "joana.9625@caixapostal.com"
+   "daniela.negocios33@correio.net"
   ],
   "conta": [
-   "AUR-0004-0930734-3"
+   "AUR-0030-0499488-3"
   ],
   "cpf": [
-   "***.926.287-**"
+   "***.267.381-**"
   ],
   "telefone_vitima": [
-   "83981404193"
+   "81998096560"
   ],
   "sac": [
    "0800 701 1100",
@@ -50,5 +51,10 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 190,00\nData: 09/11/2026 18:14\nRecebedor: DANIELA SOUZA LIMA\nCPF/CNPJ: ***.267.381-**\nInstituição: Banco Aurora\nChave: daniela.negocios33@correio.net\nE2E: E99000001202611091814WE7ZH7LJ07D"
+  }
+ ]
 }

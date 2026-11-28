@@ -1,46 +1,52 @@
 {
  "id": "BO-0113",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-4",
- "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "videogame com dois controles",
+  "preco_anunciado": 1500
+ },
+ "persona": null,
  "vitima": {
-  "nome": "Roberto Monteiro Carvalho",
+  "nome": "Francisco Brito Carvalho",
   "genero": "M"
  },
- "valor": 80.0,
- "pago_em": "2026-10-26T15:54",
+ "valor": 600.0,
+ "pago_em": "2026-10-17T15:21",
  "banco_recebedor": "Banco Serra",
- "delegacia": "DP Valentina",
- "registrado_em": "2026-10-29",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-10-20",
  "estilo": [
-  "giria"
+  "giria",
+  "erros_digitacao"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "karina.ofertas55@caixapostal.com",
-  "nome": "K. L. FARIAS",
-  "banco": "Banco Serra",
-  "valor": "R$ 80,00"
+  "chave": "77b57bb1b93b7275725e08cbbe515017",
+  "valor": "600 reais",
+  "telefone_vitima": "83 99202-4949",
+  "sac_banco_vitima": "0800 733 2200",
+  "central_feiraja": "(11) 3090-4412"
  },
  "frases_golpista": [
-  "todo mundo do grupo já sacou hoje"
+  "manda o sinal que eu seguro pra vc",
+  "faz o pix que amanhã cedo eu te entrego"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "karina.ofertas55@caixapostal.com"
+   "77b57bb1-b93b-7275-725e-08cbbe515017"
   ],
   "conta": [
-   "SER-0017-0555471-4"
+   "SER-0023-0263557-8"
   ],
   "cpf": [
-   "***.918.266-**"
+   "***.729.393-**"
   ],
   "telefone_vitima": [
-   "83982676997"
+   "83992024949"
   ],
   "sac": [
    "0800 701 1100",
@@ -51,13 +57,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "todo mundo do grupo já sacou hoje"
-   ]
-  }
- ]
+ "anexos": []
 }

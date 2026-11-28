@@ -1,0 +1,61 @@
+{
+ "id": "BO-0127",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Severino Farias Medeiros",
+  "genero": "M"
+ },
+ "valor": 2270.0,
+ "pago_em": "2026-10-22T19:25",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-10-23",
+ "estilo": [
+  "erros_digitacao",
+  "giria"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "Fabio.3752@mail.com",
+  "banco": "serra",
+  "valor": "2270 reais"
+ },
+ "frases_golpista": [
+  "precisamos transferir seu saldo para uma conta segura",
+  "detectamos uma compra suspeita no seu cartão"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "fabio.3752@mail.com"
+  ],
+  "conta": [
+   "SER-0017-0359738-9"
+  ],
+  "cpf": [
+   "***.596.317-**"
+  ],
+  "telefone_vitima": [
+   "83999521615"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 22/10/2026 19:25\nValor: R$ 2.270,00\nDestino: FABIO LIMA TEIXEIRA\nCPF: ***.596.317-**\nInstituição: BANCO SERRA\nChave Pix: fabio.3752@mail.com\nID: E99000003202610221925P2HKGQPCXX5"
+  }
+ ]
+}

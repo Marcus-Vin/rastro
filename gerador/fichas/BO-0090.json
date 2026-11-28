@@ -1,47 +1,50 @@
 {
  "id": "BO-0090",
  "tipo": "bo",
- "golpe": "falsa_central",
- "rede": "R-2",
- "historia": {},
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "bicicleta elétrica",
+  "preco_anunciado": 2100
+ },
  "persona": null,
  "vitima": {
-  "nome": "Yasmin Santos Medeiros",
-  "genero": "F"
+  "nome": "Vinícius Teixeira Gomes",
+  "genero": "M"
  },
- "valor": 2200.0,
- "pago_em": "2026-10-10T16:16",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Santa Rita",
- "registrado_em": "2026-10-11",
+ "valor": 730.0,
+ "pago_em": "2026-09-03T13:38",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-09-04",
  "estilo": [
-  "hora_aproximada",
-  "minusculo"
+  "curto"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "nome": "ROBERTO N. LIMA",
-  "banco": "bco aurora",
-  "valor": "R$ 2.200,00"
+  "chave": "2f3e2f12-2c21-b8f1-7620-ec409b56fdfa",
+  "nome": "MARCIO SANTOS RIBEIRO",
+  "valor": "R$ 730,00",
+  "telefone_vitima": "83 9 9111 2876",
+  "sac_banco_vitima": "0800 733 2200"
  },
  "frases_golpista": [
-  "precisamos transferir seu saldo para uma conta segura",
-  "não desligue, estou com o setor de fraudes na linha"
+  "tenho mais 3 interessado, se mandar o sinal hj ela é sua"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "08f0ec3b-611c-e71d-a182-46f850271622"
+   "2f3e2f12-2c21-b8f1-7620-ec409b56fdfa"
   ],
   "conta": [
-   "AUR-0022-0959032-5"
+   "SER-0025-0537886-3"
   ],
   "cpf": [
-   "***.169.764-**"
+   "***.820.565-**"
   ],
   "telefone_vitima": [
-   "83986749194"
+   "83991112876"
   ],
   "sac": [
    "0800 701 1100",

@@ -1,46 +1,51 @@
 {
  "id": "BO-0014",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-4",
- "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
- "vitima": {
-  "nome": "Mateus Teixeira Vieira",
-  "genero": "M"
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
  },
- "valor": 250.0,
- "pago_em": "2026-10-23T20:34",
- "banco_recebedor": "Banco Aurora",
- "delegacia": "Central de Flagrantes",
- "registrado_em": "2026-10-24",
+ "persona": null,
+ "vitima": {
+  "nome": "Tatiane Pereira Nascimento",
+  "genero": "F"
+ },
+ "valor": 680.0,
+ "pago_em": "2026-11-22T19:39",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-11-27",
  "estilo": [
-  "giria"
+  "formal"
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "conta": "agência 4, conta 930734-3",
-  "nome": "J. D. OLIVEIRA",
-  "valor": "250 reais"
+  "chave": "83.99538.2758",
+  "nome": "Vanessa Nascimento Freitas",
+  "banco": "banco serra",
+  "valor": "680 reais",
+  "central_feiraja": "(11) 3090-4412"
  },
  "frases_golpista": [
-  "pra liberar o saque precisa pagar a taxa de ativação da conta",
-  "falta só a última tarefa premium pra liberar tudo"
+  "manda o sinal que eu seguro pra vc",
+  "preço baixo pq preciso vender rapido"
  ],
  "erro_corrigido_pelo_comprovante": null,
- "paragrafo_escrivao": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "joana.9625@caixapostal.com"
+   "83995382758"
   ],
   "conta": [
-   "AUR-0004-0930734-3"
+   "SER-0020-0742878-3"
   ],
   "cpf": [
-   "***.926.287-**"
+   "***.549.339-**"
   ],
   "telefone_vitima": [
-   "83985392073"
+   "83996976659"
   ],
   "sac": [
    "0800 701 1100",
@@ -51,17 +56,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 23/10/2026 20:34\nValor: R$ 250,00\nDestino: JOANA DIAS OLIVEIRA\nCPF: ***.926.287-**\nInstituição: BANCO AURORA\nChave Pix: joana.9625@caixapostal.com\nID: E99000001202610232034P3NLRL6TJ5E"
-  },
-  {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
-   ]
-  }
- ]
+ "anexos": []
 }

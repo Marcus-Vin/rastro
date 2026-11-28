@@ -1,48 +1,56 @@
 {
  "id": "BO-0026",
  "tipo": "bo",
- "golpe": "falso_ingresso",
- "rede": null,
- "historia": {},
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
  "persona": null,
  "vitima": {
-  "nome": "Renata Vieira Dias",
-  "genero": "F"
+  "nome": "José Costa Batista",
+  "genero": "M"
  },
- "valor": 310.0,
- "pago_em": "2026-09-08T20:43",
+ "valor": 980.0,
+ "pago_em": "2026-11-07T19:23",
  "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Mangabeira",
- "registrado_em": "2026-09-13",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-11-14",
  "estilo": [
-  "longo"
+  "erros_digitacao"
  ],
- "pessoa": "1a",
+ "pessoa": "3a",
  "formas_obrigatorias": {
-  "nome": "ROSANGELA P BATISTA",
-  "banco": "aurora",
-  "valor": "R$ 210,00"
+  "chave": "+55 83 99123-4567",
+  "nome": "Marcos",
+  "banco": "banco aurora",
+  "valor": "R$ 930,00",
+  "telefone_vitima": "83986604861",
+  "sac_banco_vitima": "0800 733 2200",
+  "central_feiraja": "(11) 3090-4412"
  },
  "frases_golpista": [
-  "mando o ingresso por email assim que cair o pix"
+  "preço baixo pq preciso vender rapido",
+  "só consigo mostrar depois do sinal, to viajando"
  ],
  "erro_corrigido_pelo_comprovante": {
   "campo": "valor",
-  "escrito_no_texto": "210.0"
+  "escrito_no_texto": "930.0"
  },
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "rosangela.vendas64@correio.net"
+   "83991234567"
   ],
   "conta": [
-   "AUR-0010-0494826-7"
+   "AUR-0001-0045123-9"
   ],
   "cpf": [
-   "***.196.913-**"
+   "***.123.456-**"
   ],
   "telefone_vitima": [
-   "83985623327"
+   "83986604861"
   ],
   "sac": [
    "0800 701 1100",
@@ -56,7 +64,15 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 310,00\nData: 08/09/2026 20:43\nRecebedor: ROSANGELA PINTO BATISTA\nCPF/CNPJ: ***.196.913-**\nInstituição: Banco Aurora\nChave: rosangela.vendas64@correio.net\nE2E: E99000001202609082043URYYQ7SKT8A"
+   "texto": "Comprovante Pix\nValor: R$ 980,00\nData: 07/11/2026 19:23\nRecebedor: MARCOS SILVA LIMA\nCPF/CNPJ: ***.123.456-**\nInstituição: Banco Aurora\nChave: 83991234567\nE2E: E99000003202611071923LFHWHMAYF89"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "manda o sinal que eu seguro pra vc",
+    "+55 83 99123-4567"
+   ]
   }
  ]
 }

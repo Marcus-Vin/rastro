@@ -1,33 +1,36 @@
 {
  "id": "MED-0001",
  "tipo": "contestacao",
- "golpe": "falso_parente",
- "rede": null,
- "historia": {},
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "bicicleta elétrica",
+  "preco_anunciado": 2100
+ },
  "persona": null,
  "vitima": {
-  "nome": "Edson Farias Medeiros",
-  "genero": "M"
+  "nome": "Mariana Souza Santos",
+  "genero": "F"
  },
- "valor": 1290.0,
- "pago_em": "2026-11-21T14:36",
+ "valor": 760.0,
+ "pago_em": "2026-11-20T20:50",
  "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "minusculo"
+  "curto"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "R$ 1290"
+  "valor": "760 reais"
  },
  "permitidos": {
   "chave": [
-   "83988859163"
+   "83994536202"
   ],
   "conta": [
-   "LIT-0029-0683318-7"
+   "LIT-0020-0390801-1"
   ],
   "telefone_vitima": [
-   "83991566769"
+   "83984005307"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +41,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.629.716-**"
+   "***.720.670-**"
   ]
  },
  "limite_caracteres": 2000

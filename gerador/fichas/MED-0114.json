@@ -1,37 +1,34 @@
 {
  "id": "MED-0114",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "bicicleta elétrica",
-  "preco_anunciado": 2100
- },
- "persona": null,
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Karina Farias Souza",
+  "nome": "Gabriela Oliveira Lima",
   "genero": "F"
  },
- "valor": 610.0,
- "pago_em": "2026-11-25T14:23",
+ "valor": 390.0,
+ "pago_em": "2026-10-08T18:03",
  "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "giria"
+  "minusculo"
  ],
  "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "610 reais",
-  "nome": "Beatriz"
+  "valor": "390 reais",
+  "nome": "Fabiana"
  },
  "permitidos": {
   "chave": [
-   "7366cdcf-1ba1-cde1-1df5-1cf198d4af11"
+   "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b"
   ],
   "conta": [
-   "LIT-0029-0397765-5"
+   "LIT-0005-0496881-9"
   ],
   "telefone_vitima": [
-   "83995791374"
+   "84995832040"
   ],
   "sac": [
    "0800 701 1100",
@@ -42,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.947.190-**"
+   "***.255.800-**"
   ]
  },
  "limite_caracteres": 2000

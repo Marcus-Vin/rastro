@@ -1,47 +1,48 @@
 {
  "id": "BO-0115",
  "tipo": "bo",
- "golpe": "falso_emprego",
- "rede": "R-5",
+ "golpe": "falso_aluguel",
+ "rede": null,
  "historia": {},
- "persona": "Juliana, do RH da Conecta Talentos",
+ "persona": null,
  "vitima": {
-  "nome": "Natália Melo Cavalcanti",
+  "nome": "Gabriela Oliveira Vieira",
   "genero": "F"
  },
- "valor": 360.0,
- "pago_em": "2026-10-29T11:52",
+ "valor": 950.0,
+ "pago_em": "2026-11-24T15:22",
  "banco_recebedor": "Banco Serra",
- "delegacia": "DP Santa Rita",
- "registrado_em": "2026-10-30",
+ "delegacia": "Delegacia de Crimes Cibernéticos",
+ "registrado_em": "2026-11-27",
  "estilo": [
-  "formal",
-  "longo"
+  "curto"
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "nome": "TATIANE C NASCIMENTO",
-  "banco": "bc serra",
-  "valor": "R$ 360"
+  "chave": "larissa.oficial27@correio.net",
+  "banco": "serra",
+  "valor": "R$ 950,00",
+  "telefone_vitima": "83 9 9685 8439",
+  "sac_banco_vitima": "0800 733 2200"
  },
  "frases_golpista": [
-  "pra liberar o saque precisa pagar a taxa de ativação da conta",
-  "todo mundo do grupo já sacou hoje"
+  "metade agora e metade na entrega das chaves",
+  "a casa tem vista pro mar, só mais uma data livre"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "tatiane.ofertas5@caixapostal.com"
+   "larissa.oficial27@correio.net"
   ],
   "conta": [
-   "SER-0017-0033283-4"
+   "SER-0028-0169375-5"
   ],
   "cpf": [
-   "***.642.757-**"
+   "***.664.562-**"
   ],
   "telefone_vitima": [
-   "84999024014"
+   "83996858439"
   ],
   "sac": [
    "0800 701 1100",
@@ -52,5 +53,14 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": []
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "metade agora e metade na entrega das chaves",
+    "larissa.oficial27@correio.net"
+   ]
+  }
+ ]
 }

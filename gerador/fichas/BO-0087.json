@@ -1,49 +1,48 @@
 {
  "id": "BO-0087",
  "tipo": "bo",
- "golpe": "falsa_central",
- "rede": "R-2",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
  "historia": {},
- "persona": null,
+ "persona": "Juliana, do RH da Conecta Talentos",
  "vitima": {
-  "nome": "Vanessa Costa Almeida",
+  "nome": "Mariana Gomes Oliveira",
   "genero": "F"
  },
- "valor": 4670.0,
- "pago_em": "2026-10-01T12:52",
+ "valor": 220.0,
+ "pago_em": "2026-10-31T17:14",
  "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Cabedelo",
- "registrado_em": "2026-10-03",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-11-10",
  "estilo": [
-  "minusculo",
-  "erros_digitacao"
+  "curto"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "Aline.ofertas19@caixapostal.com",
-  "nome": "ALINE S. OLIVEIRA",
-  "banco": "bco litoral",
-  "valor": "R$ 4.670,00",
-  "telefone_vitima": "83 99657-9288",
+  "conta": "agência 5, conta 496881-9",
+  "nome": "F. R. NASCIMENTO",
+  "valor": "R$ 220",
+  "telefone_vitima": "83988527023",
   "sac_banco_vitima": "0800 721 0000"
  },
  "frases_golpista": [
-  "detectamos uma compra suspeita no seu cartão"
+  "pra liberar o saque precisa pagar a taxa de ativação da conta",
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "aline.ofertas19@caixapostal.com"
+   "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b"
   ],
   "conta": [
-   "LIT-0026-0032464-7"
+   "LIT-0005-0496881-9"
   ],
   "cpf": [
-   "***.449.261-**"
+   "***.255.800-**"
   ],
   "telefone_vitima": [
-   "83996579288"
+   "83988527023"
   ],
   "sac": [
    "0800 701 1100",
@@ -54,14 +53,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "precisamos transferir seu saldo para uma conta segura",
-    "Aline.ofertas19@caixapostal.com"
-   ]
-  }
- ]
+ "anexos": []
 }

@@ -1,0 +1,61 @@
+{
+ "id": "BO-0142",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Luciana Rodrigues Costa",
+  "genero": "F"
+ },
+ "valor": 1690.0,
+ "pago_em": "2026-11-12T20:43",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Cristo Redentor",
+ "registrado_em": "2026-11-15",
+ "estilo": [
+  "curto",
+  "erros_digitacao"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "gabriela.loja53 @ mail.com",
+  "nome": "GABRIELA M. LIMA",
+  "banco": "banco aurora",
+  "valor": "1.690 reais"
+ },
+ "frases_golpista": [
+  "é o último lote do robô de investimento"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "gabriela.loja53@mail.com"
+  ],
+  "conta": [
+   "AUR-0006-0041498-8"
+  ],
+  "cpf": [
+   "***.939.600-**"
+  ],
+  "telefone_vitima": [
+   "83992738304"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 1.690,00\nData: 12/11/2026 20:43\nRecebedor: GABRIELA MONTEIRO LIMA\nCPF/CNPJ: ***.939.600-**\nInstituição: Banco Aurora\nChave: gabriela.loja53@mail.com\nE2E: E990000022026111220431UY8PHR6CMA"
+  }
+ ]
+}

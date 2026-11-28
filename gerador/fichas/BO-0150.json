@@ -1,0 +1,59 @@
+{
+ "id": "BO-0150",
+ "tipo": "bo",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Nelson Oliveira Vieira",
+  "genero": "M"
+ },
+ "valor": 1110.0,
+ "pago_em": "2026-10-24T20:58",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-10-25",
+ "estilo": [
+  "erros_digitacao"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "conta": "agência 27, conta 707219-4",
+  "nome": "beatriz pinto rodrigues",
+  "valor": "R$ 1.110,00"
+ },
+ "frases_golpista": [
+  "oi mãe, troquei de número, salva esse"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "84995893597"
+  ],
+  "conta": [
+   "AUR-0027-0707219-4"
+  ],
+  "cpf": [
+   "***.945.998-**"
+  ],
+  "telefone_vitima": [
+   "83998735145"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 1.110,00\nPara: BEATRIZ PINTO RODRIGUES\nBANCO AURORA\nAgência: 0027 Conta: 0707219-4\n24/10/2026 20:58\nID da transação: E99000002202610242058T37P8U975UJ"
+  }
+ ]
+}

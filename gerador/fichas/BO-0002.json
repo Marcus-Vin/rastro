@@ -1,45 +1,45 @@
 {
  "id": "BO-0002",
  "tipo": "bo",
- "golpe": "falso_ingresso",
- "rede": null,
+ "golpe": "falso_investimento",
+ "rede": "R-6",
  "historia": {},
- "persona": null,
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Joana Souza Silva",
-  "genero": "F"
+  "nome": "Igor Carvalho Rocha",
+  "genero": "M"
  },
- "valor": 460.0,
- "pago_em": "2026-09-16T15:29",
+ "valor": 1920.0,
+ "pago_em": "2026-10-23T14:45",
  "banco_recebedor": "Banco Aurora",
- "delegacia": "DP Bancários",
- "registrado_em": "2026-09-18",
+ "delegacia": "DP Cristo Redentor",
+ "registrado_em": "2026-10-23",
  "estilo": [
-  "giria"
+  "hora_aproximada"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "602B4E7B-3DBB-5B9F-67ED-29C101DD4A75",
-  "banco": "banco aurora",
-  "valor": "460 reais"
+  "chave": "83987073792",
+  "valor": "R$ 1920"
  },
  "frases_golpista": [
-  "tem outro rapaz querendo, preciso confirmar agora"
+  "quanto mais você coloca, mais o robô rende",
+  "é o último lote do robô de investimento"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "602b4e7b-3dbb-5b9f-67ed-29c101dd4a75"
+   "83987073792"
   ],
   "conta": [
-   "AUR-0026-0827539-6"
+   "AUR-0011-0161436-9"
   ],
   "cpf": [
-   "***.769.529-**"
+   "***.697.706-**"
   ],
   "telefone_vitima": [
-   "81998072016"
+   "81990290666"
   ],
   "sac": [
    "0800 701 1100",
@@ -52,12 +52,8 @@
  },
  "anexos": [
   {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "mando o ingresso por email assim que cair o pix",
-    "602B4E7B-3DBB-5B9F-67ED-29C101DD4A75"
-   ]
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 1.920,00\nPara: FERNANDA LIMA DIAS\nBANCO AURORA\nAgência: 0011 Conta: 0161436-9\n23/10/2026 14:45\nID da transação: E99000001202610231445YH6UWK1Y5CR"
   }
  ]
 }

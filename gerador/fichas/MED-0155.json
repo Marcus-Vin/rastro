@@ -1,0 +1,45 @@
+{
+ "id": "MED-0155",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Bruno Oliveira Rocha",
+  "genero": "M"
+ },
+ "valor": 3260.0,
+ "pago_em": "2026-09-24T19:13",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "3.260 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "08f0ec3b-611c-e71d-a182-46f850271622"
+  ],
+  "conta": [
+   "AUR-0022-0959032-5"
+  ],
+  "telefone_vitima": [
+   "83983827763"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.169.764-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

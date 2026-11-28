@@ -1,0 +1,57 @@
+{
+ "id": "BO-0200",
+ "tipo": "bo",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Rosângela Cavalcanti Almeida",
+  "genero": "F"
+ },
+ "valor": 270.0,
+ "pago_em": "2026-11-12T19:10",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-14",
+ "estilo": [
+  "minusculo",
+  "formal"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "663f437fd1ad515846d21c7ea29277fa",
+  "nome": "OTAVIO CARVALHO FARIAS",
+  "banco": "serra",
+  "valor": "270 reais",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "tem outro rapaz querendo, preciso confirmar agora"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "663f437f-d1ad-5158-46d2-1c7ea29277fa"
+  ],
+  "conta": [
+   "SER-0002-0719062-6"
+  ],
+  "cpf": [
+   "***.113.454-**"
+  ],
+  "telefone_vitima": [
+   "81993577046"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

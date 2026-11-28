@@ -1,33 +1,34 @@
 {
  "id": "MED-0040",
  "tipo": "contestacao",
- "golpe": "encomenda",
+ "golpe": "falsa_central",
  "rede": null,
  "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Sérgio Ribeiro Nascimento",
-  "genero": "M"
+  "nome": "Patrícia Santos Dias",
+  "genero": "F"
  },
- "valor": 125.73,
- "pago_em": "2026-09-11T16:48",
- "banco_recebedor": "Banco Serra",
+ "valor": 3020.0,
+ "pago_em": "2026-09-09T10:54",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
   "longo"
  ],
  "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "R$ 125,73"
+  "valor": "3020 reais",
+  "nome": "Eduardo Rocha Araujo"
  },
  "permitidos": {
   "chave": [
-   "84992484281"
+   "90f51b66-460d-d367-9d0d-1bb89d8eac4f"
   ],
   "conta": [
-   "SER-0021-0346863-7"
+   "LIT-0001-0076005-7"
   ],
   "telefone_vitima": [
-   "83984512980"
+   "83992476335"
   ],
   "sac": [
    "0800 701 1100",
@@ -38,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.764.815-**"
+   "***.199.227-**"
   ]
  },
  "limite_caracteres": 2000

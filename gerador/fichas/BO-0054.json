@@ -1,48 +1,50 @@
 {
  "id": "BO-0054",
  "tipo": "bo",
- "golpe": "falsa_central",
- "rede": "R-2",
- "historia": {},
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
  "persona": null,
  "vitima": {
-  "nome": "Fábio Freitas Lima",
+  "nome": "Henrique Santos Almeida",
   "genero": "M"
  },
- "valor": 4330.0,
- "pago_em": "2026-09-03T19:25",
- "banco_recebedor": "Banco Litoral",
- "delegacia": "DP Cabedelo",
- "registrado_em": "2026-09-04",
+ "valor": 690.0,
+ "pago_em": "2026-11-12T20:54",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-13",
  "estilo": [
-  "longo"
+  "giria"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "aline.ofertas19@caixapostal.com",
-  "banco": "litoral",
-  "valor": "4.330 reais",
-  "telefone_vitima": "+55 83 99082-3679",
-  "sac_banco_vitima": "0800 733 2200"
+  "chave": "83983884209",
+  "nome": "fernanda rodrigues almeida",
+  "banco": "Banco Aurora",
+  "valor": "690 reais"
  },
  "frases_golpista": [
-  "não desligue, estou com o setor de fraudes na linha",
-  "precisamos transferir seu saldo para uma conta segura"
+  "só consigo mostrar depois do sinal, to viajando",
+  "manda o sinal que eu seguro pra vc"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "aline.ofertas19@caixapostal.com"
+   "83983884209"
   ],
   "conta": [
-   "LIT-0026-0032464-7"
+   "AUR-0026-0401506-3"
   ],
   "cpf": [
-   "***.449.261-**"
+   "***.889.197-**"
   ],
   "telefone_vitima": [
-   "83990823679"
+   "83993471475"
   ],
   "sac": [
    "0800 701 1100",
@@ -53,10 +55,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 03/09/2026 19:25\nValor: R$ 4.330,00\nDestino: ALINE SANTOS OLIVEIRA\nCPF: ***.449.261-**\nInstituição: BANCO LITORAL\nChave Pix: aline.ofertas19@caixapostal.com\nID: E990000032026090319255F98C4ZABUR"
-  }
- ]
+ "anexos": []
 }

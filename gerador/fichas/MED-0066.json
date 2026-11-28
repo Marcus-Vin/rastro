@@ -1,38 +1,33 @@
 {
  "id": "MED-0066",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 160 cilindradas 2019",
-  "preco_anunciado": 3500
- },
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Rafael Ribeiro Farias",
-  "genero": "M"
+  "nome": "Aline Pereira Almeida",
+  "genero": "F"
  },
- "valor": 700.0,
- "pago_em": "2026-11-18T20:13",
+ "valor": 3190.0,
+ "pago_em": "2026-09-05T09:33",
  "banco_recebedor": "Banco Aurora",
  "estilo": [
-  "longo"
+  "minusculo"
  ],
- "canal": "telefone",
+ "canal": "chat do app",
  "formas_obrigatorias": {
-  "valor": "700 reais",
-  "nome": "M. S. LIMA",
-  "chave": "(83) 99123-4567"
+  "valor": "R$ 3190"
  },
  "permitidos": {
   "chave": [
-   "83991234567"
+   "08f0ec3b-611c-e71d-a182-46f850271622"
   ],
   "conta": [
-   "AUR-0001-0045123-9"
+   "AUR-0022-0959032-5"
   ],
   "telefone_vitima": [
-   "81990850593"
+   "83981422903"
   ],
   "sac": [
    "0800 701 1100",
@@ -43,7 +38,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.123.456-**"
+   "***.169.764-**"
   ]
  },
  "limite_caracteres": 2000

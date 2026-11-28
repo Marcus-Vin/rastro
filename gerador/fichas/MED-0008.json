@@ -1,36 +1,34 @@
 {
  "id": "MED-0008",
  "tipo": "contestacao",
- "golpe": "anuncio_falso",
- "rede": "R-1",
- "historia": {
-  "produto": "moto 150 cilindradas 2018",
-  "preco_anunciado": 3200
- },
- "persona": null,
+ "golpe": "falso_investimento",
+ "rede": null,
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
  "vitima": {
-  "nome": "Larissa Batista Pinto",
-  "genero": "F"
+  "nome": "Rafael Rocha Farias",
+  "genero": "M"
  },
- "valor": 880.0,
- "pago_em": "2026-11-13T10:36",
- "banco_recebedor": "Banco Aurora",
+ "valor": 2480.0,
+ "pago_em": "2026-11-05T20:37",
+ "banco_recebedor": "Banco Litoral",
  "estilo": [
-  "minusculo"
+  "longo"
  ],
- "canal": "chat do app",
+ "canal": "telefone",
  "formas_obrigatorias": {
-  "valor": "880 reais"
+  "valor": "R$ 2.480",
+  "nome": "gabriela lima souza"
  },
  "permitidos": {
   "chave": [
-   "17b3f6f8-b137-ddda-52a7-6d045cc89778"
+   "83986985401"
   ],
   "conta": [
-   "AUR-0001-0680839-6"
+   "LIT-0007-0411511-8"
   ],
   "telefone_vitima": [
-   "83999206641"
+   "83994500193"
   ],
   "sac": [
    "0800 701 1100",
@@ -41,7 +39,7 @@
    "(11) 3090-4412"
   ],
   "cpf": [
-   "***.971.583-**"
+   "***.192.672-**"
   ]
  },
  "limite_caracteres": 2000

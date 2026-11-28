@@ -1,0 +1,56 @@
+{
+ "id": "BO-0138",
+ "tipo": "bo",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Patrícia Farias Gomes",
+  "genero": "F"
+ },
+ "valor": 112.39,
+ "pago_em": "2026-11-05T13:13",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Tambaú",
+ "registrado_em": "2026-11-06",
+ "estilo": [
+  "curto"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "conta": "ag 3 conta 506965-6",
+  "nome": "SIMONE O. ROCHA",
+  "valor": "112,39",
+  "telefone_vitima": "83 9 8302 1857",
+  "sac_banco_vitima": "0800 721 0000"
+ },
+ "frases_golpista": [
+  "sua encomenda está retida, pague a taxa de liberação"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "simone.oficial20@caixapostal.com"
+  ],
+  "conta": [
+   "AUR-0003-0506965-6"
+  ],
+  "cpf": [
+   "***.662.870-**"
+  ],
+  "telefone_vitima": [
+   "83983021857"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

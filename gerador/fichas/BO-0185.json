@@ -1,0 +1,56 @@
+{
+ "id": "BO-0185",
+ "tipo": "bo",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Sérgio Batista Cavalcanti",
+  "genero": "M"
+ },
+ "valor": 470.0,
+ "pago_em": "2026-10-13T15:57",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-10-15",
+ "estilo": [
+  "formal",
+  "minusculo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "792287c6-0d6a-bf25-218b-8c4701f5a2bc",
+  "valor": "470 reais",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "mando o ingresso por email assim que cair o pix",
+  "tem outro rapaz querendo, preciso confirmar agora"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "792287c6-0d6a-bf25-218b-8c4701f5a2bc"
+  ],
+  "conta": [
+   "LIT-0029-0843559-6"
+  ],
+  "cpf": [
+   "***.607.992-**"
+  ],
+  "telefone_vitima": [
+   "84985337277"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

@@ -1,0 +1,69 @@
+{
+ "id": "BO-0128",
+ "tipo": "bo",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "videogame com dois controles",
+  "preco_anunciado": 1500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Otávio Dias Barbosa",
+  "genero": "M"
+ },
+ "valor": 720.0,
+ "pago_em": "2026-09-05T14:58",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-09-10",
+ "estilo": [
+  "giria",
+  "longo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "8774187e-3c66-dc90-ef6b-b28c3de1d94f",
+  "valor": "R$ 720",
+  "telefone_vitima": "84 98756-2296",
+  "sac_banco_vitima": "0800 721 0000",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "preço baixo pq preciso vender rapido",
+  "faz o pix que amanhã cedo eu te entrego"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "8774187e-3c66-dc90-ef6b-b28c3de1d94f"
+  ],
+  "conta": [
+   "AUR-0006-0604490-3"
+  ],
+  "cpf": [
+   "***.858.740-**"
+  ],
+  "telefone_vitima": [
+   "84987562296"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "manda o sinal que eu seguro pra vc"
+   ]
+  }
+ ]
+}

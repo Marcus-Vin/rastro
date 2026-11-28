@@ -1,46 +1,47 @@
 {
  "id": "BO-0104",
  "tipo": "bo",
- "golpe": "falso_aluguel",
+ "golpe": "falso_ingresso",
  "rede": null,
  "historia": {},
  "persona": null,
  "vitima": {
-  "nome": "Luciana Medeiros Oliveira",
+  "nome": "Mariana Nascimento Araújo",
   "genero": "F"
  },
- "valor": 1040.0,
- "pago_em": "2026-10-16T16:24",
+ "valor": 530.0,
+ "pago_em": "2026-10-05T11:31",
  "banco_recebedor": "Banco Serra",
- "delegacia": "DP Mangabeira",
- "registrado_em": "2026-10-17",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-10-05",
  "estilo": [
   "longo"
  ],
- "pessoa": "3a",
+ "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "gustavo.pix45 @ correio.net",
-  "banco": "Banco Serra",
-  "valor": "R$ 1040",
-  "central_feiraja": "(11) 3090-4412"
+  "chave": "sandra.negocios84 @ mail.com",
+  "nome": "SANDRA RIBEIRO GOMES",
+  "banco": "bco serra",
+  "valor": "R$ 530"
  },
  "frases_golpista": [
-  "faz a reserva hoje que eu bloqueio a data"
+  "tem outro rapaz querendo, preciso confirmar agora",
+  "os ingressos são originais, comprei e não vou poder ir"
  ],
  "erro_corrigido_pelo_comprovante": null,
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "gustavo.pix45@correio.net"
+   "sandra.negocios84@mail.com"
   ],
   "conta": [
-   "SER-0003-0292605-3"
+   "SER-0023-0057942-6"
   ],
   "cpf": [
-   "***.752.168-**"
+   "***.320.328-**"
   ],
   "telefone_vitima": [
-   "83990179519"
+   "83987177500"
   ],
   "sac": [
    "0800 701 1100",
@@ -56,7 +57,8 @@
    "tipo": "conversa",
    "escrever": true,
    "obrigatorias": [
-    "metade agora e metade na entrega das chaves"
+    "os ingressos são originais, comprei e não vou poder ir",
+    "sandra.negocios84 @ mail.com"
    ]
   }
  ]

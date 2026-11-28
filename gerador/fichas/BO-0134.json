@@ -1,0 +1,54 @@
+{
+ "id": "BO-0134",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Camila Ribeiro Melo",
+  "genero": "F"
+ },
+ "valor": 4740.0,
+ "pago_em": "2026-09-26T16:47",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-09-28",
+ "estilo": [
+  "longo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "conta": "agência 2, conta 197280-1",
+  "nome": "NELSON A. BATISTA",
+  "valor": "4.740 reais"
+ },
+ "frases_golpista": [
+  "é um procedimento padrão de segurança"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83997906102"
+  ],
+  "conta": [
+   "LIT-0002-0197280-1"
+  ],
+  "cpf": [
+   "***.436.602-**"
+  ],
+  "telefone_vitima": [
+   "84997808921"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}
