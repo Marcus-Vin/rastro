@@ -2,7 +2,7 @@
 
 > Sugestão do Nícolas para o time, 28/11/2026, manhã. **Nada aqui está fechado até o time aprovar.** Os pontos a alinhar estão no fim.
 
-> ⚠️ **Mudança de 28/11/2026: o RIF substitui o hub cego.** A ponte entre o banco e a polícia deixa de ser o PSI e passa a ser o canal que a lei já prevê: banco → comunicação ao COAF → pedido da polícia pelo SEI-C → RIF. Na demo, o COAF e o SEI-C são simulados. Detalhe no **Bloco 5**. O que muda para cada um:
+> ⚠️ **Mudança de 28/11/2026: o RIF substitui o hub cego.** A ponte entre o banco e a polícia deixa de ser o PSI e passa a ser o canal que a lei já prevê: banco → comunicação ao COAF → pedido da polícia pelo SEI-C → RIF. Na demo, o COAF e o SEI-C são simulados. Detalhe no **Bloco 5**; a pesquisa jurídica com as fontes está em `docs/RIF.md`. O que muda para cada um:
 > - **P2:** a rede montada vira a base do pedido de RIF; o consumidor do RIF fica do lado da polícia (dono a definir).
 > - **P3:** o PSI cai. O Rastro Banco passa a mandar as contas suspeitas ao COAF simulado. O cofre (extrato só com o juiz) e o log continuam.
 > - **P4:** os passos 4 a 6 da plataforma mudam: "consultar o banco pelo hub" vira "pedir RIF ao COAF".
