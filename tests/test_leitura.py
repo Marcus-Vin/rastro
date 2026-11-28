@@ -409,3 +409,18 @@ def test_hora_com_por_volta_so_no_trecho_fica_aproximada(ia_falsa):
     )
     assert (so_a_hora["padronizado"], so_a_hora["aproximada"]) == ("19:00", True)
     assert (exata["padronizado"], exata["aproximada"]) == ("19:02", False)
+
+
+@pytest.mark.parametrize(
+    ("trecho", "aproximada"),
+    [
+        ("Paguei cerca de R$ 800 às 19:02", False),
+        ("mandei umas fotos e paguei às 19:02", False),
+        ("paguei lá pelas 19:02", True),
+        ("paguei mais ou menos às 19:02", True),
+        ("paguei ~19:02", True),
+    ],
+)
+def test_qualificador_so_vale_colado_na_hora(ia_falsa, trecho, aproximada):
+    (item,) = ler(ia_falsa, dado("data_hora", "19:02", trecho), bo={"id": "BO-9005", "texto": f"{trecho}."})
+    assert (item["padronizado"], item["aproximada"]) == ("19:02", aproximada)
