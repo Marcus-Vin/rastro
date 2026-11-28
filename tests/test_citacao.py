@@ -135,4 +135,6 @@ def test_conta_sem_o_digito_depois_de_hifen_e_espaco_recusada():
     assert conferir(fonte, "0161436", fonte) == cortado
     assert conferir(fonte, "0161436- 9", fonte) == (True, "")
     assert conferir(fonte, "500", fonte) == (True, "")
-    assert conferir(fonte, "99085", fonte) == (True, "")
+    assert conferir(fonte, "99085- 0593", fonte) == (True, "")
+    parcelado = "pagou R$ 500- 3 parcelas"
+    assert conferir(parcelado, "R$ 500", parcelado) == (True, "")

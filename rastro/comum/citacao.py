@@ -7,6 +7,8 @@ import unicodedata
 _EMENDA = "@._-"
 # Dígito da conta escrito com espaço depois do hífen: `0161436- 9`.
 _DIGITO_SOLTO = re.compile(r"-\s\d(?!\d)")
+# Só número comprido tem dígito: `R$ 500- 3 parcelas` é valor inteiro.
+_FIM_DE_CONTA = re.compile(r"\d{5}$")
 
 
 def _preparar(texto: str) -> str:
@@ -53,7 +55,7 @@ def _inteiro(valor: str, trecho: str, fonte: str) -> bool:
             solto_antes = not _colado(valor[0], antes[0], antes[1])
             solto_depois = not (
                 _colado(valor[-1], depois[0], depois[1])
-                or (valor[-1].isdigit() and _DIGITO_SOLTO.match(fonte, fim))
+                or (_FIM_DE_CONTA.search(valor) and _DIGITO_SOLTO.match(fonte, fim))
             )
             if solto_antes and solto_depois:
                 return True
