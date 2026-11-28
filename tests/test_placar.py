@@ -1,11 +1,12 @@
 """Testes do placar (P1): métricas, armadilhas, polícia + RIF e busca exata."""
 
 import json
+from pathlib import Path
 
 from gerador.rifs import montar_rifs, serializar
 from placar import busca_exata
-from placar.placar import (_chave_minima, avaliar, buscar_rifs, calcular, contas_do_rif, montar_cruzado,
-                           rifs_simulados)
+from placar.placar import (_chave_minima, avaliar, buscar_rifs, calcular, contar_bos_em_rede_certa,
+                           contas_do_rif, fracao_bos_em_rede_certa, montar_cruzado, rifs_simulados)
 
 GABARITO = {
     "redes": [
@@ -352,3 +353,75 @@ def test_cruzado_com_rifs_prontos_e_o_proprio_gabarito_da_100_por_cento(tmp_path
     cruzado = next(s for s in placar["sistemas"] if s["sistema"] == "cruzado")
     assert placar["rif"]["fonte"] == "dados/rifs.jsonl"
     assert (cruzado["acerto"], cruzado["alcance"], cruzado["fusoes_erradas"]) == (1.0, 1.0, 0)
+
+
+def test_projecao_conta_os_bos_de_grupo_limpo():
+    n = contar_bos_em_rede_certa(grupos(["BO-0003", "BO-0004"]), GABARITO)
+    assert (n["certos"], n["descontados"], n["todos"]) == (2, 0, 5)
+    assert fracao_bos_em_rede_certa(grupos(["BO-0003", "BO-0004"]), GABARITO) == 0.4
+
+
+def test_projecao_nao_conta_grupo_com_item_de_outra_rede():
+    gabarito = dict(GABARITO, armadilhas=[])
+    n = contar_bos_em_rede_certa(grupos(["BO-0001", "BO-0002", "BO-0003"]), gabarito)
+    assert (n["certos"], n["descontados"]) == (0, 2)
+
+
+def test_projecao_nao_conta_grupo_com_item_solto():
+    gabarito = dict(GABARITO, armadilhas=[])
+    n = contar_bos_em_rede_certa(grupos(["BO-0001", "BO-0002", "BO-0005"]), gabarito)
+    assert (n["certos"], n["descontados"]) == (0, 2)
+    n = contar_bos_em_rede_certa(grupos(["BO-0003", "BO-0004", "MED-0003"]), gabarito)
+    assert (n["certos"], n["descontados"]) == (0, 2)
+
+
+def test_projecao_nao_conta_grupo_com_par_de_armadilha():
+    # R-1 com dois itens que, neste gabarito, não podem ficar juntos
+    gabarito = dict(GABARITO, redes=[{"rede_id": "R-1", "itens": ["BO-0001", "BO-0002", "BO-0006"]},
+                                     {"rede_id": "R-1b", "itens": ["BO-0007"]}],
+                    armadilhas=[{"tipo": "homonimo", "itens": ["BO-0006", "BO-0007"], "nao_pode_juntar": True}])
+    n = contar_bos_em_rede_certa(grupos(["BO-0001", "BO-0002", "BO-0006", "BO-0007"]), gabarito)
+    assert (n["certos"], n["descontados"]) == (0, 3)
+    n = contar_bos_em_rede_certa(grupos(["BO-0001", "BO-0002", "BO-0006"]), gabarito)
+    assert (n["certos"], n["descontados"]) == (3, 0)
+
+
+def test_bos_descontados_e_a_diferenca_entre_a_regra_antiga_e_a_nova():
+    gs = grupos(["BO-0001", "BO-0002", "BO-0005"], ["BO-0003", "BO-0004"])
+    rede = {i: r["rede_id"] for r in GABARITO["redes"] for i in r["itens"]}
+    antiga = {i for g in gs for i in g["itens"] if i.startswith("BO-") and i in rede
+              and any(o != i and rede.get(o) == rede[i] for o in g["itens"])}
+    n = contar_bos_em_rede_certa(gs, GABARITO)
+    assert n["descontados"] == len(antiga) - n["certos"] == 2
+
+
+def _grava_grupos(pasta, nome, listas):
+    (pasta / f"grupos_{nome}.json").write_text(json.dumps(
+        {"sistema": nome, "grupos": grupos(*listas)}), encoding="utf-8")
+
+
+def test_projecao_com_o_proprio_gabarito_nao_desconta_nada(tmp_path):
+    _grava_grupos(tmp_path, "busca_exata", [r["itens"] for r in GABARITO["redes"]])
+    p = calcular(GABARITO, tmp_path, tmp_path)["projecao"]
+    assert p["fracao_em_redes"] == round(4 / 5, 2)
+    assert (p["bos_certos"], p["bos_descontados"], p["fusoes_erradas_base"]) == (4, 0, 0)
+    assert p["aviso"] is None
+
+
+def test_projecao_com_fusao_errada_traz_o_aviso(tmp_path):
+    _grava_grupos(tmp_path, "busca_exata", [["BO-0001", "BO-0002", "BO-0005"], ["BO-0003", "BO-0004"]])
+    p = calcular(GABARITO, tmp_path, tmp_path)["projecao"]
+    assert (p["bos_certos"], p["bos_descontados"], p["fusoes_erradas_base"]) == (2, 2, 1)
+    assert p["fracao_em_redes"] == 0.4 and p["bos_em_redes"] == round(2_260_000 * 0.4)
+    assert p["sistema_base"] == "busca_exata"
+    assert "1 fusões erradas" in p["aviso"]
+
+
+def test_projecao_da_busca_exata_no_corpus_fica_abaixo_dos_41_por_cento():
+    raiz = Path(__file__).resolve().parent.parent / "dados"
+    gabarito = json.loads((raiz / "gabarito.json").read_text(encoding="utf-8"))
+    bos = [json.loads(linha) for linha in (raiz / "bos.jsonl").read_text(encoding="utf-8").splitlines() if linha]
+    gs = busca_exata.agrupar(bos)["grupos"]
+    n = contar_bos_em_rede_certa(gs, gabarito)
+    assert fracao_bos_em_rede_certa(gs, gabarito) < 0.41
+    assert n["descontados"] > 0
