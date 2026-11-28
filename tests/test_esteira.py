@@ -275,6 +275,35 @@ def test_troca_que_falha_no_meio_mantem_o_conjunto_anterior(ambiente, monkeypatc
     assert "arquivo em uso" in erro and "Traceback" not in erro
 
 
+def test_volta_que_falha_nao_impede_as_outras_e_guarda_a_copia(ambiente, monkeypatch, capsys):
+    assert _rodar(ambiente, [_bo(n) for n in range(1, 7)]) == 0
+    pasta = ambiente / "saidas"
+    antes = {nome: (pasta / nome).read_bytes() for nome in ARQUIVOS}
+    ordem = list(esteira.montar_saidas([]))
+    assert len(ordem) == 4
+    original = Path.replace
+
+    def trocar(self, destino):
+        nome = Path(destino).name
+        if self.name.endswith(".tmp") and nome == ordem[3]:
+            raise PermissionError("arquivo em uso por outro processo")
+        if self.name.endswith(".ant") and nome == ordem[1]:
+            raise PermissionError("arquivo em uso por outro processo")
+        return original(self, destino)
+
+    monkeypatch.setattr(Path, "replace", trocar)
+    assert _rodar(ambiente, [_bo(n) for n in range(1, 5)]) == esteira.NAO_GRAVOU
+
+    for nome in (ordem[0], ordem[2], ordem[3]):
+        assert (pasta / nome).read_bytes() == antes[nome]
+    copias = [p for p in pasta.iterdir() if p.name.endswith(".ant")]
+    assert len(copias) == 1 and copias[0].name.startswith(ordem[1])
+    assert copias[0].read_bytes() == antes[ordem[1]]
+    assert not [p for p in pasta.iterdir() if p.name.endswith(".tmp")]
+    erro = capsys.readouterr().err
+    assert copias[0].name in erro and "mantidas" not in erro and "Traceback" not in erro
+
+
 def test_troca_que_falha_na_primeira_rodada_nao_deixa_saida_parcial(ambiente, monkeypatch):
     _troca_que_falha_em(monkeypatch, "policia_ids.json")
     assert _rodar(ambiente, [_bo(1), _bo(3)]) == esteira.NAO_GRAVOU
