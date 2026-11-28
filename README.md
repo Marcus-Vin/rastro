@@ -2,6 +2,8 @@
 
 Lê os BOs de golpe em texto livre e liga as vítimas que pagaram para os mesmos destinos. Com a rede montada, a polícia pede o RIF ao COAF (simulado), que devolve o que os bancos já tinham comunicado e aponta a conta central que nenhum BO cita. O extrato só sai do cofre com a assinatura do juiz.
 
+**No ar:** https://rastro-hackia.streamlit.app (abre na página Investigação; o guia no topo leva do lote de BOs até a auditoria).
+
 > Hack IA Brasil 2026, track Segurança. Dados 100% sintéticos; COAF, SEI-C, Sisbajud e MED 2.0 são simulados.
 
 ## Como rodar (sem chave de API)
