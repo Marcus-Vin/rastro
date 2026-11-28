@@ -286,6 +286,110 @@ def auditar_armadilhas(r: Relatorio, c: Corpus) -> None:
                          f"comerciante honesto: {x['conta_id']} {', '.join(problemas)}")
 
 
+SINAIS = {
+    "dias de aberta": idade_em_dias,
+    "pagadores em 30 dias": lambda x: x["pagadores_distintos_30d"],
+    "repasse mediano (min)": lambda x: x["repasse_mediano_min"],
+    "notificações recebidas": lambda x: x.get("notificacoes_recebidas", 0),
+    "marcações de fraude": lambda x: x.get("marcacoes_fraude", 0),
+}
+
+
+def melhor_limiar(contas: list[dict], laranjas: set[str], sinal) -> tuple[float, str, int, int]:
+    """O limiar de um sinal sozinho que melhor separa as laranjas: (F1, regra, laranjas achadas, honestas apontadas)."""
+    melhor = (0.0, "", 0, 0)
+    for limiar in sorted({sinal(x) for x in contas}):
+        for lado in ("<=", ">="):
+            apontadas = {x["conta_id"] for x in contas if (sinal(x) <= limiar if lado == "<=" else sinal(x) >= limiar)}
+            achadas, erradas = len(apontadas & laranjas), len(apontadas - laranjas)
+            if achadas:
+                precisao, alcance = achadas / len(apontadas), achadas / len(laranjas)
+                f1 = 2 * precisao * alcance / (precisao + alcance)
+                if f1 > melhor[0]:
+                    melhor = (f1, f"{lado} {limiar:g}", achadas, erradas)
+    return melhor
+
+
+def auditar_sinais(r: Relatorio, c: Corpus) -> None:
+    """C1. Nenhum sinal da conta, em nenhum limiar, pode entregar as laranjas sozinho; e o banco tem que ter como achar."""
+    laranjas = c.laranjas & set(c.conta)
+    if not laranjas:
+        return
+    grave = len(laranjas) >= 5  # o exemplo das 9h35 tem poucas contas: qualquer sinal separa
+    melhores = []
+    for nome, sinal in SINAIS.items():
+        f1, regra, achadas, erradas = melhor_limiar(c.contas, laranjas, sinal)
+        melhores.append(f1)
+        msg = (f"sinal '{nome} {regra}' sozinho acha {achadas} de {len(laranjas)} laranjas "
+               f"e aponta {erradas} honestas (F1 {f1:.2f})")
+        if f1 == 1.0:
+            r.checar(False, "", msg + ": separa perfeitamente (corpus fácil demais)", grave=grave)
+        else:
+            r.checar(f1 < 0.9, msg, msg + ": quase entrega as laranjas", grave=False)
+    r.checar(max(melhores) >= 0.5, f"sinais: o banco tem como achar (melhor sinal sozinho com F1 {max(melhores):.2f})",
+             f"sinais: nenhum sinal passa de F1 0,5; o banco sozinho não tem como achar as laranjas", grave=False)
+
+
+def auditar_teto(r: Relatorio, c: Corpus) -> None:
+    """C3. O teto de cada sistema: um oráculo que lê perfeitamente o que o texto mostra, passado pelo próprio placar.
+
+    Polícia: junta os BOs que mostram uma chave ou conta da mesma conta paga (só redes com 2 ou mais BOs).
+    Banco: comunica exatamente as laranjas e agrupa as contestações delas por conta.
+    Polícia + RIF: as duas coisas, ligadas pelos RIFs prontos de dados/rifs.jsonl, como no placar.
+    """
+    from placar.placar import buscar_rifs, montar_cruzado, rifs_do_banco
+
+    if not c.fichas:
+        r.ok("teto: sem as fichas do gerador nesta pasta; pulado")
+        return
+    por_conta: dict[str, list[str]] = defaultdict(list)
+    for b in c.bos:
+        if b["id"] in c.fichas and ids_do_golpista(c, b["id"]):
+            por_conta[c.fichas[b["id"]]["permitidos"]["conta"][0]].append(b["id"])
+    policia, policia_ids = [], {}
+    for conta, itens in sorted(por_conta.items()):
+        if len(itens) >= 2:
+            gid = f"T-{len(policia) + 1}"
+            policia.append({"grupo_id": gid, "itens": sorted(itens), "contas": [conta]})
+            policia_ids[gid] = [f"conta:{conta}"] + [f"chave:{k}" for k in c.conta.get(conta, {}).get("chaves_pix", [])]
+    meds_por_conta: dict[str, list[str]] = defaultdict(list)
+    for m in c.meds:
+        if m["conta_recebedora"] in c.laranjas:
+            meds_por_conta[m["conta_recebedora"]].append(m["id"])
+    banco = [{"grupo_id": f"B-{n}", "itens": sorted(itens), "contas": [conta]}
+             for n, (conta, itens) in enumerate(sorted(meds_por_conta.items()), 1)]
+    chaves = {x["conta_id"]: x.get("chaves_pix", []) for x in c.contas}
+    prontos = ler_jsonl(c.pasta / "rifs.jsonl") + rifs_do_banco(c.laranjas & set(chaves), chaves)
+    cruzado = montar_cruzado(policia, banco, buscar_rifs(policia, prontos, policia_ids))
+    tetos = {}
+    for nome, grupos in (("polícia", policia), ("banco", banco), ("polícia + RIF", cruzado)):
+        a = avaliar(nome, grupos, c.gab)
+        tetos[nome] = a
+        r.ok(f"teto {nome}: alcance {a['alcance']}, acerto {a['acerto']}, R-1 {a['r1_achadas']} de {a['r1_total']} vítimas")
+    pol, cru = tetos["polícia"], tetos["polícia + RIF"]
+    r.checar((cru["alcance"] or 0) > (pol["alcance"] or 0) and cru["r1_achadas"] * 2 >= cru["r1_total"],
+             "teto: o RIF aumenta o alcance e chega a pelo menos metade das vítimas da R-1",
+             "teto: o RIF não aumenta o alcance da polícia ou não chega a metade das vítimas da R-1", grave=False)
+
+
+def auditar_duplicatas(r: Relatorio, c: Corpus) -> None:
+    """C4. Textos quase iguais entre vítimas diferentes (fora o parágrafo de escrivão) ficam fáceis demais de ligar."""
+    def corpo(x: dict) -> str:
+        escrivao = c.fichas.get(x["id"], {}).get("paragrafo_escrivao")
+        return x["texto"].removesuffix(" " + escrivao) if escrivao else x["texto"]
+
+    gramas = {x["id"]: ngramas(corpo(x), 5) for x in c.bos + c.meds}
+    iguais = []
+    for a, b in combinations(sorted(gramas), 2):
+        if gramas[a] and gramas[b] and c.vitima_de.get(a, a) != c.vitima_de.get(b, b):
+            j = len(gramas[a] & gramas[b]) / len(gramas[a] | gramas[b])
+            if j > 0.5:
+                iguais.append(f"{a}/{b} ({j:.2f})")
+    r.checar(not iguais, "textos: nenhum par de vítimas diferentes com texto quase igual",
+             f"textos: {len(iguais)} pares de vítimas diferentes com texto quase igual: {', '.join(iguais[:5])}",
+             grave=False)
+
+
 def auditar_justica(r: Relatorio, c: Corpus) -> None:
     """A. O gabarito não pode punir quem liga certo nem esconder armadilha."""
     # A mesma chave ou conta do golpista em dois grupos nunca é armadilha: a chave a 1 dígito é outra chave.
@@ -396,16 +500,7 @@ def auditar(pasta: Path) -> Relatorio:
                  f"marcações: a regra 'marcações > 0' acha {len(set(r1['contas']) & marcadas)} "
                  f"das {len(r1['contas'])} contas da R-1 (não entrega o gabarito)",
                  "marcações: a regra 'marcações > 0' sozinha acha todas as contas da R-1 (vazamento)")
-        for nome, regra in (
-            ("conta nova (<30 dias)",
-             lambda c: (DATA_REFERENCIA - datetime.fromisoformat(c["aberta_em"][:10])).days < 30),
-            ("repasse < 10 min", lambda c: c["repasse_mediano_min"] < 10),
-        ):
-            apontadas = {c["conta_id"] for c in contas if regra(c)}
-            perfeito = apontadas == laranjas
-            r.checar(not perfeito, f"sinal '{nome}' sozinho não separa laranjas de honestas",
-                     f"sinal '{nome}' sozinho separa perfeitamente laranjas de honestas (corpus fácil demais)",
-                     grave=False)
+        # os outros sinais, em todos os limiares: ver auditar_sinais
 
     # 4. Conta central só no extrato
     centrais = {rd["conta_central"] for rd in gab["redes"] if rd.get("conta_central")}
@@ -494,6 +589,9 @@ def auditar(pasta: Path) -> Relatorio:
     c = carregar(pasta)
     auditar_justica(r, c)
     auditar_armadilhas(r, c)
+    auditar_sinais(r, c)
+    auditar_teto(r, c)
+    auditar_duplicatas(r, c)
     return r
 
 
