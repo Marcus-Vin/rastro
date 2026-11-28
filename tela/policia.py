@@ -296,9 +296,34 @@ def _rif(g: dict):
         st.button(f"Abrir o {rif['id']} (o acesso fica registrado)", key=f"abrir_rif_{gid}", on_click=_abrir_rif,
                   args=(gid, rif["id"]))
     else:
+        _reforcos_do_rif(g, rif)
         _mostrar_rif(rif)
         st.button("Fechar o RIF", key=f"fechar_rif_{gid}", on_click=ss.rif_aberto.discard, args=(gid,))
     st.caption("Sigiloso: sem exportação, cada acesso vai para a auditoria.")
+
+
+def _reforcos_do_rif(g: dict, rif: dict):
+    """O que o RIF confirma do que os BOs já diziam e o que ele trava (consumidor do RIF, do P2)."""
+    resumo = motor.resumo_do_rif(rif, g, st.session_state.lidos)
+    if not resumo:
+        return
+    for no in resumo["reforcos"]:
+        st.markdown(f'<div class="rs-pista"><span class="rs-tag rs-ok">reforço: o RIF confirma</span>'
+                    f'<b>{html.escape(no["id"].split(":", 1)[1])}</b><span>já citado por {len(no["bos"])} BO(s) da rede: '
+                    f'{html.escape(", ".join(no["bos"]))}.</span></div>', unsafe_allow_html=True)
+    for pessoa in resumo["pessoas_reforco"]:
+        nome = pessoa["id"].split(":", 1)[1].split("|")[0]
+        st.markdown(f'<div class="rs-pista"><span class="rs-tag rs-ok">reforço: mesmo titular</span>'
+                    f'<b>{html.escape(nome)}</b><span>nome e CPF do meio batem com {html.escape(", ".join(pessoa["bos"]))}.'
+                    '</span></div>', unsafe_allow_html=True)
+    for trava in resumo["travas"]:
+        nome = trava["pessoa"].split(":", 1)[1].split("|")[0]
+        st.markdown(f'<div class="rs-pista"><span class="rs-tag rs-perigo">barrado: homônimo</span>'
+                    f'<b>{html.escape(nome)} × {html.escape(trava["bo"])}</b>'
+                    f'<span>{html.escape(trava["motivo"])} O RIF não liga esta pessoa ao BO.</span></div>',
+                    unsafe_allow_html=True)
+    if any(f["hipotese"] for f in resumo["fluxos"]):
+        st.caption("O caminho entre as contas é hipótese até o extrato: o RIF não diz de qual conta saiu cada valor.")
 
 
 def _padrao_rif(g: dict) -> tuple[str, str]:

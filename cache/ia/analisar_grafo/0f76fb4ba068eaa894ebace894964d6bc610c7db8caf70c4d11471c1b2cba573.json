@@ -1,0 +1,56 @@
+{
+  "tarefa": "analisar_grafo",
+  "modelo": "claude-sonnet-5-5",
+  "hash": "0f76fb4ba068eaa894ebace894964d6bc610c7db8caf70c4d11471c1b2cba573",
+  "data": "2026-11-28T17:59:49+00:00",
+  "turno": 2,
+  "mensagens": [
+    {
+      "role": "user",
+      "content": "Ponto de partida da consulta:\n{\"cpf\": \"123.456\", \"identificador\": \"cpf:123456\", \"tipo\": \"cpf\"}"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01S6i7z4CEeqFfa1UoS1cuzc",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "cpf": "123456"
+          },
+          "name": "buscar_cpf",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01S6i7z4CEeqFfa1UoS1cuzc",
+          "content": "{\"aviso\": \"CPF do meio são 6 dígitos: não prova que é a mesma pessoa nem liga casos\", \"bos\": [{\"bo\": \"BO-0001\", \"nomes\": [\"<fonte>MARCOS S LIMA</fonte>\", \"<fonte>MARCOS SILVA LIMA</fonte>\"], \"rede\": \"G-13\", \"trecho\": \"<fonte>CPF/CNPJ: ***.123.456-**</fonte>\"}, {\"bo\": \"BO-0026\", \"nomes\": [\"<fonte>MARCOS SILVA LIMA</fonte>\"], \"rede\": \"G-13\", \"trecho\": \"<fonte>CPF/CNPJ: ***.123.456-**</fonte>\"}], \"cpf\": \"cpf:123456\", \"cpf_do_meio\": \"123.456\", \"grupos_por_nome_compativel\": [[\"BO-0001\", \"BO-0026\"]], \"homonimos_travados\": [{\"a\": \"BO-0001\", \"b\": \"BO-0198\", \"mesma_rede\": false, \"motivo\": \"<fonte>nome compatível (MARCOS LIMA), mas o CPF do meio é diferente: 123.456 × 987.654</fonte>\", \"tipo\": \"homonimo\"}, {\"a\": \"BO-0026\", \"b\": \"BO-0198\", \"mesma_rede\": false, \"motivo\": \"<fonte>nome compatível (MARCOS LIMA), mas o CPF do meio é diferente: 123.456 × 987.654</fonte>\", \"tipo\": \"homonimo\"}]}"
+        }
+      ]
+    }
+  ],
+  "saida": {
+    "content": [
+      {
+        "id": "toolu_012WqcUs773pMLEPDecnJq34",
+        "caller": {
+          "type": "direct"
+        },
+        "input": {
+          "rede_id": "G-13"
+        },
+        "name": "resumo_rede",
+        "type": "tool_use"
+      }
+    ],
+    "stop_reason": "tool_use",
+    "modelo": "claude-sonnet-5-5"
+  }
+}
