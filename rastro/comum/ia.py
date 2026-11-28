@@ -110,7 +110,7 @@ def _marca(entrada: dict) -> str:
 
 
 def montar_fonte(entrada: dict) -> str:
-    """Mensagem do usuário: a fonte como dado, entre marcas com código."""
+    """Mensagem do usuário: a fonte como dado, entre tags literais."""
     marca = _marca(entrada)
     if isinstance(entrada.get("texto"), str):
         partes = [("texto", entrada["texto"])]
@@ -121,7 +121,7 @@ def montar_fonte(entrada: dict) -> str:
         )
     else:
         corpo = json.dumps(entrada, ensure_ascii=False, indent=2)
-    return f"<fonte-{marca}>\n{corpo}\n</fonte-{marca}>"
+    return f"<fonte>\n{corpo}\n</fonte>"
 
 
 def _chamar_api(prompt: str, entrada: dict, schema: type[BaseModel]) -> dict:
