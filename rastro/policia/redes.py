@@ -34,8 +34,14 @@ FRACAO_GENERICO = 0.15
 # mesmo dado, a regra dos 15% não dispara (a lista fixa continua valendo).
 MINIMO_BOS_GENERICO = 4
 
-# Homônimo em cadeia: A e B têm CPF do meio diferente (não ligam entre si), mas
-# caem na mesma rede por um terceiro BO. PROVISÓRIO, o dono do P2 ainda decide:
+# CPF do meio diferente (decisão do dono do P2): uma chave Pix aponta para uma
+# única conta, então identificador idêntico é o mesmo titular. A ligação certa
+# sempre liga, e o CPF diferente vira o aviso `cpf_divergente` (provável erro de
+# escrita no BO), que não separa. A trava do homônimo só barra a ligação provável.
+AVISO_CPF_DIVERGENTE = "provável erro de escrita no BO; a ligação se mantém"
+
+# Homônimo em cadeia: A e B têm a trava do homônimo, mas caem na mesma rede por
+# ligações certas com outros BOs.
 #   "manter": a rede fica (a ligação certa vale) e a trava sai com
 #             `mesma_rede: true`.
 # Para trocar a regra, mude só `tratar_trava_na_mesma_rede`.
@@ -138,7 +144,7 @@ def _cpf(valor: str) -> str:
 
 
 def _cpf_diferente(a: _BO, b: _BO) -> bool:
-    """A trava do homônimo: os dois têm CPF do meio e nenhum é igual."""
+    """Os dois têm CPF do meio e nenhum é igual."""
     cpfs_a, cpfs_b = set(a.de("cpf_mascarado")), set(b.de("cpf_mascarado"))
     return bool(cpfs_a) and bool(cpfs_b) and not (cpfs_a & cpfs_b)
 
@@ -182,11 +188,20 @@ class _Calculo:
         self.travas.setdefault((a, b, tipo), {"a": a, "b": b, "tipo": tipo, "motivo": motivo,
                                               "trechos": [trecho_a, trecho_b]})
 
+    def _cpfs(self, a: str, b: str) -> str:
+        return " × ".join("/".join(_cpf(c) for c in self.bos[bo].de("cpf_mascarado")) for bo in (a, b))
+
     def travar_homonimo(self, a: str, b: str, visto: str) -> None:
-        bo_a, bo_b = self.bos[a], self.bos[b]
-        cpfs = " × ".join("/".join(_cpf(c) for c in bo.de("cpf_mascarado")) for bo in (bo_a, bo_b))
-        self.travar(a, b, "homonimo", f"{visto}, mas o CPF do meio é diferente: {cpfs}",
-                    bo_a.trecho("cpf_mascarado"), bo_b.trecho("cpf_mascarado"))
+        # Par já ligado direto por identificador idêntico é o mesmo titular: fica só o aviso.
+        if (a, b, "cpf_divergente") in self.travas:
+            return
+        self.travar(a, b, "homonimo", f"{visto}, mas o CPF do meio é diferente: {self._cpfs(a, b)}",
+                    self.bos[a].trecho("cpf_mascarado"), self.bos[b].trecho("cpf_mascarado"))
+
+    def avisar_cpf_divergente(self, a: str, b: str, visto: str) -> None:
+        self.travar(a, b, "cpf_divergente",
+                    f"{visto}, com CPF do meio diferente ({self._cpfs(a, b)}): {AVISO_CPF_DIVERGENTE}",
+                    self.bos[a].trecho("cpf_mascarado"), self.bos[b].trecho("cpf_mascarado"))
 
 
 def _genericos(bos: dict[str, _BO]) -> dict[tuple[str, str], str]:
@@ -237,9 +252,9 @@ def _ligar_certas(c: _Calculo, genericos: dict[tuple[str, str], str]) -> None:
 
     for (_, valor), campo_de in sorted(donos.items()):
         comprovado = {bo_id: c.bos[bo_id].comprovado(valor, campo) for bo_id, campo in campo_de.items()}
-        # Dentro de um mesmo valor, liga só o que falta para juntar (árvore), sem
-        # passar por cima da trava do homônimo: o resultado é o mesmo de ligar
-        # todos os pares, com muito menos arestas.
+        # Dentro de um mesmo valor, liga só o que falta para juntar (árvore): o
+        # resultado é o mesmo de ligar todos os pares, com muito menos arestas.
+        # Par com CPF do meio diferente liga sempre direto, com o aviso.
         grupo: dict[str, str] = {}
 
         def raiz(bo_id: str) -> str:
@@ -253,10 +268,10 @@ def _ligar_certas(c: _Calculo, genericos: dict[tuple[str, str], str]) -> None:
         # ligação comprovada por duas que não são.
         for a, b in map(sorted, combinations(sorted(campo_de, key=lambda bo_id: (not comprovado[bo_id], bo_id)), 2)):
             motivo = _motivo_certa(campo_de[a], campo_de[b], valor)
-            if _cpf_diferente(c.bos[a], c.bos[b]):
-                c.travar_homonimo(a, b, motivo)
-                continue
-            if raiz(a) == raiz(b):
+            divergente = _cpf_diferente(c.bos[a], c.bos[b])
+            if divergente:
+                c.avisar_cpf_divergente(a, b, motivo)
+            elif raiz(a) == raiz(b):
                 continue
             grupo[raiz(b)] = raiz(a)
             c.ligar(a, b, "certa", motivo, c.bos[a].trecho(campo_de[a], valor), c.bos[b].trecho(campo_de[b], valor),
@@ -345,7 +360,8 @@ def calcular_ligacoes(itens: list[dict]) -> tuple[list[dict], list[dict]]:
     Ligação: `{"a", "b", "tipo": "certa" | "provavel", "motivo", "trechos": [2], "comprovada"}`.
     `comprovada` é true só quando o dado que sustenta a ligação é `comprovado` nos
     dois BOs. Dado não comprovado liga do mesmo jeito.
-    Trava: `{"a", "b", "tipo": "homonimo" | "vizinho" | "dado_generico", "motivo", "trechos": [2]}`.
+    Trava: `{"a", "b", "tipo": "homonimo" | "vizinho" | "dado_generico" | "cpf_divergente", "motivo", "trechos": [2]}`.
+    `cpf_divergente` é só aviso: os dois BOs estão ligados por identificador idêntico.
     Em todas, `a` < `b`, e a lista sai ordenada.
     """
     c = _Calculo(_ler_itens(itens))
@@ -360,14 +376,15 @@ def calcular_ligacoes(itens: list[dict]) -> tuple[list[dict], list[dict]]:
 def tratar_trava_na_mesma_rede(travas: list[dict], rede_de: dict[str, str]) -> list[dict]:
     """O que fazer quando os dois BOs de uma trava caem na mesma rede por outro caminho.
 
-    Regra provisória (`HOMONIMO_EM_CADEIA = "manter"`): a rede não é desfeita, e
-    a trava sai marcada com `mesma_rede: true` e o aviso no motivo. É o único
-    ponto do código que conhece essa regra.
+    Regra (`HOMONIMO_EM_CADEIA = "manter"`): a rede não é desfeita, e a trava sai
+    marcada com `mesma_rede: true` e o aviso no motivo. É o único ponto do código
+    que conhece essa regra. O aviso `cpf_divergente` já nasce de uma ligação
+    direta: sai com `mesma_rede: true` e o motivo como está.
     """
     saida = []
     for trava in travas:
         junta = rede_de.get(trava["a"]) is not None and rede_de.get(trava["a"]) == rede_de.get(trava["b"])
-        motivo = trava["motivo"] + (AVISO_MESMA_REDE if junta else "")
+        motivo = trava["motivo"] + (AVISO_MESMA_REDE if junta and trava["tipo"] != "cpf_divergente" else "")
         saida.append({**trava, "motivo": motivo, "mesma_rede": junta})
     return saida
 

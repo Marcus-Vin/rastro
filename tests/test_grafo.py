@@ -26,7 +26,7 @@ def bo(numero, *dados):
 CHAVE = "83991234567"
 MARCOS = (dado("nome", "MARCOS SILVA LIMA"), dado("banco", "AUR"))
 ITENS = [
-    # rede de 4: cadeia, troca de dígitos e homônimo em cadeia (BO-0001 × BO-0004)
+    # rede de 4: cadeia, troca de dígitos e CPF divergente na mesma chave (BO-0001 × BO-0004)
     bo(1, dado("chave_pix", CHAVE, comprovado=True), *MARCOS, dado("cpf_mascarado", "123456")),
     bo(2, dado("chave_pix", CHAVE, comprovado=True), dado("conta", "AUR-0001-0045123-9")),
     bo(3, dado("chave_pix", "83991234576"), dado("nome", "M S LIMA"), dado("banco", "AUR")),
@@ -78,7 +78,7 @@ def test_grafo_gravado_tem_os_nos_e_as_arestas(driver):
     r = montar_redes(ITENS)
     ligacoes = sum(len(g["ligacoes"]) for g in r["grupos"]["grupos"])
     assert _contar(driver, "MATCH (b:BO) RETURN count(b)") == 13
-    assert _contar(driver, "MATCH (:BO)-[r:LIGADO]->(:BO) RETURN count(r)") == ligacoes == 4
+    assert _contar(driver, "MATCH (:BO)-[r:LIGADO]->(:BO) RETURN count(r)") == ligacoes == 5
     assert _contar(driver, "MATCH (:BO)-[r:TRAVA]->(:BO) RETURN count(r)") == len(r["travas"]) == 3
     assert _contar(driver, "MATCH (:BO)-[r:CITA]->(i:Identificador) WHERE r.trecho <> '' RETURN count(r)") == 12
     assert _contar(driver, "MATCH (i:Identificador) RETURN count(i)") == 7
@@ -89,6 +89,17 @@ def test_grafo_gravado_tem_os_nos_e_as_arestas(driver):
     assert rede_de["BO-0007"] is None and rede_de["BO-0013"] is None
     assert lig["tipo"] == "provavel" and len(lig["trechos"]) == 2 and "1 dígito" in lig["motivo"]
     assert lig["comprovada"] is False
+
+
+def test_aviso_cpf_divergente_vai_para_o_grafo_como_trava(driver):
+    r = montar_redes(ITENS)
+    (aviso,) = [t for t in r["travas"] if t["tipo"] == "cpf_divergente"]
+    assert (aviso["a"], aviso["b"], aviso["mesma_rede"]) == ("BO-0001", "BO-0004", True)
+    with driver.session() as sessao:
+        gravadas = sessao.run("MATCH (:BO {id:'BO-0001'})-[r:TRAVA]->(:BO {id:'BO-0004'}) RETURN r.tipo AS tipo, r.motivo AS motivo").data()
+        ligado = sessao.run("MATCH (:BO {id:'BO-0001'})-[r:LIGADO]->(:BO {id:'BO-0004'}) RETURN r.tipo AS tipo").single()
+    assert gravadas == [{"tipo": "cpf_divergente", "motivo": aviso["motivo"]}]
+    assert ligado["tipo"] == "certa"
 
 
 def test_comprovado_vai_para_as_arestas(driver):

@@ -28,6 +28,10 @@ def grupos(resultado):
     return [g["itens"] for g in resultado["grupos"]["grupos"]]
 
 
+def _ligacoes(resultado):
+    return [l for g in resultado["grupos"]["grupos"] for l in g["ligacoes"]]
+
+
 def travas(resultado, tipo):
     return [(t["a"], t["b"]) for t in resultado["travas"] if t["tipo"] == tipo]
 
@@ -232,12 +236,23 @@ def test_homonimo_com_cpf_do_meio_diferente_nao_liga():
     }]
 
 
-def test_homonimo_barra_ate_ligacao_certa():
-    r = montar_redes([bo(1, dado("chave_pix", CHAVE), dado("cpf_mascarado", "123456")),
-                      bo(2, dado("chave_pix", CHAVE), dado("cpf_mascarado", "987654"))])
-    assert grupos(r) == []
-    assert travas(r, "homonimo") == [("BO-0001", "BO-0002")]
-    assert r["travas"][0]["motivo"].startswith(f"mesma chave Pix {CHAVE}, mas o CPF do meio é diferente")
+@pytest.mark.parametrize("campo, valor, motivo", [
+    ("chave_pix", CHAVE, f"mesma chave Pix {CHAVE}"),
+    ("conta", "AUR-0001-0045123-9", "mesma conta AUR-0001-0045123-9"),
+    ("telefone", "83988887777", "mesmo telefone do golpista 83988887777"),
+    ("e2e", "E12345678202610141902ABCDEF", "mesmo E2E E12345678202610141902ABCDEF"),
+])
+def test_identificador_identico_liga_mesmo_com_cpf_diferente(campo, valor, motivo):
+    r = montar_redes([bo(1, dado(campo, valor), *MARCOS, dado("cpf_mascarado", "123456", trecho="CPF: ***.123.456-**")),
+                      bo(2, dado(campo, valor), *MARCOS, dado("cpf_mascarado", "987654", trecho="CPF: ***.987.654-**"))])
+    assert grupos(r) == [["BO-0001", "BO-0002"]]
+    (ligacao,) = _ligacoes(r)
+    assert (ligacao["tipo"], ligacao["motivo"]) == ("certa", motivo)
+    assert r["travas"] == [{
+        "a": "BO-0001", "b": "BO-0002", "tipo": "cpf_divergente",
+        "motivo": f"{motivo}, com CPF do meio diferente (123.456 × 987.654): provável erro de escrita no BO; a ligação se mantém",
+        "trechos": ["CPF: ***.123.456-**", "CPF: ***.987.654-**"], "mesma_rede": True,
+    }]
 
 
 def test_homonimo_barra_ligacao_provavel():
@@ -247,6 +262,22 @@ def test_homonimo_barra_ligacao_provavel():
     assert travas(r, "homonimo") == [("BO-0001", "BO-0002")] and travas(r, "vizinho") == []
 
 
+@pytest.mark.parametrize("cpf_a, cpf_b", [("123456", "123456"), ("123456", None), (None, None)])
+def test_provavel_com_cpf_igual_ou_ausente_liga(cpf_a, cpf_b):
+    cpf = lambda v: [dado("cpf_mascarado", v)] if v else []
+    r = montar_redes([bo(1, dado("chave_pix", CHAVE), *MARCOS, *cpf(cpf_a)),
+                      bo(2, dado("chave_pix", CHAVE_TROCADA), *MARCOS, *cpf(cpf_b))])
+    assert grupos(r) == [["BO-0001", "BO-0002"]]
+    assert _ligacoes(r)[0]["tipo"] == "provavel" and r["travas"] == []
+
+
+def test_provavel_de_conta_com_cpf_diferente_nao_liga():
+    r = montar_redes([bo(1, dado("conta", "AUR-0001-0045123-9"), *MARCOS, dado("cpf_mascarado", "123456")),
+                      bo(2, dado("conta", "AUR-0001-0045132-9"), *MARCOS, dado("cpf_mascarado", "987654"))])
+    assert grupos(r) == [] and travas(r, "homonimo") == [("BO-0001", "BO-0002")]
+    assert r["travas"][0]["mesma_rede"] is False
+
+
 def test_mesmo_cpf_do_meio_nao_trava():
     r = montar_redes([bo(1, dado("chave_pix", CHAVE), dado("cpf_mascarado", "123456")),
                       bo(2, dado("chave_pix", CHAVE), dado("cpf_mascarado", "123456")),
@@ -254,15 +285,46 @@ def test_mesmo_cpf_do_meio_nao_trava():
     assert grupos(r) == [["BO-0001", "BO-0002", "BO-0003"]] and r["travas"] == []
 
 
-def test_homonimo_em_cadeia_mantem_a_rede_e_marca_a_trava():
-    # BO-0001 e BO-0003 têm CPF diferente; o BO-0002, sem CPF, liga com os dois.
-    assert redes.HOMONIMO_EM_CADEIA == "manter"
+def test_caso_do_review_cpf_diferente_com_bo_do_meio_sem_cpf():
+    # A e C têm a mesma chave e CPF diferente; B tem a mesma chave e não tem CPF.
     r = montar_redes([bo(1, dado("chave_pix", CHAVE), dado("cpf_mascarado", "123456")),
                       bo(2, dado("chave_pix", CHAVE)),
                       bo(3, dado("chave_pix", CHAVE), dado("cpf_mascarado", "987654"))])
     assert grupos(r) == [["BO-0001", "BO-0002", "BO-0003"]]
-    pares = [(l["a"], l["b"]) for l in r["grupos"]["grupos"][0]["ligacoes"]]
-    assert pares == [("BO-0001", "BO-0002"), ("BO-0002", "BO-0003")]
+    ligacoes = {(l["a"], l["b"]): l["tipo"] for l in _ligacoes(r)}
+    assert ligacoes[("BO-0001", "BO-0003")] == "certa"  # direta, não só pelo BO-0002
+    (aviso,) = r["travas"]
+    assert (aviso["a"], aviso["b"], aviso["tipo"], aviso["mesma_rede"]) == ("BO-0001", "BO-0003", "cpf_divergente", True)
+    assert "provável erro de escrita no BO" in aviso["motivo"] and redes.AVISO_MESMA_REDE not in aviso["motivo"]
+
+
+def test_cpf_divergente_liga_direto_mesmo_com_o_par_ja_junto_pela_arvore():
+    # BO-0001 liga primeiro com BO-0002 e BO-0003; o par 0002 × 0003 (CPF diferente) liga direto assim mesmo.
+    r = montar_redes([bo(1, dado("chave_pix", CHAVE)),
+                      bo(2, dado("chave_pix", CHAVE), dado("cpf_mascarado", "123456")),
+                      bo(3, dado("chave_pix", CHAVE), dado("cpf_mascarado", "987654"))])
+    assert ("BO-0002", "BO-0003") in [(l["a"], l["b"]) for l in _ligacoes(r)]
+    assert travas(r, "cpf_divergente") == [("BO-0002", "BO-0003")] and travas(r, "homonimo") == []
+
+
+def test_ligado_direto_com_cpf_diferente_nao_ganha_trava_de_homonimo():
+    # Mesma chave, chave a 1 dígito e nome compatível: fica só o aviso cpf_divergente.
+    r = montar_redes([bo(1, dado("chave_pix", CHAVE), dado("chave_pix", "11977776666"), *MARCOS, dado("cpf_mascarado", "123456")),
+                      bo(2, dado("chave_pix", CHAVE), dado("chave_pix", "11977776667"), *MARCOS, dado("cpf_mascarado", "987654"))])
+    assert grupos(r) == [["BO-0001", "BO-0002"]]
+    assert [t["tipo"] for t in r["travas"]] == ["cpf_divergente"]
+
+
+def test_homonimo_em_cadeia_mantem_a_rede_e_marca_a_trava():
+    # BO-0001 e BO-0003 são homônimos (nome compatível, CPF diferente, nenhum
+    # identificador igual); o BO-0002 liga com cada um por uma chave.
+    assert redes.HOMONIMO_EM_CADEIA == "manter"
+    outra = "11977776666"
+    r = montar_redes([bo(1, dado("chave_pix", CHAVE), dado("nome", "MARCOS LIMA"), dado("cpf_mascarado", "123456")),
+                      bo(2, dado("chave_pix", CHAVE), dado("chave_pix", outra)),
+                      bo(3, dado("chave_pix", outra), dado("nome", "MARCOS LIMA"), dado("cpf_mascarado", "987654"))])
+    assert grupos(r) == [["BO-0001", "BO-0002", "BO-0003"]]
+    assert [(l["a"], l["b"]) for l in _ligacoes(r)] == [("BO-0001", "BO-0002"), ("BO-0002", "BO-0003")]
     (trava,) = r["travas"]
     assert (trava["a"], trava["b"], trava["tipo"], trava["mesma_rede"]) == ("BO-0001", "BO-0003", "homonimo", True)
     assert trava["motivo"].endswith(redes.AVISO_MESMA_REDE)
@@ -329,10 +391,6 @@ def test_neo4j_fora_do_ar_cai_no_networkx(monkeypatch):
 
 
 # ---------------- dado comprovado ----------------
-
-def _ligacoes(resultado):
-    return [l for g in resultado["grupos"]["grupos"] for l in g["ligacoes"]]
-
 
 @pytest.mark.parametrize("em_a, em_b, esperado", [
     (True, True, True),
