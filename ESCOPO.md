@@ -586,27 +586,31 @@ Rastro Polícia: rede montada ──pedido pelo SEI-C──┘
 {"id": "RIF-0001", "modalidade": "intercambio", "pedido_id": "SEIC-0001",
  "produzido_em": "2026-11-28", "destinatario": "DP Mangabeira",
  "envolvidos": [{"nome": "MARCOS SILVA LIMA", "cpf_mascarado": "***.123.456-**",
-                 "contas": ["AUR-0001-0045123-9"], "papel": "titular"}],
+                 "contas": ["AUR-0001-0045123-9"], "chaves_pix": ["83991234567"], "papel": "titular"}],
  "comunicacoes": ["COM-AUR-0007", "COM-LIT-0002"],
  "movimentacao": {"periodo": ["2026-10-08", "2026-10-30"], "creditos": 31200.0,
                   "debitos": 31050.0, "pagadores_distintos": 41},
- "contrapartes_principais": [{"conta_id": "LIT-0002-0099881-1", "recebido": 29800.0}],
+ "contrapartes_principais": [{"conta_id": "LIT-0002-0099881-1", "recebido": 29800.0,
+                              "de": ["AUR-0001-0045123-9"]}],
  "narrativa": "texto livre do COAF consolidando as comunicações",
  "aviso": "Relatório de inteligência. Não é prova. Uso restrito ao procedimento informado."}
 ```
 
 - A movimentação vem **agregada**. O extrato continua só no cofre, com juiz.
+- **Dois campos opcionais (decididos pelo P5 em 28/11):** `envolvidos[].chaves_pix`, as chaves das contas do envolvido, tiradas das comunicações; e `contrapartes_principais[].de`, as contas do RIF que enviaram para aquela contraparte (`comunicacao.conta_id` → `contrapartes[].conta_id`). Sem o `de`, o caminho até a contraparte é hipótese.
 - Os identificadores saem do mesmo `rastro/comum/normalizar.py`, para o RIF ligar na rede pelas mesmas regras.
 - **A história da Ana muda um passo:** o RIF aponta a conta central como a principal contraparte das laranjas; o extrato, depois do juiz, confirma o caminho do dinheiro. Isso ajusta o item 8 de "A alinhar".
 
-### O consumidor do RIF (lado da polícia; dono a definir, provavelmente P2)
+### O consumidor do RIF (lado da polícia, P2)
 
-> Especificado na issue #18, que espera o ok do P5 para ficar com o P2. Depende do `rastro.coaf.pedir_rif`.
+> Especificado na issue #18. O P5 confirmou em 28/11 que fica com o P2. Depende do `rastro.coaf.pedir_rif`.
 
 - **Monta o pedido a partir da rede:** os alvos são os identificadores da rede; `medidas_anteriores`, os BOs; o motivo é escrito pelo código, com os números da rede.
 - **Liga o RIF à rede:** as contas e pessoas do RIF que já estão na rede reforçam a ligação; as que não estão (ex.: a conta central) viram **pistas novas**, marcadas como "veio do RIF".
 - 🟡 **Lê a `narrativa` com o mesmo leitor dos BOs**, com trecho citado e conferência.
 - **Saídas:** `saidas/coaf_pedidos.json` e `saidas/rifs.json`.
+- **Grafo BO ↔ RIF:** é calculado em `networkx` no `rastro/policia/rif.py`, com as mesmas regras do `montar_redes`. A trava do homônimo também vale aqui. A pessoa tem o id `pessoa:<NOME PADRONIZADO>|<6 dígitos do meio do CPF>`, e homônimos nunca se fundem.
+- 🟡 **No Neo4j (opcional, como o resto do grafo):** a conta do RIF é o mesmo nó `:Identificador:Conta` do BO. O RIF entra como `(:RIF:Sigiloso)-[:SOBRE]->(:BO)`, e a pessoa como `:Pessoa:Sigiloso`. O dinheiro anda por `(:Conta)-[:ENVIOU_PARA {valor, hipotese}]->(:Conta)`, e o homônimo vira `(:RIF)-[:TRAVA {tipo: "homonimo"}]->(:BO)`. O RIF só é gravado com `RASTRO_NEO4J_RIF=1` e nunca vai para `policia_grafo.json` nem para as saídas `policia_*`.
 
 ### O RIF continua sigiloso dentro da polícia
 
