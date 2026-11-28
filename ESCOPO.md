@@ -11,6 +11,21 @@
 >
 > Os trechos abaixo que ainda falam em hub ou PSI estão marcados como **(substituído)**. Cada dono atualiza a própria seção.
 
+## Onde cada bloco está (28/11/2026, 13h)
+
+> Fotografia para alinhar o time antes do congelamento das 14h. Quem mudar de estado atualiza a própria linha.
+
+| Bloco | Na `main` | Em andamento | Falta antes das 14h |
+|---|---|---|---|
+| **P1**: corpus, gabarito e placar | Corpus completo (200 BOs, 175 contestações, contas, extratos, `lote_novo.json`), gabarito, placar (busca exata, prompt único, polícia + RIF), BOs de ataque e chaves Pix nas comunicações do COAF (PRs #3, #4, #5, #6, #9, #19, #27, #29). | Nada aberto. | Rodar o placar com as saídas reais do P2 quando elas entrarem. |
+| **P2**: Rastro Polícia | Só o esqueleto (`rastro/policia/__init__.py`). | PRs #20 a #26 e #31 abertos (`citacao`, `genericos`, `normalizar`, `ia`, `ler_bo`, esteira, `montar_redes`, Neo4j), revisados; a branch `p2-integracao` junta todos. | Mergear na `main`; gravar o cache do replay (ao vivo só com o ok do time); confirmar com o P5 o consumidor do RIF (#18). **O #26 e o #31 acrescentam `neo4j==5.28.8` ao `requirements.txt`: precisa do ok do time.** |
+| **P3**: Rastro Banco, cofre e log | Só o esqueleto (`rastro/banco/` e `rastro/hub/` com `__init__.py`). | Nenhuma branch publicada. | `rastro.hub.cofre` com `criar_pedido`, `assinar` e `abrir(pedido_assinado, contas_permitidas)` (contrato no Bloco 4). Sem isso, vale o plano B: a tela abre o cofre de exemplo e declara. |
+| **P4**: plataforma e pitch | O commit zero da tela (`app.py`, `tela/`). | Local, ainda sem commit: a abertura em `web/`, o guia de 6 passos, o fluxo do RIF na tela, o juiz simulado, menos texto, animações, logo novo e 17 testes em `tests/test_tela.py`. | Commit e push; testar a tela contra a `main` com o P2; atualizar o `PITCH.md` para o fluxo do RIF. |
+| **P5**: RIF e COAF simulado | Nada (`rastro/coaf/` não existe). | Nenhuma branch publicada. | `rastro.coaf.pedir_rif(pedido)` com o contrato do Bloco 4. Sem isso, a tela usa o COAF de exemplo, que casa só por `conta:`; o do P5 deve casar também por `chave:` (PR #29). |
+| **Integração** (a pedido do Nícolas) | Revisão dos PRs do P2. | Correção de `tela/motor.py` (no modo exemplo, a demo não pode chamar `ler_bo` sem cache), `tests/test_fluxo_integracao.py`, `verificar_entrega.py`, README e PITCH. | Alinhar com o P4 antes de commitar arquivos da tela. |
+
+**Riscos para as 14h:** P3 e P5 sem código publicado (a demo cai no plano B, declarado na tela); o P2 ainda fora da `main`; `neo4j` no `requirements.txt` sem acordo; o repositório precisa ficar público antes das 16h (dono: Marcus-Vin).
+
 ## O objetivo
 
 O júri tem que sair pensando: **"eles atacaram um problema gigante do Brasil com uma engenharia que ninguém tinha feito"**.
