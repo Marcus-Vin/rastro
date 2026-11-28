@@ -162,6 +162,16 @@ def test_hash_e_o_do_escopo():
     assert evento["hash"] == hashlib.sha256(canonico.encode("utf-8")).hexdigest()
 
 
+@pytest.mark.parametrize("separador", ["\u2028", "\u2029", "\x85", "\x0b", "\x0c", "\x1c", "\r", "\n", "\r\n"])
+def test_separador_de_linha_colado_no_detalhe_nao_parte_o_evento(separador):
+    log.registrar("policia", "pedido_criado", f"IP G-1{separador}2026: 2 contas")
+    log.registrar("juiz", "pedido_assinado", "segundo evento")
+    eventos = log.ler()
+    assert [e["seq"] for e in eventos] == [1, 2]
+    assert eventos[0]["detalhe"] == f"IP G-1{separador}2026: 2 contas"
+    assert log.verificar()["ok"]
+
+
 def test_log_vazio_esta_integro():
     assert log.ler() == [] and log.verificar()["ok"]
 
@@ -252,3 +262,19 @@ def test_tela_no_modo_exemplo_nao_toca_no_cofre_nem_no_log_reais(monkeypatch):
     with pytest.raises(motor.CofreRecusado):
         motor.abrir({**assinado, "contas": [LARANJA, ALHEIA]}, [LARANJA])
     assert not cofre.CHAVE_JUIZ.exists() and not log.ARQUIVO.exists()
+
+
+def test_inquerito_so_com_espacos_vira_o_padrao_e_nao_derruba_o_envio(monkeypatch):
+    from tela import motor, policia
+
+    class Sessao(dict):
+        __getattr__ = dict.get
+
+    monkeypatch.setenv("RASTRO_TELA", "real")
+    ss = Sessao(pedidos=[], rifs={}, lidos={}, **{"inq_G-1": "   "})
+    monkeypatch.setattr(policia.st, "session_state", ss)
+    monkeypatch.setattr(policia.estado, "avisar", lambda texto: None)
+    monkeypatch.setattr(policia.estado, "resumo", lambda g: {"vitimas": 2, "prejuizo": 100.0})
+    policia.enviar_ao_juiz({"grupo_id": "G-1", "itens": [], "contas": [LARANJA]})
+    assert ss.pedidos[0]["pedido"]["inquerito"] == "IP G-1/2026"
+    assert motor.ler_log()[-1]["acao"] == "pedido_criado"
