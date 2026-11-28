@@ -150,6 +150,15 @@ def montar_saidas(itens: list[dict]) -> dict[str, object]:
     }
 
 
+class RestauracaoIncompleta(OSError):
+    """A troca falhou e nem todas as saídas voltaram; as cópias que faltam ficam no disco."""
+
+    def __init__(self, causa: OSError, pendentes: list[tuple[Path, Path | None]]):
+        super().__init__(str(causa))
+        self.causa = causa
+        self.pendentes = pendentes
+
+
 def gravar(saidas: dict[str, object], pasta: Path) -> None:
     """Publica as saídas como um conjunto: ou entram todas, ou ficam as da rodada anterior.
 
@@ -161,6 +170,7 @@ def gravar(saidas: dict[str, object], pasta: Path) -> None:
     marca = f"{os.getpid()}"
     trocas = []  # (provisório, destino, cópia da saída anterior ou None)
     feitas = []
+    pendentes = []  # (destino, cópia) das saídas que não voltaram
     try:
         for nome, conteudo in saidas.items():
             destino = pasta / nome
@@ -180,17 +190,24 @@ def gravar(saidas: dict[str, object], pasta: Path) -> None:
             for troca in trocas:
                 troca[0].replace(troca[1])
                 feitas.append(troca)
-        except OSError:
+        except OSError as erro:
+            # Cada volta é tentada por si: uma que falha não impede as outras.
             for _, destino, copia in reversed(feitas):
-                if copia is None:
-                    destino.unlink(missing_ok=True)
-                else:
-                    copia.replace(destino)
+                try:
+                    if copia is None:
+                        destino.unlink(missing_ok=True)
+                    else:
+                        copia.replace(destino)
+                except OSError:
+                    pendentes.append((destino, copia))
+            if pendentes:
+                raise RestauracaoIncompleta(erro, pendentes) from erro
             raise
     finally:
+        guardadas = {copia for _, copia in pendentes}
         for provisorio, _, copia in trocas:
             provisorio.unlink(missing_ok=True)
-            if copia is not None:
+            if copia is not None and copia not in guardadas:
                 copia.unlink(missing_ok=True)
 
 
@@ -253,6 +270,16 @@ def executar(argv=None) -> int:
         raise EsteiraParada(f"montar_redes falhou ({type(erro).__name__}: {erro}); nada foi gravado.") from erro
     try:
         gravar(saidas, argumentos.saidas)
+    except RestauracaoIncompleta as erro:
+        linhas = [
+            f"  {destino.name}: " + (f"a anterior está em {copia.name}" if copia else "apagar (não havia anterior)")
+            for destino, copia in erro.pendentes
+        ]
+        raise EsteiraParada(
+            f"não foi possível gravar as saídas em {argumentos.saidas} "
+            f"({type(erro.causa).__name__}: {erro.causa}) e nem todas voltaram. "
+            "As saídas estão misturadas; restaure à mão:\n" + "\n".join(linhas)
+        ) from erro
     except OSError as erro:
         raise EsteiraParada(
             f"não foi possível gravar as saídas em {argumentos.saidas} ({type(erro).__name__}: {erro}); "
