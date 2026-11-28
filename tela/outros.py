@@ -17,8 +17,7 @@ def _modo_exemplo():
 # ---------------- Banco ----------------
 
 def contas_suspeitas():
-    topo("Contas suspeitas", "Banco Aurora, Banco Litoral e Banco Serra (fictícios) · sinais de conta laranja, com os pesos à vista")
-    _modo_exemplo()
+    topo("Contas suspeitas", "Bancos Aurora, Litoral e Serra (fictícios). Sinais de conta laranja, com o peso de cada um à vista.")
     contas = sorted(dados.banco_suspeitas(), key=lambda c: c["nota"], reverse=True)
     if not contas:
         st.info("Sem contas ainda: aguardando o Rastro Banco (P3).")
@@ -37,7 +36,6 @@ def contas_suspeitas():
 
 def contestacoes():
     topo("Contestações do MED", "Relatos das vítimas ao banco, lidos pela mesma IA do lado da polícia")
-    _modo_exemplo()
     extracao = dados.extracao_banco()
     lista = dados.contestacoes()
     if not lista:
@@ -45,7 +43,7 @@ def contestacoes():
         return
     for c in lista[:50]:
         with st.container(border=True):
-            chips(chip(c["id"], "neutro"), chip(f"R$ {c['valor']:.2f}".replace(".", ","), "alerta"),
+            chips(chip(c["id"], "neutro"), chip(f"R$ {c['valor']:.2f}".replace(".", ",")),
                   chip(f"conta {c['conta_recebedora']}", "neutro"), chip(f"aberta {c['aberta_em']}", "neutro"))
             mostrar_leitura([("contestacao", c["texto"])], extracao.get(c["id"]))
 
@@ -53,7 +51,6 @@ def contestacoes():
 def consultas_hub():
     ss = st.session_state
     topo("Consultas do hub", "O que o banco fica sabendo quando a polícia cruza uma rede")
-    _modo_exemplo()
     st.markdown("O banco manda ao hub só os identificadores **cifrados** das suas contas suspeitas. "
                 "Ele **não recebe** os BOs, não sabe qual investigação consultou nem **quais** contas bateram.")
     if not ss.consultas_banco:
@@ -70,8 +67,7 @@ def consultas_hub():
 
 def juiz():
     ss = st.session_state
-    topo("Pedidos para decidir", "Afastamento de sigilo bancário · fundamentação conta por conta")
-    _modo_exemplo()
+    topo("Pedidos para decidir", "Afastamento de sigilo bancário. A fundamentação vem conta por conta, com o trecho de cada BO.")
     if not ss.pedidos:
         st.info("Nenhum pedido. A polícia ainda não mandou nada.")
         return
@@ -85,7 +81,7 @@ def juiz():
                     st.caption(f"Assinado (Ed25519): {p['pedido_assinado'].get('assinatura', '')[:48]}…")
                 continue
             cols = st.columns(2)
-            if cols[0].button("✍️ Assinar", key=f"assinar_{p['id']}", type="primary", width="stretch"):
+            if cols[0].button("Assinar", key=f"assinar_{p['id']}", type="primary", width="stretch"):
                 p["pedido_assinado"] = motor.assinar(p["pedido"])
                 p["status"] = "assinado"
                 motor.registrar("juiz", "pedido_assinado", f"{p['id']}: {len(p['pedido']['contas'])} contas")
@@ -100,7 +96,6 @@ def juiz():
 
 def auditoria():
     topo("Auditoria", "Cada ação vira um registro encadeado por hash. Mudar um registro antigo quebra a cadeia.")
-    _modo_exemplo()
     eventos = motor.ler_log()
     st.dataframe([{"seq": e["seq"], "quando": e["em"].replace("T", " "), "quem": e["ator"], "ação": e["acao"],
                    "detalhe": e["detalhe"], "hash": e["hash"][:16] + "…"} for e in eventos],
