@@ -45,6 +45,7 @@ svg {display:block; width:100%; height:100%;}
 .aresta.provavel {stroke:var(--provavel); stroke-dasharray:5 4; stroke-width:1.6;}
 .aresta.lig {stroke:var(--tinta); stroke-width:1.6;}
 .aresta.trava {stroke:var(--vermelho); stroke-dasharray:6 5; stroke-width:1.4;}
+.aresta.oculta {display:none;}
 .aresta.sugestao {stroke:var(--cinza); stroke-dasharray:2 4; stroke-width:1.4;}
 .aresta.entra {stroke-dasharray:500; stroke-dashoffset:500; animation:traca .7s ease-out forwards;}
 @keyframes traca {to {stroke-dashoffset:0;}}
@@ -171,7 +172,7 @@ function chave(a, b) { return a < b ? a + "|" + b : b + "|" + a; }
 function novaAresta(a, b, tipo, rotulo, animar) {
   const k = chave(a, b) + tipo;
   if (arestas.has(k)) return arestas.get(k);
-  const cls = {id: "aresta", provavel: "aresta provavel", lig: "aresta lig", trava: "aresta trava", sugestao: "aresta sugestao"}[tipo];
+  const cls = {id: "aresta", provavel: "aresta provavel", lig: "aresta lig", oculta: "aresta oculta", trava: "aresta trava", sugestao: "aresta sugestao"}[tipo];
   const e = {a, b, tipo, linha: s("line", {class: cls + (animar ? " entra" : "")}, C.arestas)};
   if (rotulo) {
     e.rot = s("text", {class: "rot " + (tipo === "provavel" || tipo === "lig" ? "lig" : tipo), "text-anchor": "middle"}, C.rotulos);
@@ -200,7 +201,7 @@ function ligarBO(id, animar) {
   }
   for (const l of D.ligacoes) {
     const outro = l.a === id ? l.b : (l.b === id ? l.a : null);
-    if (outro && presentes.has(outro)) novaAresta(l.a, l.b, l.provavel ? "provavel" : "lig", l.provavel ? "provável" : "", animar);
+    if (outro && presentes.has(outro)) novaAresta(l.a, l.b, l.provavel ? "provavel" : (l.desenhar ? "lig" : "oculta"), l.provavel ? "provável" : "", animar);
   }
   for (const t of D.travas) {
     const outro = t.a === id ? t.b : (t.b === id ? t.a : null);
@@ -214,7 +215,15 @@ function componentes() {
   const raiz = x => { while (pai.get(x) !== x) { pai.set(x, pai.get(pai.get(x))); x = pai.get(x); } return x; };
   const une = (a, b) => { const ra = raiz(a), rb = raiz(b); if (ra !== rb) pai.set(ra, rb); };
   for (const id of N.keys()) pai.set(id, id);
-  for (const e of arestas.values()) if (e.tipo === "id" || e.tipo === "provavel" || e.tipo === "lig") une(e.a, e.b);
+  // A rede é a do motor: só as ligações dele unem BOs. Chave ou conta entra na rede só se
+  // todos os BOs que a citam estão nela (uma chave genérica fica de fora).
+  for (const e of arestas.values()) if (LIGA.has(e.tipo)) une(e.a, e.b);
+  const donos = new Map();
+  for (const e of arestas.values()) if (e.tipo === "id") {
+    if (!donos.has(e.b)) donos.set(e.b, new Set());
+    donos.get(e.b).add(raiz(e.a));
+  }
+  for (const [x, rs] of donos) if (rs.size === 1) une(x, [...rs][0]);
   const grupos = new Map();
   for (const id of N.keys()) {
     const r = raiz(id);
@@ -228,6 +237,7 @@ function componentes() {
       valor: bos.reduce((t, x) => t + (BO.get(x).valor || 0), 0), ana: bos.some(x => BO.get(x).ana || BO.get(x).seu)};
   });
 }
+const LIGA = new Set(["lig", "provavel", "oculta"]);
 const redesAtuais = () => componentes().filter(c => c.bos.length >= 2);
 
 // ---------- física ----------
@@ -285,8 +295,10 @@ function casco(pts) {
 
 function desenhar() {
   for (const n of N.values()) n.g.setAttribute("transform", `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`);
+  const comps = componentes(), de = new Map();
+  comps.forEach((c, i) => c.membros.forEach(m => de.set(m, i)));
   const grau = new Map();
-  for (const e of arestas.values()) if (e.tipo === "id") grau.set(e.b, (grau.get(e.b) || 0) + 1);
+  for (const e of arestas.values()) if (e.tipo === "id" && de.get(e.a) === de.get(e.b)) grau.set(e.b, (grau.get(e.b) || 0) + 1);
   for (const e of arestas.values()) {
     const a = N.get(e.a), b = N.get(e.b);
     e.linha.setAttribute("x1", a.x.toFixed(1)); e.linha.setAttribute("y1", a.y.toFixed(1));
@@ -297,7 +309,7 @@ function desenhar() {
   for (const n of N.values()) if (n.rot) n.rot.style.display = (!muitos || (grau.get(n.id) || 0) >= 2) ? "" : "none";
   C.cascos.replaceChildren(); C.redes.replaceChildren();
   let maior = null;
-  for (const c of redesAtuais()) {
+  for (const c of comps.filter(c => c.bos.length >= 2)) {
     const pts = c.membros.map(x => N.get(x));
     s("path", {class: "casco " + (c.ana ? "ana" : "outra"), d: casco(pts)}, C.cascos);
     const topo = pts.reduce((m, p) => Math.min(m, p.y - p.r), Infinity) - 30;
@@ -373,9 +385,12 @@ function lerUm(id, dur) {
     const c = compDe(id);
     const outros = c.bos.filter(x => x !== id);
     const vizinhos = new Set(c.membros.filter(m => m !== id && antes.has(m)).map(m => antes.get(m)));
+    const semLigacao = [];
     for (const x of b.ids) {
-      const comuns = [...arestas.values()].filter(a => a.tipo === "id" && a.b === x && a.a !== id);
-      if (comuns.length) { const g = N.get(x).g; g.classList.remove("bate"); void g.getBBox; g.classList.add("bate"); }
+      const comuns = [...arestas.values()].filter(a => a.tipo === "id" && a.b === x && a.a !== id).map(a => a.a);
+      if (!comuns.length) continue;
+      if (comuns.every(o => c.bos.includes(o))) { const g = N.get(x).g; g.classList.remove("bate"); void g.getBBox; g.classList.add("bate"); }
+      else semLigacao.push(`${nomeId(x)} também está em ${comuns.filter(o => !c.bos.includes(o)).join(", ")}, mas o Rastro não liga por ela`);
     }
     let texto;
     if (outros.length) {
@@ -389,6 +404,7 @@ function lerUm(id, dur) {
       e.classList.add("fora");
     }
     e.appendChild(h("p", "res", texto));
+    for (const t of semLigacao) e.appendChild(h("p", "sugestao", t));
     for (const t of D.travas) {
       if ((t.a === id && presentes.has(t.b)) || (t.b === id && presentes.has(t.a))) {
         e.appendChild(h("p", t.barrado ? "trava" : "sugestao", `${t.a === id ? t.b : t.a}: ${t.rotulo}`));

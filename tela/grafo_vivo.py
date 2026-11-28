@@ -16,6 +16,12 @@ from tela.motor import identificadores
 _HTML = Path(__file__).with_name("grafo_vivo.html")
 
 
+ROTULO_TRAVA = {
+    "homonimo": "homônimo: barrado", "cpf_divergente": "CPF diferente: barrado", "vizinho": "vizinho: barrado",
+    "dado_generico": "dado genérico: não liga", "jeito": "mesmo roteiro: só sugestão",
+}
+
+
 def _curto(valor: str, n: int = 22) -> str:
     return valor if len(valor) <= n else valor[: n - 1] + "…"
 
@@ -36,8 +42,7 @@ def montar(foco: str | None = None) -> dict:
                     mostrar.append(x)
             if t["a"] in mostrar and t["b"] in mostrar:
                 travas.append({"a": t["a"], "b": t["b"], "barrado": t["tipo"] != "jeito",
-                               "rotulo": "homônimo: barrado" if t["tipo"] == "homonimo"
-                               else ("mesmo roteiro: só sugestão" if t["tipo"] == "jeito" else f"barrado: {t['tipo']}"),
+                               "rotulo": ROTULO_TRAVA.get(t["tipo"], f"barrado: {t['tipo']}"),
                                "motivo": t.get("motivo", "")})
 
     bos, ids = [], {}
@@ -57,14 +62,17 @@ def montar(foco: str | None = None) -> dict:
             "ana": bid == estado.ANA, "seu": bid.startswith("BO-N"), "rede": rede_de.get(bid),
         })
 
-    # Ligação entre dois BOs que não se explica por uma chave ou conta em comum (provável, ou padronização).
+    # A rede no desenho sai só das ligações do motor, nunca de "tem a mesma chave": o motor pode
+    # recusar uma chave genérica ou um homônimo. A ligação já explicada por uma chave ou conta em
+    # comum não ganha traço próprio (desenhar=False), mas continua unindo a rede.
     conjuntos = {b["id"]: set(b["ids"]) for b in bos}
     ligacoes = []
     for g in redes:
         for lig in g.get("ligacoes", []):
             a, b = lig["a"], lig["b"]
-            if a in conjuntos and b in conjuntos and (lig["tipo"] == "provavel" or not conjuntos[a] & conjuntos[b]):
+            if a in conjuntos and b in conjuntos:
                 ligacoes.append({"a": a, "b": b, "provavel": lig["tipo"] == "provavel",
+                                 "desenhar": lig["tipo"] == "provavel" or not conjuntos[a] & conjuntos[b],
                                  "motivo": lig.get("motivo", "")})
 
     hoje = [b for b in ss.lote if b in ss.lidos_hoje]

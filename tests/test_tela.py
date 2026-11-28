@@ -271,3 +271,59 @@ def test_modo_exemplo_nunca_chama_o_motor_real(monkeypatch):
     monkeypatch.setenv("RASTRO_TELA", "real")
     assert motor._funcao("json", "dumps") is not None
 
+
+
+class _Sessao(dict):
+    __getattr__ = dict.__getitem__
+
+    def __setattr__(self, k, v):
+        self[k] = v
+
+
+def _sessao_lida(monkeypatch, redes=None, travas=None):
+    import streamlit as st
+
+    from tela import dados
+    extracao = dados.extracao_policia()
+    lote = [i for i in dados.lote_novo() if i in extracao]
+    ss = _Sessao(bos={b["id"]: b for b in dados.bos()}, lote=lote, lidos=dict(extracao), lidos_hoje=list(lote))
+    if redes is None:
+        redes, travas = motor.montar_redes(ss.lidos)
+    ss.redes, ss.travas = redes, travas
+    monkeypatch.setattr(st, "session_state", ss)
+    return ss
+
+
+def _redes_do_desenho(d: dict) -> set[frozenset]:
+    """O que o JS faz: une só pelas ligações do motor."""
+    pai = {b["id"]: b["id"] for b in d["bos"]}
+
+    def raiz(x):
+        while pai[x] != x:
+            x = pai[x]
+        return x
+    for l in d["ligacoes"]:
+        pai[raiz(l["a"])] = raiz(l["b"])
+    grupos: dict[str, set] = {}
+    for b in d["bos"]:
+        grupos.setdefault(raiz(b["id"]), set()).add(b["id"])
+    return {frozenset(g) for g in grupos.values() if len(g) >= 2}
+
+
+def test_grafo_vivo_desenha_as_redes_do_motor(monkeypatch):
+    from tela import grafo_vivo
+    ss = _sessao_lida(monkeypatch)
+    d = grafo_vivo.montar()
+    assert _redes_do_desenho(d) == {frozenset(g["itens"]) for g in ss.redes}
+    assert d["ordem"] == ss.lote and not d["pendentes"]
+
+
+def test_grafo_vivo_nao_junta_bos_so_porque_citam_a_mesma_chave(monkeypatch):
+    """Se o motor recusou a ligação (chave genérica), o desenho também não junta."""
+    from tela import grafo_vivo
+    ss = _sessao_lida(monkeypatch)
+    sem_ligacao = [{**g, "ligacoes": []} for g in ss.redes]
+    _sessao_lida(monkeypatch, redes=sem_ligacao, travas=[])
+    d = grafo_vivo.montar()
+    assert any(len(b["ids"]) for b in d["bos"])
+    assert _redes_do_desenho(d) == set()
