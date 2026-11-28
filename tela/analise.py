@@ -1,6 +1,6 @@
 """Analisar no grafo e ver um BO por inteiro.
 
-"Analisar no grafo": o investigador informa uma chave Pix, uma conta, um CPF do meio ou um BO, e o
+"Analisar no grafo" (um bloco da página Investigação): o investigador informa uma chave Pix, uma conta, um CPF do meio ou um BO, e o
 agente do P2 diz o que o grafo já sabe. A IA só consulta; o código confere cada afirmação, e a
 recusada fica na tela, marcada como não confirmada, com o motivo. Nada aqui liga BO nem junta rede.
 
@@ -89,11 +89,13 @@ def _analisar(entrada: dict, ao_vivo: bool):
                         f"{len(saida['achados']) - aceitos} recusados pelo código")
 
 
-def pagina():
+def painel():
+    """O bloco de análise, desenhado dentro da página Investigação."""
     ss = st.session_state
     st.markdown(ESTILO, unsafe_allow_html=True)
-    topo("Analisar no grafo", "O que os BOs já lidos sabem sobre uma chave Pix, uma conta, um CPF ou um BO. "
-                              "A IA consulta o grafo; o código confere cada afirmação.")
+    st.markdown("##### Analisar no grafo")
+    st.caption("O que os BOs já lidos sabem sobre uma chave Pix, uma conta, um CPF ou um BO. "
+               "A IA consulta o grafo; o código confere cada afirmação.")
     if not motor.tem_agente():
         st.info("O agente do grafo (rastro.policia.agente) não está instalado nesta cópia.")
         return
@@ -237,7 +239,7 @@ def _resultado(r: dict):
 
 def _analisar_este(bid: str):
     _preencher("BO", bid)
-    nav.ir_depois("analise")
+    nav.ir_depois("entrada")
 
 
 def bo():

@@ -108,8 +108,8 @@ def test_motivo_da_conferencia_aparece_em_frase_clara():
     assert conf.MOTIVO_SEM_IDENTIFICADOR in marcado
 
 
-def test_pagina_de_analise_abre_e_avisa_quando_nao_ha_gravacao(monkeypatch):
-    app = _abrir(monkeypatch, "analise")
+def test_analise_fica_na_investigacao_e_avisa_quando_nao_ha_gravacao(monkeypatch):
+    app = _abrir(monkeypatch, "entrada")
     rotulos = [b.label for b in app.button]
     assert "Analisar" in rotulos
     assert any(r.startswith("Chave 83991234567") for r in rotulos)
@@ -147,10 +147,10 @@ def test_o_grafo_vivo_destaca_o_citado_sem_criar_ligacao(monkeypatch):
         "turnos": 1, "avisos": []}, "erro": "", "sem_gravacao": False, "ao_vivo": False}
     ligacoes = json.dumps(ss["redes"], sort_keys=True, ensure_ascii=False)
     ss["analise"] = resultado
-    ss["_ir"] = "analise"
+    ss["_ir"] = "entrada"
     app.run()
     _sem_excecao(app)
-    assert len(app.get("iframe")) == 1
+    assert len(app.get("iframe")) == 2  # o grafo da investigação e o da análise, com o citado em destaque
     assert json.dumps(app.session_state["redes"], sort_keys=True, ensure_ascii=False) == ligacoes
 
 
@@ -210,3 +210,28 @@ def test_prejuizo_conta_o_valor_que_o_motor_leu_mas_nao_usa_para_ligar():
     }
     assert estado.valor_do_bo("BO-C") == 900.0  # preço anunciado antes do sinal pago
     assert estado.valor_do_bo("BO-D") == 980.0  # o comprovante vale mais que o relato
+
+
+def test_nao_ha_mais_pagina_separada_de_analise(monkeypatch):
+    from tela import nav
+
+    _abrir(monkeypatch, "entrada")
+    assert "analise" not in nav.PAGINAS and "entrada" in nav.PAGINAS
+
+
+def test_sem_saidas_a_tela_roda_a_esteira_em_replay_uma_vez(monkeypatch, tmp_path):
+    import rodar
+    from tela import dados
+
+    rodadas = []
+    monkeypatch.delenv("RASTRO_TELA", raising=False)
+    monkeypatch.setattr(dados, "SAIDAS", tmp_path)
+    monkeypatch.setattr(dados, "_TENTOU", False)
+    monkeypatch.setattr(rodar, "executar_etapa", lambda modulo, ambiente: rodadas.append((modulo, ambiente["RASTRO_MODO"])))
+    dados.preparar()
+    dados.preparar()
+    assert rodadas == [(m, "replay") for m in rodar.ETAPAS]
+    monkeypatch.setattr(dados, "_TENTOU", False)
+    monkeypatch.setenv("RASTRO_TELA", "exemplo")
+    dados.preparar()
+    assert len(rodadas) == len(rodar.ETAPAS)
