@@ -861,7 +861,7 @@ Usar `Literal` do Python nos campos com lista fechada, para o schema travar os v
 
 **Padronizar** (complementa o Bloco 2):
 - **Chave Pix:** o corpus usa só telefone, e-mail e chave aleatória. **Não usar CPF como chave**, porque CPF e celular têm os dois 11 dígitos e o código não teria como distinguir.
-  - Se um BO trouxer a chave escrita como CPF, com pontuação (`123.456.789-09`) ou com a palavra "CPF" na frente, a padronização trata e devolve os 11 dígitos (decisão do P2 em 28/11/2026, PR #22). Onze dígitos sem pontuação e sem a palavra continuam lidos como telefone.
+  - Se um BO trouxer a chave escrita como CPF, com pontuação (`123.456.789-09`) ou com a palavra "CPF" na frente, a padronização trata e devolve os 11 dígitos (decisão do P2 em 28/11/2026, PR #22). Onze dígitos sem pontuação e sem a palavra continuam lidos como telefone, menos quando começam com zero: aí a chave é CPF (`01234567890` casa com `012.345.678-90`), porque chave Pix de telefone é celular.
 - **Telefone de serviço:** `0800`, `0300` e `0500` mantêm o zero da frente, para a lista de genéricos reconhecer. Nos outros, o zero de discagem sai (`(083) 99123-4567` vira `83991234567`).
 - **Conta:** `conta_id = <código do banco>-<agência com 4 dígitos>-<conta com 7 dígitos>-<dígito>`, montado a partir de "banco aurora ag 1 cc 45123-9" e variações. O nome do banco vira código pela tabela de `bancos.py`.
 - **E2E:** maiúsculo, sem espaço.
