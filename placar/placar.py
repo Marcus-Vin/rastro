@@ -12,7 +12,9 @@ Métricas, por sistema:
 - r1_achadas: vítimas da R-1 que o sistema pôs num grupo com outro item da R-1
   (sem o mapa `vitimas` no gabarito, conta itens).
 
-O `cruzado` une os grupos da polícia e do banco pelas contas que bateram no hub.
+O `cruzado` é "polícia + RIF": une os grupos da polícia e do banco que o mesmo RIF
+liga. Lê `saidas/rifs.json` se o consumidor do RIF já gravou; senão, simula o COAF
+com `dados/coaf_comunicacoes.jsonl` e as contas que o banco comunicou.
 Só o placar enxerga os dois lados, e só para medir. No produto, ninguém enxerga.
 
 Uso: python -m placar.placar
@@ -24,7 +26,7 @@ from pathlib import Path
 from placar.comum import Uniao, gravar_json, ler_json, ler_jsonl, pasta_dados, pasta_saidas
 
 BOS_ANO = 2_260_000  # BOs de estelionato em 2025 (ESCOPO, "Números permitidos")
-SISTEMAS = ["busca_exata", "policia", "banco", "cruzado"]
+SISTEMAS = ["busca_exata", "prompt_unico", "policia", "banco", "cruzado"]
 EH_ITEM = ("BO-", "MED-")
 
 
@@ -106,57 +108,89 @@ def fracao_bos_em_rede_certa(grupos: list[dict], gabarito: dict) -> float:
     return round(len(certos) / len(todos_bos), 2) if todos_bos else 0.0
 
 
-def contas_que_bateram(hub: dict | None, contas: list[dict], candidatas: set[str]) -> set[str]:
-    """Contas cujo identificador (conta:... ou chave:...) bateu no hub.
+def contas_do_rif(rif: dict) -> set[str]:
+    """Contas que o RIF traz: as dos envolvidos e as contrapartes principais."""
+    contas = {c for e in rif.get("envolvidos", []) for c in e.get("contas", [])}
+    contas |= {c["conta_id"] for c in rif.get("contrapartes_principais", []) if c.get("conta_id")}
+    return contas
 
-    Sem `hub_resultado.json`, usa todas as contas que os dois lados apontaram
-    (só para o placar rodar antes do hub existir).
+
+def ler_rifs(saidas: Path) -> list[dict] | None:
+    """`saidas/rifs.json`, se o consumidor do RIF já gravou (lista ou {"rifs": [...]})."""
+    lido = ler_json(saidas / "rifs.json")
+    if lido is None:
+        return None
+    return lido.get("rifs", []) if isinstance(lido, dict) else lido
+
+
+def rifs_simulados(policia: list[dict], comunicacoes: list[dict]) -> list[dict]:
+    """Sem `saidas/rifs.json`, faz o que o COAF simulado faria (ESCOPO, Bloco 5).
+
+    Cada rede da polícia vira um pedido com as contas dela como alvos. Se nenhuma
+    comunicação bate, é "nada encontrado". Se bate, o RIF traz as contas
+    comunicadas e as contrapartes delas, e as comunicações dessas contrapartes.
     """
-    if not hub:
-        return candidatas
-    chave_para_conta = {}
-    for c in contas:
-        for chave in c.get("chaves_pix", []):
-            chave_para_conta[chave.lower()] = c["conta_id"]
-            chave_para_conta["".join(ch for ch in chave if ch.isdigit())] = c["conta_id"]
-    bateram = set()
-    for visto in hub.get("policia_ve", []):
-        tipo, _, valor = visto["identificador"].partition(":")
-        if tipo == "conta":
-            bateram.add(valor)
-        elif tipo == "chave" and valor.lower() in chave_para_conta:
-            bateram.add(chave_para_conta[valor.lower()])
-    return bateram
+    por_conta: dict[str, list[dict]] = {}
+    for com in comunicacoes:
+        por_conta.setdefault(com["conta_id"], []).append(com)
+    rifs = []
+    for g in policia:
+        achadas = [com for c in g.get("contas", []) for com in por_conta.get(c, [])]
+        if not achadas:
+            continue
+        ligadas = {cp["conta_id"] for com in achadas for cp in com.get("contrapartes", [])}
+        envolvidas = {com["conta_id"] for com in achadas}
+        envolvidas |= {c for c in ligadas if c in por_conta}
+        rifs.append({"id": f"RIF-SIM-{len(rifs) + 1:04d}", "pedido_por": g["grupo_id"],
+                     "envolvidos": [{"contas": sorted(envolvidas)}],
+                     "contrapartes_principais": [{"conta_id": c} for c in sorted(ligadas)]})
+    return rifs
 
 
-def montar_cruzado(policia: list[dict], banco: list[dict], bateram: set[str]) -> list[dict]:
+def montar_cruzado(policia: list[dict], banco: list[dict], rifs: list[dict]) -> list[dict]:
+    """Polícia + RIF: une os grupos que os RIFs ligam.
+
+    Um RIF liga as redes da polícia que têm conta nele, e RIFs que trazem a mesma
+    conta (ex.: a conta central que recebe de duas laranjas) ligam as redes que
+    os pediram. Também traz os grupos do banco cujas contas ele mostra, porque foi
+    pela comunicação do banco que o dado chegou ao COAF. RIF que não toca nenhuma
+    rede da polícia é ignorado: só existe RIF pedido.
+    """
     uniao = Uniao()
     contas_do_grupo: dict[str, set[str]] = {}
     for g in policia + banco:
-        primeiro = g["itens"][0]
         for item in g["itens"]:
-            uniao.unir(item, primeiro)
-        contas_do_grupo.setdefault(primeiro, set()).update(g.get("contas", []))
-    for p in policia:
-        for b in banco:
-            if set(p.get("contas", [])) & set(b.get("contas", [])) & bateram:
-                uniao.unir(p["itens"][0], b["itens"][0])
+            uniao.unir(item, g["itens"][0])
+        contas_do_grupo.setdefault(g["itens"][0], set()).update(g.get("contas", []))
+    for rif in rifs:
+        contas_rif = contas_do_rif(rif)
+        da_policia = [g for g in policia if set(g.get("contas", [])) & contas_rif]
+        if not da_policia:
+            continue
+        ancora = da_policia[0]["itens"][0]
+        for c in contas_rif:
+            uniao.unir("#" + c, ancora)  # nó da conta: liga RIFs que trazem a mesma conta
+        for g in da_policia + [g for g in banco if set(g.get("contas", [])) & contas_rif]:
+            uniao.unir(g["itens"][0], ancora)
     grupos = []
-    for itens in sorted(uniao.grupos()):
+    for nos in sorted(uniao.grupos()):
+        itens = [n for n in nos if not n.startswith("#")]
         if len(itens) < 2:
             continue
-        contas = set()
+        contas = {n[1:] for n in nos if n.startswith("#")}
         for primeiro, cs in contas_do_grupo.items():
             if primeiro in itens:
                 contas |= cs
-        grupos.append({"grupo_id": f"G-{len(grupos) + 1}", "itens": itens,
+        grupos.append({"grupo_id": f"G-{len(grupos) + 1}", "itens": sorted(itens),
                        "contas": sorted(contas), "ligacoes": []})
     return grupos
 
 
 def calcular(gabarito: dict, saidas: Path, dados: Path) -> dict:
     grupos = {}
-    for nome in SISTEMAS[:3]:
+    for nome in SISTEMAS:
+        if nome == "cruzado":
+            continue
         lido = ler_json(saidas / f"grupos_{nome}.json")
         if lido is not None:
             grupos[nome] = lido["grupos"]
@@ -165,24 +199,33 @@ def calcular(gabarito: dict, saidas: Path, dados: Path) -> dict:
     contas_banco = ({c["conta_id"] for c in suspeitas["contas"] if c.get("suspeita")} if suspeitas
                     else {c for g in grupos.get("banco", []) for c in g.get("contas", [])})
 
-    apontadas: dict[str, set[str] | None] = {"busca_exata": None, "policia": None}
+    apontadas: dict[str, set[str] | None] = {}
     if "banco" in grupos:
         apontadas["banco"] = contas_banco
-    if "policia" in grupos and "banco" in grupos:
-        candidatas = ({c for g in grupos["policia"] for c in g.get("contas", [])} & contas_banco)
-        bateram = contas_que_bateram(ler_json(saidas / "hub_resultado.json"),
-                                     ler_jsonl(dados / "contas.jsonl"), candidatas)
-        grupos["cruzado"] = montar_cruzado(grupos["policia"], grupos["banco"], bateram)
-        apontadas["cruzado"] = contas_banco | bateram
+    rif = None
+    if "policia" in grupos:
+        rifs = ler_rifs(saidas)
+        fonte = "rifs.json"
+        if rifs is None:
+            # A base do COAF: o histórico (P1) mais o que o Rastro Banco comunicou.
+            base = ler_jsonl(dados / "coaf_comunicacoes.jsonl")
+            base += [{"conta_id": c, "contrapartes": []} for c in sorted(contas_banco)]
+            rifs, fonte = rifs_simulados(grupos["policia"], base), "simulado"
+        grupos["cruzado"] = montar_cruzado(grupos["policia"], grupos.get("banco", []), rifs)
+        apontadas["cruzado"] = contas_banco | {c for g in grupos["cruzado"] for c in g["contas"]}
+        rif = {"fonte": fonte, "rifs": len(rifs)}
 
     sistemas = [avaliar(n, grupos[n], gabarito, apontadas.get(n)) for n in SISTEMAS if n in grupos]
-    melhor = next((n for n in ["cruzado", "policia", "banco", "busca_exata"] if n in grupos), None)
+    melhor = next((n for n in ["cruzado", "policia", "banco", "prompt_unico", "busca_exata"] if n in grupos), None)
     fracao = fracao_bos_em_rede_certa(grupos[melhor], gabarito) if melhor else 0.0
-    return {
+    placar = {
         "sistemas": sistemas,
         "projecao": {"bos_ano": BOS_ANO, "fracao_em_redes": fracao,
                      "bos_em_redes": round(BOS_ANO * fracao), "sistema_base": melhor},
     }
+    if rif:
+        placar["rif"] = rif
+    return placar
 
 
 def tabela(placar: dict) -> str:
