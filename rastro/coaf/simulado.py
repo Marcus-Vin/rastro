@@ -44,7 +44,9 @@ def _sem_comunicacoes_repetidas(comunicacoes: list[dict], ids_existentes: set[st
 
 def receber_comunicacao(com: dict) -> dict:
     """Guarda uma comunicação do banco e devolve seu recibo, sem conteúdo."""
-    protocolo = com["id"]
+    protocolo = com.get("id")
+    if not _texto_preenchido(protocolo):
+        return {"status": "recusado", "motivo": "Informe o id da comunicação."}
     linha = json.dumps(com, ensure_ascii=False)
     RECEBIDAS.parent.mkdir(parents=True, exist_ok=True)
     with RECEBIDAS.open("a", encoding="utf-8") as arquivo:
@@ -64,7 +66,10 @@ def _validar(pedido: dict) -> str | None:
         return "Informe o tipo e número do procedimento e o motivo do pedido."
     if not pedido.get("medidas_anteriores"):
         return "Informe as medidas anteriores: o RIF não pode ser a primeira medida."
-    if len(pedido.get("alvos") or []) > LIMITE_ALVOS:
+    alvos = pedido.get("alvos", [])
+    if not isinstance(alvos, list) or any(not isinstance(alvo, str) for alvo in alvos):
+        return "Informe os alvos como uma lista de identificadores de texto."
+    if len(set(alvos)) > LIMITE_ALVOS:
         return f"O pedido deve ter no máximo {LIMITE_ALVOS} alvos."
     return None
 

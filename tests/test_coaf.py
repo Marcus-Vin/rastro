@@ -286,3 +286,16 @@ def test_comunicacao_repetida_nao_dobra_movimentacao(rifs_prontos, monkeypatch, 
     assert rif["comunicacoes"] == [*antes["comunicacoes"], "COM-AUR-NOVA"]
     assert rif["movimentacao"]["creditos"] == antes["movimentacao"]["creditos"] + 800.0
     assert rif["movimentacao"]["pagadores_distintos"] == antes["movimentacao"]["pagadores_distintos"] + 1
+
+
+def test_recusa_formato_invalido_e_nao_conta_alvos_repetidos_no_limite():
+    pedido = _pedido(f"conta:{CONTA_A}")
+    for alvos in ([123], f"conta:{CONTA_A}"):
+        resposta = pedir_rif(pedido | {"alvos": alvos})
+        assert resposta["status"] == "recusado"
+        assert resposta["rif"] is None
+        assert "lista" in resposta["motivo"]
+
+    assert pedir_rif(pedido | {"alvos": pedido["alvos"] * 21})["status"] == "rif"
+    assert receber_comunicacao({"conta_id": CONTA_A})["status"] == "recusado"
+    assert not simulado.RECEBIDAS.exists()
