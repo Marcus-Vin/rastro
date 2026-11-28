@@ -261,6 +261,28 @@ def test_data_hora(texto, esperado):
     assert n.data_hora(texto) == esperado
 
 
+@pytest.mark.parametrize("texto, esperado", [
+    ("12.345.678/0001-90", "12345678000190"),
+    ("12345678000190", "12345678000190"),
+    ("CNPJ 12.345.678/0001-90", "12345678000190"),
+    ("cnpj: 12345678000190", "12345678000190"),
+    ("1234567800019", None),
+    ("123456780001901", None),
+])
+def test_chave_pix_em_cnpj(texto, esperado):
+    assert n.chave_pix(texto) == esperado
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("+1 202 555 0147", None),
+    ("+351 912 345 678", None),
+    ("+55 83 99123-4567", "83991234567"),
+    ("(83) 99123-4567 ramal 12", "83991234567"),
+])
+def test_telefone_estrangeiro_e_ramal(texto, esperado):
+    assert n.telefone(texto) == esperado
+
+
 def test_e2e():
     assert n.e2e("e99000001 2026 1014 1902 abc123def45") == "E99000001202610141902ABC123DEF45"
     assert n.e2e("990000012026") is None
@@ -314,25 +336,3 @@ def test_formatos_diferentes_dao_o_mesmo_identificador():
     c = n.identificador("conta", n.normalizar("conta", "Banco Aurora ag. 0001 c/c 45123-9"))
     d = n.identificador("conta", n.normalizar("conta", "AUR-0001-0045123-9"))
     assert c == d == "conta:AUR-0001-0045123-9"
-
-
-@pytest.mark.parametrize("texto, esperado", [
-    ("12.345.678/0001-90", "12345678000190"),
-    ("12345678000190", "12345678000190"),
-    ("CNPJ 12.345.678/0001-90", "12345678000190"),
-    ("cnpj: 12345678000190", "12345678000190"),
-    ("1234567800019", None),
-    ("123456780001901", None),
-])
-def test_chave_pix_em_cnpj(texto, esperado):
-    assert n.chave_pix(texto) == esperado
-
-
-@pytest.mark.parametrize("texto, esperado", [
-    ("+1 202 555 0147", None),
-    ("+351 912 345 678", None),
-    ("+55 83 99123-4567", "83991234567"),
-    ("(83) 99123-4567 ramal 12", "83991234567"),
-])
-def test_telefone_estrangeiro_e_ramal(texto, esperado):
-    assert n.telefone(texto) == esperado
