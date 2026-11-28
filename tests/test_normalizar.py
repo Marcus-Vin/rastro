@@ -218,6 +218,13 @@ def test_conta(texto, esperado):
     ("1.500", 1500.0),
     ("2 mil reais", 2000.0),
     ("3,5 mil", 3500.0),
+    ("2 mil e 500", 2500.0),
+    ("2 mil e 50 centavos", 2000.0),
+    ("2k", 2000.0),
+    ("1 500,00", 1500.0),
+    ("1,500.00", 1500.0),
+    ("10x de 200", None),
+    ("3 vezes de 150 reais", None),
     ("muito dinheiro", None),
 ])
 def test_valor(texto, esperado):
@@ -237,6 +244,15 @@ def test_valor(texto, esperado):
     ("dia 14/10 por volta das 10 horas", ("10:00", True)),
     ("meio-dia", ("12:00", False)),
     ("perto da meia noite", ("00:00", True)),
+    ("meio dia e meia", ("12:30", False)),
+    ("meia noite e meia", ("00:30", False)),
+    ("19 horas e 30 minutos", ("19:30", False)),
+    ("19h e 30", ("19:30", False)),
+    ("7 horas e 15 min da noite", ("19:15", False)),
+    ("3 horas atrás", None),
+    ("há 2 horas", None),
+    ("faz umas 3 horas", None),
+    ("2 horas depois", None),
     ("14/10/2026", None),
     ("25:00", None),
     ("ontem", None),
@@ -249,6 +265,11 @@ def test_e2e():
     assert n.e2e("e99000001 2026 1014 1902 abc123def45") == "E99000001202610141902ABC123DEF45"
     assert n.e2e("990000012026") is None
     assert n.e2e("E-12") is None
+    assert n.e2e("ENDERECO1") is None
+    assert n.e2e("EXEMPLO123") is None
+    assert n.e2e("e1234 5678") is None
+    assert n.e2e("E99000001202610141902ABC123DEF4") is None
+    assert n.e2e("E99000001202610141902ABC123DEF456") is None
 
 
 def test_normalizar_despacha_por_campo():
@@ -260,7 +281,7 @@ def test_normalizar_despacha_por_campo():
     assert n.normalizar("banco", "bco aurora") == "AUR"
     assert n.normalizar("valor", "R$ 3.500,00") == 3500.0
     assert n.normalizar("data_hora", "19:02") == ("19:02", False)
-    assert n.normalizar("e2e", "e12345678abc") == "E12345678ABC"
+    assert n.normalizar("e2e", "e99000001202610141902abc123def45") == "E99000001202610141902ABC123DEF45"
     assert n.normalizar("frase_golpista", " faz o  pix agora ") == "faz o pix agora"
 
 
@@ -293,3 +314,25 @@ def test_formatos_diferentes_dao_o_mesmo_identificador():
     c = n.identificador("conta", n.normalizar("conta", "Banco Aurora ag. 0001 c/c 45123-9"))
     d = n.identificador("conta", n.normalizar("conta", "AUR-0001-0045123-9"))
     assert c == d == "conta:AUR-0001-0045123-9"
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("12.345.678/0001-90", "12345678000190"),
+    ("12345678000190", "12345678000190"),
+    ("CNPJ 12.345.678/0001-90", "12345678000190"),
+    ("cnpj: 12345678000190", "12345678000190"),
+    ("1234567800019", None),
+    ("123456780001901", None),
+])
+def test_chave_pix_em_cnpj(texto, esperado):
+    assert n.chave_pix(texto) == esperado
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("+1 202 555 0147", None),
+    ("+351 912 345 678", None),
+    ("+55 83 99123-4567", "83991234567"),
+    ("(83) 99123-4567 ramal 12", "83991234567"),
+])
+def test_telefone_estrangeiro_e_ramal(texto, esperado):
+    assert n.telefone(texto) == esperado
