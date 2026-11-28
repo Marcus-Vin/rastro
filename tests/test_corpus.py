@@ -83,6 +83,19 @@ def test_gabarito_cobre_o_corpus(corpus):
         assert {m["id"] for m in corpus["meds"]} == {i for i in itens if i.startswith("MED-")}
 
 
+def test_mapa_de_vitimas(corpus):
+    g = corpus["gabarito"]
+    itens_vitimas = [i for itens in g["vitimas"].values() for i in itens]
+    assert len(itens_vitimas) == len(set(itens_vitimas)), "item em mais de uma vítima"
+    todos = {i for r in g["redes"] for i in r["itens"]} | set(g["soltos"])
+    assert set(itens_vitimas) == todos
+    rede_de = {i: r["rede_id"] for r in g["redes"] for i in r["itens"]}
+    for vid, itens in g["vitimas"].items():
+        assert 1 <= len(itens) <= 2, vid
+        assert sum(i.startswith("BO-") for i in itens) <= 1 and sum(i.startswith("MED-") for i in itens) <= 1, vid
+        assert len({rede_de.get(i, "soltos") for i in itens}) == 1, vid
+
+
 def test_armadilhas_apontam_coisas_reais(corpus):
     g = corpus["gabarito"]
     conhecidos = {i for r in g["redes"] for i in r["itens"]} | set(g["soltos"]) | {c["conta_id"] for c in corpus["contas"]}
