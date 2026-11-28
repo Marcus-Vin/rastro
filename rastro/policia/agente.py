@@ -577,6 +577,9 @@ def preparar_entrada(entrada: dict, ferramentas: Ferramentas, fatos: dict,
         if bo_id in ferramentas.textos:
             aviso, bo_id = AVISO_ID_REPETIDO.format(bo_id), ID_BO_NOVO
         ferramentas.bo_novo = {"id": bo_id, "texto": valor["texto"]}
+        # O vetor do relato novo sai antes de qualquer turno: sem ele (replay sem vetor gravado, ou ao
+        # vivo sem o fastembed) a consulta para aqui, e não no meio de uma conversa já gravada.
+        embeddings.vetor(valor["texto"], calcular=ferramentas.calcular_vetor)
         fatos["citacoes"][bo_id] = sorted(_id_do_no(campo, v) for campo in redes._CAMPOS_QUE_LIGAM
                                           for v in do_golpista.get(campo, []))
         fatos["cpf_meio"][bo_id] = do_golpista.get("cpf_mascarado", [])
