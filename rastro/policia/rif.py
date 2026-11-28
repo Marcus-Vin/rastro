@@ -17,7 +17,6 @@ except ImportError:
 
 SAIDAS = Path(__file__).resolve().parents[2] / "saidas"
 LIMITE_ALVOS = 20
-ORIGEM = "veio do RIF"
 
 
 def _valor_bo(item: dict) -> float | None:
@@ -104,7 +103,8 @@ def ligar_rif(rif: dict, grupo: dict, itens: list[dict]) -> tuple[dict, nx.Multi
     def registrar(id_no: str, papel: str, bos_citando: set[str]) -> None:
         tipo = id_no.split(":", 1)[0]
         achado = "reforco" if bos_citando else "pista_nova"
-        no = {"id": id_no, "tipo": tipo, "papel": papel, "achado": achado, "origem": ORIGEM,
+        origem = "rede" if bos_citando else "veio do RIF"
+        no = {"id": id_no, "tipo": tipo, "papel": papel, "achado": achado, "origem": origem,
               "rif_id": rif_id, "bos": sorted(bos_citando)}
         nos[id_no, papel] = no
         grafo.add_node(id_no, tipo=tipo)

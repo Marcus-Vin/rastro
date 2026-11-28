@@ -87,7 +87,7 @@ def test_pedido_e_rif_gravam_apenas_saidas_sigiliosas(rede, tmp_path):
     nos = {no["id"]: no for no in rif["nos"]}
     assert nos[alvo] == {
         "id": alvo, "tipo": "conta", "papel": "titular", "achado": "reforco",
-        "origem": "veio do RIF", "rif_id": rif["rif_id"], "bos": ["BO-0001"],
+        "origem": "rede", "rif_id": rif["rif_id"], "bos": ["BO-0001"],
     }
     assert nos[central] == {
         "id": central, "tipo": "conta", "papel": "contraparte", "achado": "pista_nova",
