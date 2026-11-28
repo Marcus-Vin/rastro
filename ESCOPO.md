@@ -136,7 +136,7 @@ Cada um começa com **dados de exemplo pequenos** no formato combinado, sem espe
 8. **Os números da história:** a R-1 tem 30 BOs e 9 contas laranja, e as 40 contestações do banco estão espalhadas nessas contas. A conta central, para onde vai o dinheiro, só aparece quando o cofre abre. Isso ajusta o "conta 4: 30 BOs + 40 contestações" do desenho acima.
 9. **Quem é P1, P2, P3 e P4**, e quem faz o "commit zero" às 9h20 (Parte 3).
 10. **Chave da API:** quem tem, qual o limite de uso e o orçamento do dia. A primeira coisa às 9h20 é uma chamada de teste.
-11. **Modelo do leitor:** Opus 5.5 com esforço baixo (recomendado na Parte 3) ou Sonnet 5.5 (a proposta anterior do time).
+11. **Modelos:** decidido que são só os da Anthropic. A proposta de um modelo por função está em "A IA na prática", na Parte 3: o leitor é o Haiku 5.5, e o teste das 9h20 confirma se ele aguenta ou se sobe para o Sonnet 5.5.
 12. **Repositório público:** os jurados rodam o projeto, e hoje ele é privado. Quem é dono (Marcus-Vin) abre antes da submissão das 16h.
 
 ---
@@ -545,22 +545,36 @@ python rodar.py
 
 **A chamada.** O SDK é o `anthropic` 2.x. O jeito mais simples de receber JSON já validado é `client.beta.messages.parse(...)` com `output_format=<modelo pydantic>`, e a resposta validada vem em `response.parsed_output`. Na versão 2.8.0, essa função existe e aceita `output_format` e `fallbacks` (conferido).
 
+**Um modelo por função** (só Anthropic):
+
+| Função | Modelo | Configuração | Por quê |
+|---|---|---|---|
+| Gerar o corpus (P1) | `claude-opus-5-5` | `effort` `high` | Texto realista e variado; roda uma ou duas vezes, então o custo é pequeno |
+| Ler BO e contestação (P2 e P3) | `claude-haiku-5-5` | `effort` `low`, JSON com schema, cache da instrução fixa | Extrair e citar é tarefa simples, e o código confere o trecho e as travas. É o mais barato e o mais rápido |
+| Ligação provável e "jeito" (se der tempo) | `claude-sonnet-5-5` | `effort` `medium` | Precisa de julgamento, mas são poucas chamadas |
+| BO ao vivo do jurado | o mesmo leitor | igual ao leitor | Tem que ser o mesmo modelo, senão o número do slide muda |
+| "Prompt único" no placar | `claude-opus-5-5` | todos os BOs num prompt só | O concorrente mais forte possível: se o pipeline com o Haiku ganhar dele, isso responde ao "é só um prompt?" |
+
+**Teste das 9h20:** rodar os 20 BOs mais difíceis dos dados de exemplo no Haiku 5.5 e no Sonnet 5.5, contra o gabarito. Se o Haiku perder nas armadilhas, o leitor passa a ser o Sonnet 5.5. Trocar o modelo muda a chave do cache, então a rodada tem que ser refeita.
+
 **Configuração do leitor** (`rastro/comum/ia.py`):
-- `model="claude-opus-5-5"` com `output_config={"effort": "low"}`: extrair é uma tarefa simples, e o esforço baixo é mais rápido e mais barato;
+- `model="claude-haiku-5-5"` com `output_config={"effort": "low"}`: o esforço padrão do Haiku 5.5 é `medium`, então o nível vai explícito;
 - `max_tokens=4000`;
-- `betas=["server-side-fallback-2026-07-01"]` e `fallbacks="default"`: o texto fala de golpe e o filtro de segurança pode recusar; com isso, a própria API tenta de novo em outro modelo;
-- conferir sempre `response.stop_reason`: se vier `"refusal"`, registrar e tratar como "não sei";
+- **o Haiku 5.5 não tem troca automática de modelo quando recusa** (não usar `fallbacks`). Se o leitor passar a ser o Sonnet 5.5, aí sim: `betas=["server-side-fallback-2026-07-01"]` e `fallbacks="default"` (no Sonnet 5.5, só essa forma);
+- conferir sempre `response.stop_reason`: se vier `"refusal"`, registrar e tratar como "não sei". Testar às 9h20 com um BO de verdade do corpus, porque texto de golpe pode disparar o filtro;
+- confirmar no teste das 9h20 que o `messages.parse` funciona com o Haiku 5.5;
 - **não existe mais `temperature`** no SDK atual; a repetibilidade vem do cache, não da temperatura;
 - `Anthropic(max_retries=5)`: o SDK já tenta de novo sozinho quando dá limite de uso (429) ou erro do servidor.
 
-**Gerador do corpus (P1):** usa **outro modelo**, `claude-sonnet-5-5` com `effort` `medium`, para reforçar que quem escreve não é quem lê. Rodar o primeiro BO gerado logo cedo: se o modelo recusar escrever conversa de golpista, ajustar o prompt antes de rodar os 400.
+**Gerador do corpus (P1):** usa **outro modelo**, `claude-opus-5-5` com `effort` `high`, para reforçar que quem escreve não é quem lê. Como é tudo Anthropic, o argumento no pitch é: "o gabarito nasce em código, a IA só escreve o texto, e quem escreveu o leitor nunca viu o gerador". Rodar o primeiro BO gerado logo cedo: se o modelo recusar escrever conversa de golpista, ajustar o prompt antes de rodar os 400.
 
 **Paralelismo.** Em sequência, 400 chamadas de ~10 s levam mais de uma hora. O mais simples é `concurrent.futures.ThreadPoolExecutor(max_workers=8)` com o cliente síncrono, sem asyncio. Estimativa: ~400 chamadas, 8 por vez, ~10 s cada, dá **8 a 10 minutos** por rodada completa. Se aparecer muito erro 429, baixar para 4.
 
 **Custo estimado** pelos preços de tabela:
-- **Leitor:** Opus 5.5 custa US$ 4 por milhão de tokens de entrada e US$ 20 por milhão de saída. São ~400 chamadas × (~2,5 mil tokens de entrada + ~1 mil de saída), o que dá ≈ US$ 4 + US$ 8 ≈ **US$ 12 por rodada completa**.
-- **Gerador:** com Sonnet 5.5 (US$ 2 e US$ 10), ≈ **US$ 5**.
-- **No dia:** com 3 ou 4 rodadas, fica abaixo de **US$ 60**. É estimativa; conferir o painel da chave depois da primeira rodada.
+- **Leitor:** o Haiku 5.5 custa US$ 0,10 por milhão de tokens de entrada e US$ 0,50 por milhão de saída. São ~400 chamadas × (~2,5 mil tokens de entrada + ~1 mil de saída), o que dá ≈ US$ 0,10 + US$ 0,20 ≈ **US$ 0,30 por rodada completa**. Se subir para o Sonnet 5.5 (US$ 2 e US$ 10), ≈ **US$ 6 por rodada**.
+- **Gerador:** com o Opus 5.5 (US$ 4 e US$ 20) em esforço alto, ≈ **US$ 10 a 20** por geração do corpus.
+- **Prompt único:** com o Opus 5.5, ≈ **US$ 2 por rodada**.
+- **No dia:** com o corpus gerado uma ou duas vezes e umas 10 rodadas do leitor, fica abaixo de **US$ 50**. É estimativa; conferir o painel da chave depois da primeira rodada.
 
 **Cache e replay** (`rastro/comum/ia.py`):
 - **Chave do cache:** sha256 de `{modelo, tarefa, texto do prompt, schema, entrada}`, serializado com `json.dumps(..., sort_keys=True, ensure_ascii=False)` e com `\r\n` trocado por `\n` antes.
