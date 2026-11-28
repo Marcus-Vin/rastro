@@ -8,7 +8,7 @@ import streamlit as st
 st.set_page_config(page_title="Rastro", page_icon=str(Path(__file__).parent / "tela" / "logo.png"), layout="wide",
                    initial_sidebar_state="auto")
 
-from tela import dados, estado, guia, investigacao, motor, nav, outros, policia, visual  # noqa: E402
+from tela import analise, dados, estado, guia, investigacao, motor, nav, outros, policia, visual  # noqa: E402
 
 visual.estilo()
 estado.iniciar()
@@ -21,6 +21,8 @@ CONSULTA = [
     (policia.redes, "Redes", ":material/hub:", "redes"),
     (policia.dossie, "Dossiê da rede", ":material/folder_open:", "dossie"),
     (policia.pedidos, "Pedidos e cofre", ":material/lock:", "pedidos"),
+    (analise.pagina, "Analisar no grafo", ":material/travel_explore:", "analise"),
+    (analise.bo, "Ver um BO", ":material/description:", "bo"),
 ]
 COMUNS = [
     (outros.auditoria, "Auditoria", ":material/receipt_long:", "auditoria"),
@@ -60,6 +62,7 @@ with st.sidebar:
     with st.expander("O que está ligado"):
         st.caption(f"Dados: modo {dados.modo()}")
         for rotulo, mod, fn in (("Leitor de BOs", "rastro.policia", "ler_bo"), ("Redes", "rastro.policia", "montar_redes"),
+                                ("Agente do grafo", "rastro.policia.agente", "analisar"),
                                 ("COAF simulado", "rastro.coaf", "pedir_rif"), ("Cofre", "rastro.hub.cofre", "abrir"),
                                 ("Log", "rastro.hub.log", "registrar")):
             st.caption(f"{rotulo}: {motor.origem(mod, fn)}")
