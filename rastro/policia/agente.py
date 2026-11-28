@@ -330,7 +330,9 @@ class Ferramentas:
                  "grupos_por_nome_compativel": grupos,
                  "homonimos_travados": homonimos}
         if len(digitos) == 11:  # o CPF inteiro pode ser a chave Pix
-            saida["como_chave_pix"] = self.buscar_identificador("chave", digitos)
+            # No formato de CPF: só dígitos, um CPF começado em 0 seria lido como telefone.
+            formatado = f"{digitos[:3]}.{digitos[3:6]}.{digitos[6:9]}-{digitos[9:]}"
+            saida["como_chave_pix"] = self.buscar_identificador("chave", formatado)
         return saida
 
     def resumo_rede(self, rede_id: str) -> dict:
