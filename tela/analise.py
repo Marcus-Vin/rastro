@@ -22,6 +22,7 @@ DICA = {"chave": "telefone, e-mail ou chave aleatória", "conta": "ex.: AUR-0001
 NOME_DO_ACHADO = {"mesma_rede": ("mesma rede", "ok"), "citado_em": ("citado em BOs", "neutro"),
                   "trava": ("o grafo não juntou", "perigo"), "generico": ("dado genérico", "neutro"),
                   "parecido": ("relato parecido", "alerta"), "sem_contexto": ("sem contexto", "neutro")}
+NOME_DA_TRAVA = {"homonimo": "homônimo", "vizinha": "chave vizinha", "generico": "dado genérico"}
 BO_NOVO = dados.RAIZ / "rastro" / "policia" / "teste" / "bo_novo_agente.json"
 ROTULO_BO_NOVO = "BO novo de exemplo (ainda fora do grafo)"
 EXEMPLOS = [("Chave 83991234567", "Chave Pix", "83991234567"), ("CPF do meio 123.456", "CPF do meio", "123.456"),
@@ -229,7 +230,7 @@ def bo():
     if travas:
         st.markdown("##### O que o Rastro viu e não juntou")
         for t in travas:
-            _par(t, ("só sugestão ao investigador", "neutro") if t["tipo"] == "jeito" else (f"barrado: {t['tipo']}", "perigo"))
+            _par(t, ("só sugestão ao investigador", "neutro") if t["tipo"] == "jeito" else (f"barrado: {NOME_DA_TRAVA.get(t['tipo'], t['tipo'])}", "perigo"))
     if item and not ligacoes and not travas:
         st.caption("Nenhuma ligação e nenhuma trava para este BO.")
 
