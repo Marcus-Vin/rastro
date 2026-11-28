@@ -49,13 +49,10 @@ def test_do_lote_ao_cofre_com_rif_juiz_e_auditoria(monkeypatch):
     assert pedido["status"] == "pendente"
     assert set(pedido["pedido"]["contas"]) <= set(pedido["permitidas"])
 
-    # Exercita também a decisão pelo perfil Juiz, além do atalho do guia.
-    app.selectbox(key="perfil").select("Juiz").run()
-    _sem_excecao(app)
-    _clicar(app, f"assinar_{pid}")
+    # A plataforma é só da polícia: o guia simula a assinatura e já leva ao cofre.
+    _clicar(app, "guia_botao")
     assert app.session_state["pedidos"][0]["status"] == "assinado"
 
-    _clicar(app, "guia_botao")
     _clicar(app, f"abrir_{pid}")
     pedido = app.session_state["pedidos"][0]
     assert pedido["extratos"]
