@@ -38,7 +38,10 @@ def valor_do_bo(bid: str) -> float:
     item = st.session_state.lidos.get(bid)
     if not item:
         return 0.0
-    candidatos = [d for d in item["dados"] if d["campo"] == "valor" and d.get("aceito", True)]
+    # O motor marca o valor pago pela vítima como "não liga casos" (aceito=False): o trecho foi
+    # conferido, só não serve de ligação. Para somar o prejuízo ele vale; o de trecho recusado, não.
+    candidatos = [d for d in item["dados"] if d["campo"] == "valor"
+                  and (d.get("aceito", True) or str(d.get("motivo", "")).startswith("valor da vítima"))]
     candidatos.sort(key=lambda d: d["fonte"] != "comprovante_pix")
     for d in candidatos:
         try:

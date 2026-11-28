@@ -177,3 +177,17 @@ def test_guia_avisa_quando_a_rede_nao_tem_conta_para_o_juiz(monkeypatch):
     assert not at.exception
     assert botao.label == "Enviar o pedido ao juiz" and botao.disabled
     assert any("não tem conta para pedir ao juiz" in m.value for m in at.markdown)
+
+
+def test_prejuizo_conta_o_valor_que_o_motor_leu_mas_nao_usa_para_ligar():
+    import streamlit as st
+
+    from tela import estado
+
+    dado = {"campo": "valor", "fonte": "texto", "padronizado": "800", "aceito": False}
+    st.session_state.lidos = {
+        "BO-A": {"dados": [{**dado, "motivo": "valor da vítima: não liga casos"}]},
+        "BO-B": {"dados": [{**dado, "motivo": "trecho não está na fonte"}]},
+    }
+    assert estado.valor_do_bo("BO-A") == 800.0
+    assert estado.valor_do_bo("BO-B") == 0.0
