@@ -146,6 +146,45 @@ def test_forcar_ao_vivo_chama_mesmo_em_replay(ambiente, monkeypatch):
     assert len(list((ambiente / "cache" / "ia" / "ler_bo").glob("*.json"))) == 1
 
 
+def test_ao_vivo_usa_a_resposta_gravada_e_so_chama_o_que_falta(ambiente, monkeypatch):
+    cliente = usar_cliente(monkeypatch, ClienteFalso())
+    monkeypatch.setenv("RASTRO_MODO", "ao_vivo")
+    outro = {**BO, "id": "BO-9002"}
+
+    ia.chamar("ler_bo", BO, Leitura)
+    arquivo = ambiente / "cache" / "ia" / "ler_bo" / f"{ia.calcular_hash('ler_bo', BO, Leitura)}.json"
+    gravado = arquivo.read_bytes()
+
+    assert ia.chamar("ler_bo", BO, Leitura) == LEITURA
+    assert len(cliente.chamadas) == 1
+    assert arquivo.read_bytes() == gravado
+
+    assert ia.chamar("ler_bo", outro, Leitura) == LEITURA
+    assert len(cliente.chamadas) == 2
+
+
+def test_ao_vivo_refaz_a_resposta_gravada_invalida(ambiente, monkeypatch, caplog):
+    cliente = usar_cliente(monkeypatch, ClienteFalso())
+    monkeypatch.setenv("RASTRO_MODO", "ao_vivo")
+    ia.chamar("ler_bo", BO, Leitura)
+    arquivo = ambiente / "cache" / "ia" / "ler_bo" / f"{ia.calcular_hash('ler_bo', BO, Leitura)}.json"
+    arquivo.write_text("{", encoding="utf-8")
+
+    with caplog.at_level(logging.WARNING):
+        assert ia.chamar("ler_bo", BO, Leitura) == LEITURA
+    assert len(cliente.chamadas) == 2
+    assert arquivo.name in caplog.text
+    assert json.loads(arquivo.read_text(encoding="utf-8"))["saida"] == LEITURA
+
+
+def test_forcar_ao_vivo_chama_mesmo_com_resposta_gravada(ambiente, monkeypatch):
+    cliente = usar_cliente(monkeypatch, ClienteFalso())
+    monkeypatch.setenv("RASTRO_MODO", "ao_vivo")
+    ia.chamar("ler_bo", BO, Leitura, forcar_ao_vivo=True)
+    ia.chamar("ler_bo", BO, Leitura, forcar_ao_vivo=True)
+    assert len(cliente.chamadas) == 2
+
+
 def test_gravacao_que_falha_preserva_o_cache_anterior(ambiente, monkeypatch):
     usar_cliente(monkeypatch, ClienteFalso())
     ia.chamar("ler_bo", BO, Leitura, forcar_ao_vivo=True)
