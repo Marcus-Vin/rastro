@@ -1,0 +1,195 @@
+import typing
+
+import pytest
+
+from rastro.comum import modelos
+from rastro.comum import normalizar as n
+
+UUID = "3f2a9c1e-7b4d-4e8a-9c11-0a1b2c3d4e5f"
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("(83) 99123-4567", "83991234567"),
+    ("83 9 9123 4567", "83991234567"),
+    ("+55 83 99123-4567", "83991234567"),
+    ("5583991234567", "83991234567"),
+    ("083 99123-4567", "83991234567"),
+    ("(83) 3222-1234", "8332221234"),
+    ("0800 721 0000", "08007210000"),
+    ("99123-4567", None),
+    ("sem telefone", None),
+    ("", None),
+])
+def test_telefone(texto, esperado):
+    assert n.telefone(texto) == esperado
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("***.123.456-**", "123456"),
+    ("XXX.123.456-XX", "123456"),
+    ("111.123.456-22", "123456"),
+    ("***.12.456-**", None),
+    ("cpf", None),
+])
+def test_cpf_mascarado(texto, esperado):
+    assert n.cpf_mascarado(texto) == esperado
+
+
+def test_email():
+    assert n.email("Golpe.Moto @ Mail.com") == "golpe.moto@mail.com"
+    assert n.email("golpe.moto") is None
+    assert n.email("a@b") is None
+
+
+def test_chave_aleatoria():
+    assert n.chave_aleatoria(UUID.upper()) == UUID
+    assert n.chave_aleatoria(" " + UUID.replace("-", " - ")) == UUID
+    assert n.chave_aleatoria(UUID.replace("-", "")) == UUID
+    assert n.chave_aleatoria("3f2a9c1e-7b4d") is None
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("(83) 99123-4567", "83991234567"),
+    ("+55 83 99123-4567", "83991234567"),
+    ("Golpe.Moto @ Mail.com", "golpe.moto@mail.com"),
+    (UUID.upper(), UUID),
+    ("minha chave", None),
+    ("123.456.789", None),
+])
+def test_chave_pix(texto, esperado):
+    assert n.chave_pix(texto) == esperado
+
+
+def test_chave_pix_de_11_digitos_e_telefone_nunca_cpf():
+    assert n.chave_pix("839.912.345-67") == "83991234567"
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("M. S. Lima", "M S LIMA"),
+    ("Márcio  Ângelo", "MARCIO ANGELO"),
+    ("  joão d'ávila-conceição ", "JOAO D AVILA CONCEICAO"),
+    ("...", None),
+])
+def test_nome(texto, esperado):
+    assert n.nome(texto) == esperado
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("bco aurora", "AUR"),
+    ("Banco Aurora", "AUR"),
+    ("BANCO  AURORA", "AUR"),
+    ("Bco. Litoral", "LIT"),
+    ("serra", "SER"),
+    ("AUR", "AUR"),
+    ("banco inexistente", None),
+    ("", None),
+])
+def test_banco(texto, esperado):
+    assert n.banco(texto) == esperado
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("banco aurora ag 1 cc 45123-9", "AUR-0001-0045123-9"),
+    ("Banco Aurora, agência 0001, conta corrente 45.123-9", "AUR-0001-0045123-9"),
+    ("Bco. Aurora Ag: 0001 C/C: 0045123-9", "AUR-0001-0045123-9"),
+    ("ag 1 conta 45123-9 do banco aurora", "AUR-0001-0045123-9"),
+    ("conta 45123-9 agência 1 aurora", "AUR-0001-0045123-9"),
+    ("aurora 0001 45123-9", "AUR-0001-0045123-9"),
+    ("banco aurora ag 1 cc 451239", "AUR-0001-0045123-9"),
+    ("bco litoral ag 2 cc 99881-x", "LIT-0002-0099881-X"),
+    ("AUR-0001-0045123-9", "AUR-0001-0045123-9"),
+    ("aur-1-45123-9", "AUR-0001-0045123-9"),
+    ("XYZ-0001-0045123-9", None),
+    ("ag 1 cc 45123-9", None),
+    ("banco aurora", None),
+    ("banco aurora ag 1", None),
+    ("não lembro a conta", None),
+])
+def test_conta(texto, esperado):
+    assert n.conta(texto) == esperado
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("R$ 3.500,00", 3500.0),
+    ("800 reais", 800.0),
+    ("R$800", 800.0),
+    ("1.234.567,89", 1234567.89),
+    ("3500.00", 3500.0),
+    ("1.500", 1500.0),
+    ("2 mil reais", 2000.0),
+    ("3,5 mil", 3500.0),
+    ("muito dinheiro", None),
+])
+def test_valor(texto, esperado):
+    assert n.valor(texto) == esperado
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("19:02", ("19:02", False)),
+    ("por volta das 7 da noite", ("19:00", True)),
+    ("14/10/2026 19:02", ("19:02", False)),
+    ("2026-10-14T19:02", ("19:02", False)),
+    ("19h02", ("19:02", False)),
+    ("às 19h", ("19:00", False)),
+    ("7h30 da noite", ("19:30", False)),
+    ("lá pelas 3 da tarde", ("15:00", True)),
+    ("umas 9 e meia da manhã", ("09:30", True)),
+    ("dia 14/10 por volta das 10 horas", ("10:00", True)),
+    ("meio-dia", ("12:00", False)),
+    ("perto da meia noite", ("00:00", True)),
+    ("14/10/2026", None),
+    ("25:00", None),
+    ("ontem", None),
+])
+def test_data_hora(texto, esperado):
+    assert n.data_hora(texto) == esperado
+
+
+def test_e2e():
+    assert n.e2e("e99000001 2026 1014 1902 abc123def45") == "E99000001202610141902ABC123DEF45"
+    assert n.e2e("990000012026") is None
+    assert n.e2e("E-12") is None
+
+
+def test_normalizar_despacha_por_campo():
+    assert n.normalizar("telefone", "(83) 99123-4567") == "83991234567"
+    assert n.normalizar("chave_pix", "Golpe.Moto @ Mail.com") == "golpe.moto@mail.com"
+    assert n.normalizar("conta", "banco aurora ag 1 cc 45123-9") == "AUR-0001-0045123-9"
+    assert n.normalizar("nome", "M. S. Lima") == "M S LIMA"
+    assert n.normalizar("cpf_mascarado", "***.123.456-**") == "123456"
+    assert n.normalizar("banco", "bco aurora") == "AUR"
+    assert n.normalizar("valor", "R$ 3.500,00") == 3500.0
+    assert n.normalizar("data_hora", "19:02") == ("19:02", False)
+    assert n.normalizar("e2e", "e12345678abc") == "E12345678ABC"
+    assert n.normalizar("frase_golpista", " faz o  pix agora ") == "faz o pix agora"
+
+
+def test_normalizar_devolve_none_para_texto_sem_formato():
+    for campo in ("telefone", "chave_pix", "conta", "cpf_mascarado", "banco",
+                  "valor", "data_hora", "e2e", "nome"):
+        assert n.normalizar(campo, "???") is None, campo
+    assert n.normalizar("frase_golpista", "   ") is None
+    assert n.normalizar("campo_que_nao_existe", "x") is None
+    assert n.normalizar("telefone", None) is None
+
+
+def test_normalizar_cobre_todos_os_campos_do_modelo():
+    assert set(typing.get_args(modelos.Campo)) == set(n._POR_CAMPO)
+
+
+def test_identificador():
+    assert n.identificador("chave_pix", "83991234567") == "chave:83991234567"
+    assert n.identificador("conta", "AUR-0001-0045123-9") == "conta:AUR-0001-0045123-9"
+    assert n.identificador("telefone", "83991234567") is None
+    assert n.identificador("nome", "M S LIMA") is None
+    assert n.identificador("chave_pix", None) is None
+    assert n.identificador("conta", "") is None
+
+
+def test_formatos_diferentes_dao_o_mesmo_identificador():
+    a = n.identificador("chave_pix", n.normalizar("chave_pix", "(83) 99123-4567"))
+    b = n.identificador("chave_pix", n.normalizar("chave_pix", "+55 83 9 9123 4567"))
+    assert a == b == "chave:83991234567"
+    c = n.identificador("conta", n.normalizar("conta", "Banco Aurora ag. 0001 c/c 45123-9"))
+    d = n.identificador("conta", n.normalizar("conta", "AUR-0001-0045123-9"))
+    assert c == d == "conta:AUR-0001-0045123-9"
