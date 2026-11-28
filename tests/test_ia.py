@@ -31,6 +31,10 @@ LEITURA = {
 }
 
 
+def test_cache_invalido_tambem_e_cache_ausente():
+    assert issubclass(ia.CacheInvalido, ia.CacheAusente)
+
+
 class ClienteFalso:
     def __init__(self, stop_reason="end_turn", saida=LEITURA):
         self.chamadas = []

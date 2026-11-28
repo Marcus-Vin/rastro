@@ -36,7 +36,7 @@ class CacheAusente(LookupError):
     """No replay, a resposta desta entrada ainda não foi gravada."""
 
 
-class CacheInvalido(ValueError):
+class CacheInvalido(CacheAusente):
     """O arquivo do cache existe, mas não traz uma saída no formato da tarefa."""
 
 
