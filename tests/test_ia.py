@@ -51,7 +51,7 @@ class ClienteFalso:
 def ambiente(tmp_path, monkeypatch):
     prompts = tmp_path / "prompts"
     prompts.mkdir()
-    (prompts / "ler_bo.md").write_text("Extraia os dados.\nSó o que está escrito.\n", encoding="utf-8")
+    (prompts / "ler_bo.md").write_bytes("Extraia os dados.\nSó o que está escrito.\n".encode("utf-8"))
     monkeypatch.setattr(ia, "PASTA_PROMPTS", prompts)
     monkeypatch.setattr(ia, "PASTA_CACHE", tmp_path / "cache" / "ia")
     monkeypatch.setenv("RASTRO_MODO", "replay")
