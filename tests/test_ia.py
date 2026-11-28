@@ -138,6 +138,27 @@ def test_forcar_ao_vivo_chama_mesmo_em_replay(ambiente, monkeypatch):
     assert len(list((ambiente / "cache" / "ia" / "ler_bo").glob("*.json"))) == 1
 
 
+def test_gravacao_que_falha_preserva_o_cache_anterior(ambiente, monkeypatch):
+    usar_cliente(monkeypatch, ClienteFalso())
+    ia.chamar("ler_bo", BO, Leitura, forcar_ao_vivo=True)
+    pasta = ambiente / "cache" / "ia" / "ler_bo"
+
+    def disco_cheio(self, *args, **kwargs):
+        self.write_bytes(b"{")
+        raise OSError("disco cheio")
+
+    monkeypatch.setattr(ia.Path, "write_text", disco_cheio)
+    with pytest.raises(OSError):
+        ia.chamar("ler_bo", BO, Leitura, forcar_ao_vivo=True)
+    monkeypatch.undo()
+
+    monkeypatch.setattr(ia, "PASTA_PROMPTS", ambiente / "prompts")
+    monkeypatch.setattr(ia, "PASTA_CACHE", ambiente / "cache" / "ia")
+    monkeypatch.setenv("RASTRO_MODO", "replay")
+    assert ia.chamar("ler_bo", BO, Leitura) == LEITURA
+    assert [arquivo.suffix for arquivo in pasta.iterdir()] == [".json"]
+
+
 def test_parametros_da_chamada(ambiente, monkeypatch):
     cliente = usar_cliente(monkeypatch, ClienteFalso())
     ia.chamar("ler_bo", BO, Leitura, forcar_ao_vivo=True)

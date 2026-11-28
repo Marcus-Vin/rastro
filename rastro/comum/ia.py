@@ -9,6 +9,7 @@ import json
 import logging
 import os
 import re
+import threading
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -148,7 +149,13 @@ def chamar(tarefa: str, entrada: dict, schema: type[BaseModel], forcar_ao_vivo: 
         "saida": saida,
     }
     arquivo.parent.mkdir(parents=True, exist_ok=True)
-    arquivo.write_text(
-        json.dumps(registro, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
-    )
+    # Grava ao lado e troca no fim: gravação interrompida não estraga o cache que já existia.
+    provisorio = arquivo.with_name(f"{arquivo.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    try:
+        provisorio.write_text(
+            json.dumps(registro, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+        )
+        provisorio.replace(arquivo)
+    finally:
+        provisorio.unlink(missing_ok=True)
     return saida
