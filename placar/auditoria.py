@@ -98,10 +98,36 @@ def carregar(pasta: Path) -> Corpus:
 
 
 def comprovante(item: dict) -> dict[str, str]:
-    """Os campos do comprovante Pix transcrito: Valor, Data, Recebedor, CPF/CNPJ, Instituição, Chave e E2E."""
+    """Os campos do comprovante Pix transcrito, nos três modelos do gerador (`gerador.mundo.comprovante`):
+    valor, data, recebedor, cpf, instituicao, chave, conta (montada de banco, agência e conta) e e2e."""
+    from rastro.comum.bancos import BANCOS
+
     for anexo in item.get("anexos", []):
-        if anexo.get("tipo") == "comprovante_pix":
-            return dict(re.findall(r"^([^:\n]+): (.+)$", anexo["texto"], re.M))
+        if anexo.get("tipo") != "comprovante_pix":
+            continue
+        texto = anexo["texto"]
+        campos = {k.strip(): v.strip() for k, v in re.findall(r"^([^:\n]+): (.+)$", texto, re.M)}
+
+        def campo(*nomes: str) -> str | None:
+            return next((campos[n] for n in nomes if n in campos), None)
+
+        def linha(padrao: str) -> str | None:
+            achou = re.search(padrao, texto, re.M)
+            return achou.group(0) if achou else None
+
+        nomes = {b["nome"].lower(): cod for cod, b in BANCOS.items()}
+        instituicao = campo("Instituição") or next(
+            (l for l in texto.splitlines() if l.strip().lower() in nomes), None)
+        saida = {"valor": campo("Valor") or linha(r"^R\$ [\d.,]+$"),
+                 "data": campo("Data") or linha(r"^\d{2}/\d{2}/\d{4} \d{2}:\d{2}$"),
+                 "recebedor": campo("Recebedor", "Destino", "Para"), "cpf": campo("CPF/CNPJ", "CPF"),
+                 "instituicao": instituicao, "chave": campo("Chave", "Chave Pix"),
+                 "e2e": campo("E2E", "ID", "ID da transação")}
+        conta = re.search(r"Agência: (\d+) Conta: (\d+)-(\d)", texto)
+        if conta and instituicao and instituicao.strip().lower() in nomes:
+            ag, cc, dv = conta.groups()
+            saida["conta"] = f"{nomes[instituicao.strip().lower()]}-{ag.zfill(4)}-{cc.zfill(7)}-{dv}"
+        return {k: v for k, v in saida.items() if v}
     return {}
 
 
@@ -115,8 +141,11 @@ def ids_do_golpista(c: Corpus, item_id: str) -> set[str]:
         if x.get("chave_pix"):
             ids.add("chave:" + padronizar_chave(x["chave_pix"]))
         return ids
-    if comprovante(x).get("Chave"):
-        ids.add("chave:" + padronizar_chave(comprovante(x)["Chave"]))
+    comp = comprovante(x)
+    if comp.get("chave"):
+        ids.add("chave:" + padronizar_chave(comp["chave"]))
+    if comp.get("conta"):
+        ids.add("conta:" + comp["conta"])
     ficha = c.fichas.get(item_id, {})
     formas = ficha.get("formas_obrigatorias", {})
     if "chave" in formas:
@@ -134,7 +163,7 @@ def chave_de_nome(nome: str) -> str | None:
 
 
 def nomes_do_golpista(c: Corpus, item_id: str) -> set[str]:
-    nomes = [comprovante(c.por_id[item_id]).get("Recebedor", "")]
+    nomes = [comprovante(c.por_id[item_id]).get("recebedor", "")]
     nomes.append(c.fichas.get(item_id, {}).get("formas_obrigatorias", {}).get("nome", ""))
     return {k for k in map(chave_de_nome, nomes) if k}
 
@@ -390,6 +419,102 @@ def auditar_duplicatas(r: Relatorio, c: Corpus) -> None:
              grave=False)
 
 
+DDDS = ({11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 24, 27, 28, 31, 32, 33, 34, 35, 37, 38, 71, 73, 74, 75, 77, 79}
+        | set(range(41, 50)) | {51, 53, 54, 55} | set(range(61, 70)) | set(range(81, 90)) | set(range(91, 100)))
+CONTA_ID = re.compile(r"(AUR|LIT|SER)-\d{4}-\d{7}-\d")
+CPF_PADRAO = re.compile(r"\*{3}\.\d{3}\.\d{3}-\*{2}")
+
+
+def chave_bem_formada(k: str) -> bool:
+    """Celular com DDD real, e-mail no domínio reservado .example ou aleatória no formato do DICT."""
+    if "@" in k:
+        return re.fullmatch(r"[\w.+-]+@[\w-]+(\.[\w-]+)*\.example", k) is not None
+    if re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", k):
+        return True
+    return re.fullmatch(r"\d{11}", k) is not None and int(k[:2]) in DDDS and k[2] == "9"
+
+
+def valor_br(s: str) -> float:
+    return float(re.sub(r"[^\d,]", "", s).replace(",", "."))
+
+
+def data_br(s: str) -> str:
+    return datetime.strptime(s.strip(), "%d/%m/%Y %H:%M").strftime("%Y-%m-%dT%H:%M")
+
+
+def auditar_coerencia(r: Relatorio, c: Corpus) -> None:
+    """D. Os arquivos contam a mesma história: BO e contestação da mesma vítima, comprovante e extrato, formatos."""
+    from rastro.comum.bancos import BANCOS
+
+    def resultado(nome: str, problemas: list[str], msg_ok: str) -> None:
+        r.checar(not problemas, f"{nome}: {msg_ok}", f"{nome}: {len(problemas)} problemas: " + "; ".join(problemas[:5]))
+
+    # D1. BO e contestação da mesma vítima
+    problemas, pares = [], 0
+    for itens in c.gab.get("vitimas", {}).values():
+        bo = next((i for i in itens if i.startswith("BO-") and i in c.por_id), None)
+        med = next((i for i in itens if i.startswith("MED-") and i in c.por_id), None)
+        if not (bo and med):
+            continue
+        pares += 1
+        m, comp, ficha = c.por_id[med], comprovante(c.por_id[bo]), c.fichas.get(bo)
+        conferir = []
+        if comp:
+            conferir += [("E2E do comprovante", comp.get("e2e"), m["e2e"]),
+                         ("valor do comprovante", valor_br(comp.get("valor", "0")), m["valor"]),
+                         ("hora do comprovante", data_br(comp["data"]) if "data" in comp else None, m["pago_em"])]
+        if ficha:
+            conferir += [("valor da ficha", ficha["valor"], m["valor"]), ("hora da ficha", ficha["pago_em"], m["pago_em"]),
+                         ("conta da ficha", ficha["permitidos"]["conta"][0], m["conta_recebedora"])]
+        problemas += [f"{bo}/{med}: {nome} {a!r} ≠ {b!r}" for nome, a, b in conferir if a != b]
+        if c.por_id[bo]["registrado_em"] < m["pago_em"][:10]:
+            problemas.append(f"{bo}: registrado antes do Pix de {med}")
+    resultado("mesma vítima", problemas, f"os {pares} pares de BO e contestação batem (E2E, valor, hora e conta)")
+
+    # D2. Comprovante do BO ↔ entrada no extrato e dono da conta
+    entradas = {l["e2e"]: (e["conta_id"], l) for e in c.extratos for l in e["lancamentos"] if l["tipo"] == "entrada"}
+    problemas, n = [], 0
+    for b in c.bos:
+        comp = comprovante(b)
+        if not comp:
+            continue
+        n += 1
+        conta_id, lanc = entradas.get(comp.get("e2e"), (None, None))
+        conta = c.conta.get(conta_id)
+        if not (lanc and conta):
+            problemas.append(f"{b['id']}: E2E fora dos extratos")
+            continue
+        conferir = [("valor", valor_br(comp.get("valor", "0")), lanc["valor"]),
+                    ("hora", data_br(comp["data"]) if "data" in comp else None, lanc["em"]),
+                    # o comprovante pode abreviar o nome do meio ("JOAO P SOUZA")
+                    ("recebedor", chave_de_nome(comp.get("recebedor", "")), chave_de_nome(conta["titular_nome"])),
+                    ("instituição", (comp.get("instituicao") or "").lower(), conta["banco"].lower())]
+        if "cpf" in comp:
+            conferir.append(("CPF", comp["cpf"], conta["titular_cpf_mascarado"]))
+        if "conta" in comp:
+            conferir.append(("conta", comp["conta"], conta_id))
+        problemas += [f"{b['id']}: {nome} {a!r} ≠ {e!r}" for nome, a, e in conferir if a != e]
+        if "chave" in comp and padronizar_chave(comp["chave"]) not in {padronizar_chave(k) for k in conta["chaves_pix"]}:
+            problemas.append(f"{b['id']}: a chave do comprovante não é de {conta_id}")
+    resultado("comprovantes", problemas, f"os {n} comprovantes batem com o extrato e com o dono da conta")
+
+    # D3. Formato dos identificadores
+    problemas = []
+    for x in c.contas:
+        cod = x["conta_id"][:3]
+        if not CONTA_ID.fullmatch(x["conta_id"]) or BANCOS.get(cod, {}).get("nome") != x["banco"]:
+            problemas.append(f"conta {x['conta_id']} ({x['banco']})")
+        if not CPF_PADRAO.fullmatch(x["titular_cpf_mascarado"]):
+            problemas.append(f"CPF {x['titular_cpf_mascarado']!r} de {x['conta_id']}")
+        problemas += [f"chave {k!r} de {x['conta_id']}" for k in x["chaves_pix"] if not chave_bem_formada(k)]
+    problemas += [f"conta {e['conta_id']} do extrato" for e in c.extratos if not CONTA_ID.fullmatch(e["conta_id"])]
+    for m in c.meds:
+        chaves = {padronizar_chave(k) for k in c.conta.get(m["conta_recebedora"], {}).get("chaves_pix", [])}
+        if m.get("chave_pix") and padronizar_chave(m["chave_pix"]) not in chaves:
+            problemas.append(f"{m['id']}: a chave {m['chave_pix']!r} não é de {m['conta_recebedora']}")
+    resultado("formatos", problemas, "contas, CPFs e chaves Pix bem formados, e a chave de cada contestação é da conta dela")
+
+
 def auditar_justica(r: Relatorio, c: Corpus) -> None:
     """A. O gabarito não pode punir quem liga certo nem esconder armadilha."""
     # A mesma chave ou conta do golpista em dois grupos nunca é armadilha: a chave a 1 dígito é outra chave.
@@ -592,6 +717,7 @@ def auditar(pasta: Path) -> Relatorio:
     auditar_sinais(r, c)
     auditar_teto(r, c)
     auditar_duplicatas(r, c)
+    auditar_coerencia(r, c)
     return r
 
 
