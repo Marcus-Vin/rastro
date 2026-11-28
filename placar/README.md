@@ -55,6 +55,10 @@ Só o placar enxerga os dois lados, e só para medir. No produto, ninguém enxer
 
 Nunca "golpes resolvidos": o que o Rastro entrega é a rede pronta para investigar, com lastro para o juiz.
 
+Só entram os BOs de **grupos limpos**: o BO conta se está numa rede do gabarito, se o grupo tem outro item da mesma rede e se o grupo não tem item de outra rede, item solto nem par de armadilha "não pode juntar". Um BO num grupo misturado não está numa rede investigável, mesmo com um vizinho da mesma rede, porque a ligação errada põe um inocente no pedido ao juiz. O denominador são todos os BOs do gabarito, em rede ou soltos.
+
+No `placar.json`, além de `fracao_em_redes`, `bos_em_redes`, `bos_ano` e `sistema_base`, a `projecao` traz `bos_certos` (BOs que entraram na fração), `bos_descontados` (os que a regra antiga contava e saíram por estar em grupo misturado), `fusoes_erradas_base` (as fusões erradas do sistema-base) e `aviso` (texto curto quando há fusão errada no sistema-base; `null` quando não há).
+
 ## As armadilhas do corpus
 
 | Armadilha | O certo |
