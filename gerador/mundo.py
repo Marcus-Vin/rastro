@@ -651,7 +651,7 @@ def fichas(m: Mundo) -> list[dict]:
                               registrado_em=v["registrado_em"].isoformat(), estilo=estilo,
                               pessoa=r.choice(["1a", "3a"]), formas_obrigatorias=obrig, frases_golpista=frases,
                               erro_corrigido_pelo_comprovante=(dict(campo=v["erro_corrigido"]["campo"],
-                                                                    escrito_no_texto=str(v["erro_corrigido"]["escrito"]))
+                                                                    escrito_no_texto=obrig[v["erro_corrigido"]["campo"]])
                                                                if v["erro_corrigido"] else None),
                               paragrafo_escrivao=ESCRIVAO if v["escrivao"] else None,
                               permitidos=dict(permitidos, telefone_vitima=[v["telefone"]], sac=list(SAC_0800.values()),
