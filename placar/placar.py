@@ -12,6 +12,10 @@ Métricas, por sistema:
 - r1_achadas: vítimas da R-1 que o sistema pôs num grupo com outro item da R-1
   (sem o mapa `vitimas` no gabarito, conta itens).
 
+A projeção usa o melhor sistema disponível e conta só os BOs de grupos limpos: um BO
+num grupo misturado (com item de outra rede, item solto ou par de armadilha) não está
+numa rede investigável.
+
 O `cruzado` é "polícia + RIF": une os grupos da polícia e do banco que o mesmo RIF
 liga. Lê `saidas/rifs.json` se o consumidor do RIF já gravou (e casa cada RIF com a
 rede pelo pedido em `saidas/coaf_pedidos.json`, se houver); senão, busca nos RIFs
@@ -105,17 +109,45 @@ def avaliar(sistema: str, grupos: list[dict], gabarito: dict,
     }
 
 
-def fracao_bos_em_rede_certa(grupos: list[dict], gabarito: dict) -> float:
-    """BOs que o sistema pôs num grupo com outro item da mesma rede do gabarito."""
+def grupo_limpo(itens: list[str], gabarito: dict) -> bool:
+    """Grupo sem item de outra rede, sem item solto e sem par de armadilha "não pode juntar"."""
+    rede = rede_de(gabarito)
+    casos = {i for i in itens if i.startswith(EH_ITEM)}
+    if len({rede.get(i) for i in casos}) > 1 or any(i not in rede for i in casos):
+        return False
+    for arm in gabarito.get("armadilhas", []):
+        if not arm.get("nao_pode_juntar"):
+            continue
+        dentro = [i for i in arm["itens"] if i.startswith(EH_ITEM) and i in casos]
+        if any(rede.get(a) != rede.get(b) for a, b in combinations(dentro, 2)):
+            return False
+    return True
+
+
+def contar_bos_em_rede_certa(grupos: list[dict], gabarito: dict) -> dict:
+    """BOs numa rede certa: num grupo limpo, junto de outro item da mesma rede do gabarito.
+
+    `descontados` são os BOs que a regra antiga contava (vizinho da mesma rede, mas
+    em grupo misturado) e que agora ficam de fora.
+    """
     rede = rede_de(gabarito)
     todos_bos = {i for i in list(rede) + gabarito.get("soltos", []) if i.startswith("BO-")}
-    certos = set()
+    certos, com_vizinho = set(), set()
     for g in grupos:
+        limpo = grupo_limpo(g["itens"], gabarito)
         for item in g["itens"]:
             if item.startswith("BO-") and item in rede and any(
                     outro != item and rede.get(outro) == rede[item] for outro in g["itens"]):
-                certos.add(item)
-    return round(len(certos) / len(todos_bos), 2) if todos_bos else 0.0
+                com_vizinho.add(item)
+                if limpo:
+                    certos.add(item)
+    return {"certos": len(certos), "descontados": len(com_vizinho - certos), "todos": len(todos_bos)}
+
+
+def fracao_bos_em_rede_certa(grupos: list[dict], gabarito: dict) -> float:
+    """Fração dos BOs do gabarito que o sistema pôs numa rede certa, só em grupos limpos."""
+    n = contar_bos_em_rede_certa(grupos, gabarito)
+    return round(n["certos"] / n["todos"], 2) if n["todos"] else 0.0
 
 
 def contas_do_rif(rif: dict) -> set[str]:
@@ -364,10 +396,17 @@ def calcular(gabarito: dict, saidas: Path, dados: Path) -> dict:
     sistemas = [avaliar(n, grupos[n], gabarito, apontadas.get(n)) for n in SISTEMAS if n in grupos]
     melhor = next((n for n in ["cruzado", "policia", "banco", "prompt_unico", "busca_exata"] if n in grupos), None)
     fracao = fracao_bos_em_rede_certa(grupos[melhor], gabarito) if melhor else 0.0
+    contagem = (contar_bos_em_rede_certa(grupos[melhor], gabarito) if melhor
+                else {"certos": 0, "descontados": 0})
+    fusoes_base = next((s["fusoes_erradas"] for s in sistemas if s["sistema"] == melhor), 0)
+    aviso = (f"o sistema-base tem {fusoes_base} fusões erradas; os BOs dos grupos misturados "
+             "não entram na projeção") if fusoes_base else None
     placar = {
         "sistemas": sistemas,
         "projecao": {"bos_ano": BOS_ANO, "fracao_em_redes": fracao,
-                     "bos_em_redes": round(BOS_ANO * fracao), "sistema_base": melhor},
+                     "bos_em_redes": round(BOS_ANO * fracao), "sistema_base": melhor,
+                     "bos_certos": contagem["certos"], "bos_descontados": contagem["descontados"],
+                     "fusoes_erradas_base": fusoes_base, "aviso": aviso},
     }
     if rif:
         placar["rif"] = rif
@@ -387,7 +426,9 @@ def tabela(placar: dict) -> str:
                       f"{s['r1_achadas']:>4}/{s['r1_total']:<3}")
     p = placar["projecao"]
     linhas.append(f"\nProjeção: {p['bos_ano']:,} BOs/ano × {p['fracao_em_redes']:.0%} "
-                  f"= {p['bos_em_redes']:,} BOs/ano viram redes investigáveis".replace(",", "."))
+                  f"= {p['bos_em_redes']:,} BOs/ano viram redes investigáveis".replace(",", ".")
+                  + f" ({p['sistema_base']}; {p.get('bos_descontados', 0)} BOs descontados "
+                    "por estarem em grupos misturados)")
     return "\n".join(linhas)
 
 
