@@ -102,3 +102,9 @@ def test_valor_sem_os_centavos_recusado():
     assert conferir(fonte, "154", fonte) == cortado
     assert conferir(fonte, "R$ 154,42", fonte) == (True, "")
     assert conferir("Pix de R$ 1.850,00", "1.850", FONTE) == cortado
+
+
+def test_virgula_sem_espaco_depois_da_chave_e_pontuacao():
+    fonte = "pix para fulano@mail.com,depois sumiu. Chave 3f9a1c2e,conta nova"
+    assert conferir(fonte, "fulano@mail.com", fonte) == (True, "")
+    assert conferir(fonte, "3f9a1c2e", fonte) == (True, "")
