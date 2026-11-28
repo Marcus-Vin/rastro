@@ -471,7 +471,7 @@ def enviar_ao_juiz(g: dict):
     contas_rede, possiveis = _contas_possiveis(g)
     escolhidas = ss.get(f"contas_{gid}")
     contas = [c for c in (possiveis if escolhidas is None else escolhidas) if c in possiveis]
-    inquerito = (ss.get(f"inq_{gid}") or f"IP {gid}/2026").strip()
+    inquerito = (ss.get(f"inq_{gid}") or "").strip() or f"IP {gid}/2026"
     if not contas:
         return
     texto = _minuta(g, inquerito, _fatos_por_conta(g, contas))
