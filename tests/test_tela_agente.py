@@ -69,6 +69,18 @@ def test_bo_novo_cai_na_rede_pela_chave_e_nao_entra_no_grafo(grafo):
     assert json.dumps([redes, travas], sort_keys=True, ensure_ascii=False) == antes
 
 
+def test_chave_ao_vivo_desligada_so_le_gravacao_mesmo_com_o_ambiente_ao_vivo(grafo, monkeypatch):
+    from rastro.comum import ia_conversa
+
+    monkeypatch.setenv("RASTRO_MODO", "ao_vivo")
+    monkeypatch.setattr(ia_conversa, "_conversar_api", lambda *a, **k: pytest.fail("chamou a API"))
+    saida = motor.analisar_no_grafo({"tipo": "chave", "valor": "83991234567"}, *grafo)
+    assert any(a["aceito"] for a in saida["achados"])
+    with pytest.raises(motor.SemGravacao):
+        motor.analisar_no_grafo({"tipo": "chave", "valor": "83900000000"}, *grafo)
+    assert ia_conversa.ia.modo() == "ao_vivo"
+
+
 def test_consulta_sem_gravacao_vira_aviso_e_nao_excecao(grafo):
     with pytest.raises(motor.SemGravacao):
         motor.analisar_no_grafo({"tipo": "chave", "valor": "83900000000"}, *grafo)

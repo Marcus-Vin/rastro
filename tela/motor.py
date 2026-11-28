@@ -8,6 +8,7 @@ import hashlib
 import importlib
 import json
 import os
+import threading
 from datetime import datetime
 
 import networkx as nx
@@ -149,6 +150,9 @@ def _trecho_de(item: dict, ident: str) -> str:
 
 # ---------------- Agente do grafo (P2) ----------------
 
+_SO_GRAVACAO = threading.Lock()
+
+
 class SemGravacao(Exception):
     """Replay: esta consulta ainda não foi gravada para o grafo que está na tela."""
 
@@ -173,7 +177,20 @@ def analisar_no_grafo(entrada: dict, itens: dict[str, dict], redes: list[dict], 
     grafo = memoria(list(itens.values()), {g["grupo_id"]: g["itens"] for g in redes},
                     [lig for g in redes for lig in g.get("ligacoes", [])], travas)
     try:
-        return analisar(entrada, forcar_ao_vivo=ao_vivo, memoria=grafo, textos=textos)
+        if ao_vivo:
+            return analisar(entrada, forcar_ao_vivo=True, memoria=grafo, textos=textos)
+        # Com a chave "IA ao vivo" desligada a tela só lê gravação, mesmo com RASTRO_MODO=ao_vivo
+        # no ambiente: nesse modo a conversa do agente chamaria a API a cada turno.
+        with _SO_GRAVACAO:
+            antes = os.environ.get("RASTRO_MODO")
+            os.environ["RASTRO_MODO"] = "replay"
+            try:
+                return analisar(entrada, memoria=grafo, textos=textos)
+            finally:
+                if antes is None:
+                    os.environ.pop("RASTRO_MODO", None)
+                else:
+                    os.environ["RASTRO_MODO"] = antes
     except ia.CacheAusente as erro:
         raise SemGravacao(str(erro)) from erro
 
