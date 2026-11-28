@@ -29,7 +29,15 @@ O `cruzado` é montado pelo próprio placar:
 - redes da polícia que caem no mesmo RIF, ou em RIFs com uma conta em comum, viram uma rede só;
 - os grupos do banco cujas contas o RIF traz entram junto, porque foi pela comunicação do banco que o dado chegou ao COAF.
 
-Se o consumidor do RIF já gravou `saidas/rifs.json`, o placar usa esses RIFs e liga cada um à rede que o pediu pelo `pedido_id` e pelos alvos do pedido em `saidas/coaf_pedidos.json` (sem esse arquivo, liga só pelas contas). Se não, simula o COAF com `dados/coaf_comunicacoes.jsonl` (o histórico) mais as contas que o banco marcou como suspeitas. O `placar.json` diz qual foi usado em `rif.fonte`.
+De onde vêm os RIFs (o `placar.json` diz em `rif.fonte`):
+
+| `rif.fonte` | Quando |
+|---|---|
+| `rifs.json` | o consumidor do RIF já gravou `saidas/rifs.json`: o placar liga cada RIF à rede que o pediu pelo `pedido_id` e pelos alvos do pedido em `saidas/coaf_pedidos.json` (sem esse arquivo, liga só pelas contas) |
+| `dados/rifs.jsonl` | os RIFs prontos do P1 (`python -m gerador.rifs`): para cada rede, voltam os RIFs cuja `conta_alvo` está nos alvos `conta:` ou cuja chave do titular está nos alvos `chave:`, a mesma busca do `pedir_rif` na demo |
+| `simulado` | só sem `dados/rifs.jsonl`: monta os RIFs na hora com `dados/coaf_comunicacoes.jsonl` (`rifs_simulados`) |
+
+Nos dois últimos casos, as contas que o banco marcou como suspeitas (`saidas/banco_suspeitas.json`) também entram na base, só com a conta e as chaves dela. Com o mesmo histórico, os RIFs prontos dão o mesmo `cruzado` que o simulado (`tests/test_rifs.py`, paridade).
 
 Só o placar enxerga os dois lados, e só para medir. No produto, ninguém enxerga.
 
