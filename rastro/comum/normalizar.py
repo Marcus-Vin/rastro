@@ -45,10 +45,12 @@ def _sem_espaco(texto: str) -> str:
 def telefone(texto: str) -> str | None:
     """Só dígitos, com DDD, sem +55. `(83) 99123-4567` -> `83991234567`."""
     digitos = re.sub(r"\D", "", texto)
+    if re.match(r"\s*\+\s*55", texto):
+        digitos = digitos[2:]
+    elif digitos.startswith("55") and len(digitos) in (12, 13):
+        digitos = digitos[2:]
     if digitos.startswith("0800"):
         return digitos if len(digitos) == 11 else None
-    if digitos.startswith("55") and len(digitos) in (12, 13):
-        digitos = digitos[2:]
     if digitos.startswith("0") and len(digitos) in (11, 12):
         digitos = digitos[1:]
     if len(digitos) not in (10, 11) or digitos[0] == "0":
