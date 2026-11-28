@@ -1,19 +1,20 @@
-"""A faixa "o que fazer agora", no topo de toda página.
+"""A barra "próximo passo", no topo de toda página.
 
 Quem abre a plataforma pela primeira vez (um jurado) vê em que passo está e tem um botão
-que leva até ele, trocando de perfil quando é a vez do juiz.
+que leva até ele. A demonstração mostra o Rastro trabalhando: a assinatura do juiz é simulada
+ali mesmo, sem trocar de perfil (o perfil Juiz continua no menu).
 """
 
 import html
 
 import streamlit as st
 
-from tela import estado, nav
+from tela import estado, motor, nav
 from tela.visual import reais
 
-PASSOS = ["Ler o lote do dia", "Ver a rede da Ana", "Consultar o banco", "Pedir ao juiz", "Juiz decide",
+PASSOS = ["Ler o lote do dia", "Ver a rede da Ana", "Pedir o RIF ao COAF", "Pedir ao juiz", "Juiz decide",
           "Abrir o cofre"]
-ABA_BANCO = "Banco, pelo hub cego"
+ABA_RIF = "Pedido de RIF ao COAF"
 ABA_PEDIDO = "Pedido ao juiz"
 
 
@@ -30,7 +31,7 @@ def atual() -> int:
         return 0
     if not ss.get("viu_rede"):
         return 1
-    if g["grupo_id"] not in ss.hub:
+    if ss.rifs.get(g["grupo_id"], {}).get("status") in (None, "recusado"):
         return 2
     pedidos = [p for p in ss.pedidos if p["rede"] == g["grupo_id"] and p["status"] != "negado"]
     if not pedidos:
@@ -44,9 +45,10 @@ def atual() -> int:
 
 
 def _rodar_lote():
-    with st.status("O Rastro está lendo os BOs de hoje...", expanded=True) as status:
+    with st.status("O Rastro está lendo os BOs de hoje...", expanded=False) as status:
         estado.processar_lote(bool(st.session_state.get("ao_vivo")), st.write)
         status.update(label="Lote lido.", state="complete", expanded=False)
+    estado.avisar(estado.resumo_do_lote())
     st.rerun()
 
 
@@ -56,69 +58,90 @@ def recomecar():
     st.session_state._ir = "entrada"
 
 
+def _assinar_simulado():
+    """O juiz assina o pedido pendente (simulado na demonstração), e a polícia vai para o cofre."""
+    ss = st.session_state
+    p = next((x for x in ss.pedidos if x["status"] == "pendente"), None)
+    if not p:
+        return
+    p["pedido_assinado"] = motor.assinar(p["pedido"])
+    p["status"] = "assinado"
+    motor.registrar("juiz", "pedido_assinado", f"{p['id']}: {len(p['pedido']['contas'])} contas")
+    estado.avisar(f"{p['id']} assinado pelo juiz (simulado).")
+    nav.ir_depois("pedidos", "Polícia", None)
+
+
+def _botao_do_passo(n: int, g: dict | None) -> str:
+    """A chave do botão que faz o passo n, para ele pulsar na tela."""
+    ss = st.session_state
+    pedido = ss.pedidos[0]["id"] if ss.pedidos else ""
+    if not g:
+        return ""
+    return {2: f"rif_{g['grupo_id']}", 3: f"enviar_{g['grupo_id']}", 5: f"abrir_{pedido}"}.get(n, "")
+
+
 def faixa(pagina_atual: str):
+    """Uma linha só: em que passo a demonstração está, o que fazer e o botão que leva lá."""
     ss = st.session_state
     n = atual()
     g = _rede_principal()
     r = estado.resumo(g) if g else None
-    valor_ana = reais(estado.valor_do_bo(estado.ANA)) if estado.ANA in ss.lidos else "R$ 800,00"
 
     if n == 0:
-        texto = (f"Você é investigador(a) de uma delegacia de estelionato. Chegaram {len(ss.lote)} BOs hoje. "
-                 "Um deles é o da Ana: R$ 800 num anúncio falso de moto. Sozinho, ele seria arquivado.")
-        dica = "Peça ao Rastro para ler o lote: a IA lê cada relato e o código confere cada dado."
+        titulo = f"Ler os {len(ss.lote)} BOs de hoje"
+        texto = f"São {len(ss.lote)} BOs novos. Um é o da Ana: R$ 800 num falso anúncio de moto."
         botao, acao = "Rodar o Rastro no lote de hoje", "lote"
     elif n == 1:
-        texto = (f"O BO de {valor_ana} da Ana não está sozinho: ele entrou numa rede de {r['vitimas']} vítimas "
-                 f"e {reais(r['prejuizo'])}, ligadas pelas mesmas contas e chaves Pix.")
-        dica = "Abra a rede e veja por que cada caso está ali. Cada ligação mostra o trecho de onde saiu."
+        titulo = f"A Ana não está sozinha: {r['vitimas']} vítimas"
+        texto = (f"O BO da Ana não está sozinho: {r['vitimas']} vítimas e {reais(r['prejuizo'])}, "
+                 "ligadas pelas mesmas contas.")
         botao, acao = "Abrir a rede da Ana", ("dossie", None, "Mapa")
     elif n == 2:
-        texto = (f"A rede cita {r['contas']} contas. O banco sabe coisas sobre elas que a polícia não sabe, "
-                 "mas nenhum dos dois pode mostrar seus dados ao outro.")
-        dica = "Consulte o banco pelo hub cego: só identificadores cifrados saem de cada lado."
-        botao, acao = "Ir para a consulta ao banco", ("dossie", None, ABA_BANCO)
+        titulo = "Pedir o RIF ao COAF"
+        texto = "O banco já avisou o COAF sobre essas contas. O pedido sai pronto da rede."
+        botao, acao = "Ir para o pedido de RIF", ("dossie", None, ABA_RIF)
     elif n == 3:
-        resultado = ss.hub[g["grupo_id"]]
-        contas = [p for p in resultado["policia_ve"] if p["identificador"].startswith("conta:")]
-        extra = sum(p["contestacoes"] for p in contas)
-        texto = (f"{len(contas)} contas da rede também estão marcadas no banco, com +{extra} contestações "
-                 "que a polícia não tinha. Agora existe base para pedir os extratos.")
-        dica = "Prepare o pedido ao juiz: só entram as contas que bateram, cada uma com seus fatos."
+        rif = ss.rifs[g["grupo_id"]].get("rif")
+        novas = [c for c in rif["contrapartes_principais"] if c["conta_id"] not in g.get("contas", [])] if rif else []
+        titulo = "Pedir o extrato ao juiz"
+        texto = (f"O RIF apontou {len(novas)} conta que nenhum BO citava." if novas
+                 else "O pedido ao juiz sai com as contas da rede.")
         botao, acao = "Preparar o pedido ao juiz", ("dossie", None, ABA_PEDIDO)
     elif n == 4:
-        texto = "O pedido foi enviado. O extrato continua trancado até o juiz assinar."
-        dica = "Entre como juiz, leia a fundamentação e decida."
-        botao, acao = "Entrar como juiz", ("juiz", "Juiz", None)
+        titulo = "O juiz decide"
+        texto = "O extrato fica trancado até o juiz assinar."
+        botao, acao = "Assinatura do juiz (simulada)", "juiz"
     elif n == 5:
-        texto = "O juiz assinou. A assinatura é digital de verdade: se alguém mudar o pedido, o cofre recusa."
-        dica = "Volte como polícia e abra o cofre. Só as contas autorizadas saem."
-        botao, acao = "Voltar como polícia e abrir o cofre", ("pedidos", "Polícia", None)
+        titulo = "Abrir o cofre"
+        texto = "O juiz assinou. Só saem as contas autorizadas."
+        botao, acao = "Ir para o cofre", ("pedidos", "Polícia", None)
     else:
-        texto = ("Pronto. De um BO de R$ 800 que seria arquivado até a conta central que recebe o dinheiro, "
-                 "que nenhum BO citava. Cada passo ficou registrado.")
-        dica = "Veja a auditoria, ou escreva um BO seu na caixa de entrada e rode de novo."
+        titulo = "Pronto"
+        texto = "Do BO de R$ 800 até a conta central que nenhum BO citava. Tudo ficou registrado."
         botao, acao = "Ver a auditoria", ("auditoria", None, None)
 
+    total = len(PASSOS)
+    feito = min(n, total)
+    rotulo = "Concluído" if n >= total else f"Passo {n + 1} de {total}"
+    alvo = _botao_do_passo(n, g)
     with st.container(key="guia"):
-        passos = "".join(
-            f'<span class="{"feito" if i < n else ("atual" if i == n else "")}">{html.escape(p)}</span>'
-            for i, p in enumerate(PASSOS))
-        st.markdown(f'<div class="rs-passos">{passos}</div>'
-                    f'<p class="rs-guia-txt">{html.escape(texto)}<small>{html.escape(dica)}</small></p>',
-                    unsafe_allow_html=True)
-        cols = st.columns([3, 2, 4])
+        esq, dir_ = st.columns([5, 2], vertical_alignment="center")
+        esq.markdown(f'<div class="rs-prox"><div class="rs-prox-n">{rotulo}<span>'
+                     f'<i style="--de:{max(feito - 1, 0) / total:.0%};--ate:{feito / total:.0%}"></i></span></div>'
+                     f'<b>{html.escape(titulo)}</b></div>'
+                     + (f'<style>.st-key-{alvo} button {{animation: rs-pulso 1.6s ease-out .5s 3;}}</style>' if alvo else ""),
+                     unsafe_allow_html=True)
         if acao == "lote":
-            if cols[0].button(botao, type="primary", key="guia_botao", width="stretch"):
+            if dir_.button(botao, type="primary", key="guia_botao", width="stretch"):
                 _rodar_lote()
+            return
+        if acao == "juiz":
+            dir_.button(botao, type="primary", key="guia_botao", width="stretch", on_click=_assinar_simulado)
+            return
+        destino, perfil, aba = acao
+        ja_aqui = destino == pagina_atual and (aba is None or ss.get("aba_dossie") == aba)
+        if ja_aqui:
+            dir_.markdown('<p class="rs-prox-aqui">Logo abaixo <i>↓</i></p>', unsafe_allow_html=True)
         else:
-            destino, perfil, aba = acao
-            ja_aqui = destino == pagina_atual and (aba is None or ss.get("aba_dossie") == aba)
-            if not ja_aqui:
-                cols[0].button(botao, type="primary", key="guia_botao", width="stretch",
-                               on_click=nav.ir_depois, args=(destino, perfil, aba))
-            else:
-                cols[0].markdown('<p class="rs-guia-txt" style="margin:6px 0 0"><small>Está logo abaixo.</small></p>',
-                                 unsafe_allow_html=True)
-        if n > 0:
-            cols[1].button("Recomeçar a demonstração", key="guia_recomecar", on_click=recomecar, width="stretch")
+            dir_.button(botao, type="primary", key="guia_botao", width="stretch",
+                        on_click=nav.ir_depois, args=(destino, perfil, aba))

@@ -10,6 +10,7 @@ from tela import motor, visual
 
 
 EXEMPLO = Path(__file__).resolve().parents[1] / "saidas" / "exemplo"
+_FUNCAO_ORIGINAL = motor._funcao  # antes da fixture que a troca
 
 
 class LeituraHTML(HTMLParser):
@@ -154,24 +155,55 @@ def test_destacar_permite_marcas_adjacentes():
     assert leitura.valores_marcados() == ["Ana", "Silva"]
 
 
-def test_cruzar_exemplo_acha_exatamente_cinco_identificadores():
-    policia = [f"conta:teste-{numero:04d}" for numero in range(20)]
-    banco = {f"conta:teste-{numero:04d}": numero + 1 for numero in range(15, 30)}
-    esperados = {f"conta:teste-{numero:04d}" for numero in range(15, 20)}
+@pytest.fixture
+def coaf_exemplo(monkeypatch):
+    """Usa o COAF de exemplo da tela, mesmo que o rastro.coaf do P5 já exista."""
+    linhas = (Path(__file__).resolve().parent.parent / "saidas" / "exemplo" / "coaf_comunicacoes.jsonl")
+    base = [json.loads(x) for x in linhas.read_text(encoding="utf-8").splitlines() if x.strip()]
+    monkeypatch.setattr(motor, "_funcao", lambda modulo, nome: None)
+    monkeypatch.setattr(motor.dados, "coaf_comunicacoes", lambda: base)
+    return base
 
-    resultado = motor.cruzar(policia, banco)
 
-    assert len(resultado["policia"]) == 20
-    assert len(resultado["banco"]) == 15
-    assert len(resultado["batidas"]) == 5
-    assert set(resultado["batidas"]) == set(resultado["policia"]) & set(resultado["banco"])
-    assert {item["identificador"] for item in resultado["policia_ve"]} == esperados
-    assert len(resultado["policia_ve"]) == 5
-    assert {item["cifrado"] for item in resultado["policia_ve"]} == set(resultado["batidas"])
-    assert {item["identificador"]: item["contestacoes"] for item in resultado["policia_ve"]} == {
-        identificador: banco[identificador] for identificador in esperados
-    }
-    assert resultado["banco_ve"] == {"quantos_bateram": 5}
+def _pedido(**mudar):
+    pedido = {"id": "SEIC-0001", "delegacia": "DP Teste", "procedimento": {"tipo": "IP", "numero": "IP 1/2026"},
+              "motivo": "rede de teste", "alvos": ["conta:AUR-0001-0045123-9", "conta:LIT-0002-0099881-1",
+                                                     "chave:83991234567"],
+              "medidas_anteriores": ["BO-0001"]}
+    pedido.update(mudar)
+    return pedido
+
+
+@pytest.mark.parametrize("mudar", [
+    {"procedimento": {"tipo": "IP", "numero": ""}},
+    {"motivo": ""},
+    {"medidas_anteriores": []},
+    {"alvos": [f"conta:X-{n}" for n in range(21)]},
+])
+def test_pedir_rif_recusa_pedido_incompleto_primeira_medida_ou_pesca(coaf_exemplo, mudar):
+    resposta = motor.pedir_rif(_pedido(**mudar))
+
+    assert resposta["status"] == "recusado"
+    assert resposta["rif"] is None
+
+
+def test_pedir_rif_sem_comunicacao_devolve_nada_encontrado(coaf_exemplo):
+    resposta = motor.pedir_rif(_pedido(alvos=["conta:AUR-0001-9999999-9"]))
+
+    assert resposta["status"] == "nada_encontrado"
+    assert resposta["rif"] is None
+
+
+def test_rif_so_traz_alvos_e_contrapartes_diretas_e_aponta_a_central(coaf_exemplo):
+    resposta = motor.pedir_rif(_pedido())
+    rif = resposta["rif"]
+    contas = {c for e in rif["envolvidos"] for c in e["contas"]}
+
+    assert resposta["status"] == "rif"
+    assert contas == {"AUR-0001-0045123-9", "LIT-0002-0099881-1", "SER-0003-0077001-4"}
+    assert rif["contrapartes_principais"][0] == {"conta_id": "SER-0003-0077001-4", "recebido": 3950.0}
+    assert "COM-AUR-0031" not in rif["comunicacoes"]
+    assert rif["aviso"].startswith("Relatório de inteligência. Não é prova.")
 
 
 def test_verificar_cadeia_do_arquivo_de_exemplo_integra(eventos_exemplo):
@@ -203,3 +235,13 @@ def test_montar_redes_exemplo_agrupa_os_sete_bos_e_preserva_os_soltos():
     assert len(grupos) == 1
     assert set(grupos[0]["itens"]) == esperados
     assert all(soltos.isdisjoint(grupo["itens"]) for grupo in grupos)
+
+
+def test_modo_exemplo_nunca_chama_o_motor_real(monkeypatch):
+    monkeypatch.setattr(motor, "_funcao", _FUNCAO_ORIGINAL)
+    monkeypatch.setenv("RASTRO_TELA", "exemplo")
+    assert motor._funcao("json", "dumps") is None
+    assert motor.origem("json", "dumps") == "exemplo da tela"
+    monkeypatch.setenv("RASTRO_TELA", "real")
+    assert motor._funcao("json", "dumps") is not None
+

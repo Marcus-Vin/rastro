@@ -1,12 +1,12 @@
-"""Páginas dos perfis Banco e Juiz e as páginas comuns (auditoria e placar)."""
+"""Páginas dos perfis Banco, COAF e Juiz e as páginas comuns (auditoria e placar)."""
 
 import html
 
 import pandas as pd
 import streamlit as st
 
-from tela import dados, motor
-from tela.visual import aviso, chip, chips, mostrar_leitura, topo
+from tela import dados, estado, motor
+from tela.visual import aviso, chip, chips, mostrar_leitura, selo, topo
 
 
 def _modo_exemplo():
@@ -17,7 +17,7 @@ def _modo_exemplo():
 # ---------------- Banco ----------------
 
 def contas_suspeitas():
-    topo("Contas suspeitas", "Bancos Aurora, Litoral e Serra (fictícios). Sinais de conta laranja, com o peso de cada um à vista.")
+    topo("Contas suspeitas", "Sinais de conta laranja, com o peso de cada um.")
     contas = sorted(dados.banco_suspeitas(), key=lambda c: c["nota"], reverse=True)
     if not contas:
         st.info("Sem contas ainda: aguardando o Rastro Banco (P3).")
@@ -31,11 +31,11 @@ def contas_suspeitas():
             cols[1].markdown(chip("suspeita" if c["suspeita"] else "fora do corte", "perigo" if c["suspeita"] else "ok"),
                              unsafe_allow_html=True)
             cols[1].progress(min(c["nota"] / max(len(c["sinais"]), 1), 1.0), text=f"nota {c['nota']} de {len(c['sinais'])}")
-    st.caption("Cada sinal ativo soma o seu peso. Corte: nota 3. Nada de caixa-preta: o analista vê por que a conta foi marcada.")
+    st.caption("Corte: nota 3.")
 
 
 def contestacoes():
-    topo("Contestações do MED", "Relatos das vítimas ao banco, lidos pela mesma IA do lado da polícia")
+    topo("Contestações do MED", "Relatos das vítimas ao banco.")
     extracao = dados.extracao_banco()
     lista = dados.contestacoes()
     if not lista:
@@ -48,26 +48,70 @@ def contestacoes():
             mostrar_leitura([("contestacao", c["texto"])], extracao.get(c["id"]))
 
 
-def consultas_hub():
-    ss = st.session_state
-    topo("Consultas do hub", "O que o banco fica sabendo quando a polícia cruza uma rede")
-    st.markdown("O banco manda ao hub só os identificadores **cifrados** das suas contas suspeitas. "
-                "Ele **não recebe** os BOs, não sabe qual investigação consultou nem **quais** contas bateram.")
-    if not ss.consultas_banco:
-        st.info("Nenhuma consulta ainda. No perfil Polícia, abra o dossiê de uma rede e consulte o banco pelo hub.")
+def comunicacoes_coaf():
+    topo("Comunicações ao COAF", "Contas suspeitas comunicadas.")
+    selo()
+    st.markdown("O banco comunica e segue em frente. Ele **não fica sabendo** se a comunicação virou RIF, nem qual "
+                "investigação pediu. O RIF nunca aparece neste perfil.")
+    lista = motor.comunicacoes_do_banco()
+    if not lista:
+        st.info("Nenhuma comunicação ainda: aguardando o Rastro Banco (P3).")
         return
-    for c in reversed(ss.consultas_banco):
+    for c in lista:
         with st.container(border=True):
-            st.markdown(f"**{c['em'][11:16]}** · consulta recebida")
-            chips(chip(f"{c['enviados']} identificadores do banco enviados, cifrados", "neutro"),
-                  chip(f"{c['quantos']} bateram", "azul"), chip("quais: o banco não sabe", "ok"))
+            chips(chip(c["id"], "azul"), chip(c["conta_id"]), chip(c["tipo"]), chip(f"comunicada em {c['comunicada_em']}"))
+            st.markdown(html.escape(c["descricao"]))
+
+
+# ---------------- COAF (simulado) ----------------
+
+def _virou_rif() -> set[str]:
+    return {cid for r in st.session_state.rifs.values() if r.get("rif") for cid in r["rif"]["comunicacoes"]}
+
+
+def base_coaf():
+    topo("Base de comunicações", "O que os bancos comunicaram.")
+    selo()
+    base = dados.coaf_comunicacoes()
+    viraram = _virou_rif()
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Comunicações na base", len(base))
+    c2.metric("Usadas em algum RIF", len([c for c in base if c["id"] in viraram]))
+    c3.metric("No Brasil, em 2024", "1 em 400", help="Cerca de 7,5 milhões de comunicações e 18.762 RIFs (COAF).")
+    st.dataframe([{"comunicação": c["id"], "banco": c["banco"], "conta": c["conta_id"], "titular": c["titular_nome"],
+                   "tipo": c["tipo"], "em": c["comunicada_em"],
+                   "origem": "Rastro Banco" if c.get("origem") == "rastro_banco" else "histórico",
+                   "usada em RIF": "sim" if c["id"] in viraram else "parada"} for c in base],
+                 hide_index=True, width="stretch")
+    st.caption("Sem pedido, a comunicação fica parada.")
+
+
+def pedidos_coaf():
+    ss = st.session_state
+    topo("Pedidos pelo SEI-C", "Pedidos da polícia e respostas.")
+    selo()
+    if not ss.pedidos_rif:
+        st.info("Nenhum pedido ainda.")
+        return
+    for x in reversed(ss.pedidos_rif):
+        ped = x["pedido"]
+        tipo = {"rif": "ok", "nada_encontrado": "neutro", "recusado": "perigo"}[x["status"]]
+        rotulo = {"rif": f"{x['rif_id']} entregue", "nada_encontrado": "nada encontrado",
+                  "recusado": "recusado"}[x["status"]]
+        with st.container(border=True):
+            chips(chip(ped["id"], "azul"), chip(ped["procedimento"].get("numero") or "sem procedimento"),
+                  chip(rotulo, tipo), chip(f"{len(ped['alvos'])} alvos"),
+                  chip(f"{len(ped['medidas_anteriores'])} BOs analisados antes"))
+            st.markdown(html.escape(ped["motivo"] or "sem motivo"))
+            if x["status"] == "recusado":
+                st.caption(f"Motivo da recusa: {x['motivo']}")
 
 
 # ---------------- Juiz ----------------
 
 def juiz():
     ss = st.session_state
-    topo("Pedidos para decidir", "Afastamento de sigilo bancário. A fundamentação vem conta por conta, com o trecho de cada BO.")
+    topo("Pedidos para decidir", "Afastamento de sigilo bancário.")
     if not ss.pedidos:
         st.info("Nenhum pedido. A polícia ainda não mandou nada.")
         return
@@ -75,7 +119,7 @@ def juiz():
         with st.container(border=True):
             tipo = {"pendente": "alerta", "assinado": "ok", "negado": "perigo"}[p["status"]]
             chips(chip(p["id"], "neutro"), chip(p["status"], tipo), chip(f"{len(p['pedido']['contas'])} contas", "neutro"))
-            st.markdown(f'<div class="rs-minuta">{html.escape(p["minuta"])}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="rs-minuta">{html.escape(p["minuta"]).replace(chr(10), "&#10;")}</div>', unsafe_allow_html=True)
             if p["status"] != "pendente":
                 if p["status"] == "assinado":
                     st.caption(f"Assinado (Ed25519): {p['pedido_assinado'].get('assinatura', '')[:48]}…")
@@ -85,17 +129,19 @@ def juiz():
                 p["pedido_assinado"] = motor.assinar(p["pedido"])
                 p["status"] = "assinado"
                 motor.registrar("juiz", "pedido_assinado", f"{p['id']}: {len(p['pedido']['contas'])} contas")
+                estado.avisar(f"{p['id']} assinado.")
                 st.rerun()
             if cols[1].button("Negar", key=f"negar_{p['id']}", width="stretch"):
                 p["status"] = "negado"
                 motor.registrar("juiz", "pedido_negado", p["id"])
+                estado.avisar(f"{p['id']} negado.")
                 st.rerun()
 
 
 # ---------------- Comum ----------------
 
 def auditoria():
-    topo("Auditoria", "Cada ação vira um registro encadeado por hash. Mudar um registro antigo quebra a cadeia.")
+    topo("Auditoria", "Cada ação registrada, encadeada por hash.")
     eventos = motor.ler_log()
     st.dataframe([{"seq": e["seq"], "quando": e["em"].replace("T", " "), "quem": e["ator"], "ação": e["acao"],
                    "detalhe": e["detalhe"], "hash": e["hash"][:16] + "…"} for e in eventos],
@@ -116,11 +162,11 @@ def auditoria():
 
 
 NOMES_SISTEMAS = {"busca_exata": "Busca exata (sem IA)", "policia": "Só a polícia", "banco": "Só o banco",
-                  "cruzado": "Polícia + banco, pelo hub", "prompt_unico": "Prompt único"}
+                  "cruzado": "Polícia + RIF", "prompt_unico": "Prompt único"}
 
 
 def placar():
-    topo("Como medimos", "Os mesmos dados, quatro sistemas, contra um gabarito com armadilhas")
+    topo("Como medimos", "Quatro sistemas contra o mesmo gabarito.")
     p = dados.placar()
     if not p:
         st.info("O placar ainda não rodou (P1).")

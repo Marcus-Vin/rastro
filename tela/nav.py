@@ -8,7 +8,7 @@ de página evita mexer num widget que já foi desenhado.
 import streamlit as st
 
 PAGINAS: dict = {}
-INICIO = {"Polícia": "entrada", "Banco": "contas", "Juiz": "juiz"}
+INICIO = {"Polícia": "entrada", "Banco": "contas", "COAF": "coaf_base", "Juiz": "juiz"}
 
 
 def ir(nome: str):
