@@ -1,0 +1,23 @@
+# Neo4j do Rastro Polícia (P2): guarda os BOs, os identificadores e as ligações.
+# Subir:  docker compose --env-file .env -f rastro/policia/docker-compose.neo4j.yml up -d
+# A senha vem de NEO4J_PASSWORD (do .env ou do ambiente); nunca fica neste arquivo.
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?defina NEO4J_PASSWORD no .env}"
+      NEO4J_PLUGINS: '["graph-data-science"]'
+      NEO4J_dbms_security_procedures_unrestricted: "gds.*"
+    volumes:
+      - rastro_neo4j_dados:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#neo4j/}\" 'RETURN 1' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  rastro_neo4j_dados:
