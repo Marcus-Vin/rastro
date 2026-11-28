@@ -79,7 +79,9 @@ def destacar(texto: str, dados: list[dict]) -> str:
         if inicio < 0:
             continue
         sub = d["trecho"].find(d["valor_original"])
-        ini, fim = (inicio + sub, inicio + sub + len(d["valor_original"])) if sub >= 0 else (inicio, inicio + len(d["trecho"]))
+        if sub < 0:
+            continue
+        ini, fim = inicio + sub, inicio + sub + len(d["valor_original"])
         if any(not (fim <= a or ini >= b) for a, b, _ in marcas):
             continue
         marcas.append((ini, fim, d))
