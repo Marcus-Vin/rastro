@@ -1,4 +1,4 @@
-"""Páginas da investigação: caixa de entrada, redes, dossiê e pedidos."""
+"""Páginas da polícia: BOs do dia, redes, dossiê e pedidos (para consultar; o processo fica na Investigação)."""
 
 import html
 
@@ -21,11 +21,10 @@ def _abrir_rede(gid: str):
 # ---------------- Caixa de entrada ----------------
 
 def caixa_entrada():
+    """Consulta: os BOs do dia, o que a IA leu em cada um e o BO escrito na hora."""
     ss = st.session_state
-    topo("Caixa de entrada", "BOs de golpe que chegaram hoje.")
-    registrado = ss.pop("aviso_registro", None)
-    if registrado:
-        st.success(registrado)
+    topo("BOs do dia", "BOs de golpe que chegaram hoje.")
+    aviso_de_registro()
 
     pend = estado.pendentes()
     c1, c2, c3, c4 = st.columns(4)
@@ -34,23 +33,46 @@ def caixa_entrada():
     c3.metric("Aguardando leitura", len(pend))
     c4.metric("Redes abertas", len(ss.redes))
 
-    tem_chave = motor.tem_chave()
-    cols = st.columns([3, 2, 3], vertical_alignment="center")
     tit, chave = st.columns([4, 1], vertical_alignment="bottom")
     tit.markdown("#### Lote de hoje")
-    ao_vivo = chave.toggle("IA ao vivo", key="ao_vivo", disabled=not tem_chave,
-                             help="Lê os BOs novos chamando a API agora." if tem_chave
-                             else "Sem chave da API no .env: usa as leituras gravadas.")
+    interruptor_ia(chave)
+    botao_rodar()
+    lote_lista()
+    botoes_das_redes()
+    if any(b in ss.lidos for b in ss.lote):
+        with st.expander("Ver o que a IA leu e o código conferiu em cada BO"):
+            leitura_dos_bos()
+    with st.expander("Testar com um BO seu"):
+        testar_bo_seu()
+
+
+def aviso_de_registro():
+    registrado = st.session_state.pop("aviso_registro", None)
+    if registrado:
+        st.success(registrado)
+
+
+def interruptor_ia(onde):
+    tem_chave = motor.tem_chave()
+    onde.toggle("IA ao vivo", key="ao_vivo", disabled=not tem_chave,
+                help="Lê os BOs novos chamando a API agora." if tem_chave
+                else "Sem chave da API no .env: usa as leituras gravadas.")
+
+
+def botao_rodar():
+    """Lê os BOs que entraram depois do lote de hoje (o lote em si, quem lê é o guia)."""
+    pend = estado.pendentes()
     if pend and guia.atual() > 0:
-        if cols[0].button(f"Rodar o Rastro nos {len(pend)} BOs novos", type="primary", width="stretch"):
+        if st.button(f"Rodar o Rastro nos {len(pend)} BOs novos", type="primary", key="rodar_novos"):
             with st.status("O Rastro está lendo os BOs novos...", expanded=False) as status:
-                estado.processar_lote(ao_vivo, st.write)
+                estado.processar_lote(bool(st.session_state.get("ao_vivo")), st.write)
                 status.update(label="Lote lido.", state="complete", expanded=False)
             estado.avisar(estado.resumo_do_lote())
             st.rerun()
 
-    grafo_vivo.mostrar(tocar=grafo_vivo.tocar_agora())
 
+def lote_lista():
+    ss = st.session_state
     linhas = []
     for bid in ss.lote:
         bo = ss.bos[bid]
@@ -63,6 +85,9 @@ def caixa_entrada():
             f'{marca}</div><p>{html.escape(bo["texto"])}</p></div>{chip(texto_destino, tipo)}</div>')
     st.markdown(f'<div class="rs-lote">{"".join(linhas)}</div>', unsafe_allow_html=True)
 
+
+def botoes_das_redes():
+    ss = st.session_state
     redes_do_lote = []
     for bid in ss.lote:
         g = estado.rede_de(bid)
@@ -73,30 +98,35 @@ def caixa_entrada():
         for k, gid in enumerate(redes_do_lote[:4]):
             cols[k].button(f"Abrir a rede {gid}", key=f"abrir_{gid}", on_click=_abrir_rede, args=(gid,),
                            width="stretch")
+
+
+def leitura_dos_bos():
+    ss = st.session_state
     lidos = [b for b in ss.lote if b in ss.lidos]
     if lidos:
-        with st.expander("Ver o que a IA leu e o código conferiu em cada BO"):
-            escolhido = st.selectbox("BO", lidos, label_visibility="collapsed", key="ver_leitura")
-            mostrar_leitura(fontes_do_bo(ss.bos[escolhido]), ss.lidos[escolhido])
+        escolhido = st.selectbox("BO", lidos, label_visibility="collapsed", key="ver_leitura")
+        mostrar_leitura(fontes_do_bo(ss.bos[escolhido]), ss.lidos[escolhido])
 
-    with st.expander("Testar com um BO seu"):
-        st.text_area("Relato da vítima", key="novo_texto", height=120, label_visibility="collapsed",
-                     placeholder="Ex.: comprei uma moto pela internet e mandei o Pix para a chave ...")
-        cols = st.columns([2, 2, 3], vertical_alignment="bottom")
-        delegacia = cols[2].text_input("Delegacia", value="Plantão", key="nova_delegacia")
-        if dados.modo() == "exemplo":
-            cols[1].button("Usar um relato de exemplo", on_click=_preencher_exemplo, width="stretch")
-        if not motor.tem_chave():
-            st.caption("Sem chave da API, só o relato de exemplo é lido. Para ler o seu, coloque a ANTHROPIC_API_KEY no .env.")
-        if cols[0].button("Registrar o BO", type="primary", width="stretch"):
-            texto = ss.get("novo_texto", "").strip()
-            if len(texto) < 20:
-                st.warning("Escreva o relato com pelo menos uma frase.")
-            else:
-                bid = estado.novo_bo(texto, delegacia)
-                motor.registrar("policia", "bo_registrado", f"{bid} entrou no lote de hoje")
-                ss.aviso_registro = f"{bid} entrou no lote de hoje. Rode o Rastro para ler."
-                st.rerun()
+
+def testar_bo_seu():
+    ss = st.session_state
+    st.text_area("Relato da vítima", key="novo_texto", height=120, label_visibility="collapsed",
+                 placeholder="Ex.: comprei uma moto pela internet e mandei o Pix para a chave ...")
+    cols = st.columns([2, 2, 3], vertical_alignment="bottom")
+    delegacia = cols[2].text_input("Delegacia", value="Plantão", key="nova_delegacia")
+    if dados.modo() == "exemplo":
+        cols[1].button("Usar um relato de exemplo", on_click=_preencher_exemplo, width="stretch")
+    if not motor.tem_chave():
+        st.caption("Sem chave da API, só o relato de exemplo é lido. Para ler o seu, coloque a ANTHROPIC_API_KEY no .env.")
+    if cols[0].button("Registrar o BO", type="primary", width="stretch", key="registrar_bo"):
+        texto = ss.get("novo_texto", "").strip()
+        if len(texto) < 20:
+            st.warning("Escreva o relato com pelo menos uma frase.")
+        else:
+            bid = estado.novo_bo(texto, delegacia)
+            motor.registrar("policia", "bo_registrado", f"{bid} entrou no lote de hoje")
+            ss.aviso_registro = f"{bid} entrou no lote de hoje. Rode o Rastro para ler."
+            st.rerun()
 
 
 # ---------------- Redes ----------------
@@ -105,7 +135,7 @@ def redes():
     ss = st.session_state
     topo("Redes", "Casos ligados pelas mesmas contas e chaves.")
     if not ss.redes:
-        st.info("Nenhuma rede ainda. Rode o Rastro no lote da caixa de entrada.")
+        st.info("Nenhuma rede ainda. Rode o Rastro no lote, na página Investigação.")
         return
     for g in estado.redes_ordenadas():
         r = estado.resumo(g)
@@ -138,7 +168,7 @@ def dossie():
     ss = st.session_state
     if not ss.redes:
         topo("Dossiê da rede")
-        st.info("Nenhuma rede ainda. Rode o Rastro no lote da caixa de entrada.")
+        st.info("Nenhuma rede ainda. Rode o Rastro no lote, na página Investigação.")
         return
     ordem = [g["grupo_id"] for g in estado.redes_ordenadas()]
     padrao = estado.rede_de(estado.ANA)
@@ -237,30 +267,15 @@ def _rif(g: dict):
                     "o pedido pelo SEI-C sai pronto: procedimento, motivo, os alvos e os BOs analisados antes. "
                     "O RIF não é a primeira medida da investigação: a rede vem antes.")
         esq, dir_ = st.columns([1, 3])
-        proc = esq.text_input("Procedimento", value=f"IP {gid}/2026", key=f"proc_{gid}")
-        motivo = dir_.text_input("Motivo", key=f"mot_{gid}",
-                                 value=f"rede de golpe com {r['vitimas']} BOs ligados pelas mesmas contas e chaves Pix, "
-                                       f"prejuízo somado de {reais(r['prejuizo'])}")
+        proc_padrao, motivo_padrao = _padrao_rif(g)
+        proc = esq.text_input("Procedimento", value=proc_padrao, key=f"proc_{gid}")
+        motivo = dir_.text_input("Motivo", key=f"mot_{gid}", value=motivo_padrao)
         pedido = _pedido_sei(g, proc.strip(), motivo.strip())
         chips(*[chip(a) for a in pedido["alvos"]])
         st.caption(f"{len(pedido['alvos'])} alvos, todos da rede.")
         if resp:
             st.error(f"O COAF recusou o pedido: {resp['motivo']}.")
-        if st.button("Pedir o RIF ao COAF pelo SEI-C", type="primary", key=f"rif_{gid}"):
-            resposta = motor.pedir_rif(pedido)
-            resposta["pedido"] = pedido
-            ss.rifs[gid] = resposta
-            rif_id = (resposta.get("rif") or {}).get("id")
-            ss.pedidos_rif.append({"em": motor.agora(), "rede": gid, "pedido": pedido, "status": resposta["status"],
-                                   "rif_id": rif_id, "motivo": resposta.get("motivo", "")})
-            motor.registrar("policia", "pedido_rif", f"{pedido['id']}: {len(pedido['alvos'])} alvos da rede {gid}")
-            detalhe = {"rif": f"{rif_id} entregue", "nada_encontrado": "nada encontrado",
-                       "recusado": f"recusado: {resposta.get('motivo', '')}"}[resposta["status"]]
-            motor.registrar("coaf", "resposta_rif", f"{pedido['id']}: {detalhe}")
-            estado.avisar({"rif": f"{rif_id} recebido.",
-                           "nada_encontrado": "O COAF não achou nada.",
-                           "recusado": "O COAF recusou o pedido."}[resposta["status"]])
-            st.rerun()
+        st.button("Pedir o RIF ao COAF pelo SEI-C", type="primary", key=f"rif_{gid}", on_click=pedir_rif, args=(g,))
         return
     if resp["status"] == "nada_encontrado":
         st.info("O COAF não achou nada. O pedido ao juiz segue com as contas da rede.")
@@ -284,6 +299,35 @@ def _rif(g: dict):
         _mostrar_rif(rif)
         st.button("Fechar o RIF", key=f"fechar_rif_{gid}", on_click=ss.rif_aberto.discard, args=(gid,))
     st.caption("Sigiloso: sem exportação, cada acesso vai para a auditoria.")
+
+
+def _padrao_rif(g: dict) -> tuple[str, str]:
+    r = estado.resumo(g)
+    return (f"IP {g['grupo_id']}/2026", f"rede de golpe com {r['vitimas']} BOs ligados pelas mesmas contas e chaves "
+                                         f"Pix, prejuízo somado de {reais(r['prejuizo'])}")
+
+
+def pedir_rif(g: dict):
+    """Manda o pedido de RIF pelo SEI-C (simulado), com o que está na tela ou com o texto padrão."""
+    ss = st.session_state
+    gid = g["grupo_id"]
+    proc_padrao, motivo_padrao = _padrao_rif(g)
+    proc = (ss.get(f"proc_{gid}") or proc_padrao).strip()
+    motivo = (ss.get(f"mot_{gid}") or motivo_padrao).strip()
+    pedido = _pedido_sei(g, proc, motivo)
+    resposta = motor.pedir_rif(pedido)
+    resposta["pedido"] = pedido
+    ss.rifs[gid] = resposta
+    rif_id = (resposta.get("rif") or {}).get("id")
+    ss.pedidos_rif.append({"em": motor.agora(), "rede": gid, "pedido": pedido, "status": resposta["status"],
+                           "rif_id": rif_id, "motivo": resposta.get("motivo", "")})
+    motor.registrar("policia", "pedido_rif", f"{pedido['id']}: {len(pedido['alvos'])} alvos da rede {gid}")
+    detalhe = {"rif": f"{rif_id} entregue", "nada_encontrado": "nada encontrado",
+               "recusado": f"recusado: {resposta.get('motivo', '')}"}[resposta["status"]]
+    motor.registrar("coaf", "resposta_rif", f"{pedido['id']}: {detalhe}")
+    estado.avisar({"rif": f"{rif_id} recebido.",
+                   "nada_encontrado": "O COAF não achou nada.",
+                   "recusado": "O COAF recusou o pedido."}[resposta["status"]])
 
 
 def _abrir_rif(gid: str, rif_id: str):
@@ -366,9 +410,7 @@ def _pedido(g: dict):
     if not resp or resp["status"] == "recusado":
         st.info("Peça o RIF ao COAF primeiro.")
         return
-    contas_rede = list(g.get("contas", []))
-    pistas = [x["conta"] for x in pistas_do_rif(g, resp["rif"])] if resp["status"] == "rif" else []
-    possiveis = contas_rede + pistas
+    _, possiveis = _contas_possiveis(g)
     if not possiveis:
         st.info("Sem conta na rede nem no RIF, não há pedido.")
         return
@@ -384,14 +426,36 @@ def _pedido(g: dict):
     if enviado:
         st.success(f"{enviado['id']} já foi enviado ao juiz ({enviado['status']}).")
         return
-    if st.button("Enviar ao juiz", type="primary", key=f"enviar_{gid}"):
-        pedido = motor.criar_pedido(inquerito, contas, f"rede {gid}: {len(contas)} contas da rede e do RIF")
-        pid = f"PED-{len(ss.pedidos) + 1:03d}"
-        ss.pedidos.append({"id": pid, "rede": gid, "pedido": pedido, "minuta": texto, "status": "pendente",
-                           "permitidas": possiveis, "rede_contas": contas_rede})
-        motor.registrar("policia", "pedido_criado", f"{pid}: {len(contas)} contas da rede {gid}")
-        estado.avisar(f"{pid} enviado ao juiz.")
-        st.rerun()
+    st.button("Enviar ao juiz", type="primary", key=f"enviar_{gid}", on_click=enviar_ao_juiz, args=(g,))
+
+
+def _contas_possiveis(g: dict) -> tuple[list[str], list[str]]:
+    """As contas da rede e, se veio RIF, as pistas novas dele: só essas podem ir ao juiz."""
+    resp = st.session_state.rifs.get(g["grupo_id"]) or {}
+    contas_rede = list(g.get("contas", []))
+    pistas = [x["conta"] for x in pistas_do_rif(g, resp["rif"])] if resp.get("status") == "rif" else []
+    return contas_rede, contas_rede + pistas
+
+
+def enviar_ao_juiz(g: dict):
+    """Cria o pedido ao juiz com as contas escolhidas na tela (sem escolha, todas as da rede e do RIF)."""
+    ss = st.session_state
+    gid = g["grupo_id"]
+    if any(x["rede"] == gid and x["status"] != "negado" for x in ss.pedidos):
+        return
+    contas_rede, possiveis = _contas_possiveis(g)
+    escolhidas = ss.get(f"contas_{gid}")
+    contas = [c for c in (possiveis if escolhidas is None else escolhidas) if c in possiveis]
+    inquerito = (ss.get(f"inq_{gid}") or f"IP {gid}/2026").strip()
+    if not contas:
+        return
+    texto = _minuta(g, inquerito, _fatos_por_conta(g, contas))
+    pedido = motor.criar_pedido(inquerito, contas, f"rede {gid}: {len(contas)} contas da rede e do RIF")
+    pid = f"PED-{len(ss.pedidos) + 1:03d}"
+    ss.pedidos.append({"id": pid, "rede": gid, "pedido": pedido, "minuta": texto, "status": "pendente",
+                       "permitidas": possiveis, "rede_contas": contas_rede})
+    motor.registrar("policia", "pedido_criado", f"{pid}: {len(contas)} contas da rede {gid}")
+    estado.avisar(f"{pid} enviado ao juiz.")
 
 
 # ---------------- Pedidos e cofre ----------------
@@ -404,37 +468,49 @@ def pedidos():
         return
     for p in reversed(ss.pedidos):
         with st.container(border=True):
-            tipo = {"pendente": "alerta", "assinado": "ok", "negado": "perigo"}[p["status"]]
-            chips(chip(p["id"]), chip(f"rede {p['rede']}"), chip(p["status"], tipo),
-                  chip(f"{len(p['pedido']['contas'])} contas"))
-            if p["status"] == "pendente":
-                st.markdown("**Cofre trancado.** Aguardando a assinatura do juiz.")
-                continue
-            if p["status"] == "negado":
-                st.markdown("O juiz negou este pedido.")
-                continue
-            cols = st.columns(2)
-            if cols[0].button("Abrir o cofre", key=f"abrir_{p['id']}", type="primary", width="stretch"):
-                try:
-                    p["extratos"] = motor.abrir(p["pedido_assinado"], p["permitidas"])
-                    motor.registrar("cofre", "cofre_aberto", f"{p['id']}: {len(p['pedido']['contas'])} contas")
-                    estado.avisar("Cofre aberto.")
-                    st.rerun()
-                except (motor.CofreRecusado, motor.Indisponivel) as e:
-                    motor.registrar("cofre", "recusa", f"{p['id']}: {e}")
-                    st.error(f"Cofre recusou: {e}")
-            if cols[1].button("Tentar abrir com o pedido alterado", key=f"alterar_{p['id']}", width="stretch",
-                              help="Acrescenta uma conta depois da assinatura, para mostrar que o cofre recusa."):
-                alterado = dict(p["pedido_assinado"])
-                alterado["contas"] = list(alterado["contas"]) + ["AUR-0001-0067890-3"]
-                try:
-                    motor.abrir(alterado, p["permitidas"])
-                    st.warning("O cofre abriu um pedido alterado. Isso não deveria acontecer.")
-                except (motor.CofreRecusado, motor.Indisponivel) as e:
-                    motor.registrar("cofre", "recusa", f"{p['id']} alterado: {e}")
-                    st.error(f"Cofre recusou: {e}")
-            if p.get("extratos"):
-                _caminho_do_dinheiro(p)
+            cartao_pedido(p)
+
+
+def abrir_cofre(p: dict):
+    """Abre o cofre com o pedido assinado. Se recusar, guarda o motivo para o cartão mostrar."""
+    try:
+        p["extratos"] = motor.abrir(p["pedido_assinado"], p["permitidas"])
+    except (motor.CofreRecusado, motor.Indisponivel) as e:
+        motor.registrar("cofre", "recusa", f"{p['id']}: {e}")
+        st.session_state._erro_cofre = str(e)
+        return
+    motor.registrar("cofre", "cofre_aberto", f"{p['id']}: {len(p['pedido']['contas'])} contas")
+    estado.avisar("Cofre aberto.")
+
+
+def cartao_pedido(p: dict):
+    tipo = {"pendente": "alerta", "assinado": "ok", "negado": "perigo"}[p["status"]]
+    chips(chip(p["id"]), chip(f"rede {p['rede']}"), chip(p["status"], tipo),
+          chip(f"{len(p['pedido']['contas'])} contas"))
+    if p["status"] == "pendente":
+        st.markdown("**Cofre trancado.** Aguardando a assinatura do juiz.")
+        return
+    if p["status"] == "negado":
+        st.markdown("O juiz negou este pedido.")
+        return
+    erro = st.session_state.pop("_erro_cofre", None)
+    if erro:
+        st.error(f"Cofre recusou: {erro}")
+    cols = st.columns(2)
+    cols[0].button("Abrir o cofre", key=f"abrir_{p['id']}", type="primary", width="stretch",
+                   on_click=abrir_cofre, args=(p,))
+    if cols[1].button("Tentar abrir com o pedido alterado", key=f"alterar_{p['id']}", width="stretch",
+                      help="Acrescenta uma conta depois da assinatura, para mostrar que o cofre recusa."):
+        alterado = dict(p["pedido_assinado"])
+        alterado["contas"] = list(alterado["contas"]) + ["AUR-0001-0067890-3"]
+        try:
+            motor.abrir(alterado, p["permitidas"])
+            st.warning("O cofre abriu um pedido alterado. Isso não deveria acontecer.")
+        except (motor.CofreRecusado, motor.Indisponivel) as e:
+            motor.registrar("cofre", "recusa", f"{p['id']} alterado: {e}")
+            st.error(f"Cofre recusou: {e}")
+    if p.get("extratos"):
+        _caminho_do_dinheiro(p)
 
 
 def _caminho_do_dinheiro(p: dict):
