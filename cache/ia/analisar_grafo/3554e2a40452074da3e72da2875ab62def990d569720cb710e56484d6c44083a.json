@@ -1,0 +1,31 @@
+{
+  "tarefa": "analisar_grafo",
+  "modelo": "claude-sonnet-5-5",
+  "hash": "3554e2a40452074da3e72da2875ab62def990d569720cb710e56484d6c44083a",
+  "data": "2026-11-28T17:59:40+00:00",
+  "turno": 1,
+  "mensagens": [
+    {
+      "role": "user",
+      "content": "Ponto de partida da consulta:\n{\"identificador\": \"chave:83991234567\", \"tipo\": \"chave\", \"valor\": \"83991234567\"}"
+    }
+  ],
+  "saida": {
+    "content": [
+      {
+        "id": "toolu_018keLd5eoqh3mnZhpMkDkNy",
+        "caller": {
+          "type": "direct"
+        },
+        "input": {
+          "tipo": "chave",
+          "valor": "83991234567"
+        },
+        "name": "buscar_identificador",
+        "type": "tool_use"
+      }
+    ],
+    "stop_reason": "tool_use",
+    "modelo": "claude-sonnet-5-5"
+  }
+}
