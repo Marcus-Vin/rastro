@@ -73,6 +73,7 @@ def _lote_resumo(g) -> str:
 
 def _lote_detalhe(g):
     policia.botao_rodar()
+    policia.resultado_bos_seus()
     esq, dir_ = st.columns(2)
     with esq.expander("O que a IA leu em cada BO"):
         policia.leitura_dos_bos()
