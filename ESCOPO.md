@@ -422,6 +422,16 @@ Na tela, o hub mostra só os valores cifrados (o hex cortado), acendendo onde ba
 
 ## Bloco 4 (P4): a plataforma do investigador + pitch
 
+> **Mudou em 28/11/2026, às 13h (decidido pelo P4 com o mentor; vale para P3, P5 e a integração):**
+> - **Duas portas:** a abertura fica em `web/index.html` (página estática, porta 8000) e o botão "Entrar" leva à plataforma Streamlit (porta 8501). Não há login. `python rodar.py` sobe as duas.
+> - **Guia no topo de toda página:** "Passo X de 6", um título curto e um botão que faz o passo. São 8 cliques do lote ao cofre: rodar o lote → abrir a rede da Ana → pedir o RIF → preparar o pedido ao juiz → enviar → **assinatura do juiz (simulada)** → ir ao cofre → abrir o cofre.
+> - **A demonstração não troca de perfil.** O jurado vê o Rastro trabalhando. A assinatura do juiz é feita pelo guia, na hora, com Ed25519 de verdade (`assinar` do cofre), e a tela diz que é simulada. O perfil Juiz continua no menu para quem quiser ver.
+> - **Menos texto** (dica do mentor): uma frase por página, avisos curtos a cada ação ("RIF-0001 recebido.", "Cofre aberto.") e animações discretas que apontam o próximo botão.
+> - **O que a tela chama do motor** (por `tela/motor.py`, que usa o módulo real quando ele existe e, sem ele, uma versão de exemplo com o mesmo formato):
+>   - `rastro.coaf.pedir_rif(pedido) -> {"status": "rif" | "nada_encontrado" | "recusado", "rif": dict | None, "motivo": str}` (P5). O `pedido` tem `id`, `delegacia`, `procedimento` (`tipo`, `numero`), `motivo`, `medidas_anteriores` e `alvos` (`conta:...` e `chave:...`). Recusa sem procedimento ou motivo, sem medida anterior ou com alvos demais.
+>   - `rastro.hub.cofre.criar_pedido(inquerito, contas, motivo)`, `assinar(pedido)` e `abrir(pedido_assinado, contas_permitidas)` (P3). `contas_permitidas` = contas da rede + contas que o RIF apontou. Conta fora disso, ou pedido alterado depois da assinatura, levanta `CofreRecusado`.
+> - **Enquanto P3 e P5 não entregam,** a tela usa `saidas/exemplo/` (incluindo `coaf_comunicacoes.jsonl`) e mostra "modo exemplo". No modo real, o cofre só abre pelo `rastro.hub.cofre`.
+
 > Mudou em 28/11/2026, às 10h: no lugar de uma tela que conta a história passo a passo (parecia slide), o jurado vê **a ferramenta que um delegado de estelionato usaria**, com a IA trabalhando ao vivo. A história da Ana continua, contada usando a ferramenta.
 
 **Perfis (seletor no menu lateral):** "Você é: Polícia | Banco | Juiz". Cada perfil vê só o que é dele. Trocar de perfil na frente do jurado é como mostramos o "cego".
@@ -480,7 +490,7 @@ Na tela, o hub mostra só os valores cifrados (o hex cortado), acendendo onde ba
 
 ### Pitch (3 min + 2 min de perguntas)
 
-O roteiro usa a plataforma, ao vivo, na ordem: caixa de entrada → rodar o lote → a Ana cai na rede → dossiê → pedido de RIF → RIF aponta a conta central → pedido ao juiz → juiz assina → cofre → placar.
+O roteiro usa a plataforma, ao vivo, na ordem: caixa de entrada → rodar o lote → a Ana cai na rede → dossiê → pedido de RIF → RIF aponta a conta central → pedido ao juiz → assinatura do juiz (simulada, sem trocar de perfil) → cofre → placar.
 - **Números permitidos:**
   - "para cada 100 BOs de golpe, menos de 3 ações penais" (2,26 milhões de BOs em 2025 e 63,7 mil ações penais);
   - MED: só 13,4% do valor devolvido.
