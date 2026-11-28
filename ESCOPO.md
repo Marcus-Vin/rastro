@@ -348,7 +348,10 @@ Campos inspirados no MED 2.0 real (Guia MED v4.4 do BCB, seções 4.2.4 e 6):
    - o que não tem trecho literal na fonte (compara depois de normalizar os espaços);
    - o que não bate no formato do campo;
    - tudo o que tiver papel diferente de `golpista`.
-3. **Ranking de confiança:** comprovante > conversa > texto. Quando discordam, vale o comprovante, e o valor do texto fica guardado como "corrigido por fonte melhor".
+3. **Dado comprovado e dado sem comprovação** (~~ranking de confiança~~, substituído; decisão do P2 em 28/11/2026, PR #24): nada é apagado porque outra fonte discorda. Cada dado sai com `comprovado` (`true` ou `false`) e `comprovado_por`:
+   - o dado aceito que vem do `comprovante_pix` ou da `conversa` é **comprovado**;
+   - o dado aceito que só aparece no relato (`texto`) fica **sem comprovação**, a não ser que o mesmo valor padronizado apareça num anexo;
+   - quando o relato e o comprovante discordam, os dois ficam: o do comprovante como comprovado, o do relato como sem comprovação.
 4. **Padronizar (código, em `rastro/comum/normalizar.py`):**
    - telefone só com dígitos, com DDD e sem +55;
    - CPF mascarado vira os 6 dígitos do meio;
@@ -360,9 +363,9 @@ Campos inspirados no MED 2.0 real (Guia MED v4.4 do BCB, seções 4.2.4 e 6):
 5. **Ligar (código):**
    - **certa:** o mesmo identificador padronizado (chave, conta, telefone do golpista ou E2E);
    - **provável:** chave ou conta a 1 dígito (troca ou erro de digitação), **com** nome e banco compatíveis;
-   - **trava do homônimo:** CPF do meio diferente nunca liga;
+   - **trava do homônimo** (mudou em 28/11/2026, PR #26): CPF do meio diferente barra **só a ligação provável**. O mesmo identificador sempre liga, porque uma chave Pix aponta para uma conta só. Se a mesma chave, conta ou E2E aparece com CPFs diferentes, a ligação se mantém e sai um aviso `cpf_divergente` (erro de escrita no BO). O mesmo telefone do golpista com titulares diferentes liga sem aviso (várias contas, um contato);
    - **trava do dado genérico:** vale só para telefone e e-mail, nunca para chave ou conta (regra completa na Parte 3);
-   - cada ligação guarda tipo, motivo e os dois trechos.
+   - cada ligação guarda tipo, motivo, os dois trechos e `comprovada`: `true` só quando o dado que a sustenta é comprovado nos dois BOs. Ligação por dado sem comprovação continua valendo, só sai marcada.
 6. **Redes:** são os componentes conexos das ligações certas e prováveis. Cada rede tem BOs, contas, chaves, valor total e período.
 7. **Lista para o pedido de RIF** (~~para o hub~~, substituído): todos os identificadores (`chave:...`, `conta:...`) das redes com 2 BOs ou mais.
 
@@ -634,8 +637,8 @@ Não é o mock que precisa de ok, é **o que a demo e o pitch afirmam**:
 ## A IA: um ponto só para chamar e gravar
 
 `rastro/comum/ia.py` tem o P2 como dono, e P1 e P3 usam.
-- `chamar(tarefa, versao_prompt, entrada) -> dict`, com a saída em JSON validada contra o schema da tarefa.
-- **Cache por hash** de `(modelo, tarefa, versao_prompt, entrada)`, em `cache/ia/<hash>.json`.
+- `chamar(tarefa, entrada, schema, forcar_ao_vivo=False) -> dict` (PR #23), com a saída em JSON validada contra o `schema` (um modelo de `modelos.py`). Não existe `versao_prompt`: o texto do prompt entra no hash.
+- **Cache por hash** de `(modelo, tarefa, texto do prompt, schema, entrada)`, em `cache/ia/<tarefa>/<hash>.json` (detalhe na Parte 3).
 - **Modos:**
   - `RASTRO_MODO=replay` (padrão): só lê o cache e, se faltar algo, dá um erro claro dizendo qual entrada;
   - `RASTRO_MODO=ao_vivo`: chama a API e grava.
@@ -773,6 +776,8 @@ Usar `Literal` do Python nos campos com lista fechada, para o schema travar os v
 
 **Padronizar** (complementa o Bloco 2):
 - **Chave Pix:** o corpus usa só telefone, e-mail e chave aleatória. **Não usar CPF como chave**, porque CPF e celular têm os dois 11 dígitos e o código não teria como distinguir.
+  - Se um BO trouxer a chave escrita como CPF, com pontuação (`123.456.789-09`) ou com a palavra "CPF" na frente, a padronização trata e devolve os 11 dígitos (decisão do P2 em 28/11/2026, PR #22). Onze dígitos sem pontuação e sem a palavra continuam lidos como telefone.
+- **Telefone de serviço:** `0800`, `0300` e `0500` mantêm o zero da frente, para a lista de genéricos reconhecer. Nos outros, o zero de discagem sai (`(083) 99123-4567` vira `83991234567`).
 - **Conta:** `conta_id = <código do banco>-<agência com 4 dígitos>-<conta com 7 dígitos>-<dígito>`, montado a partir de "banco aurora ag 1 cc 45123-9" e variações. O nome do banco vira código pela tabela de `bancos.py`.
 - **E2E:** maiúsculo, sem espaço.
 
@@ -787,12 +792,12 @@ Usar `Literal` do Python nos campos com lista fechada, para o schema travar os v
 - cada pedaço do nome menor tem que bater com um pedaço do maior, na mesma ordem, e uma inicial vale ("M" bate com "MARCOS");
 - precisa de pelo menos um sobrenome inteiro em comum;
 - exemplo: "M. S. LIMA" é compatível com "MARCOS SILVA LIMA";
-- dois "MARCOS LIMA" com CPF do meio diferente nem chegam aqui: a trava do homônimo barra antes.
+- dois "MARCOS LIMA" com CPF do meio diferente e contas ou chaves só parecidas não são unidos: a trava do homônimo barra a ligação provável.
 
 **Dado genérico** (substitui a regra dos 5% da versão anterior):
 - chave Pix e conta **nunca** são genéricas: a conta de uma rede grande aparece em muitos BOs, e isso é o sinal, não ruído;
 - a trava vale só para telefone e e-mail que aparecem em mais de 15% dos BOs **e** em BOs de tipos de golpe diferentes;
-- vale também uma lista fixa em `rastro/comum/genericos.py`, com as centrais de marketplace e os 0800.
+- vale também uma lista fixa em `rastro/comum/genericos.py`, com as centrais de marketplace e os prefixos de serviço `0800`, `0300`, `0500`, `4003` e `4004`.
 
 **Redes e Neo4j** (decidido pelo Marcus em 28/11/2026; issue #30, PR #26):
 - **As redes saem do `networkx.connected_components`** sobre as ligações certas e prováveis. As regras de ligação e as travas ficam só no `rastro/policia/redes.py`.
