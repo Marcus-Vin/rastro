@@ -86,14 +86,26 @@ def test_consulta_sem_gravacao_vira_aviso_e_nao_excecao(grafo):
         motor.analisar_no_grafo({"tipo": "chave", "valor": "83900000000"}, *grafo)
 
 
-def test_achado_recusado_sai_riscado_com_o_motivo():
+def test_achado_recusado_sai_marcado_com_o_motivo():
     recusado = {"tipo": "mesma_rede", "aceito": False, "afirmacao": "<b>mesma rede</b>", "motivo": "CPF não liga",
                 "evidencias": ["BO-0001"]}
     marcado = analise._achado(recusado)
     assert 'class="rs-achado recusado"' in marcado
     assert "CPF não liga" in marcado
     assert "<b>mesma rede</b>" not in marcado  # o texto da IA entra como texto, nunca como HTML
+    assert "não confirmado" in marcado and "line-through" not in analise.ESTILO
     assert "recusado" not in analise._achado({**recusado, "aceito": True, "motivo": ""})
+
+
+def test_motivo_da_conferencia_aparece_em_frase_clara():
+    from rastro.policia import agente_conferencia as conf
+
+    motivos = {v for k, v in vars(conf).items() if k.startswith("MOTIVO_")}
+    assert motivos == set(analise.MOTIVO_CLARO)  # motivo novo no P2 pede a frase dele aqui
+    marcado = analise._achado({"tipo": "mesma_rede", "aceito": False, "afirmacao": "x", "evidencias": [],
+                               "motivo": conf.MOTIVO_SEM_IDENTIFICADOR})
+    assert "Nome igual não basta para dizer que é da mesma rede." in marcado
+    assert conf.MOTIVO_SEM_IDENTIFICADOR in marcado
 
 
 def test_pagina_de_analise_abre_e_avisa_quando_nao_ha_gravacao(monkeypatch):
