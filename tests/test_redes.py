@@ -392,6 +392,17 @@ def test_telefone_generico_comprovado_nao_comprova_a_chave_pix():
     assert ligacao["motivo"] == "mesma chave Pix 08007210000" and ligacao["comprovada"] is False
 
 
+def test_ligacao_comprovada_cita_o_campo_comprovado():
+    # A chave só está no relato; o mesmo número, como telefone, está na conversa.
+    r = montar_redes([bo(n, dado("chave_pix", CHAVE, trecho="chave no relato"),
+                         dado("telefone", CHAVE, fonte="conversa", trecho="telefone na conversa", comprovado=True))
+                      for n in (1, 2)])
+    (ligacao,) = _ligacoes(r)
+    assert ligacao["comprovada"] is True
+    assert ligacao["motivo"] == f"mesmo telefone do golpista {CHAVE}"
+    assert ligacao["trechos"] == ["telefone na conversa", "telefone na conversa"]
+
+
 def test_arvore_do_mesmo_valor_liga_primeiro_os_bos_comprovados():
     r = montar_redes([bo(1, dado("chave_pix", CHAVE)), bo(2, dado("chave_pix", CHAVE, comprovado=True)),
                       bo(3, dado("chave_pix", CHAVE, comprovado=True))])

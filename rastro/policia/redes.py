@@ -221,7 +221,6 @@ def _ligar_certas(c: _Calculo, genericos: dict[tuple[str, str], str]) -> None:
     # Chave Pix, telefone e e-mail dividem o mesmo espaço de valores: a chave
     # pode ser o próprio telefone do golpista. Conta e E2E têm cada um o seu.
     donos: dict[tuple[int, str], dict[str, str]] = {}
-    campos_de: dict[tuple[int, str, str], list[str]] = {}  # só os campos que ligam (genérico fica fora)
     barrados: dict[tuple[str, str], list[str]] = {}
     for bo in c.bos.values():
         for campo in _CAMPOS_QUE_LIGAM:
@@ -230,11 +229,14 @@ def _ligar_certas(c: _Calculo, genericos: dict[tuple[str, str], str]) -> None:
                 if (campo, valor) in genericos:
                     barrados.setdefault((campo, valor), []).append(bo.id)
                 else:
-                    donos.setdefault((espaco, valor), {}).setdefault(bo.id, campo)
-                    campos_de.setdefault((espaco, valor, bo.id), []).append(campo)
+                    # Em cada BO vale um campo só (genérico fica fora), de preferência o
+                    # comprovado: motivo, trecho e `comprovada` falam do mesmo dado.
+                    do_valor = donos.setdefault((espaco, valor), {})
+                    if bo.id not in do_valor or (bo.comprovado(valor, campo) and not bo.comprovado(valor, do_valor[bo.id])):
+                        do_valor[bo.id] = campo
 
-    for (espaco, valor), campo_de in sorted(donos.items()):
-        comprovado = {bo_id: c.bos[bo_id].comprovado(valor, *campos_de[(espaco, valor, bo_id)]) for bo_id in campo_de}
+    for (_, valor), campo_de in sorted(donos.items()):
+        comprovado = {bo_id: c.bos[bo_id].comprovado(valor, campo) for bo_id, campo in campo_de.items()}
         # Dentro de um mesmo valor, liga só o que falta para juntar (árvore), sem
         # passar por cima da trava do homônimo: o resultado é o mesmo de ligar
         # todos os pares, com muito menos arestas.
