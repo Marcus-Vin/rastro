@@ -107,6 +107,8 @@ def test_grava_rif_idempotente_e_reaproveita_conta_e_chave(driver, rif):
     assert {a["tipo"] for a in arestas} == {
         "SOBRE", "ENVOLVE", "TITULAR", "CONTA_DO_RIF", "CONTRAPARTE", "ENVIOU_PARA", "TRAVA",
     }
+    assert _dados(driver, "MATCH (a)-[r]->() WHERE a:RIF OR a:Pessoa OR type(r) = 'ENVIOU_PARA' "
+                  "RETURN DISTINCT r.fonte AS fonte, r.rif AS rif") == [{"fonte": "rif", "rif": rif["rif_id"]}]
     assert {a["para"] for a in arestas if a["tipo"] == "SOBRE"} == set(rif["bos"])
     (fluxo,) = [a for a in arestas if a["tipo"] == "ENVIOU_PARA"]
     assert (fluxo["de"], fluxo["para"]) == (LARANJA, CENTRAL)
@@ -130,9 +132,29 @@ def test_regravar_refaz_so_as_arestas_do_rif(driver, rif):
     assert {a["tipo"] for a in arestas}.isdisjoint({"TITULAR", "TRAVA"})
     assert {a["para"] for a in arestas if a["tipo"] == "SOBRE"} == {BO}
     (fluxo,) = [a["props"] for a in arestas if a["tipo"] == "ENVIOU_PARA"]
-    assert fluxo["hipotese"] is True and "valor" not in fluxo
+    assert fluxo["hipotese"] is True and fluxo["valor"] == 29800.0
     assert _arestas(driver, outro) == outro_antes
     assert _dados(driver, "MATCH (:BO)-[r:CITA]->() RETURN count(r) AS n") == citas == [{"n": 3}]
+
+
+@pytest.mark.parametrize("hipotese", [False, True])
+def test_valor_some_so_da_contraparte_com_varias_origens(driver, rif, hipotese):
+    outra_origem = "conta:AUR-0002-0045123-9"
+    outro_destino = "conta:LIT-0003-0099881-1"
+    origem, destino = rif["nos"][:2]
+    rif["nos"].extend([{**origem, "id": outra_origem}, {**destino, "id": outro_destino}])
+    rif["fluxos"] = [
+        {"de": LARANJA, "para": CENTRAL, "valor": 29800.0, "hipotese": hipotese},
+        {"de": outra_origem, "para": CENTRAL, "valor": 29800.0, "hipotese": hipotese},
+        {"de": LARANJA, "para": outro_destino, "valor": 500.0, "hipotese": False},
+    ]
+    grafo.gravar_rifs(driver, [rif])
+    assert _dados(driver, "MATCH ()-[f:ENVIOU_PARA]->(c:Conta) "
+                  "RETURN c.id AS destino, f.valor AS valor, f.hipotese AS hipotese ORDER BY destino") == [
+        {"destino": CENTRAL, "valor": None, "hipotese": hipotese},
+        {"destino": CENTRAL, "valor": None, "hipotese": hipotese},
+        {"destino": outro_destino, "valor": 500.0, "hipotese": False},
+    ]
 
 
 def test_reler_bos_preserva_rif_e_nao_o_inclui_no_resultado(driver, rif):
@@ -194,3 +216,23 @@ def test_cli_e_consultas_do_caminho_laranja_central(driver, rif, tmp_path, monke
     assert resultados[10][0]["conta_central"] == CENTRAL
     assert {linha["achado"] for linha in resultados[11]} == {"pista_nova", "reforco"}
     assert all(linha["x"]["id"] not in (CENTRAL, rif["rif_id"]) for linha in resultados[13])
+
+
+def test_consultas_de_bo_nao_mostram_conta_sigilosa_mesmo_quando_citada(driver, rif):
+    montar_redes([_bo(BO, CHAVE), _bo("BO-0004", CHAVE)])
+    grafo.gravar_rifs(driver, [rif])
+    montar_redes([_bo(BO, LARANJA, CHAVE), _bo("BO-0004", LARANJA, CHAVE)])
+    assert _dados(driver, "MATCH (:BO)-[:CITA]->(i:Conta:Sigiloso {id: $id}) RETURN count(*) AS n",
+                  id=LARANJA) == [{"n": 2}]
+
+    arquivo_consultas = Path(grafo.__file__).with_name("consultas.cypher")
+    consultas = arquivo_consultas.read_text(encoding="utf-8").split(";")
+    resultados = {}
+    for n in (*range(1, 8), 13):
+        (consulta,) = [q for q in consultas if f"// {n}." in q]
+        resultados[n] = _dados(driver, consulta)
+    for n in (1, 13):
+        assert resultados[n] and all(linha["x"]["id"] not in (LARANJA, CENTRAL, rif["rif_id"])
+                                     for linha in resultados[n])
+    assert resultados[2] == []
+    assert {linha["valor"] for linha in resultados[6]} == {CHAVE.removeprefix("chave:")}

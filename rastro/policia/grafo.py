@@ -116,6 +116,14 @@ def _ingerir_rif(tx, rif: dict) -> None:
     identificadores = []
     homonimos = {trava["pessoa"] for trava in rif["travas"] if trava["tipo"] == "homonimo"}
     achados = {no["id"]: no["achado"] for no in rif["nos"]}
+    origens_por_destino: dict[str, set[str]] = {}
+    for fluxo in rif["fluxos"]:
+        origens_por_destino.setdefault(fluxo["para"], set()).add(fluxo["de"])
+    fluxos = [
+        {**f, "achado": achados.get(f["para"]),
+         "valor": f.get("valor") if len(origens_por_destino[f["para"]]) == 1 else None}
+        for f in rif["fluxos"]
+    ]
     for no in rif["nos"]:
         prefixo, _, valor = no["id"].partition(":")
         if no["tipo"] == "pessoa":
@@ -186,8 +194,8 @@ def _ingerir_rif(tx, rif: dict) -> None:
         "UNWIND $fluxos AS f "
         "MATCH (o:Conta:Identificador {id: f.de}), (d:Conta:Identificador {id: f.para}) "
         "MERGE (o)-[a:ENVIOU_PARA {fonte: 'rif', rif: $id}]->(d) "
-        "SET a.hipotese = f.hipotese, a.valor = CASE WHEN f.hipotese THEN null ELSE f.valor END, a.achado = f.achado",
-        id=rif_id, fluxos=[{**f, "achado": achados.get(f["para"])} for f in rif["fluxos"]],
+        "SET a.hipotese = f.hipotese, a.valor = f.valor, a.achado = f.achado",
+        id=rif_id, fluxos=fluxos,
     )
     tx.run(
         "MATCH (r:RIF {id: $id}) UNWIND $travas AS t "
