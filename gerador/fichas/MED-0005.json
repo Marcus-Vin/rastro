@@ -1,0 +1,46 @@
+{
+ "id": "MED-0005",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Mateus Teixeira Vieira",
+  "genero": "M"
+ },
+ "valor": 250.0,
+ "pago_em": "2026-10-23T20:34",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "250 reais",
+  "nome": "joana dias oliveira"
+ },
+ "permitidos": {
+  "chave": [
+   "joana.9625@caixapostal.com"
+  ],
+  "conta": [
+   "AUR-0004-0930734-3"
+  ],
+  "telefone_vitima": [
+   "83985392073"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.926.287-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

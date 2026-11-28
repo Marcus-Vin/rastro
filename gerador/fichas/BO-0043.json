@@ -1,0 +1,67 @@
+{
+ "id": "BO-0043",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Luciana Farias Correia",
+  "genero": "F"
+ },
+ "valor": 4770.0,
+ "pago_em": "2026-10-14T09:08",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-10-15",
+ "estilo": [
+  "minusculo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "(83) 99221-8748",
+  "nome": "BRUNO S. SILVA",
+  "banco": "bc serra",
+  "valor": "R$ 4770",
+  "telefone_vitima": "83981686492",
+  "sac_banco_vitima": "0800 701 1100"
+ },
+ "frases_golpista": [
+  "não desligue, estou com o setor de fraudes na linha",
+  "precisamos transferir seu saldo para uma conta segura"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83992218748"
+  ],
+  "conta": [
+   "SER-0029-0852772-8"
+  ],
+  "cpf": [
+   "***.285.721-**"
+  ],
+  "telefone_vitima": [
+   "83981686492"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "não desligue, estou com o setor de fraudes na linha",
+    "(83) 99221-8748"
+   ]
+  }
+ ]
+}

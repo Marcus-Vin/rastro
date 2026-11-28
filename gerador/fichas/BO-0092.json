@@ -1,0 +1,64 @@
+{
+ "id": "BO-0092",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Diego Pinto Batista",
+  "genero": "M"
+ },
+ "valor": 4850.0,
+ "pago_em": "2026-10-10T10:46",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-10-15",
+ "estilo": [
+  "formal"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "Aline.ofertas19@caixapostal.com",
+  "nome": "ALINE SANTOS OLIVEIRA",
+  "banco": "Banco Litoral",
+  "valor": "4850 reais"
+ },
+ "frases_golpista": [
+  "é um procedimento padrão de segurança",
+  "não desligue, estou com o setor de fraudes na linha"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "aline.ofertas19@caixapostal.com"
+  ],
+  "conta": [
+   "LIT-0026-0032464-7"
+  ],
+  "cpf": [
+   "***.449.261-**"
+  ],
+  "telefone_vitima": [
+   "83989406400"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "é um procedimento padrão de segurança"
+   ]
+  }
+ ]
+}

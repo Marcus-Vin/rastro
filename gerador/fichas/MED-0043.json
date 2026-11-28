@@ -1,0 +1,49 @@
+{
+ "id": "MED-0043",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "videogame com dois controles",
+  "preco_anunciado": 1500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Roberto Rodrigues Medeiros",
+  "genero": "M"
+ },
+ "valor": 750.0,
+ "pago_em": "2026-11-09T22:58",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 750,00",
+  "chave": "(83) 98388-4209"
+ },
+ "permitidos": {
+  "chave": [
+   "83983884209"
+  ],
+  "conta": [
+   "AUR-0026-0401506-3"
+  ],
+  "telefone_vitima": [
+   "84989368416"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.889.197-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

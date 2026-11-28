@@ -1,0 +1,60 @@
+{
+ "id": "BO-0055",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Adriana Silva Araújo",
+  "genero": "F"
+ },
+ "valor": 380.0,
+ "pago_em": "2026-10-27T18:34",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-10-28",
+ "estilo": [
+  "formal",
+  "hora_aproximada"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "banco": "bc serra",
+  "nome": "TATIANE C. NASCIMENTO",
+  "valor": "R$ 380"
+ },
+ "frases_golpista": [
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "tatiane.ofertas5@caixapostal.com"
+  ],
+  "conta": [
+   "SER-0017-0033283-4"
+  ],
+  "cpf": [
+   "***.642.757-**"
+  ],
+  "telefone_vitima": [
+   "81995493572"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 380,00\nData: 27/10/2026 18:34\nRecebedor: TATIANE COSTA NASCIMENTO\nCPF/CNPJ: ***.642.757-**\nInstituição: Banco Serra\nChave: tatiane.ofertas5@caixapostal.com\nE2E: E99000002202610271834HRPWNDG6PW1"
+  }
+ ]
+}

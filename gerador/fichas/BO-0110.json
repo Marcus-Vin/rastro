@@ -1,0 +1,60 @@
+{
+ "id": "BO-0110",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Wagner Medeiros Almeida",
+  "genero": "M"
+ },
+ "valor": 4250.0,
+ "pago_em": "2026-11-05T20:29",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-11-10",
+ "estilo": [
+  "erros_digitacao",
+  "giria"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "conta": "bco serra ag 1 cc 256228-8",
+  "valor": "R$ 4.250,00"
+ },
+ "frases_golpista": [
+  "detectamos uma compra suspeita no seu cartão",
+  "não desligue, estou com o setor de fraudes na linha"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "115a3d47-06e9-d76d-442e-8a6819e434f6"
+  ],
+  "conta": [
+   "SER-0001-0256228-8"
+  ],
+  "cpf": [
+   "***.602.131-**"
+  ],
+  "telefone_vitima": [
+   "83990638860"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 4.250,00\nPara: ALINE PINTO CORREIA\nBANCO SERRA\nAgência: 0001 Conta: 0256228-8\n05/11/2026 20:29\nID da transação: E990000012026110520293QQYMQZ9YCZ"
+  }
+ ]
+}

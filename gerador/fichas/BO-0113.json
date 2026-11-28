@@ -1,0 +1,63 @@
+{
+ "id": "BO-0113",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Roberto Monteiro Carvalho",
+  "genero": "M"
+ },
+ "valor": 80.0,
+ "pago_em": "2026-10-26T15:54",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-10-29",
+ "estilo": [
+  "giria"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "karina.ofertas55@caixapostal.com",
+  "nome": "K. L. FARIAS",
+  "banco": "Banco Serra",
+  "valor": "R$ 80,00"
+ },
+ "frases_golpista": [
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "karina.ofertas55@caixapostal.com"
+  ],
+  "conta": [
+   "SER-0017-0555471-4"
+  ],
+  "cpf": [
+   "***.918.266-**"
+  ],
+  "telefone_vitima": [
+   "83982676997"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "todo mundo do grupo já sacou hoje"
+   ]
+  }
+ ]
+}

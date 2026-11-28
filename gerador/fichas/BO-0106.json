@@ -1,0 +1,54 @@
+{
+ "id": "BO-0106",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Jorge Teixeira Rodrigues",
+  "genero": "M"
+ },
+ "valor": 210.0,
+ "pago_em": "2026-10-09T20:40",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-10-19",
+ "estilo": [
+  "curto"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "conta": "ag 4 conta 930734-3",
+  "nome": "J. D. OLIVEIRA",
+  "valor": "210 reais"
+ },
+ "frases_golpista": [
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "joana.9625@caixapostal.com"
+  ],
+  "conta": [
+   "AUR-0004-0930734-3"
+  ],
+  "cpf": [
+   "***.926.287-**"
+  ],
+  "telefone_vitima": [
+   "83981404193"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

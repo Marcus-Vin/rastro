@@ -1,0 +1,45 @@
+{
+ "id": "MED-0086",
+ "tipo": "contestacao",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Gustavo Rodrigues Souza",
+  "genero": "M"
+ },
+ "valor": 101.85,
+ "pago_em": "2026-09-25T20:46",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "101,85"
+ },
+ "permitidos": {
+  "chave": [
+   "83983887697"
+  ],
+  "conta": [
+   "SER-0027-0734677-8"
+  ],
+  "telefone_vitima": [
+   "81996486996"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.501.271-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

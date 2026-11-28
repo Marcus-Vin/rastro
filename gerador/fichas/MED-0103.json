@@ -1,0 +1,49 @@
+{
+ "id": "MED-0103",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Patrícia Medeiros Melo",
+  "genero": "F"
+ },
+ "valor": 1000.0,
+ "pago_em": "2026-11-18T16:54",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 1.000",
+  "nome": "Mariana"
+ },
+ "permitidos": {
+  "chave": [
+   "83994536202"
+  ],
+  "conta": [
+   "LIT-0020-0390801-1"
+  ],
+  "telefone_vitima": [
+   "83998521517"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.720.670-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

@@ -1,0 +1,46 @@
+{
+ "id": "MED-0089",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Roberto Costa Teixeira",
+  "genero": "M"
+ },
+ "valor": 4060.0,
+ "pago_em": "2026-11-13T19:02",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 4.060,00",
+  "nome": "severino freitas nascimento"
+ },
+ "permitidos": {
+  "chave": [
+   "81994684374"
+  ],
+  "conta": [
+   "LIT-0030-0602265-4"
+  ],
+  "telefone_vitima": [
+   "83985619397"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.869.645-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

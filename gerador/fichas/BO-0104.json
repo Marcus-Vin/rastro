@@ -1,0 +1,63 @@
+{
+ "id": "BO-0104",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Luciana Medeiros Oliveira",
+  "genero": "F"
+ },
+ "valor": 1040.0,
+ "pago_em": "2026-10-16T16:24",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-10-17",
+ "estilo": [
+  "longo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "gustavo.pix45 @ correio.net",
+  "banco": "Banco Serra",
+  "valor": "R$ 1040",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "faz a reserva hoje que eu bloqueio a data"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "gustavo.pix45@correio.net"
+  ],
+  "conta": [
+   "SER-0003-0292605-3"
+  ],
+  "cpf": [
+   "***.752.168-**"
+  ],
+  "telefone_vitima": [
+   "83990179519"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "metade agora e metade na entrega das chaves"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "id": "MED-0013",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Wagner Medeiros Almeida",
+  "genero": "M"
+ },
+ "valor": 4250.0,
+ "pago_em": "2026-11-05T20:29",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "4250 reais",
+  "nome": "A. P. CORREIA"
+ },
+ "permitidos": {
+  "chave": [
+   "115a3d47-06e9-d76d-442e-8a6819e434f6"
+  ],
+  "conta": [
+   "SER-0001-0256228-8"
+  ],
+  "telefone_vitima": [
+   "83990638860"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.602.131-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

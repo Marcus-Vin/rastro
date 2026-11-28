@@ -1,0 +1,56 @@
+{
+ "id": "BO-0117",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Priscila Farias Araújo",
+  "genero": "F"
+ },
+ "valor": 980.0,
+ "pago_em": "2026-11-21T16:54",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Cabedelo",
+ "registrado_em": "2026-11-28",
+ "estilo": [
+  "hora_aproximada",
+  "formal"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "83991234568",
+  "nome": "FERNANDA C RAMOS",
+  "banco": "banco litoral",
+  "valor": "R$ 980"
+ },
+ "frases_golpista": [
+  "metade agora e metade na entrega das chaves"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83991234568"
+  ],
+  "conta": [
+   "LIT-0006-0071839-0"
+  ],
+  "cpf": [
+   "***.640.233-**"
+  ],
+  "telefone_vitima": [
+   "83996200094"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

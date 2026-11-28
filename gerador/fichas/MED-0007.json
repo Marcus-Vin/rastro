@@ -1,0 +1,45 @@
+{
+ "id": "MED-0007",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Mateus Cavalcanti Costa",
+  "genero": "M"
+ },
+ "valor": 220.0,
+ "pago_em": "2026-11-22T12:18",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "220 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "tatiane.ofertas5@caixapostal.com"
+  ],
+  "conta": [
+   "SER-0017-0033283-4"
+  ],
+  "telefone_vitima": [
+   "84990014174"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.642.757-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

@@ -1,0 +1,60 @@
+{
+ "id": "BO-0086",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Adriana Dias Costa",
+  "genero": "F"
+ },
+ "valor": 110.0,
+ "pago_em": "2026-10-22T18:20",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Cabedelo",
+ "registrado_em": "2026-10-27",
+ "estilo": [
+  "formal"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "tatiane.ofertas5@caixapostal.com",
+  "nome": "Tatiane Costa Nascimento",
+  "banco": "Banco Serra",
+  "valor": "R$ 110,00"
+ },
+ "frases_golpista": [
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "tatiane.ofertas5@caixapostal.com"
+  ],
+  "conta": [
+   "SER-0017-0033283-4"
+  ],
+  "cpf": [
+   "***.642.757-**"
+  ],
+  "telefone_vitima": [
+   "83999307956"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 22/10/2026 18:20\nValor: R$ 110,00\nDestino: TATIANE COSTA NASCIMENTO\nCPF: ***.642.757-**\nInstituição: BANCO SERRA\nChave Pix: tatiane.ofertas5@caixapostal.com\nID: E99000001202610221820N6MKY27R99S"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "id": "MED-0053",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "José Ribeiro Costa",
+  "genero": "M"
+ },
+ "valor": 2160.0,
+ "pago_em": "2026-10-08T13:06",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "2160 reais",
+  "nome": "R. N. LIMA"
+ },
+ "permitidos": {
+  "chave": [
+   "08f0ec3b-611c-e71d-a182-46f850271622"
+  ],
+  "conta": [
+   "AUR-0022-0959032-5"
+  ],
+  "telefone_vitima": [
+   "84993262893"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.169.764-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

@@ -1,0 +1,61 @@
+{
+ "id": "BO-0017",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Roberto Costa Teixeira",
+  "genero": "M"
+ },
+ "valor": 4060.0,
+ "pago_em": "2026-11-13T19:02",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-11-20",
+ "estilo": [
+  "curto",
+  "formal"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "conta": "agência 0030 conta 0602265-4",
+  "nome": "Severino Nascimento",
+  "valor": "4060 reais"
+ },
+ "frases_golpista": [
+  "detectamos uma compra suspeita no seu cartão",
+  "é um procedimento padrão de segurança"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "81994684374"
+  ],
+  "conta": [
+   "LIT-0030-0602265-4"
+  ],
+  "cpf": [
+   "***.869.645-**"
+  ],
+  "telefone_vitima": [
+   "83985619397"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 4.060,00\nPara: SEVERINO FREITAS NASCIMENTO\nBANCO LITORAL\nAgência: 0030 Conta: 0602265-4\n13/11/2026 19:02\nID da transação: E99000002202611131902FUNM5AMZLH1"
+  }
+ ]
+}

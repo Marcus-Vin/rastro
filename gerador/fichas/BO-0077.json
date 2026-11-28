@@ -1,0 +1,58 @@
+{
+ "id": "BO-0077",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Nelson Cavalcanti Moura",
+  "genero": "M"
+ },
+ "valor": 2310.0,
+ "pago_em": "2026-09-24T19:26",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-09-29",
+ "estilo": [
+  "curto",
+  "erros_digitacao"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "rafael.oficial15@correio.net",
+  "nome": "RAFAEL R OLIVEIRA",
+  "banco": "litoral",
+  "valor": "R$ 2310",
+  "telefone_vitima": "(83) 99238-7419",
+  "sac_banco_vitima": "0800 701 1100"
+ },
+ "frases_golpista": [
+  "pra sacar precisa pagar o imposto da operação antes"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "rafael.oficial15@correio.net"
+  ],
+  "conta": [
+   "LIT-0001-0043097-3"
+  ],
+  "cpf": [
+   "***.495.934-**"
+  ],
+  "telefone_vitima": [
+   "83992387419"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

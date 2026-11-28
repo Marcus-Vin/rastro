@@ -1,0 +1,57 @@
+{
+ "id": "BO-0119",
+ "tipo": "bo",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "videogame com dois controles",
+  "preco_anunciado": 1500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Wagner Carvalho Melo",
+  "genero": "M"
+ },
+ "valor": 830.0,
+ "pago_em": "2026-09-13T16:22",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-09-20",
+ "estilo": [
+  "longo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "nome": "MATEUS CAVALCANTI PEREIRA",
+  "banco": "Banco Aurora",
+  "valor": "830 reais"
+ },
+ "frases_golpista": [
+  "faz o pix que amanhã cedo eu te entrego"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83981711409"
+  ],
+  "conta": [
+   "AUR-0018-0141556-0"
+  ],
+  "cpf": [
+   "***.371.377-**"
+  ],
+  "telefone_vitima": [
+   "83994257755"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

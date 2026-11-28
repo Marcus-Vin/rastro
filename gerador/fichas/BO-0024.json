@@ -1,0 +1,61 @@
+{
+ "id": "BO-0024",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "José Rodrigues Cavalcanti",
+  "genero": "M"
+ },
+ "valor": 330.0,
+ "pago_em": "2026-11-23T14:11",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Cristo Redentor",
+ "registrado_em": "2026-11-27",
+ "estilo": [
+  "formal",
+  "erros_digitacao"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "banco": "bc serra",
+  "nome": "TATIANE C NASCIMENTO",
+  "valor": "R$ 330"
+ },
+ "frases_golpista": [
+  "falta só a última tarefa premium pra liberar tudo",
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "tatiane.ofertas5@caixapostal.com"
+  ],
+  "conta": [
+   "SER-0017-0033283-4"
+  ],
+  "cpf": [
+   "***.642.757-**"
+  ],
+  "telefone_vitima": [
+   "83984633092"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 330,00\nData: 23/11/2026 14:11\nRecebedor: TATIANE COSTA NASCIMENTO\nCPF/CNPJ: ***.642.757-**\nInstituição: Banco Serra\nChave: tatiane.ofertas5@caixapostal.com\nE2E: E990000012026112314119S847R0JS12"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "id": "BO-0032",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Roberto Araújo Dias",
+  "genero": "M"
+ },
+ "valor": 2850.0,
+ "pago_em": "2026-10-15T20:57",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Cristo Redentor",
+ "registrado_em": "2026-10-18",
+ "estilo": [
+  "giria"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "rafael.oficial15@correio.net",
+  "nome": "RAFAEL R. OLIVEIRA",
+  "banco": "banco litoral",
+  "valor": "R$ 2.850,00"
+ },
+ "frases_golpista": [
+  "rendimento garantido de 5% ao dia"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "rafael.oficial15@correio.net"
+  ],
+  "conta": [
+   "LIT-0001-0043097-3"
+  ],
+  "cpf": [
+   "***.495.934-**"
+  ],
+  "telefone_vitima": [
+   "83985815345"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "quanto mais você coloca, mais o robô rende"
+   ]
+  }
+ ]
+}

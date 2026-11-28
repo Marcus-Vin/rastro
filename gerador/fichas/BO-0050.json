@@ -1,0 +1,64 @@
+{
+ "id": "BO-0050",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Fabiana Pereira Souza",
+  "genero": "F"
+ },
+ "valor": 2300.0,
+ "pago_em": "2026-09-25T11:02",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Tambaú",
+ "registrado_em": "2026-09-25",
+ "estilo": [
+  "giria",
+  "hora_aproximada"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "08f0ec3b-611c-e71d-a182-46f850271622",
+  "nome": "ROBERTO N LIMA",
+  "banco": "bc aurora",
+  "valor": "R$ 2300",
+  "telefone_vitima": "83 9 9376 9181",
+  "sac_banco_vitima": "0800 733 2200"
+ },
+ "frases_golpista": [
+  "não desligue, estou com o setor de fraudes na linha",
+  "precisamos transferir seu saldo para uma conta segura"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "08f0ec3b-611c-e71d-a182-46f850271622"
+  ],
+  "conta": [
+   "AUR-0022-0959032-5"
+  ],
+  "cpf": [
+   "***.169.764-**"
+  ],
+  "telefone_vitima": [
+   "83993769181"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 25/09/2026 11:02\nValor: R$ 2.300,00\nDestino: ROBERTO NASCIMENTO LIMA\nCPF: ***.169.764-**\nInstituição: BANCO AURORA\nChave Pix: 08f0ec3b-611c-e71d-a182-46f850271622\nID: E99000003202609251102HP0U6PBFYP2"
+  }
+ ]
+}

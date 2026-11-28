@@ -1,0 +1,46 @@
+{
+ "id": "MED-0034",
+ "tipo": "contestacao",
+ "golpe": "falso_investimento",
+ "rede": null,
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Wagner Nascimento Farias",
+  "genero": "M"
+ },
+ "valor": 2710.0,
+ "pago_em": "2026-11-21T20:30",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 2.710",
+  "nome": "joana souza ribeiro"
+ },
+ "permitidos": {
+  "chave": [
+   "f43c2d25-607b-1ce5-c0f6-2428832a3c5c"
+  ],
+  "conta": [
+   "LIT-0004-0352837-9"
+  ],
+  "telefone_vitima": [
+   "83992544368"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.365.630-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

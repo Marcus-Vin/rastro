@@ -1,0 +1,64 @@
+{
+ "id": "BO-0072",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Vanessa Pereira Lima",
+  "genero": "F"
+ },
+ "valor": 800.0,
+ "pago_em": "2026-10-16T14:14",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-10-17",
+ "estilo": [
+  "formal"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "banco": "bco litoral",
+  "nome": "VANESSA MONTEIRO RODRIGUES",
+  "valor": "800 reais",
+  "telefone_vitima": "81 9 8133 9281",
+  "sac_banco_vitima": "0800 721 0000"
+ },
+ "frases_golpista": [
+  "pra sacar precisa pagar o imposto da operação antes"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "f48cec78-7265-f93a-37bc-1b99d2b193d1"
+  ],
+  "conta": [
+   "LIT-0012-0959082-2"
+  ],
+  "cpf": [
+   "***.965.666-**"
+  ],
+  "telefone_vitima": [
+   "81981339281"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "rendimento garantido de 5% ao dia"
+   ]
+  }
+ ]
+}

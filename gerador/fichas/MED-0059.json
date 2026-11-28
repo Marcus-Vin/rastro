@@ -1,0 +1,45 @@
+{
+ "id": "MED-0059",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Débora Gomes Araújo",
+  "genero": "F"
+ },
+ "valor": 180.0,
+ "pago_em": "2026-11-07T16:14",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "180 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "tatiane.ofertas5@caixapostal.com"
+  ],
+  "conta": [
+   "SER-0017-0033283-4"
+  ],
+  "telefone_vitima": [
+   "83991011131"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.642.757-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

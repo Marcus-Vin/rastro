@@ -1,0 +1,48 @@
+{
+ "id": "MED-0014",
+ "tipo": "contestacao",
+ "golpe": "desacordo_comercial",
+ "rede": null,
+ "historia": {
+  "produto": "ventilador",
+  "loja": "JOSE CARLOS ARAUJO"
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Isabela Dias Rocha",
+  "genero": "F"
+ },
+ "valor": 240.0,
+ "pago_em": "2026-10-22T21:22",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 240"
+ },
+ "permitidos": {
+  "chave": [
+   "jose.negocios82@correio.net"
+  ],
+  "conta": [
+   "AUR-0029-0749257-2"
+  ],
+  "telefone_vitima": [
+   "84984616203"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.480.233-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

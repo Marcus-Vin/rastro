@@ -1,0 +1,46 @@
+{
+ "id": "MED-0088",
+ "tipo": "contestacao",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Camila Brito Santos",
+  "genero": "F"
+ },
+ "valor": 49.8,
+ "pago_em": "2026-10-11T18:03",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 49,80",
+  "nome": "Paulo Rodrigues"
+ },
+ "permitidos": {
+  "chave": [
+   "paulo.pix10@correio.net"
+  ],
+  "conta": [
+   "AUR-0026-0297921-4"
+  ],
+  "telefone_vitima": [
+   "83996757062"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.560.715-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

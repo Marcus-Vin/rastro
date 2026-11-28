@@ -1,0 +1,64 @@
+{
+ "id": "BO-0085",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Aline Teixeira Vieira",
+  "genero": "F"
+ },
+ "valor": 1070.0,
+ "pago_em": "2026-10-08T16:11",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-10-11",
+ "estilo": [
+  "erros_digitacao"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "(84) 99758-3529",
+  "banco": "serra",
+  "valor": "R$ 1.040,00",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "a casa tem vista pro mar, só mais uma data livre",
+  "faz a reserva hoje que eu bloqueio a data"
+ ],
+ "erro_corrigido_pelo_comprovante": {
+  "campo": "valor",
+  "escrito_no_texto": "1040.0"
+ },
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "84997583529"
+  ],
+  "conta": [
+   "SER-0028-0452602-0"
+  ],
+  "cpf": [
+   "***.426.766-**"
+  ],
+  "telefone_vitima": [
+   "83982977788"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 08/10/2026 16:11\nValor: R$ 1.070,00\nDestino: BRUNO RODRIGUES MEDEIROS\nCPF: ***.426.766-**\nInstituição: BANCO SERRA\nChave Pix: 84997583529\nID: E990000032026100816110FJZWSA0V3C"
+  }
+ ]
+}

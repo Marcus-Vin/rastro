@@ -1,0 +1,60 @@
+{
+ "id": "BO-0030",
+ "tipo": "bo",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "celular top de linha",
+  "preco_anunciado": 1900
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Paulo Farias Carvalho",
+  "genero": "M"
+ },
+ "valor": 830.0,
+ "pago_em": "2026-09-04T13:59",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-09-05",
+ "estilo": [
+  "giria"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "tatiane.oficial91@caixapostal.com",
+  "nome": "Tatiane Ribeiro Oliveira",
+  "banco": "banco litoral",
+  "valor": "830 reais",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "só consigo mostrar depois do sinal, to viajando",
+  "preço baixo pq preciso vender rapido"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "tatiane.oficial91@caixapostal.com"
+  ],
+  "conta": [
+   "LIT-0018-0463744-7"
+  ],
+  "cpf": [
+   "***.974.355-**"
+  ],
+  "telefone_vitima": [
+   "83985283556"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

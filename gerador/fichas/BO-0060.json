@@ -1,0 +1,60 @@
+{
+ "id": "BO-0060",
+ "tipo": "bo",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Karina Rocha Cavalcanti",
+  "genero": "F"
+ },
+ "valor": 390.0,
+ "pago_em": "2026-10-06T13:42",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Tambaú",
+ "registrado_em": "2026-10-16",
+ "estilo": [
+  "minusculo",
+  "curto"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "b77a5210-d36d-caeb-3d3a-c6ca9ae792ef",
+  "banco": "bc serra",
+  "valor": "390 reais"
+ },
+ "frases_golpista": [
+  "os ingressos são originais, comprei e não vou poder ir"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "b77a5210-d36d-caeb-3d3a-c6ca9ae792ef"
+  ],
+  "conta": [
+   "SER-0014-0043131-2"
+  ],
+  "cpf": [
+   "***.366.621-**"
+  ],
+  "telefone_vitima": [
+   "83990248990"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 390,00\nPara: CARLOS SILVA FARIAS\nBANCO SERRA\nAgência: 0014 Conta: 0043131-2\n06/10/2026 13:42\nID da transação: E99000001202610061342QMQNYXHGF2K"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": "BO-0056",
+ "tipo": "bo",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Wagner Vieira Araújo",
+  "genero": "M"
+ },
+ "valor": 96.01,
+ "pago_em": "2026-10-04T11:34",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-10-14",
+ "estilo": [
+  "longo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "83983383449",
+  "nome": "IGOR R. CORREIA",
+  "banco": "bco litoral",
+  "valor": "R$ 96,01"
+ },
+ "frases_golpista": [
+  "o prazo para pagamento vence hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83983383449"
+  ],
+  "conta": [
+   "LIT-0014-0203982-8"
+  ],
+  "cpf": [
+   "***.459.737-**"
+  ],
+  "telefone_vitima": [
+   "83983875490"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "após o pagamento a entrega é feita em 24 horas",
+    "83983383449"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "BO-0026",
+ "tipo": "bo",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Renata Vieira Dias",
+  "genero": "F"
+ },
+ "valor": 310.0,
+ "pago_em": "2026-09-08T20:43",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-09-13",
+ "estilo": [
+  "longo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "nome": "ROSANGELA P BATISTA",
+  "banco": "aurora",
+  "valor": "R$ 210,00"
+ },
+ "frases_golpista": [
+  "mando o ingresso por email assim que cair o pix"
+ ],
+ "erro_corrigido_pelo_comprovante": {
+  "campo": "valor",
+  "escrito_no_texto": "210.0"
+ },
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "rosangela.vendas64@correio.net"
+  ],
+  "conta": [
+   "AUR-0010-0494826-7"
+  ],
+  "cpf": [
+   "***.196.913-**"
+  ],
+  "telefone_vitima": [
+   "83985623327"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 310,00\nData: 08/09/2026 20:43\nRecebedor: ROSANGELA PINTO BATISTA\nCPF/CNPJ: ***.196.913-**\nInstituição: Banco Aurora\nChave: rosangela.vendas64@correio.net\nE2E: E99000001202609082043URYYQ7SKT8A"
+  }
+ ]
+}

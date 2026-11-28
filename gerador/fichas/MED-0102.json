@@ -1,0 +1,46 @@
+{
+ "id": "MED-0102",
+ "tipo": "contestacao",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Wagner Vieira Araújo",
+  "genero": "M"
+ },
+ "valor": 96.01,
+ "pago_em": "2026-10-04T11:34",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "96,01",
+  "nome": "Igor"
+ },
+ "permitidos": {
+  "chave": [
+   "83983383449"
+  ],
+  "conta": [
+   "LIT-0014-0203982-8"
+  ],
+  "telefone_vitima": [
+   "83983875490"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.459.737-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

@@ -1,0 +1,46 @@
+{
+ "id": "MED-0073",
+ "tipo": "contestacao",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Priscila Freitas Cavalcanti",
+  "genero": "F"
+ },
+ "valor": 240.0,
+ "pago_em": "2026-09-13T22:30",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "240 reais",
+  "nome": "Karina Cavalcanti Costa"
+ },
+ "permitidos": {
+  "chave": [
+   "83990306629"
+  ],
+  "conta": [
+   "SER-0016-0750938-6"
+  ],
+  "telefone_vitima": [
+   "83994056498"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.862.228-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

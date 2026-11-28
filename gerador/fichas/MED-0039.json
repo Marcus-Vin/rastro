@@ -1,0 +1,45 @@
+{
+ "id": "MED-0039",
+ "tipo": "contestacao",
+ "golpe": "falso_investimento",
+ "rede": null,
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Rosângela Gomes Medeiros",
+  "genero": "F"
+ },
+ "valor": 520.0,
+ "pago_em": "2026-09-14T13:18",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "520 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "84990112900"
+  ],
+  "conta": [
+   "SER-0002-0181538-0"
+  ],
+  "telefone_vitima": [
+   "83995938315"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.669.729-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

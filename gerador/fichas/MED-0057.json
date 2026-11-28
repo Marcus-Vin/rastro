@@ -1,0 +1,46 @@
+{
+ "id": "MED-0057",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Renata Farias Almeida",
+  "genero": "F"
+ },
+ "valor": 3130.0,
+ "pago_em": "2026-09-29T12:21",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "3130 reais",
+  "chave": "aline.ofertas19 @ caixapostal.com"
+ },
+ "permitidos": {
+  "chave": [
+   "aline.ofertas19@caixapostal.com"
+  ],
+  "conta": [
+   "LIT-0026-0032464-7"
+  ],
+  "telefone_vitima": [
+   "81991949091"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.449.261-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

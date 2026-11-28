@@ -1,0 +1,56 @@
+{
+ "id": "BO-0115",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Natália Melo Cavalcanti",
+  "genero": "F"
+ },
+ "valor": 360.0,
+ "pago_em": "2026-10-29T11:52",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-10-30",
+ "estilo": [
+  "formal",
+  "longo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "nome": "TATIANE C NASCIMENTO",
+  "banco": "bc serra",
+  "valor": "R$ 360"
+ },
+ "frases_golpista": [
+  "pra liberar o saque precisa pagar a taxa de ativação da conta",
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "tatiane.ofertas5@caixapostal.com"
+  ],
+  "conta": [
+   "SER-0017-0033283-4"
+  ],
+  "cpf": [
+   "***.642.757-**"
+  ],
+  "telefone_vitima": [
+   "84999024014"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

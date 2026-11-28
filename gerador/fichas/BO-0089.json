@@ -1,0 +1,62 @@
+{
+ "id": "BO-0089",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Luiz Rocha Almeida",
+  "genero": "M"
+ },
+ "valor": 420.0,
+ "pago_em": "2026-09-08T16:26",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-09-15",
+ "estilo": [
+  "giria",
+  "hora_aproximada"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "+55 81 98146-1587",
+  "nome": "NATALIA B. DIAS",
+  "banco": "bco litoral",
+  "valor": "R$ 420",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "metade agora e metade na entrega das chaves"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "81981461587"
+  ],
+  "conta": [
+   "LIT-0025-0148973-4"
+  ],
+  "cpf": [
+   "***.731.524-**"
+  ],
+  "telefone_vitima": [
+   "84994563989"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 420,00\nPara: NATALIA BARBOSA DIAS\nBANCO LITORAL\nAgência: 0025 Conta: 0148973-4\n08/09/2026 16:26\nID da transação: E99000001202609081626PL5NY51UY8P"
+  }
+ ]
+}

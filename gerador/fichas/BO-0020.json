@@ -1,0 +1,58 @@
+{
+ "id": "BO-0020",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Rosângela Farias Silva",
+  "genero": "F"
+ },
+ "valor": 130.0,
+ "pago_em": "2026-10-07T09:23",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-10-12",
+ "estilo": [
+  "minusculo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "conta": "aurora ag 4 cc 930734-3",
+  "valor": "R$ 130,00"
+ },
+ "frases_golpista": [
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "joana.9625@caixapostal.com"
+  ],
+  "conta": [
+   "AUR-0004-0930734-3"
+  ],
+  "cpf": [
+   "***.926.287-**"
+  ],
+  "telefone_vitima": [
+   "83990615127"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 07/10/2026 09:23\nValor: R$ 130,00\nDestino: JOANA DIAS OLIVEIRA\nCPF: ***.926.287-**\nInstituição: BANCO AURORA\nChave Pix: joana.9625@caixapostal.com\nID: E9900000120261007092378SZ2FQPRNP"
+  }
+ ]
+}

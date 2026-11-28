@@ -1,0 +1,49 @@
+{
+ "id": "MED-0098",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "celular top de linha",
+  "preco_anunciado": 1900
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Mateus Costa Vieira",
+  "genero": "M"
+ },
+ "valor": 960.0,
+ "pago_em": "2026-11-11T19:20",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 960",
+  "nome": "claudia dias rocha"
+ },
+ "permitidos": {
+  "chave": [
+   "83995797248"
+  ],
+  "conta": [
+   "AUR-0001-0780147-0"
+  ],
+  "telefone_vitima": [
+   "84997985133"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.441.770-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

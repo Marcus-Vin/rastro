@@ -1,0 +1,54 @@
+{
+ "id": "BO-0116",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Fabiana Costa Barbosa",
+  "genero": "F"
+ },
+ "valor": 260.0,
+ "pago_em": "2026-10-03T21:49",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Tambaú",
+ "registrado_em": "2026-10-13",
+ "estilo": [
+  "longo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "Karina.ofertas55@caixapostal.com",
+  "nome": "Karina",
+  "valor": "R$ 260"
+ },
+ "frases_golpista": [
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "karina.ofertas55@caixapostal.com"
+  ],
+  "conta": [
+   "SER-0017-0555471-4"
+  ],
+  "cpf": [
+   "***.918.266-**"
+  ],
+  "telefone_vitima": [
+   "83997308993"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

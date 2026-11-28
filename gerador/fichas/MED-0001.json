@@ -1,0 +1,45 @@
+{
+ "id": "MED-0001",
+ "tipo": "contestacao",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Edson Farias Medeiros",
+  "genero": "M"
+ },
+ "valor": 1290.0,
+ "pago_em": "2026-11-21T14:36",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 1290"
+ },
+ "permitidos": {
+  "chave": [
+   "83988859163"
+  ],
+  "conta": [
+   "LIT-0029-0683318-7"
+  ],
+  "telefone_vitima": [
+   "83991566769"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.629.716-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

@@ -1,0 +1,64 @@
+{
+ "id": "BO-0064",
+ "tipo": "bo",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Sérgio Ribeiro Nascimento",
+  "genero": "M"
+ },
+ "valor": 125.73,
+ "pago_em": "2026-09-11T16:48",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-09-14",
+ "estilo": [
+  "minusculo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "+55 84 99248-4281",
+  "nome": "edson rodrigues brito",
+  "banco": "banco serra",
+  "valor": "R$ 125,73"
+ },
+ "frases_golpista": [
+  "sua encomenda está retida, pague a taxa de liberação"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "84992484281"
+  ],
+  "conta": [
+   "SER-0021-0346863-7"
+  ],
+  "cpf": [
+   "***.764.815-**"
+  ],
+  "telefone_vitima": [
+   "83984512980"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "o prazo para pagamento vence hoje",
+    "+55 84 99248-4281"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "MED-0052",
+ "tipo": "contestacao",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Natália Rodrigues Correia",
+  "genero": "F"
+ },
+ "valor": 2610.0,
+ "pago_em": "2026-09-26T16:46",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 2610"
+ },
+ "permitidos": {
+  "chave": [
+   "rafael.oficial15@correio.net"
+  ],
+  "conta": [
+   "LIT-0001-0043097-3"
+  ],
+  "telefone_vitima": [
+   "81987939961"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.495.934-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

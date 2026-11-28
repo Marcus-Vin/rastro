@@ -1,0 +1,49 @@
+{
+ "id": "MED-0099",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Aline Melo Rodrigues",
+  "genero": "F"
+ },
+ "valor": 760.0,
+ "pago_em": "2026-11-09T14:59",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 760,00",
+  "chave": "+55 83 98388-4209"
+ },
+ "permitidos": {
+  "chave": [
+   "83983884209"
+  ],
+  "conta": [
+   "AUR-0026-0401506-3"
+  ],
+  "telefone_vitima": [
+   "83994981558"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.889.197-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

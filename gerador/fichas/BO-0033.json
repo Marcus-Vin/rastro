@@ -1,0 +1,56 @@
+{
+ "id": "BO-0033",
+ "tipo": "bo",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Simone Lima Costa",
+  "genero": "F"
+ },
+ "valor": 750.0,
+ "pago_em": "2026-10-03T15:04",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Tambaú",
+ "registrado_em": "2026-10-04",
+ "estilo": [
+  "giria"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "MARCOS.INGRESSOS@MAIL.COM",
+  "banco": "Banco Serra",
+  "nome": "MARCOS LIMA",
+  "cpf": "***.987.654-**",
+  "valor": "R$ 750"
+ },
+ "frases_golpista": [
+  "os ingressos são originais, comprei e não vou poder ir"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "marcos.ingressos@mail.com"
+  ],
+  "conta": [
+   "SER-0002-0054410-6"
+  ],
+  "cpf": [
+   "***.987.654-**"
+  ],
+  "telefone_vitima": [
+   "83998256137"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

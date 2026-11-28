@@ -1,0 +1,56 @@
+{
+ "id": "BO-0034",
+ "tipo": "bo",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Fabiana Pinto Rocha",
+  "genero": "F"
+ },
+ "valor": 770.0,
+ "pago_em": "2026-11-10T12:56",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "Delegacia de Crimes Cibernéticos",
+ "registrado_em": "2026-11-15",
+ "estilo": [
+  "hora_aproximada"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "81987106540",
+  "nome": "SANDRA R SANTOS",
+  "banco": "aurora",
+  "valor": "R$ 770,00"
+ },
+ "frases_golpista": [
+  "os ingressos são originais, comprei e não vou poder ir",
+  "mando o ingresso por email assim que cair o pix"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "81987106540"
+  ],
+  "conta": [
+   "AUR-0029-0197645-1"
+  ],
+  "cpf": [
+   "***.645.580-**"
+  ],
+  "telefone_vitima": [
+   "83990542280"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

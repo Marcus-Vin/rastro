@@ -1,0 +1,45 @@
+{
+ "id": "MED-0040",
+ "tipo": "contestacao",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Sérgio Ribeiro Nascimento",
+  "genero": "M"
+ },
+ "valor": 125.73,
+ "pago_em": "2026-09-11T16:48",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 125,73"
+ },
+ "permitidos": {
+  "chave": [
+   "84992484281"
+  ],
+  "conta": [
+   "SER-0021-0346863-7"
+  ],
+  "telefone_vitima": [
+   "83984512980"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.764.815-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

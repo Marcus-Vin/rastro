@@ -1,0 +1,45 @@
+{
+ "id": "MED-0045",
+ "tipo": "contestacao",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Daniela Brito Rocha",
+  "genero": "F"
+ },
+ "valor": 1760.0,
+ "pago_em": "2026-11-11T20:48",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "1760 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "f48cec78-7265-f93a-37bc-1b99d2b193d1"
+  ],
+  "conta": [
+   "LIT-0012-0959082-2"
+  ],
+  "telefone_vitima": [
+   "81991047871"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.965.666-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

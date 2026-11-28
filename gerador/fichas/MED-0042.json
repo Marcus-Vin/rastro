@@ -1,0 +1,49 @@
+{
+ "id": "MED-0042",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "videogame com dois controles",
+  "preco_anunciado": 1500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Leonardo Brito Silva",
+  "genero": "M"
+ },
+ "valor": 1000.0,
+ "pago_em": "2026-10-27T09:53",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "1000 reais",
+  "nome": "Eduardo Dias Medeiros"
+ },
+ "permitidos": {
+  "chave": [
+   "eduardo.pix39@caixapostal.com"
+  ],
+  "conta": [
+   "SER-0001-0769624-6"
+  ],
+  "telefone_vitima": [
+   "84981498533"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.705.943-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

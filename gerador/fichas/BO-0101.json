@@ -1,0 +1,64 @@
+{
+ "id": "BO-0101",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Natália Carvalho Correia",
+  "genero": "F"
+ },
+ "valor": 120.0,
+ "pago_em": "2026-10-29T10:02",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-10-30",
+ "estilo": [
+  "longo",
+  "curto"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "TATIANE.OFERTAS5@CAIXAPOSTAL.COM",
+  "nome": "Tatiane",
+  "banco": "bco serra",
+  "valor": "120 reais",
+  "telefone_vitima": "(84) 99153-9195",
+  "sac_banco_vitima": "0800 701 1100"
+ },
+ "frases_golpista": [
+  "falta só a última tarefa premium pra liberar tudo",
+  "pra liberar o saque precisa pagar a taxa de ativação da conta"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "tatiane.ofertas5@caixapostal.com"
+  ],
+  "conta": [
+   "SER-0017-0033283-4"
+  ],
+  "cpf": [
+   "***.642.757-**"
+  ],
+  "telefone_vitima": [
+   "84991539195"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 120,00\nPara: TATIANE COSTA NASCIMENTO\nBANCO SERRA\nAgência: 0017 Conta: 0033283-4\n29/10/2026 10:02\nID da transação: E990000012026102910027ZH7LJ07DSA"
+  }
+ ]
+}

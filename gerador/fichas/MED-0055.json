@@ -1,0 +1,45 @@
+{
+ "id": "MED-0055",
+ "tipo": "contestacao",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Antônio Batista Correia",
+  "genero": "M"
+ },
+ "valor": 1450.0,
+ "pago_em": "2026-10-02T14:13",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 1.450"
+ },
+ "permitidos": {
+  "chave": [
+   "84982630290"
+  ],
+  "conta": [
+   "SER-0027-0983662-2"
+  ],
+  "telefone_vitima": [
+   "84988246392"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.435.673-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

@@ -1,0 +1,49 @@
+{
+ "id": "MED-0113",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "celular top de linha",
+  "preco_anunciado": 1900
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Karina Melo Santos",
+  "genero": "F"
+ },
+ "valor": 800.0,
+ "pago_em": "2026-11-06T14:57",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "800 reais",
+  "nome": "Juliana Teixeira"
+ },
+ "permitidos": {
+  "chave": [
+   "c7ec02e5-f2a2-5212-efce-f3c4647d7e4a"
+  ],
+  "conta": [
+   "SER-0012-0763615-2"
+  ],
+  "telefone_vitima": [
+   "83990910039"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.403.822-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

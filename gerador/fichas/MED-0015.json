@@ -1,0 +1,46 @@
+{
+ "id": "MED-0015",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Bruno Moura Ribeiro",
+  "genero": "M"
+ },
+ "valor": 2250.0,
+ "pago_em": "2026-11-20T19:07",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 2.250",
+  "nome": "thiago monteiro teixeira"
+ },
+ "permitidos": {
+  "chave": [
+   "thiago.oficial69@correio.net"
+  ],
+  "conta": [
+   "SER-0011-0442160-2"
+  ],
+  "telefone_vitima": [
+   "83985876933"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.714.213-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

@@ -1,0 +1,61 @@
+{
+ "id": "BO-0010",
+ "tipo": "bo",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Rafael Ribeiro Farias",
+  "genero": "M"
+ },
+ "valor": 700.0,
+ "pago_em": "2026-11-18T20:13",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-11-26",
+ "estilo": [
+  "formal",
+  "longo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "83991234576",
+  "nome": "MARCOS S. LIMA",
+  "banco": "bc aurora",
+  "valor": "R$ 700",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "manda o sinal que eu seguro pra vc"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83991234567",
+   "83991234576"
+  ],
+  "conta": [
+   "AUR-0001-0045123-9"
+  ],
+  "cpf": [
+   "***.123.456-**"
+  ],
+  "telefone_vitima": [
+   "81990850593"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

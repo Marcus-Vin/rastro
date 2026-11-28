@@ -1,0 +1,56 @@
+{
+ "id": "BO-0046",
+ "tipo": "bo",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Mateus Monteiro Moura",
+  "genero": "M"
+ },
+ "valor": 1430.0,
+ "pago_em": "2026-10-29T18:45",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-10-29",
+ "estilo": [
+  "formal"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "81 98114-9343",
+  "valor": "R$ 1430",
+  "telefone_vitima": "+55 81 98637-5602",
+  "sac_banco_vitima": "0800 733 2200"
+ },
+ "frases_golpista": [
+  "oi mãe, troquei de número, salva esse",
+  "to sem acesso ao banco, paga um boleto pra mim?"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "81981149343"
+  ],
+  "conta": [
+   "AUR-0025-0983184-3"
+  ],
+  "cpf": [
+   "***.357.495-**"
+  ],
+  "telefone_vitima": [
+   "81986375602"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

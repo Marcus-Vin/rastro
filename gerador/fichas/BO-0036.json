@@ -1,0 +1,62 @@
+{
+ "id": "BO-0036",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": null,
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Rosângela Gomes Medeiros",
+  "genero": "F"
+ },
+ "valor": 520.0,
+ "pago_em": "2026-09-14T13:18",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-09-19",
+ "estilo": [
+  "minusculo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "84 9 9011 2900",
+  "banco": "bco serra",
+  "valor": "R$ 520,00"
+ },
+ "frases_golpista": [
+  "pra sacar precisa pagar o imposto da operação antes"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "84990112900"
+  ],
+  "conta": [
+   "SER-0002-0181538-0"
+  ],
+  "cpf": [
+   "***.669.729-**"
+  ],
+  "telefone_vitima": [
+   "83995938315"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "quanto mais você coloca, mais o robô rende"
+   ]
+  }
+ ]
+}

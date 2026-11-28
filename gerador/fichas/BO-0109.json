@@ -1,0 +1,54 @@
+{
+ "id": "BO-0109",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": null,
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Vinícius Lima Oliveira",
+  "genero": "M"
+ },
+ "valor": 690.0,
+ "pago_em": "2026-09-09T19:45",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Cristo Redentor",
+ "registrado_em": "2026-09-16",
+ "estilo": [
+  "curto"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "conta": "agência 0011 conta 0060507-9",
+  "nome": "DIEGO SOUZA CORREIA",
+  "valor": "R$ 690"
+ },
+ "frases_golpista": [
+  "é o último lote do robô de investimento"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83989516076"
+  ],
+  "conta": [
+   "SER-0011-0060507-9"
+  ],
+  "cpf": [
+   "***.393.568-**"
+  ],
+  "telefone_vitima": [
+   "81998405539"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

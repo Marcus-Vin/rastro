@@ -1,0 +1,63 @@
+{
+ "id": "BO-0002",
+ "tipo": "bo",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Joana Souza Silva",
+  "genero": "F"
+ },
+ "valor": 460.0,
+ "pago_em": "2026-09-16T15:29",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-09-18",
+ "estilo": [
+  "giria"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "602B4E7B-3DBB-5B9F-67ED-29C101DD4A75",
+  "banco": "banco aurora",
+  "valor": "460 reais"
+ },
+ "frases_golpista": [
+  "tem outro rapaz querendo, preciso confirmar agora"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "602b4e7b-3dbb-5b9f-67ed-29c101dd4a75"
+  ],
+  "conta": [
+   "AUR-0026-0827539-6"
+  ],
+  "cpf": [
+   "***.769.529-**"
+  ],
+  "telefone_vitima": [
+   "81998072016"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "mando o ingresso por email assim que cair o pix",
+    "602B4E7B-3DBB-5B9F-67ED-29C101DD4A75"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "id": "BO-0098",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Patrícia Gomes Moura",
+  "genero": "F"
+ },
+ "valor": 360.0,
+ "pago_em": "2026-10-27T15:53",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Cabedelo",
+ "registrado_em": "2026-10-29",
+ "estilo": [
+  "formal",
+  "hora_aproximada"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "tatiane.ofertas5 @ caixapostal.com",
+  "nome": "Tatiane",
+  "banco": "serra",
+  "valor": "R$ 360",
+  "telefone_vitima": "(81) 98818-5566",
+  "sac_banco_vitima": "0800 733 2200"
+ },
+ "frases_golpista": [
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "tatiane.ofertas5@caixapostal.com"
+  ],
+  "conta": [
+   "SER-0017-0033283-4"
+  ],
+  "cpf": [
+   "***.642.757-**"
+  ],
+  "telefone_vitima": [
+   "81988185566"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "falta só a última tarefa premium pra liberar tudo",
+    "tatiane.ofertas5 @ caixapostal.com"
+   ]
+  }
+ ]
+}

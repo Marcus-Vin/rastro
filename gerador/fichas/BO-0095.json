@@ -1,0 +1,69 @@
+{
+ "id": "BO-0095",
+ "tipo": "bo",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Thiago Barbosa Teixeira",
+  "genero": "M"
+ },
+ "valor": 1280.0,
+ "pago_em": "2026-10-04T21:22",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-10-07",
+ "estilo": [
+  "formal",
+  "erros_digitacao"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "(83) 98809-4426",
+  "banco": "bc litoral",
+  "valor": "R$ 1.280,00"
+ },
+ "frases_golpista": [
+  "amanhã cedo eu te devolvo",
+  "oi mãe, troquei de número, salva esse"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83988094426"
+  ],
+  "conta": [
+   "LIT-0004-0505576-8"
+  ],
+  "cpf": [
+   "***.247.986-**"
+  ],
+  "telefone_vitima": [
+   "84991283003"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 04/10/2026 21:22\nValor: R$ 1.280,00\nDestino: IGOR VIEIRA BRITO\nCPF: ***.247.986-**\nInstituição: BANCO LITORAL\nChave Pix: 83988094426\nID: E99000001202610042122TR5C2GR0PD1"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "to sem acesso ao banco, paga um boleto pra mim?",
+    "(83) 98809-4426"
+   ]
+  }
+ ]
+}

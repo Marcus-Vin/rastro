@@ -1,0 +1,56 @@
+{
+ "id": "BO-0122",
+ "tipo": "bo",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Gustavo Rodrigues Souza",
+  "genero": "M"
+ },
+ "valor": 101.85,
+ "pago_em": "2026-09-25T20:46",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-10-05",
+ "estilo": [
+  "hora_aproximada"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "83 9 8388 7697",
+  "nome": "Larissa Rocha Farias",
+  "banco": "bco serra",
+  "valor": "101,85"
+ },
+ "frases_golpista": [
+  "o prazo para pagamento vence hoje",
+  "sua encomenda está retida, pague a taxa de liberação"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83983887697"
+  ],
+  "conta": [
+   "SER-0027-0734677-8"
+  ],
+  "cpf": [
+   "***.501.271-**"
+  ],
+  "telefone_vitima": [
+   "81996486996"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

@@ -1,0 +1,57 @@
+{
+ "id": "BO-0096",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Nelson Batista Freitas",
+  "genero": "M"
+ },
+ "valor": 4410.0,
+ "pago_em": "2026-09-22T13:23",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-09-23",
+ "estilo": [
+  "formal"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "(81) 99026-1768",
+  "nome": "Severino",
+  "banco": "Banco Aurora",
+  "valor": "R$ 4.410",
+  "telefone_vitima": "83 9 8145 6752",
+  "sac_banco_vitima": "0800 701 1100"
+ },
+ "frases_golpista": [
+  "detectamos uma compra suspeita no seu cartão"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "81990261768"
+  ],
+  "conta": [
+   "AUR-0001-0580798-7"
+  ],
+  "cpf": [
+   "***.759.388-**"
+  ],
+  "telefone_vitima": [
+   "83981456752"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

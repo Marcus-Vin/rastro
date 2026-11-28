@@ -1,0 +1,56 @@
+{
+ "id": "BO-0090",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Yasmin Santos Medeiros",
+  "genero": "F"
+ },
+ "valor": 2200.0,
+ "pago_em": "2026-10-10T16:16",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Santa Rita",
+ "registrado_em": "2026-10-11",
+ "estilo": [
+  "hora_aproximada",
+  "minusculo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "nome": "ROBERTO N. LIMA",
+  "banco": "bco aurora",
+  "valor": "R$ 2.200,00"
+ },
+ "frases_golpista": [
+  "precisamos transferir seu saldo para uma conta segura",
+  "não desligue, estou com o setor de fraudes na linha"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "08f0ec3b-611c-e71d-a182-46f850271622"
+  ],
+  "conta": [
+   "AUR-0022-0959032-5"
+  ],
+  "cpf": [
+   "***.169.764-**"
+  ],
+  "telefone_vitima": [
+   "83986749194"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

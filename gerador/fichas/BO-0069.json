@@ -1,0 +1,61 @@
+{
+ "id": "BO-0069",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": null,
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Vinícius Correia Rodrigues",
+  "genero": "M"
+ },
+ "valor": 1940.0,
+ "pago_em": "2026-11-19T19:59",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-11-27",
+ "estilo": [
+  "longo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "8751C97C-EB66-90BF-3D84-F7287D578111",
+  "banco": "Banco Aurora",
+  "valor": "R$ 1940",
+  "telefone_vitima": "(84) 98911-4663",
+  "sac_banco_vitima": "0800 733 2200"
+ },
+ "frases_golpista": [
+  "rendimento garantido de 5% ao dia"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "8751c97c-eb66-90bf-3d84-f7287d578111"
+  ],
+  "conta": [
+   "AUR-0008-0013660-2"
+  ],
+  "cpf": [
+   "***.347.522-**"
+  ],
+  "telefone_vitima": [
+   "84989114663"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 1.940,00\nPara: HENRIQUE SOUZA MEDEIROS\nBANCO AURORA\nAgência: 0008 Conta: 0013660-2\n19/11/2026 19:59\nID da transação: E99000003202611191959F8FSWXRRGY5"
+  }
+ ]
+}

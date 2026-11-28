@@ -1,0 +1,61 @@
+{
+ "id": "BO-0011",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Felipe Oliveira Ribeiro",
+  "genero": "M"
+ },
+ "valor": 2970.0,
+ "pago_em": "2026-10-24T15:42",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-10-25",
+ "estilo": [
+  "formal"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "karina.oficial34 @ mail.com",
+  "banco": "Banco Aurora",
+  "valor": "2.970 reais",
+  "telefone_vitima": "(83) 98789-5301",
+  "sac_banco_vitima": "0800 721 0000"
+ },
+ "frases_golpista": [
+  "quanto mais você coloca, mais o robô rende"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "karina.oficial34@mail.com"
+  ],
+  "conta": [
+   "AUR-0028-0255469-1"
+  ],
+  "cpf": [
+   "***.947.132-**"
+  ],
+  "telefone_vitima": [
+   "83987895301"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 24/10/2026 15:42\nValor: R$ 2.970,00\nDestino: KARINA SILVA FREITAS\nCPF: ***.947.132-**\nInstituição: BANCO AURORA\nChave Pix: karina.oficial34@mail.com\nID: E99000002202610241542L9TLDGFAAM8"
+  }
+ ]
+}

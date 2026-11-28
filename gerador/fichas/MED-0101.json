@@ -1,0 +1,47 @@
+{
+ "id": "MED-0101",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Beatriz Cavalcanti Teixeira",
+  "genero": "F"
+ },
+ "valor": 110.0,
+ "pago_em": "2026-11-18T17:25",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 110",
+  "nome": "Tatiane Nascimento",
+  "chave": "tatiane.ofertas5@caixapostal.com"
+ },
+ "permitidos": {
+  "chave": [
+   "tatiane.ofertas5@caixapostal.com"
+  ],
+  "conta": [
+   "SER-0017-0033283-4"
+  ],
+  "telefone_vitima": [
+   "81982231749"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.642.757-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

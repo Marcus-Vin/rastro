@@ -1,0 +1,64 @@
+{
+ "id": "BO-0049",
+ "tipo": "bo",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Priscila Freitas Cavalcanti",
+  "genero": "F"
+ },
+ "valor": 240.0,
+ "pago_em": "2026-09-13T22:30",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-09-14",
+ "estilo": [
+  "minusculo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "(83) 99030-6629",
+  "nome": "KARINA C COSTA",
+  "banco": "bco serra",
+  "valor": "R$ 240,00"
+ },
+ "frases_golpista": [
+  "os ingressos são originais, comprei e não vou poder ir"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83990306629"
+  ],
+  "conta": [
+   "SER-0016-0750938-6"
+  ],
+  "cpf": [
+   "***.862.228-**"
+  ],
+  "telefone_vitima": [
+   "83994056498"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "tem outro rapaz querendo, preciso confirmar agora",
+    "(83) 99030-6629"
+   ]
+  }
+ ]
+}

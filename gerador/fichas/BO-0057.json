@@ -1,0 +1,55 @@
+{
+ "id": "BO-0057",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Ricardo Pinto Nascimento",
+  "genero": "M"
+ },
+ "valor": 290.0,
+ "pago_em": "2026-10-09T19:56",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-10-19",
+ "estilo": [
+  "erros_digitacao"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "2f2a7707-a36f-6f1b-7362-36c903dd07ff",
+  "nome": "Edson",
+  "valor": "R$ 290"
+ },
+ "frases_golpista": [
+  "falta só a última tarefa premium pra liberar tudo",
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+  ],
+  "conta": [
+   "SER-0004-0866430-1"
+  ],
+  "cpf": [
+   "***.244.696-**"
+  ],
+  "telefone_vitima": [
+   "83982901054"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

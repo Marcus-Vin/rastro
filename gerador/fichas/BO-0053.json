@@ -1,0 +1,66 @@
+{
+ "id": "BO-0053",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Fabiana Melo Moura",
+  "genero": "F"
+ },
+ "valor": 110.0,
+ "pago_em": "2026-09-20T15:28",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "Delegacia de Crimes Cibernéticos",
+ "registrado_em": "2026-09-20",
+ "estilo": [
+  "giria",
+  "curto"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "conta": "Banco Serra ag 4 cc 866430-1",
+  "nome": "EDSON LIMA FARIAS",
+  "valor": "R$ 60,00",
+  "telefone_vitima": "83993497823",
+  "sac_banco_vitima": "0800 701 1100"
+ },
+ "frases_golpista": [
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia",
+  "todo mundo do grupo já sacou hoje"
+ ],
+ "erro_corrigido_pelo_comprovante": {
+  "campo": "valor",
+  "escrito_no_texto": "60.0"
+ },
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+  ],
+  "conta": [
+   "SER-0004-0866430-1"
+  ],
+  "cpf": [
+   "***.244.696-**"
+  ],
+  "telefone_vitima": [
+   "83993497823"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 110,00\nPara: EDSON LIMA FARIAS\nBANCO SERRA\nAgência: 0004 Conta: 0866430-1\n20/09/2026 15:28\nID da transação: E990000012026092015284DLQQUD5XGF"
+  }
+ ]
+}

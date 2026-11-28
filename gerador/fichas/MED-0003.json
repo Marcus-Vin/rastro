@@ -1,0 +1,49 @@
+{
+ "id": "MED-0003",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Rosângela Souza Almeida",
+  "genero": "F"
+ },
+ "valor": 620.0,
+ "pago_em": "2026-11-24T22:20",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "620 reais",
+  "chave": "83 99090-7902"
+ },
+ "permitidos": {
+  "chave": [
+   "83990907902"
+  ],
+  "conta": [
+   "SER-0026-0951163-2"
+  ],
+  "telefone_vitima": [
+   "84984125118"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.456.597-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

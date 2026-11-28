@@ -1,0 +1,50 @@
+{
+ "id": "MED-0077",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Eduardo Nascimento Melo",
+  "genero": "M"
+ },
+ "valor": 600.0,
+ "pago_em": "2026-10-30T21:16",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 600,00",
+  "nome": "Joao Pereira Souza",
+  "chave": "JP.OFERTAS.VENDAS@MAIL.COM"
+ },
+ "permitidos": {
+  "chave": [
+   "jp.ofertas.vendas@mail.com"
+  ],
+  "conta": [
+   "LIT-0002-0099881-1"
+  ],
+  "telefone_vitima": [
+   "81986526629"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.554.210-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

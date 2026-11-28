@@ -1,0 +1,64 @@
+{
+ "id": "BO-0019",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Sérgio Cavalcanti Batista",
+  "genero": "M"
+ },
+ "valor": 4490.0,
+ "pago_em": "2026-09-29T18:47",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-10-01",
+ "estilo": [
+  "minusculo",
+  "hora_aproximada"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "conta": "agência 1, conta 973369-4",
+  "valor": "4490 reais",
+  "telefone_vitima": "83 9 9683 9556",
+  "sac_banco_vitima": "0800 721 0000"
+ },
+ "frases_golpista": [
+  "detectamos uma compra suspeita no seu cartão"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "thiago.loja26@correio.net"
+  ],
+  "conta": [
+   "AUR-0001-0973369-4"
+  ],
+  "cpf": [
+   "***.639.875-**"
+  ],
+  "telefone_vitima": [
+   "83996839556"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "detectamos uma compra suspeita no seu cartão"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "id": "MED-0035",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Henrique Teixeira Carvalho",
+  "genero": "M"
+ },
+ "valor": 280.0,
+ "pago_em": "2026-09-16T10:49",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "280 reais",
+  "nome": "E. L. FARIAS"
+ },
+ "permitidos": {
+  "chave": [
+   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+  ],
+  "conta": [
+   "SER-0004-0866430-1"
+  ],
+  "telefone_vitima": [
+   "83987767553"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.244.696-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

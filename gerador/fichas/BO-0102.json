@@ -1,0 +1,62 @@
+{
+ "id": "BO-0102",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Natália Vieira Brito",
+  "genero": "F"
+ },
+ "valor": 330.0,
+ "pago_em": "2026-09-22T20:23",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Cristo Redentor",
+ "registrado_em": "2026-09-24",
+ "estilo": [
+  "giria"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "2F2A7707-A36F-6F1B-7362-36C903DD07FF",
+  "nome": "Edson",
+  "banco": "bc serra",
+  "valor": "R$ 330",
+  "telefone_vitima": "83 9 9753 6928",
+  "sac_banco_vitima": "0800 733 2200"
+ },
+ "frases_golpista": [
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "2f2a7707-a36f-6f1b-7362-36c903dd07ff"
+  ],
+  "conta": [
+   "SER-0004-0866430-1"
+  ],
+  "cpf": [
+   "***.244.696-**"
+  ],
+  "telefone_vitima": [
+   "83997536928"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 330,00\nPara: EDSON LIMA FARIAS\nBANCO SERRA\nAgência: 0004 Conta: 0866430-1\n22/09/2026 20:23\nID da transação: E99000003202609222023ZZ5GDM6VBAC"
+  }
+ ]
+}

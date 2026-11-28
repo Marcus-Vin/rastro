@@ -1,0 +1,49 @@
+{
+ "id": "MED-0018",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Ana Beatriz Cavalcanti",
+  "genero": "F"
+ },
+ "valor": 800.0,
+ "pago_em": "2026-11-26T19:02",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "800 reais",
+  "nome": "Marcos"
+ },
+ "permitidos": {
+  "chave": [
+   "83991234567"
+  ],
+  "conta": [
+   "AUR-0001-0045123-9"
+  ],
+  "telefone_vitima": [
+   "83988776655"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.123.456-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

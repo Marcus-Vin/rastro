@@ -1,0 +1,57 @@
+{
+ "id": "BO-0091",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Otávio Melo Brito",
+  "genero": "M"
+ },
+ "valor": 800.0,
+ "pago_em": "2026-11-12T20:54",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Cristo Redentor",
+ "registrado_em": "2026-11-22",
+ "estilo": [
+  "minusculo",
+  "hora_aproximada"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "nome": "FRANCISCO L SOUZA",
+  "banco": "bco litoral",
+  "valor": "R$ 800",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "a casa tem vista pro mar, só mais uma data livre",
+  "faz a reserva hoje que eu bloqueio a data"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "a95eb817-3de1-b931-ffa5-788a25985951"
+  ],
+  "conta": [
+   "LIT-0009-0618260-0"
+  ],
+  "cpf": [
+   "***.427.501-**"
+  ],
+  "telefone_vitima": [
+   "83989539931"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

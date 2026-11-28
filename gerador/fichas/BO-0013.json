@@ -1,0 +1,63 @@
+{
+ "id": "BO-0013",
+ "tipo": "bo",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Helena Carvalho Melo",
+  "genero": "F"
+ },
+ "valor": 710.0,
+ "pago_em": "2026-10-13T12:41",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-10-18",
+ "estilo": [
+  "erros_digitacao"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "7abdc896-890b-3ae1-467d-cfda92b78486",
+  "banco": "serra",
+  "valor": "R$ 710,00",
+  "hora": "13:41"
+ },
+ "frases_golpista": [
+  "oi mãe, troquei de número, salva esse"
+ ],
+ "erro_corrigido_pelo_comprovante": {
+  "campo": "hora",
+  "escrito_no_texto": "13:41"
+ },
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "7abdc896-890b-3ae1-467d-cfda92b78486"
+  ],
+  "conta": [
+   "SER-0001-0380103-1"
+  ],
+  "cpf": [
+   "***.629.612-**"
+  ],
+  "telefone_vitima": [
+   "81995061528"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 710,00\nData: 13/10/2026 12:41\nRecebedor: YASMIN TEIXEIRA CAVALCANTI\nCPF/CNPJ: ***.629.612-**\nInstituição: Banco Serra\nChave: 7abdc896-890b-3ae1-467d-cfda92b78486\nE2E: E99000001202610131241W6BJMNFVL15"
+  }
+ ]
+}

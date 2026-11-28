@@ -1,0 +1,46 @@
+{
+ "id": "MED-0048",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Fabiana Pereira Souza",
+  "genero": "F"
+ },
+ "valor": 2300.0,
+ "pago_em": "2026-09-25T11:02",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "2300 reais",
+  "nome": "roberto nascimento lima"
+ },
+ "permitidos": {
+  "chave": [
+   "08f0ec3b-611c-e71d-a182-46f850271622"
+  ],
+  "conta": [
+   "AUR-0022-0959032-5"
+  ],
+  "telefone_vitima": [
+   "83993769181"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.169.764-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

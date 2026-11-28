@@ -1,0 +1,71 @@
+{
+ "id": "BO-0088",
+ "tipo": "bo",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Tatiane Pereira Nascimento",
+  "genero": "F"
+ },
+ "valor": 680.0,
+ "pago_em": "2026-11-22T19:39",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Tambaú",
+ "registrado_em": "2026-11-23",
+ "estilo": [
+  "formal"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "83995382758",
+  "nome": "VANESSA N FREITAS",
+  "banco": "serra",
+  "valor": "R$ 680"
+ },
+ "frases_golpista": [
+  "preço baixo pq preciso vender rapido"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83995382758"
+  ],
+  "conta": [
+   "SER-0020-0742878-3"
+  ],
+  "cpf": [
+   "***.549.339-**"
+  ],
+  "telefone_vitima": [
+   "83996976659"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 22/11/2026 19:39\nValor: R$ 680,00\nDestino: VANESSA NASCIMENTO FREITAS\nCPF: ***.549.339-**\nInstituição: BANCO SERRA\nChave Pix: 83995382758\nID: E99000003202611221939512EDRQQMKB"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "só consigo mostrar depois do sinal, to viajando",
+    "83995382758"
+   ]
+  }
+ ]
+}

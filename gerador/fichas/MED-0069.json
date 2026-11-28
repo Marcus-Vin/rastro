@@ -1,0 +1,46 @@
+{
+ "id": "MED-0069",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Sérgio Farias Carvalho",
+  "genero": "M"
+ },
+ "valor": 390.0,
+ "pago_em": "2026-10-16T10:04",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 390",
+  "nome": "Joana Dias Oliveira"
+ },
+ "permitidos": {
+  "chave": [
+   "joana.9625@caixapostal.com"
+  ],
+  "conta": [
+   "AUR-0004-0930734-3"
+  ],
+  "telefone_vitima": [
+   "83993937136"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.926.287-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

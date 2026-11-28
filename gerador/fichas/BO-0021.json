@@ -1,0 +1,64 @@
+{
+ "id": "BO-0021",
+ "tipo": "bo",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Edson Rocha Batista",
+  "genero": "M"
+ },
+ "valor": 110.05,
+ "pago_em": "2026-09-01T15:47",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Tambaú",
+ "registrado_em": "2026-09-04",
+ "estilo": [
+  "curto"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "conta": "banco serra ag 12 cc 834472-6",
+  "nome": "OTAVIO A TEIXEIRA",
+  "valor": "110,05",
+  "hora": "13:47"
+ },
+ "frases_golpista": [
+  "sua encomenda está retida, pague a taxa de liberação",
+  "após o pagamento a entrega é feita em 24 horas"
+ ],
+ "erro_corrigido_pelo_comprovante": {
+  "campo": "hora",
+  "escrito_no_texto": "13:47"
+ },
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "otavio.negocios97@mail.com"
+  ],
+  "conta": [
+   "SER-0012-0834472-6"
+  ],
+  "cpf": [
+   "***.543.277-**"
+  ],
+  "telefone_vitima": [
+   "83996526597"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 110,05\nPara: OTAVIO ARAUJO TEIXEIRA\nBANCO SERRA\nAgência: 0012 Conta: 0834472-6\n01/09/2026 15:47\nID da transação: E99000001202609011547DF3HYSTBU7Z"
+  }
+ ]
+}

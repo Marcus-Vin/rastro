@@ -1,0 +1,49 @@
+{
+ "id": "MED-0050",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Antônio Barbosa Pereira",
+  "genero": "M"
+ },
+ "valor": 760.0,
+ "pago_em": "2026-11-14T18:41",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "760 reais",
+  "nome": "Mariana Monteiro"
+ },
+ "permitidos": {
+  "chave": [
+   "83994536202"
+  ],
+  "conta": [
+   "LIT-0020-0390801-1"
+  ],
+  "telefone_vitima": [
+   "83985106874"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.720.670-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

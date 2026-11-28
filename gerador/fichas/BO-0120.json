@@ -1,0 +1,63 @@
+{
+ "id": "BO-0120",
+ "tipo": "bo",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "celular top de linha",
+  "preco_anunciado": 1900
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Paulo Souza Barbosa",
+  "genero": "M"
+ },
+ "valor": 780.0,
+ "pago_em": "2026-11-25T19:34",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "Central de Flagrantes",
+ "registrado_em": "2026-11-28",
+ "estilo": [
+  "erros_digitacao",
+  "longo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "conta": "ag 26 conta 951163-2",
+  "nome": "Diego Pinto",
+  "valor": "780 reais"
+ },
+ "frases_golpista": [
+  "tenho mais 3 interessado, se mandar o sinal hj ela é sua"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83990907902"
+  ],
+  "conta": [
+   "SER-0026-0951163-2"
+  ],
+  "cpf": [
+   "***.456.597-**"
+  ],
+  "telefone_vitima": [
+   "83984750320"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 780,00\nPara: DIEGO SILVA PINTO\nBANCO SERRA\nAgência: 0026 Conta: 0951163-2\n25/11/2026 19:34\nID da transação: E990000032026112519347JY24RBU7SA"
+  }
+ ]
+}

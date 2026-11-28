@@ -1,0 +1,45 @@
+{
+ "id": "MED-0024",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Rosângela Farias Silva",
+  "genero": "F"
+ },
+ "valor": 130.0,
+ "pago_em": "2026-10-07T09:23",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 130"
+ },
+ "permitidos": {
+  "chave": [
+   "joana.9625@caixapostal.com"
+  ],
+  "conta": [
+   "AUR-0004-0930734-3"
+  ],
+  "telefone_vitima": [
+   "83990615127"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.926.287-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}
