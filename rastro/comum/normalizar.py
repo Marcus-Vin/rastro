@@ -279,7 +279,10 @@ def data_hora(texto: str) -> tuple[str, bool] | None:
             return None
         hora, minuto = int(achado.group(1)), 0
     fim = achado.end()
-    if _DURACAO_ANTES.search(limpo[: achado.start()]) or _DURACAO_DEPOIS.match(limpo[fim:]):
+    antes = limpo[: achado.start()]
+    # "às 19h depois do expediente": com "às" antes, é hora do dia, não duração.
+    do_dia = re.search(r"\b(?:as?|pelas?)\s+$", antes)
+    if _DURACAO_ANTES.search(antes) or (not do_dia and _DURACAO_DEPOIS.match(limpo[fim:])):
         return None
 
     depois = limpo[fim:]
