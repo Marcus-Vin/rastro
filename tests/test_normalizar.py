@@ -256,6 +256,7 @@ def test_valor(texto, esperado):
     ("faz umas 3 horas", None),
     ("2 horas depois", None),
     ("às 19h depois do expediente", ("19:00", False)),
+    ("às 5h depois da festa da noite anterior", ("05:00", False)),
     ("2 horas e 30 minutos atrás", None),
     ("2h30 atrás", None),
     ("14/10/2026", None),

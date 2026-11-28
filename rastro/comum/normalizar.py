@@ -285,7 +285,8 @@ def data_hora(texto: str) -> tuple[str, bool] | None:
     if _DURACAO_ANTES.search(antes) or (not do_dia and _DURACAO_DEPOIS.match(limpo[fim:])):
         return None
 
-    depois = limpo[fim:]
+    # "às 5h depois da festa da noite": o que vem depois de "depois" não descreve a hora.
+    depois = "" if _DURACAO_DEPOIS.match(limpo[fim:]) else limpo[fim:]
     if minuto == 0 and re.match(r"\s*e\s+meia\b", depois):
         minuto = 30
     elif minuto == 0 and (minutos := _E_MINUTOS.match(depois)):
