@@ -19,12 +19,13 @@ except ModuleNotFoundError as erro:
 
 RAIZ = Path(__file__).resolve().parents[2]
 HISTORICO = RAIZ / "dados" / "coaf_comunicacoes.jsonl"
+RIFS_PRONTOS = RAIZ / "dados" / "rifs.jsonl"
 RECEBIDAS = RAIZ / "segredos" / "coaf_comunicacoes_recebidas.jsonl"
 LIMITE_ALVOS = 20
 AVISO = "Relatório de inteligência. Não é prova. Uso restrito ao procedimento informado."
 
 
-def ler_comunicacoes(caminho: Path) -> list[dict]:
+def _ler_jsonl(caminho: Path) -> list[dict]:
     if not caminho.exists():
         return []
     with caminho.open(encoding="utf-8") as arquivo:
@@ -67,7 +68,7 @@ def _chave(valor: str) -> str | None:
     return valor if re.fullmatch(r"\d{11}", valor) else None
 
 
-def _selecionar(alvos: list[str], base: list[dict]) -> tuple[list[dict], set[str]]:
+def _separar_alvos(alvos: list[str]) -> tuple[set[str], set[str]]:
     contas, chaves = set(), set()
     for alvo in alvos:
         tipo, _, valor = alvo.partition(":")
@@ -75,6 +76,11 @@ def _selecionar(alvos: list[str], base: list[dict]) -> tuple[list[dict], set[str
             contas.add(conta)
         elif tipo == "chave" and (chave := _chave(valor)):
             chaves.add(chave)
+    return contas, chaves
+
+
+def _selecionar(alvos: list[str], base: list[dict]) -> tuple[list[dict], set[str]]:
+    contas, chaves = _separar_alvos(alvos)
     contas.update(
         com["conta_id"] for com in base
         if chaves.intersection(map(_chave, com.get("chaves_pix", [])))
@@ -103,8 +109,8 @@ def _envolvidos(comunicacoes: list[dict]) -> list[dict]:
     return [dict(e, contas=sorted(e["contas"]), chaves_pix=sorted(e["chaves_pix"])) for e in pessoas.values()]
 
 
-def _movimentacao(comunicacoes: list[dict]) -> dict:
-    resumos = [com.get("movimentacao", {}) for com in comunicacoes]
+def _movimentacao(registros: list[dict]) -> dict:
+    resumos = [registro.get("movimentacao", {}) for registro in registros]
     periodos = [r["periodo"] for r in resumos if r.get("periodo")]
     return {
         "periodo": [min(p[0] for p in periodos), max(p[1] for p in periodos)] if periodos else [],
@@ -129,13 +135,19 @@ def _contrapartes(comunicacoes: list[dict], diretas: set[str]) -> list[dict]:
     )
 
 
-def _montar_rif(pedido: dict, comunicacoes: list[dict], diretas: set[str]) -> dict:
+def _cabecalho(pedido: dict) -> dict:
     return {
         "id": f"RIF-{uuid4().hex}",
         "modalidade": "intercambio",
         "pedido_id": pedido.get("id"),
         "produzido_em": date.today().isoformat(),
         "destinatario": pedido.get("delegacia"),
+    }
+
+
+def _montar_rif(pedido: dict, comunicacoes: list[dict], diretas: set[str]) -> dict:
+    return {
+        **_cabecalho(pedido),
         "envolvidos": _envolvidos(comunicacoes),
         "comunicacoes": [com["id"] for com in comunicacoes],
         "movimentacao": _movimentacao(comunicacoes),
@@ -148,17 +160,77 @@ def _montar_rif(pedido: dict, comunicacoes: list[dict], diretas: set[str]) -> di
     }
 
 
+def _selecionar_prontos(alvos: list[str], rifs: list[dict]) -> list[dict]:
+    contas, chaves = _separar_alvos(alvos)
+    return [
+        rif for rif in rifs
+        if rif["conta_alvo"] in contas or any(
+            e["papel"] == "titular" and chaves.intersection(map(_chave, e.get("chaves_pix", [])))
+            for e in rif["envolvidos"]
+        )
+    ]
+
+
+def _unir_envolvidos(rifs: list[dict]) -> list[dict]:
+    envolvidos = {}
+    for rif in rifs:
+        for pessoa in rif["envolvidos"]:
+            contas = tuple(sorted(set(pessoa["contas"])))
+            identidade = (pessoa.get("nome"), pessoa.get("cpf_mascarado"), contas)
+            envolvido = envolvidos.setdefault(identidade, dict(pessoa, contas=list(contas), chaves_pix=set()))
+            envolvido["chaves_pix"].update(chave for k in pessoa.get("chaves_pix", []) if (chave := _chave(k)))
+            if pessoa["papel"] == "titular":
+                envolvido["papel"] = "titular"
+    return [dict(e, chaves_pix=sorted(e["chaves_pix"])) for e in envolvidos.values()]
+
+
+def _unir_contrapartes(rifs: list[dict]) -> list[dict]:
+    contrapartes = {}
+    for rif in rifs:
+        for cp in rif["contrapartes_principais"]:
+            conta = cp["conta_id"]
+            resumo = contrapartes.setdefault(conta, {"conta_id": conta, "recebido": 0.0})
+            resumo["recebido"] += cp["recebido"]
+            if "de" in cp:
+                resumo.setdefault("de", set()).update(cp["de"])
+    for resumo in contrapartes.values():
+        resumo["recebido"] = round(resumo["recebido"], 2)
+        if "de" in resumo:
+            resumo["de"] = sorted(resumo["de"])
+    return sorted(contrapartes.values(), key=lambda cp: (-cp["recebido"], cp["conta_id"]))
+
+
+def _juntar_rifs(pedido: dict, rifs: list[dict]) -> dict:
+    comunicacoes = list(dict.fromkeys(com for rif in rifs for com in rif["comunicacoes"]))
+    return {
+        **_cabecalho(pedido),
+        "pre_calculado": True,
+        "rifs_prontos": [rif["id"] for rif in rifs],
+        "envolvidos": _unir_envolvidos(rifs),
+        "comunicacoes": comunicacoes,
+        "movimentacao": _movimentacao(rifs),
+        "contrapartes_principais": _unir_contrapartes(rifs),
+        "narrativa": f"Foram consolidados {len(rifs)} RIFs pré-calculados, com {len(comunicacoes)} comunicações.",
+        "aviso": rifs[0]["aviso"],
+    }
+
+
 def pedir_rif(pedido: dict) -> dict:
     """Processa um pedido pelo SEI-C simulado, sem devolver a base de comunicações."""
     registrar("Polícia", "pedido_rif", "")
     if motivo := _validar(pedido):
         registrar("COAF simulado", "rif_recusado", "")
         return {"status": "recusado", "rif": None, "motivo": motivo}
-    base = ler_comunicacoes(HISTORICO) + ler_comunicacoes(RECEBIDAS)
-    comunicacoes, diretas = _selecionar(pedido.get("alvos") or [], base)
-    if not comunicacoes:
+    alvos = pedido.get("alvos") or []
+    if RIFS_PRONTOS.exists():
+        prontos = _selecionar_prontos(alvos, _ler_jsonl(RIFS_PRONTOS))
+        rif = _juntar_rifs(pedido, prontos) if prontos else None
+    else:
+        base = _ler_jsonl(HISTORICO) + _ler_jsonl(RECEBIDAS)
+        comunicacoes, diretas = _selecionar(alvos, base)
+        rif = _montar_rif(pedido, comunicacoes, diretas) if comunicacoes else None
+    if rif is None:
         registrar("COAF simulado", "rif_nada_encontrado", "")
         return {"status": "nada_encontrado", "rif": None, "motivo": "Nenhuma comunicação encontrada para os alvos."}
-    rif = _montar_rif(pedido, comunicacoes, diretas)
     registrar("COAF simulado", "rif_entregue", "")
     return {"status": "rif", "rif": rif, "motivo": ""}

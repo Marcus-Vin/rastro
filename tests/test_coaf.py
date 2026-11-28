@@ -16,6 +16,7 @@ FORA_DA_REDE = "LIT-0011-0031870-4"
 @pytest.fixture(autouse=True)
 def base_exemplo(monkeypatch, tmp_path):
     monkeypatch.setattr(simulado, "HISTORICO", EXEMPLO)
+    monkeypatch.setattr(simulado, "RIFS_PRONTOS", tmp_path / "rifs.jsonl")
     monkeypatch.setattr(simulado, "RECEBIDAS", tmp_path / "recebidas.jsonl")
     monkeypatch.setattr(log, "ARQUIVO", tmp_path / "log.jsonl")
     monkeypatch.setattr(simulado, "registrar", log.registrar)
@@ -141,3 +142,102 @@ def test_log_registra_apenas_eventos_sem_conteudo():
     ]
     assert all(e["em"] and e["ator"] and not e["detalhe"] for e in eventos)
     assert [e["hash_anterior"] for e in eventos[1:]] == [e["hash"] for e in eventos[:-1]]
+
+
+@pytest.fixture
+def rifs_prontos():
+    aviso = "Relatório de inteligência. Não é prova. COAF simulado: resposta pré-calculada."
+    comum = {
+        "modalidade": "intercambio", "pre_calculado": True, "pedido_id": None,
+        "destinatario": None, "produzido_em": "2026-11-27", "aviso": aviso,
+        "narrativa": "Resumo sintético das comunicações.",
+    }
+    titular_a = {
+        "nome": "MARCOS SILVA LIMA", "cpf_mascarado": "***.123.456-**", "contas": [CONTA_A],
+        "chaves_pix": ["83990001234"], "papel": "titular",
+    }
+    central = {
+        "nome": "RENATO GOMES FARIAS", "cpf_mascarado": "***.845.130-**", "contas": [CENTRAL],
+        "chaves_pix": ["central@mail.example"], "papel": "contraparte_comunicada",
+    }
+    titular_b = {
+        "nome": "JOAO PEREIRA SOUZA", "cpf_mascarado": "***.554.210-**", "contas": [CONTA_B],
+        "chaves_pix": ["titular.b@mail.example"], "papel": "titular",
+    }
+    rifs = [
+        dict(
+            comum, id="RIF-0001", conta_alvo=CONTA_A, envolvidos=[titular_a, central],
+            comunicacoes=["COM-AUR-0001", "COM-SER-0002"],
+            movimentacao={"periodo": ["2026-11-08", "2026-11-19"], "creditos": 4590.0,
+                         "debitos": 4530.0, "pagadores_distintos": 6},
+            contrapartes_principais=[{"conta_id": CENTRAL, "recebido": 4530.0, "de": [CONTA_A]}],
+        ),
+        dict(
+            comum, id="RIF-0002", conta_alvo=CONTA_B,
+            envolvidos=[titular_b, central, dict(titular_a, papel="contraparte_comunicada")],
+            comunicacoes=["COM-LIT-0001", "COM-SER-0002", "COM-AUR-0001"],
+            movimentacao={"periodo": ["2026-11-20", "2026-11-23"], "creditos": 2280.0,
+                         "debitos": 2250.0, "pagadores_distintos": 3},
+            contrapartes_principais=[
+                {"conta_id": CENTRAL, "recebido": 2000.0, "de": [CONTA_B]},
+                {"conta_id": CONTA_A, "recebido": 250.0, "de": [CONTA_B]},
+            ],
+        ),
+    ]
+    simulado.RIFS_PRONTOS.write_text(
+        "".join(json.dumps(rif, ensure_ascii=False) + "\n" for rif in rifs), encoding="utf-8",
+    )
+    return rifs
+
+
+@pytest.mark.parametrize("alvo", [f"conta:{CONTA_A.lower()}", "chave:+55 (83) 99000-1234"])
+def test_rif_pronto_casa_por_conta_alvo_ou_chave_do_titular(rifs_prontos, alvo):
+    pedido = _pedido(alvo)
+    resposta = pedir_rif(pedido)
+
+    assert resposta["status"] == "rif"
+    rif = resposta["rif"]
+    assert rif["rifs_prontos"] == ["RIF-0001"]
+    assert rif["pre_calculado"] is True
+    assert rif["pedido_id"] == pedido["id"]
+    assert rif["destinatario"] == pedido["delegacia"]
+    assert rif["aviso"] == rifs_prontos[0]["aviso"]
+
+
+@pytest.mark.parametrize("alvo", [
+    "chave:83990001235", "chave:central@mail.example", f"conta:{CENTRAL}", "chave:83991234567",
+])
+def test_rif_pronto_nao_casa_por_aproximacao_nem_por_contraparte(rifs_prontos, alvo):
+    resposta = pedir_rif(_pedido(alvo))
+
+    assert resposta["status"] == "nada_encontrado"
+    assert resposta["rif"] is None
+
+
+def test_junta_dois_rifs_prontos_sem_repetir_dados(rifs_prontos):
+    resposta = pedir_rif(_pedido("chave:83990001234", f"conta:{CONTA_A}", "chave: TITULAR.B@MAIL.EXAMPLE "))
+
+    assert resposta["status"] == "rif"
+    rif = resposta["rif"]
+    assert rif["rifs_prontos"] == ["RIF-0001", "RIF-0002"]
+    assert rif["comunicacoes"] == ["COM-AUR-0001", "COM-SER-0002", "COM-LIT-0001"]
+    assert len(rif["envolvidos"]) == 3
+    assert {e["contas"][0]: e["papel"] for e in rif["envolvidos"]} == {
+        CONTA_A: "titular", CONTA_B: "titular", CENTRAL: "contraparte_comunicada",
+    }
+    assert rif["contrapartes_principais"] == [
+        {"conta_id": CENTRAL, "recebido": 6530.0, "de": [CONTA_A, CONTA_B]},
+        {"conta_id": CONTA_A, "recebido": 250.0, "de": [CONTA_B]},
+    ]
+    assert rif["movimentacao"] == {
+        "periodo": ["2026-11-08", "2026-11-23"], "creditos": 6870.0,
+        "debitos": 6780.0, "pagadores_distintos": 9,
+    }
+
+
+def test_sem_arquivo_de_rifs_prontos_calcula_pelo_historico():
+    resposta = pedir_rif(_pedido("chave:83991234567"))
+
+    assert resposta["status"] == "rif"
+    assert "rifs_prontos" not in resposta["rif"]
+    assert resposta["rif"]["comunicacoes"] == ["COM-AUR-0001", "COM-SER-0002"]
