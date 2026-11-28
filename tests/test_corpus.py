@@ -29,13 +29,20 @@ def ler_jsonl(caminho: Path) -> list[dict]:
     return [json.loads(l) for l in caminho.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
+def sem_texto(pasta: Path) -> list[dict]:
+    """Antes do montar.py, as contestações de dados/ vêm só com os campos estruturados."""
+    if pasta != RAIZ / "dados":
+        return []
+    return [dict(m, texto="") for m in ler_jsonl(RAIZ / "gerador" / "saida" / "contestacoes_sem_texto.jsonl")]
+
+
 @pytest.fixture(params=PASTAS, ids=lambda p: p.relative_to(RAIZ).as_posix())
 def corpus(request):
     pasta = request.param
     return {
         "pasta": pasta,
         "bos": ler_jsonl(pasta / "bos.jsonl"),
-        "meds": ler_jsonl(pasta / "contestacoes.jsonl"),
+        "meds": ler_jsonl(pasta / "contestacoes.jsonl") or sem_texto(pasta),
         "contas": ler_jsonl(pasta / "contas.jsonl"),
         "extratos": ler_jsonl(pasta / "extratos.jsonl"),
         "gabarito": json.loads((pasta / "gabarito.json").read_text(encoding="utf-8")),
