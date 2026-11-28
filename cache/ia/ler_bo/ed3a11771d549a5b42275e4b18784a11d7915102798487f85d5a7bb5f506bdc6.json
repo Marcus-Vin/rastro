@@ -1,0 +1,69 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "ed3a11771d549a5b42275e4b18784a11d7915102798487f85d5a7bb5f506bdc6",
+  "data": "2026-11-28T17:33:58+00:00",
+  "entrada": {
+    "id": "BO-0126",
+    "texto": "lá pelas 9 da manhã paguei R$ 640 por um celular do feiraja na chave e5a7e9db-152e-bcdf-ae51-19dbe0b78538. o vendedor dizia \"tenho mais 3 interessado, se mandar o sinal hj ela é sua\". liguei no (11) 3090-4412 e no 0800 721 0000. meu cel 83994847794.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Vendedor: só consigo mostrar depois do sinal, to viajando\nVendedor: chave e5a7e9db-152e-bcdf-ae51-19dbe0b78538\nLarissa: ok"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 640",
+        "papel": "vitima",
+        "trecho": "paguei R$ 640 por um celular",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "e5a7e9db-152e-bcdf-ae51-19dbe0b78538",
+        "papel": "golpista",
+        "trecho": "na chave e5a7e9db-152e-bcdf-ae51-19dbe0b78538.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+        "papel": "golpista",
+        "trecho": "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "liguei no (11) 3090-4412",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83994847794",
+        "papel": "vitima",
+        "trecho": "meu cel 83994847794.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "e5a7e9db-152e-bcdf-ae51-19dbe0b78538",
+        "papel": "golpista",
+        "trecho": "chave e5a7e9db-152e-bcdf-ae51-19dbe0b78538",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "só consigo mostrar depois do sinal, to viajando",
+        "papel": "golpista",
+        "trecho": "só consigo mostrar depois do sinal, to viajando",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

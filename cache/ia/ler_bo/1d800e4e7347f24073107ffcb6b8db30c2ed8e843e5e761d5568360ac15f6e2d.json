@@ -1,0 +1,90 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "1d800e4e7347f24073107ffcb6b8db30c2ed8e843e5e761d5568360ac15f6e2d",
+  "data": "2026-11-28T17:33:40+00:00",
+  "entrada": {
+    "id": "BO-0057",
+    "texto": "Venho registar que a Juliana, do RH da Conecta Talentos, me disse que \"é só curtir e avaliar produtos, você ganha de 50 a 300 por dia\". Paguei uma taxa de R$ 170 no pix Severino.pix7@correio.example, banco aurora. Nao recebi o saque. Liguei no 0800 701 1100 do meu banco. Telefone pra contato: 83 9 8509 5074. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Juliana RH: todo mundo do grupo já sacou hoje\nJuliana RH: falta so voce\nFabiana: vou pagar a taxa agora"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia",
+        "papel": "golpista",
+        "trecho": "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 170",
+        "papel": "vitima",
+        "trecho": "Paguei uma taxa de R$ 170 no pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "Severino.pix7@correio.example",
+        "papel": "golpista",
+        "trecho": "Severino.pix7@correio.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco aurora",
+        "papel": "golpista",
+        "trecho": "banco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "a Juliana, do RH",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Conecta Talentos",
+        "papel": "instituicao",
+        "trecho": "RH da Conecta Talentos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 701 1100",
+        "papel": "instituicao",
+        "trecho": "0800 701 1100 do meu banco",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana RH",
+        "papel": "golpista",
+        "trecho": "Juliana RH: todo mundo do grupo já sacou hoje",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "todo mundo do grupo já sacou hoje",
+        "papel": "golpista",
+        "trecho": "todo mundo do grupo já sacou hoje",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta so voce",
+        "papel": "golpista",
+        "trecho": "falta so voce",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

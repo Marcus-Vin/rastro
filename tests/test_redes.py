@@ -166,6 +166,16 @@ def test_chave_pix_nunca_e_generica():
     assert len(grupos(montar_redes(itens))[0]) == 10
 
 
+def test_regra_dos_15_conta_o_telefone_lido_em_qualquer_papel():
+    # central lida como instituição em 4 BOs e como golpista em 2: 6 de 20 passa de 15%
+    central = "8332215566"
+    r = montar_redes([bo(1, dado("telefone", central)), bo(2, dado("telefone", central)),
+                      *[bo(n, dado("telefone", central, papel="instituicao", aceito=False)) for n in range(3, 7)],
+                      *[bo(n) for n in range(7, 21)]])
+    assert all(len(g) == 1 for g in grupos(r))
+    assert travas(r, "dado_generico") == [("BO-0001", "BO-0002")]
+
+
 def test_generico_nao_impede_ligacao_por_outro_dado():
     r = montar_redes([bo(1, dado("telefone", "08007210000"), dado("chave_pix", CHAVE)),
                       bo(2, dado("telefone", "08007210000"), dado("chave_pix", CHAVE))])

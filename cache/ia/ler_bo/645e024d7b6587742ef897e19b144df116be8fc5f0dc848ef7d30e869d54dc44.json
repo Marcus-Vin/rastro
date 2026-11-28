@@ -1,0 +1,64 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "645e024d7b6587742ef897e19b144df116be8fc5f0dc848ef7d30e869d54dc44",
+  "data": "2026-11-28T17:34:21+00:00",
+  "entrada": {
+    "id": "BO-0189",
+    "texto": "achei uma casa de praia e o henrique disse \"a casa tem vista pro mar, só mais uma data livre\". paguei R$ 490 na chave +55 83 99131-3187, de Henrique Cavalcanti Silva, bco aurora. liguei no 0800 733 2200 do meu banco. meu telefone (81) 99610-1170.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "a casa tem vista pro mar, só mais uma data livre",
+        "papel": "golpista",
+        "trecho": "a casa tem vista pro mar, só mais uma data livre",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 490",
+        "papel": "vitima",
+        "trecho": "paguei R$ 490 na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "+55 83 99131-3187",
+        "papel": "golpista",
+        "trecho": "na chave +55 83 99131-3187, de",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Henrique Cavalcanti Silva",
+        "papel": "golpista",
+        "trecho": "de Henrique Cavalcanti Silva, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco aurora",
+        "papel": "golpista",
+        "trecho": "Henrique Cavalcanti Silva, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(81) 99610-1170",
+        "papel": "vitima",
+        "trecho": "meu telefone (81) 99610-1170.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 733 2200",
+        "papel": "instituicao",
+        "trecho": "liguei no 0800 733 2200 do meu banco",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

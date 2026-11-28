@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "f47e8c6e1a213075a215bac9f525204c918e6ffbbcd6023ae49ef092b748c10d",
+  "data": "2026-11-28T17:33:22+00:00",
+  "entrada": {
+    "id": "BO-0020",
+    "texto": "Comprei uma moto 150 de um tal Diego que anunciou no FeiraJá. Ele falou \"manda o sinal que eu seguro pra vc\" e eu mandei R$ 760 no pix 83.99090.7902 umas 10 da noite. Depois disso ele nao respondeu mais. O telefone do site, (11) 3090-4412, nao atende.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "83.99090.7902",
+        "papel": "golpista",
+        "trecho": "no pix 83.99090.7902 umas 10",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 760",
+        "papel": "vitima",
+        "trecho": "eu mandei R$ 760 no pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "umas 10 da noite",
+        "papel": "vitima",
+        "trecho": "umas 10 da noite",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "manda o sinal que eu seguro pra vc",
+        "papel": "golpista",
+        "trecho": "manda o sinal que eu seguro pra vc",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "O telefone do site, (11) 3090-4412, nao atende.",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

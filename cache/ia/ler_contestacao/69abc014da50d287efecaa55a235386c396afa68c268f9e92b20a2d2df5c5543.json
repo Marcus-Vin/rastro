@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "69abc014da50d287efecaa55a235386c396afa68c268f9e92b20a2d2df5c5543",
+  "data": "2026-11-28T17:32:31+00:00",
+  "entrada": {
+    "id": "MED-0098",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "pô, faz três semanas que paguei R$ 690,00 de reserva pra Isabela Araujo. a casa não existe. quero de volta"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 690,00",
+        "papel": "vitima",
+        "trecho": "paguei R$ 690,00 de reserva",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Isabela Araujo",
+        "papel": "golpista",
+        "trecho": "pra Isabela Araujo. a casa não existe",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "faz três semanas",
+        "papel": "vitima",
+        "trecho": "faz três semanas que paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "8f09f5a06cb1acfdc27fc2022007e73631320ec388ac05721c65619e2b6b9eac",
+  "data": "2026-11-28T17:34:00+00:00",
+  "entrada": {
+    "id": "BO-0132",
+    "texto": "Relata a comunicante que, por volta das 10 da noite, recebeu ligação de falso atendente bancário que dizia \"não desligue, estou com o setor de fraudes na linha\". Transferiu 3390 reais para a chave aline.ofertas19@caixapostal.example, litoral.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Central: é um procedimento padrão de segurança\nCentral: chave aline.ofertas19@caixapostal.example\nRenata: entendi"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "aline.ofertas19@caixapostal.example",
+        "papel": "golpista",
+        "trecho": "Transferiu 3390 reais para a chave aline.ofertas19@caixapostal.example, litoral.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "3390 reais",
+        "papel": "vitima",
+        "trecho": "Transferiu 3390 reais para a chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "não desligue, estou com o setor de fraudes na linha",
+        "papel": "golpista",
+        "trecho": "dizia \"não desligue, estou com o setor de fraudes na linha\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "aline.ofertas19@caixapostal.example",
+        "papel": "golpista",
+        "trecho": "Central: chave aline.ofertas19@caixapostal.example",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é um procedimento padrão de segurança",
+        "papel": "golpista",
+        "trecho": "Central: é um procedimento padrão de segurança",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

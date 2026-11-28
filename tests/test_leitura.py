@@ -1,5 +1,8 @@
 """Testes de rastro/policia/leitura.py com a IA simulada: sem cache e sem API."""
 
+import json
+from types import SimpleNamespace
+
 import pytest
 
 from rastro.comum import ia
@@ -105,6 +108,41 @@ def test_citacao_inexistente_e_recusada_e_fica_na_saida(ia_falsa):
     ]
 
 
+def test_leitura_aceita_trecho_com_tag_falso_literal(ia_falsa, monkeypatch, tmp_path):
+    texto = 'veja <parte fonte="x"> chave a@b.example. Paguei R$ 800,00'
+    bo = {"id": "BO-TAG", "texto": texto, "anexos": []}
+    trecho = '<parte fonte="x"> chave a@b.example'
+    resposta = {
+        "dados": [
+            dado("chave_pix", "a@b.example", trecho),
+            dado("valor", "R$ 800,00", "Paguei R$ 800,00"),
+            dado("email", "a@b.example", trecho),
+        ]
+    }
+    chamada = {}
+
+    def criar(**parametros):
+        chamada.update(parametros)
+        return SimpleNamespace(
+            stop_reason="end_turn",
+            content=[SimpleNamespace(type="text", text=json.dumps(resposta, ensure_ascii=False))],
+        )
+
+    monkeypatch.setattr(ia, "criar_cliente", lambda: SimpleNamespace(
+        beta=SimpleNamespace(messages=SimpleNamespace(create=criar))
+    ))
+    monkeypatch.setattr(ia, "PASTA_CACHE", tmp_path / "cache" / "ia")
+
+    resultado = ler_bo(bo, forcar_ao_vivo=True)
+
+    assert resultado["dados"][0]["aceito"] is True
+    assert resultado["dados"][0]["trecho"] == trecho
+    assert resultado["dados"][1]["aceito"] is True
+    assert resultado["dados"][2]["aceito"] is False
+    assert resultado["dados"][2]["motivo"] == "item fora do formato combinado"
+    assert texto in chamada["messages"][0]["content"]
+
+
 def test_trecho_e_conferido_contra_a_parte_indicada_em_fonte(ia_falsa):
     # O trecho existe no comprovante, mas a IA disse que veio do texto.
     no_texto, no_comprovante = ler(
@@ -152,6 +190,13 @@ def test_valor_original_vazio_e_recusado(ia_falsa, vazio):
 
 
 # ---------- formato, papel e dado genérico ----------
+
+@pytest.mark.parametrize("anexos", [[{"texto": "sem tipo"}], "comprovante", ["comprovante"]])
+def test_anexo_malformado_falha_com_mensagem_clara(ia_falsa, anexos):
+    ia_falsa()
+    with pytest.raises(ValueError, match="anexo malformado"):
+        ler_bo({**BO, "anexos": anexos})
+
 
 def test_formato_invalido_e_recusado(ia_falsa):
     (item,) = ler(ia_falsa, dado("chave_pix", "MARCOS S LIMA", "no nome de MARCOS S LIMA"))
@@ -206,6 +251,30 @@ def test_o_primeiro_motivo_que_falha_e_o_que_fica(ia_falsa):
     # Citação errada e papel de vítima: fica o motivo da citação.
     (item,) = ler(ia_falsa, dado("telefone", "83 90000-0000", "contato é 83 90000-0000", papel="vitima"))
     assert item["motivo"] == "trecho não existe na fonte"
+
+
+def test_conta_do_comprovante_com_o_banco_na_linha_de_cima(ia_falsa):
+    bo = {
+        "id": "BO-9003",
+        "texto": "Mandei para o banco aurora ag 11 cc 161436-9.",
+        "anexos": [{
+            "tipo": "comprovante_pix",
+            "texto": "Para: FERNANDA LIMA DIAS\nBANCO AURORA\nAgência: 0011 Conta: 0161436-9\nValor: R$ 800,00",
+        }],
+    }
+    duas_linhas = "BANCO AURORA\nAgência: 0011 Conta: 0161436-9"
+    relato, comprovante, so_a_conta = ler(
+        ia_falsa,
+        dado("conta", "banco aurora ag 11 cc 161436-9", "para o banco aurora ag 11 cc 161436-9"),
+        dado("conta", duas_linhas, duas_linhas, "comprovante_pix"),
+        dado("conta", "Agência: 0011 Conta: 0161436-9", "Agência: 0011 Conta: 0161436-9", "comprovante_pix"),
+        bo=bo,
+    )
+    assert comprovante["aceito"] is True
+    assert comprovante["identificador"] == "conta:AUR-0011-0161436-9"
+    assert relato["identificador"] == "conta:AUR-0011-0161436-9"
+    assert relato["comprovado"] is True
+    assert so_a_conta["aceito"] is False
 
 
 # ---------- comprovado ou sem comprovação ----------

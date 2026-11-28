@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "b485615f97c5bbd2fee61a547933b206791d597f921617147516d3d4164b6f0a",
+  "data": "2026-11-28T17:32:37+00:00",
+  "entrada": {
+    "id": "MED-0129",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a devolução de R$ 210,00 pagos hoje por ingressos que não foram enviados."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 210,00",
+        "papel": "vitima",
+        "trecho": "devolução de R$ 210,00 pagos hoje",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje",
+        "papel": "vitima",
+        "trecho": "R$ 210,00 pagos hoje por",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

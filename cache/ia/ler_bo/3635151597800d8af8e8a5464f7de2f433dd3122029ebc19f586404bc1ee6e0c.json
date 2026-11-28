@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "3635151597800d8af8e8a5464f7de2f433dd3122029ebc19f586404bc1ee6e0c",
+  "data": "2026-11-28T17:34:09+00:00",
+  "entrada": {
+    "id": "BO-0159",
+    "texto": "Relata a vítima que, por volta de uma da tarde, depositou 890 reais na ag 11 conta 161436-9, indicada pelo Rafael, assessor da Vértice Invest, que prometia \"rendimento garantido de 5% ao dia\". Não houve rendimento nem devolução.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "conta",
+        "valor_original": "ag 11 conta 161436-9",
+        "papel": "golpista",
+        "trecho": "depositou 890 reais na ag 11 conta 161436-9, indicada",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Rafael",
+        "papel": "golpista",
+        "trecho": "indicada pelo Rafael, assessor",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "890 reais",
+        "papel": "vitima",
+        "trecho": "depositou 890 reais na ag",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "por volta de uma da tarde",
+        "papel": "vitima",
+        "trecho": "por volta de uma da tarde, depositou",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "rendimento garantido de 5% ao dia",
+        "papel": "golpista",
+        "trecho": "prometia \"rendimento garantido de 5% ao dia\"",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

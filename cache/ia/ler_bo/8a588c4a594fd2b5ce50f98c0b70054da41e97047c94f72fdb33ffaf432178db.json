@@ -1,0 +1,64 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "8a588c4a594fd2b5ce50f98c0b70054da41e97047c94f72fdb33ffaf432178db",
+  "data": "2026-11-28T17:33:23+00:00",
+  "entrada": {
+    "id": "BO-0022",
+    "texto": "Na segunda-feira, dia 9, eu estava procurando uma moto 160 cilindradas e achei um anúncio no FeiraJá por um preço muito bom. Mandei mensagem para a vendedora, que se apresentou como Fernanda, e ela respondeu rápido, com várias fotos. Quando pedi para ver a moto, ela disse \"só consigo mostrar depois do sinal, to viajando\", e completou que \"tenho mais 3 interessado, se mandar o sinal hj ela é sua\". Fiquei com medo de perder e fiz o Pix de R$ 760 para a chave (83)983884209 ainda na mesma tarde. Ela confirmou o recebimento e disse que me mandaria o endereço à noite. O endereço não veio. Mais tarde, já de noite, o número dela não recebia mais mensagens e o anúncio tinha sido apagado. Liguei no (11) 3090-4412, que é o atendimento do FeiraJá, e me disseram para registrar o boletim.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83)983884209",
+        "papel": "golpista",
+        "trecho": "fiz o Pix de R$ 760 para a chave (83)983884209 ainda na mesma tarde",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 760",
+        "papel": "vitima",
+        "trecho": "fiz o Pix de R$ 760 para a chave (83)983884209 ainda na mesma tarde",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "segunda-feira, dia 9",
+        "papel": "vitima",
+        "trecho": "Na segunda-feira, dia 9, eu estava procurando uma moto 160 cilindradas",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Fernanda",
+        "papel": "golpista",
+        "trecho": "que se apresentou como Fernanda, e ela respondeu rápido",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "só consigo mostrar depois do sinal, to viajando",
+        "papel": "golpista",
+        "trecho": "ela disse \"só consigo mostrar depois do sinal, to viajando\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+        "papel": "golpista",
+        "trecho": "completou que \"tenho mais 3 interessado, se mandar o sinal hj ela é sua\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "Liguei no (11) 3090-4412, que é o atendimento do FeiraJá",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

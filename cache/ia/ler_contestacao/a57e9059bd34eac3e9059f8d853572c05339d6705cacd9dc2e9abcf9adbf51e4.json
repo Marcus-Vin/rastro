@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "a57e9059bd34eac3e9059f8d853572c05339d6705cacd9dc2e9abcf9adbf51e4",
+  "data": "2026-11-28T17:32:44+00:00",
+  "entrada": {
+    "id": "MED-0164",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "pô, faz quase três semanas que paguei 320 reais pro severino medeiros araujo, taxa de trampo online. nada"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "320 reais",
+        "papel": "vitima",
+        "trecho": "paguei 320 reais pro severino medeiros araujo",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "severino medeiros araujo",
+        "papel": "golpista",
+        "trecho": "pro severino medeiros araujo, taxa de trampo online",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "quase três semanas",
+        "papel": "vitima",
+        "trecho": "faz quase três semanas que paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

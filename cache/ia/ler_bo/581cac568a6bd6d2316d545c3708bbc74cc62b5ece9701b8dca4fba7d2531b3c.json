@@ -1,0 +1,122 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "581cac568a6bd6d2316d545c3708bbc74cc62b5ece9701b8dca4fba7d2531b3c",
+  "data": "2026-11-28T17:33:19+00:00",
+  "entrada": {
+    "id": "BO-0001",
+    "texto": "Boa noite. Venho registrar o que aconteceu comigo na quinta-feira, dia 26. Eu estava procurando uma moto usada para ir ao trabalho e vi no FeiraJá um anúncio de uma moto 160 cilindradas 2019 por R$ 3.500,00, bem abaixo do preço das outras. As fotos eram boas e o anúncio dizia único dono. Chamei o vendedor no zap no fim da tarde. Ele respondeu rápido, mandou mais fotos e um vídeo da moto ligada, e disse que tinha mais gente interessada: \"tenho mais 3 interessado, se mandar o sinal hj ela é sua\". Perguntei se podia ver a moto antes e ele disse que estava viajando e que só mostrava depois do sinal. Ele pediu um sinal de R$ 800 pra segurar a moto até o sábado. Fiz o pix pra chave (83) 99123-4567, que aparecia no nome de MARCOS S LIMA, banco aurora. Mandei o comprovante pra ele e ele respondeu com um joinha. Uns quinze minutos depois mandei mensagem pra combinar o dia e não chegou mais. Ele tinha me bloqueado, e quando voltei no FeiraJá o anúncio não existia mais. Liguei no 0800 721 0000 do meu banco, abri a contestação e me disseram que eu precisava fazer o BO também. Meu telefone pra contato é 83 98877-6655. Anexo o comprovante e os prints da conversa.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 800,00\nData: 26/11/2026 19:02\nRecebedor: MARCOS SILVA LIMA\nCPF/CNPJ: ***.123.456-**\nInstituição: Banco Aurora\nChave: 83991234567\nE2E: E99000002202611261902762TKY7LHRD"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Vendedor: boa noite amigo, a moto ta top, unico dono\nVendedor: só consigo mostrar depois do sinal, to viajando\nAna: ok vou mandar\nVendedor: manda no pix (83) 99123-4567"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83) 99123-4567",
+        "papel": "golpista",
+        "trecho": "Fiz o pix pra chave (83) 99123-4567, que aparecia no nome de MARCOS S LIMA, banco aurora.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "MARCOS S LIMA",
+        "papel": "golpista",
+        "trecho": "que aparecia no nome de MARCOS S LIMA, banco aurora.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco aurora",
+        "papel": "golpista",
+        "trecho": "que aparecia no nome de MARCOS S LIMA, banco aurora.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 800",
+        "papel": "vitima",
+        "trecho": "Ele pediu um sinal de R$ 800 pra segurar a moto até o sábado.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "26/11/2026 19:02",
+        "papel": "vitima",
+        "trecho": "Data: 26/11/2026 19:02",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 800,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 800,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "MARCOS SILVA LIMA",
+        "papel": "golpista",
+        "trecho": "Recebedor: MARCOS SILVA LIMA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.123.456-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.123.456-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Aurora",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83991234567",
+        "papel": "golpista",
+        "trecho": "Chave: 83991234567",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000002202611261902762TKY7LHRD",
+        "papel": "vitima",
+        "trecho": "E2E: E99000002202611261902762TKY7LHRD",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83 98877-6655",
+        "papel": "vitima",
+        "trecho": "Meu telefone pra contato é 83 98877-6655.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+        "papel": "golpista",
+        "trecho": "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83) 99123-4567",
+        "papel": "golpista",
+        "trecho": "Vendedor: manda no pix (83) 99123-4567",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

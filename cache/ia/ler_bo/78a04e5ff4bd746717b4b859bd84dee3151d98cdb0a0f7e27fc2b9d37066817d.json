@@ -1,0 +1,43 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "78a04e5ff4bd746717b4b859bd84dee3151d98cdb0a0f7e27fc2b9d37066817d",
+  "data": "2026-11-28T17:33:20+00:00",
+  "entrada": {
+    "id": "BO-0013",
+    "texto": "a vítima relata que pagou 830 reais de sinal de uma moto no feiraja pro Joao, chave jp.ofertas.vendas @ mail.example, litoral. depois do pix ninguém respondeu. o (11) 3090-4412 do site também não ajudou.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "830 reais",
+        "papel": "vitima",
+        "trecho": "pagou 830 reais de sinal",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "jp.ofertas.vendas @ mail.example",
+        "papel": "golpista",
+        "trecho": "chave jp.ofertas.vendas @ mail.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Joao",
+        "papel": "golpista",
+        "trecho": "pro Joao",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "golpista",
+        "trecho": "o (11) 3090-4412 do site",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

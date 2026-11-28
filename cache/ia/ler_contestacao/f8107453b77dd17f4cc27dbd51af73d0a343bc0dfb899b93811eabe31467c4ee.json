@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "f8107453b77dd17f4cc27dbd51af73d0a343bc0dfb899b93811eabe31467c4ee",
+  "data": "2026-11-28T17:32:14+00:00",
+  "entrada": {
+    "id": "MED-0005",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa noite. Solicito a contestação de uma transferência de 2.770 reais, realizada na última sexta-feira para Nelson Medeiros Rocha, a título de aplicação num robô de investimentos. Desde então não consigo resgatar o valor e o contato não responde."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "2.770 reais",
+        "papel": "vitima",
+        "trecho": "transferência de 2.770 reais",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "na última sexta-feira",
+        "papel": "vitima",
+        "trecho": "realizada na última sexta-feira",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Nelson Medeiros Rocha",
+        "papel": "golpista",
+        "trecho": "para Nelson Medeiros Rocha",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "a título de aplicação num robô de investimentos",
+        "papel": "golpista",
+        "trecho": "a título de aplicação num robô de investimentos",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

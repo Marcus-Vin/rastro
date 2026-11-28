@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "fb70a7309359fac52cd3e0a5e85dcf4d32ff27ce634eb4e353df84621836f351",
+  "data": "2026-11-28T17:32:35+00:00",
+  "entrada": {
+    "id": "MED-0117",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a devolução de R$ 830,00 pagos na quinta-feira como sinal de uma motocicleta não entregue."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 830,00",
+        "papel": "vitima",
+        "trecho": "Solicito a devolução de R$ 830,00 pagos na quinta-feira",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "quinta-feira",
+        "papel": "vitima",
+        "trecho": "pagos na quinta-feira como sinal",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

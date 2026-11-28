@@ -1,0 +1,64 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "4565e40c7a3b740f6ee3a6539ec775af6291d52d73d46d7b8ab78054f3ce761e",
+  "data": "2026-11-28T17:39:53+00:00",
+  "entrada": {
+    "id": "BO-0133",
+    "texto": "Relata a comunicante que, lá pelas 7 da noite de sábado, um cara ligou dizendo \"detectamos uma compra suspeita no seu cartão\" e enrolou ela até ela mandar R$ 2900 pra aline.ofertas19 @ caixapostal.example, A. S. OLIVEIRA, litoral. Ela ligou depois no 0800 701 1100 do banco dela e descobriu a armação. Telefone da comunicante: +55 83 99545-0539.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2900",
+        "papel": "vitima",
+        "trecho": "mandar R$ 2900 pra aline.ofertas19",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "aline.ofertas19 @ caixapostal.example",
+        "papel": "golpista",
+        "trecho": "pra aline.ofertas19 @ caixapostal.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "A. S. OLIVEIRA",
+        "papel": "golpista",
+        "trecho": "caixapostal.example, A. S. OLIVEIRA, litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "+55 83 99545-0539",
+        "papel": "vitima",
+        "trecho": "Telefone da comunicante: +55 83 99545-0539",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 701 1100",
+        "papel": "instituicao",
+        "trecho": "no 0800 701 1100 do banco dela",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "sábado",
+        "papel": "vitima",
+        "trecho": "lá pelas 7 da noite de sábado",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "detectamos uma compra suspeita no seu cartão",
+        "papel": "golpista",
+        "trecho": "\"detectamos uma compra suspeita no seu cartão\"",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "13425b0b44741d1edbf765459ca1ad768d9079d337e6602956ec677bd64b8eb2",
+  "data": "2026-11-28T17:32:40+00:00",
+  "entrada": {
+    "id": "MED-0135",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "segunda à noite caí numa ligação de falsa central e mandei R$ 2.910 pra 08F0EC3B-611C-E71D-A182-46F850271622"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "data_hora",
+        "valor_original": "segunda à noite",
+        "papel": "vitima",
+        "trecho": "segunda à noite caí numa ligação",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.910",
+        "papel": "vitima",
+        "trecho": "mandei R$ 2.910 pra",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "08F0EC3B-611C-E71D-A182-46F850271622",
+        "papel": "golpista",
+        "trecho": "pra 08F0EC3B-611C-E71D-A182-46F850271622",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}
