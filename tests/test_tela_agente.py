@@ -198,3 +198,35 @@ def test_prejuizo_conta_o_valor_que_o_motor_leu_mas_nao_usa_para_ligar():
     }
     assert estado.valor_do_bo("BO-C") == 900.0  # preço anunciado antes do sinal pago
     assert estado.valor_do_bo("BO-D") == 980.0  # o comprovante vale mais que o relato
+
+
+def test_pedido_ao_juiz_leva_a_conta_que_o_rif_pos_atras_da_chave():
+    """Rede que só cita chave Pix: a conta do titular comunicado entra no pedido, com a pista nova."""
+    import streamlit as st
+
+    from tela import policia
+
+    rede = {"grupo_id": "G-X", "itens": [], "contas": []}
+    rif = {"envolvidos": [{"papel": "titular", "contas": ["AUR-1"]},
+                          {"papel": "contraparte_comunicada", "contas": ["SER-9"]}],
+           "contrapartes_principais": [{"conta_id": "SER-9", "recebido": 100.0}]}
+    st.session_state.rifs = {"G-X": {"status": "rif", "rif": rif}}
+    assert policia._contas_possiveis(rede) == (["AUR-1"], ["AUR-1", "SER-9"])
+    st.session_state.rifs = {"G-X": {"status": "nada_encontrado", "rif": None}}
+    assert policia._contas_possiveis(rede) == ([], [])
+
+
+def test_repasse_a_central_conta_mesmo_sem_extrato_dela(monkeypatch):
+    import streamlit as st
+
+    from tela import policia
+
+    vistos = {}
+    monkeypatch.setattr(st, "columns", lambda n: [type("C", (), {"metric": lambda self, r, v: vistos.update({r: v})})()] * n)
+    monkeypatch.setattr(st, "graphviz_chart", lambda *a, **k: None)
+    extrato = {"conta_id": "AUR-1", "lancamentos": [{"tipo": "entrada", "contraparte": "pagador", "valor": 500.0},
+                                                    {"tipo": "saida", "contraparte": "SER-9", "valor": 480.0}]}
+    policia._caminho_do_dinheiro({"pedido": {"contas": ["AUR-1", "SER-9"]}, "rede_contas": ["AUR-1"],
+                                  "extratos": [extrato]})
+    assert vistos["Contas laranja"] == 1
+    assert vistos["Repassado à conta central"] == policia.reais(480.0)
