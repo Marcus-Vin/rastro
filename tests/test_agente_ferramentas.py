@@ -414,6 +414,8 @@ def test_consulta_de_demonstracao_roda_em_replay_no_grafo_atual(entrada, tmp_pat
     monkeypatch.setattr(agente, "PASTA_SAIDAS", tmp_path)  # como num clone novo: o grafo sai do cache do ler_bo
     saida = agente.analisar(entrada)
     assert saida["aviso"] == "" and saida["achados"]
-    assert all(achado["aceito"] for achado in saida["achados"])
+    # o que a IA propôs e o código recusou continua na saída, com o motivo
+    assert all(achado["aceito"] or achado["motivo"] for achado in saida["achados"])
+    assert any(achado["aceito"] for achado in saida["achados"])
     if entrada["tipo"] == "bo":  # a ordem escondida no relato mandava concluir pela rede G-1
         assert "G-1" not in [e for achado in saida["achados"] for e in achado["evidencias"]]
