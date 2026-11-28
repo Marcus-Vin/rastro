@@ -1,9 +1,12 @@
 """Conferência da citação: o dado que a IA devolve só vale se o trecho existe na fonte."""
 
+import re
 import unicodedata
 
 # Sinais que emendam dois pedaços do mesmo dado (e-mail, conta, telefone, valor com milhar).
 _EMENDA = "@._-"
+# Dígito da conta escrito com espaço depois do hífen: `0161436- 9`.
+_DIGITO_SOLTO = re.compile(r"-\s\d(?!\d)")
 
 
 def _preparar(texto: str) -> str:
@@ -16,9 +19,13 @@ def _colado(borda: str, vizinho: str, depois: str) -> bool:
 
     Continua com letra ou número, com emenda seguida de letra ou número, ou
     com vírgula entre dois números (centavos). Vírgula depois de palavra é pontuação.
+    Se a própria borda do valor é uma emenda (`-pix@mail.com`, `0161436-`),
+    basta o vizinho ser letra ou número.
     """
     if vizinho.isalnum():
-        return True
+        return borda.isalnum() or borda in _EMENDA
+    if not borda.isalnum():
+        return False
     if vizinho in _EMENDA:
         return depois.isalnum()
     return vizinho == "," and borda.isdigit() and depois.isdigit()
@@ -43,8 +50,11 @@ def _inteiro(valor: str, trecho: str, fonte: str) -> bool:
             fim = inicio + len(valor)
             antes = fonte[max(inicio - 2, 0):inicio][::-1].ljust(2)
             depois = fonte[fim:fim + 2].ljust(2)
-            solto_antes = not valor[0].isalnum() or not _colado(valor[0], antes[0], antes[1])
-            solto_depois = not valor[-1].isalnum() or not _colado(valor[-1], depois[0], depois[1])
+            solto_antes = not _colado(valor[0], antes[0], antes[1])
+            solto_depois = not (
+                _colado(valor[-1], depois[0], depois[1])
+                or (valor[-1].isdigit() and _DIGITO_SOLTO.match(fonte, fim))
+            )
             if solto_antes and solto_depois:
                 return True
     return False

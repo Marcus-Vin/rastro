@@ -108,3 +108,31 @@ def test_virgula_sem_espaco_depois_da_chave_e_pontuacao():
     fonte = "pix para fulano@mail.com,depois sumiu. Chave 3f9a1c2e,conta nova"
     assert conferir(fonte, "fulano@mail.com", fonte) == (True, "")
     assert conferir(fonte, "3f9a1c2e", fonte) == (True, "")
+
+
+def test_valor_que_comeca_ou_termina_em_emenda_colada_recusado():
+    cortado = (False, "valor é pedaço de um dado maior")
+    fonte = "chave joao-pix@mail.com, conta 0161436-9, site loja.exemplo.com"
+    assert conferir(fonte, "-pix@mail.com", fonte) == cortado
+    assert conferir(fonte, "@mail.com", fonte) == cortado
+    assert conferir(fonte, ".exemplo.com", fonte) == cortado
+    assert conferir(fonte, "joao-", fonte) == cortado
+    assert conferir(fonte, "0161436-", fonte) == cortado
+    assert conferir(fonte, "joao-pix@mail.com", fonte) == (True, "")
+    assert conferir(fonte, "0161436-9", fonte) == (True, "")
+
+
+def test_sinal_solto_na_borda_do_valor_aceito():
+    fonte = "ligou do +55 81 99085-0593 e do (11) 3090-4412. Pagou R$ 50."
+    assert conferir(fonte, "+55 81 99085-0593", fonte) == (True, "")
+    assert conferir(fonte, "(11) 3090-4412.", fonte) == (True, "")
+    assert conferir(fonte, "R$ 50.", fonte) == (True, "")
+
+
+def test_conta_sem_o_digito_depois_de_hifen_e_espaco_recusada():
+    cortado = (False, "valor é pedaço de um dado maior")
+    fonte = "ag 0011 conta 0161436- 9 do banco aurora, valor 500 - 3 parcelas, tel 99085- 0593"
+    assert conferir(fonte, "0161436", fonte) == cortado
+    assert conferir(fonte, "0161436- 9", fonte) == (True, "")
+    assert conferir(fonte, "500", fonte) == (True, "")
+    assert conferir(fonte, "99085", fonte) == (True, "")
