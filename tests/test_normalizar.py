@@ -102,6 +102,8 @@ def test_banco(texto, esperado):
     ("banco aurora ag 0001-2 cc 45123-9", "AUR-0001-0045123-9"),
     ("banco aurora ag 1 cc 45.123–9", "AUR-0001-0045123-9"),
     ("AUR–0001–0045123—9", "AUR-0001-0045123-9"),
+    ("banco aurora ag 0001 - 4.512-9", "AUR-0001-0004512-9"),
+    ("banco aurora ag 0001—cc 45123-9", "AUR-0001-0045123-9"),
     ("bco litoral ag 2 cc 99881-x", "LIT-0002-0099881-X"),
     ("AUR-0001-0045123-9", "AUR-0001-0045123-9"),
     ("aur-1-45123-9", "AUR-0001-0045123-9"),
