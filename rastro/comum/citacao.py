@@ -3,12 +3,12 @@
 import re
 import unicodedata
 
+from rastro.comum import normalizar
+
 # Sinais que emendam dois pedaços do mesmo dado (e-mail, conta, telefone, valor com milhar).
 _EMENDA = "@._-"
 # Dígito da conta escrito com espaço depois do hífen: `0161436- 9`.
 _DIGITO_SOLTO = re.compile(r"-\s\d(?!\d)")
-# O valor já termina no dígito: `1234-9`, `1234 - x`, `1234/9`.
-_JA_TEM_DIGITO = re.compile(r"\d\s*[-/]\s*[\dxX]$")
 
 
 def _preparar(texto: str) -> str:
@@ -45,10 +45,10 @@ def _inteiro(valor: str, trecho: str, fonte: str, campo: str | None) -> bool:
 
     A vizinhança é olhada na fonte, não no trecho: um trecho que começa ou
     termina no meio de um dado não transforma o pedaço em dado inteiro.
-    Só na conta um número seguido de `- 9` está sem o dígito; em valor ou
-    telefone (`R$ 500- 3 parcelas`) o número está inteiro.
+    Só na conta que ainda não acaba no dígito um número seguido de `- 9` está
+    cortado; em valor ou telefone (`R$ 500- 3 parcelas`) o número está inteiro.
     """
-    conta = campo == "conta" and valor[-1].isdigit() and not _JA_TEM_DIGITO.search(valor)
+    conta = campo == "conta" and valor[-1].isdigit() and not normalizar.conta_termina_no_digito(valor)
     for base in _posicoes(trecho, fonte):
         for dentro in _posicoes(valor, trecho):
             inicio = base + dentro

@@ -342,3 +342,27 @@ def test_formatos_diferentes_dao_o_mesmo_identificador():
     c = n.identificador("conta", n.normalizar("conta", "Banco Aurora ag. 0001 c/c 45123-9"))
     d = n.identificador("conta", n.normalizar("conta", "AUR-0001-0045123-9"))
     assert c == d == "conta:AUR-0001-0045123-9"
+
+
+@pytest.mark.parametrize(
+    "texto, esperado",
+    [
+        ("cc 45123-9", True),
+        ("45123 - x", True),
+        ("conta 45123 9", True),
+        ("conta 45123 dv 9", True),
+        ("conta 45123/9", True),
+        ("conta 45123\u20139", True),
+        ("AUR-0001-0045123-9", True),
+        ("banco aurora ag 0001 c/c 45.123-9", True),
+        ("conta 45123-9 ag 0001", True),
+        ("conta 45123", False),
+        ("0161436", False),
+        ("16.143", False),
+        ("ag 0001-5 conta 45123", False),
+        ("0001-5 45123", False),
+        ("banco aurora ag 0001 conta 45123", False),
+    ],
+)
+def test_conta_termina_no_digito(texto, esperado):
+    assert n.conta_termina_no_digito(texto) is esperado
