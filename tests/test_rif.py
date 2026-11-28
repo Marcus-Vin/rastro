@@ -138,23 +138,24 @@ def test_homonimo_nao_liga_por_nome_nem_se_funde(rede):
     assert grafo.has_edge("BO-0004", homonimo, key="cita")
 
 
-@pytest.mark.parametrize("com_origem", [True, False])
-def test_fluxos_com_origem_e_hipoteticos(rede, com_origem):
+@pytest.mark.parametrize("origem", ["explicita", "ausente", "nula", "multipla"])
+def test_fluxos_com_origem_e_hipoteticos(rede, origem):
     grupo, _, itens = rede
     conta2 = "SER-0003-0012345-6"
     contraparte = {"conta_id": CONTA_CENTRAL, "recebido": 29800.0}
-    if com_origem:
-        contraparte["de"] = [CONTA]
+    if origem != "ausente":
+        contraparte["de"] = {"explicita": [CONTA], "nula": None, "multipla": [CONTA, conta2]}[origem]
     rif = {"id": "RIF-0001", "pedido_id": "SEIC-0001", "aviso": "Não é prova.",
            "envolvidos": [{"contas": [CONTA, conta2]}], "contrapartes_principais": [contraparte]}
     resumo, grafo = ligar_rif(rif, grupo, itens)
+    hipotese = origem in {"ausente", "nula"}
     esperados = [{"de": f"conta:{CONTA}", "para": f"conta:{CONTA_CENTRAL}",
-                  "valor": 29800.0 if com_origem else None, "hipotese": not com_origem}]
-    if not com_origem:
+                  "valor": 29800.0 if origem == "explicita" else None, "hipotese": hipotese}]
+    if origem != "explicita":
         esperados.append({**esperados[0], "de": f"conta:{conta2}"})
     assert resumo["fluxos"] == esperados
     for fluxo in esperados:
-        assert grafo[fluxo["de"]][fluxo["para"]]["enviou_para"]["hipotese"] is not com_origem
+        assert grafo[fluxo["de"]][fluxo["para"]]["enviou_para"]["hipotese"] is hipotese
 
 
 def test_nada_encontrado_e_recusado_mantem_rifs_anteriores(rede, tmp_path):

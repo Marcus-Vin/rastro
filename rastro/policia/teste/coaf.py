@@ -1,6 +1,6 @@
 # PROVISÓRIO: trocar por rastro.coaf.pedir_rif
 
-from rastro.policia.teste.normalizar import identificador
+from rastro.comum.normalizar import identificador
 
 CONTA = "AUR-0001-0045123-9"
 CHAVE = "83991234567"

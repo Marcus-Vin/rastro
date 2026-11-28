@@ -7,8 +7,8 @@ from uuid import uuid4
 
 import networkx as nx
 
+from rastro.comum import normalizar
 from rastro.policia.redes import _CAMPOS_CONTATO, _citacoes, _genericos, _ler_itens, nome_compativel
-from rastro.policia.teste import normalizar  # PROVISÓRIO: trocar por rastro.comum.normalizar
 
 try:
     from rastro.coaf import pedir_rif
@@ -148,8 +148,9 @@ def ligar_rif(rif: dict, grupo: dict, itens: list[dict]) -> tuple[dict, nx.Multi
             continue
         registrar(conta, "contraparte", citados.get(conta, set()))
         grafo[rif_id][conta]["contraparte"]["recebido"] = contraparte["recebido"]
-        hipotese = "de" not in contraparte
-        origens = contas if hipotese else contas.intersection(_id_rif("conta", origem) for origem in contraparte["de"])
+        origens_rif = contraparte.get("de")
+        hipotese = origens_rif is None
+        origens = contas if hipotese else contas.intersection(_id_rif("conta", origem) for origem in origens_rif)
         valor = contraparte["recebido"] if not hipotese and len(origens) == 1 else None
         for origem in sorted(origens):
             fluxo = {"de": origem, "para": conta, "valor": valor, "hipotese": hipotese}
