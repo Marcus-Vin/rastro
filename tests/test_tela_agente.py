@@ -160,3 +160,20 @@ def test_resumo_do_rif_separa_reforco_pista_e_trava(monkeypatch, grafo):
     assert resumo["reforcos"] and all(n["bos"] for n in resumo["reforcos"])
     assert all(not n["bos"] for n in resumo["pistas"])
     assert motor.resumo_do_rif({"id": "RIF-X"}, rede, itens) is None
+
+
+def test_guia_avisa_quando_a_rede_nao_tem_conta_para_o_juiz(monkeypatch):
+    """Rede só com chave Pix e COAF sem nada: o passo do juiz não fica num botão que não faz nada."""
+    from streamlit.testing.v1 import AppTest
+
+    from tela import policia
+
+    monkeypatch.setattr(policia, "_contas_possiveis", lambda g: ([], []))
+    at = AppTest.from_file(str(RAIZ / "app.py"), default_timeout=120).run()
+    for _ in range(3):
+        next(b for b in at.button if b.key == "guia_botao").click()
+        at.run()
+    botao = next(b for b in at.button if b.key == "guia_botao")
+    assert not at.exception
+    assert botao.label == "Enviar o pedido ao juiz" and botao.disabled
+    assert any("não tem conta para pedir ao juiz" in m.value for m in at.markdown)

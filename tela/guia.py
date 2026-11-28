@@ -107,6 +107,7 @@ def faixa(pagina_atual: str):
     ss = st.session_state
     n = atual()
     g = _rede_principal()
+    sem_conta = False
     r = estado.resumo(g) if g else None
 
     if n == 0:
@@ -124,6 +125,12 @@ def faixa(pagina_atual: str):
         titulo = ("Pedir o extrato ao juiz: o RIF apontou uma conta que nenhum BO citava" if novas
                   else "Pedir o extrato ao juiz")
         botao = "Enviar o pedido ao juiz"
+        from tela import policia  # aqui dentro: a policia importa o guia
+        if not policia._contas_possiveis(g)[1]:
+            # Rede só com chave Pix e sem RIF: não há conta para pedir ao juiz, e o botão não faria nada.
+            sem_conta = True
+            titulo = (f"A rede {g['grupo_id']} não tem conta para pedir ao juiz: os BOs só citam chaves Pix "
+                      "e o COAF não achou nada. Siga com outra rede em Redes")
     elif n == 4:
         titulo = "O juiz decide"
         botao = "Assinatura do juiz (simulada)"
@@ -153,4 +160,4 @@ def faixa(pagina_atual: str):
                         args=("auditoria",), disabled=pagina_atual == "auditoria")
         else:
             dir_.button(botao, type="primary", key="guia_botao", width="stretch", on_click=_fazer,
-                        args=(n, pagina_atual))
+                        args=(n, pagina_atual), disabled=sem_conta)
