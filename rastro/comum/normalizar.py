@@ -19,8 +19,8 @@ _EMAIL = re.compile(r"[a-z0-9._%+\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)+")
 _CONTA_ID = re.compile(r"([A-Za-z]{3})\s*-\s*(\d{1,4})\s*-\s*(\d{1,7})\s*-\s*([\dxX])")
 _AGENCIA = re.compile(r"\bag(?:encia)?\b[\s.:]*(?:n[ro]?\b[\s.:]*)?(\d{1,4})(?:\s*-\s*[\dx](?![\d.-]))?(?!\d)")
 _MARCA_CONTA = r"\b(?:c\s*/\s*c|cc|ct|conta(?:\s+corrente)?|corrente)\b[\s.:]*(?:n[ro]?\b[\s.:]*)?"
-_CONTA_MARCADA = re.compile(_MARCA_CONTA + r"(\d[\d.]*)(?:\s*-\s*([\dx]))?(?![\d-])")
-_CONTA_COM_DIGITO = re.compile(r"(?<![\d-])(\d[\d.]*)\s*-\s*([\dx])(?![\d-])")
+_CONTA_MARCADA = re.compile(_MARCA_CONTA + r"(\d[\d.]*)(?:(?:\s*[-/]\s*|\s+)([\dx])(?![\w/-]))?(?![\d-])")
+_CONTA_COM_DIGITO = re.compile(r"(?<![\d-])(\d[\d.]*)\s*[-/]\s*([\dx])(?![\w/-])")
 _FORMATO_CPF = re.compile(r"\d{3}\.\d{3}\.\d{3}\s*[-/\u2010-\u2015]")
 _CPF = re.compile(r"(?<!\d)\d{3}[.\s]?\d{3}[.\s]?\d{3}\s*[-/\u2010-\u2015]?\s*\d{2}(?!\d)")
 _NUMERO = re.compile(r"\d[\d.,]*")
@@ -181,6 +181,8 @@ def conta(texto: str) -> str | None:
     corpo = numero.group(1).replace(".", "")
     digito = numero.group(2)
     if digito is None:
+        if re.match(r"\s*[^\w\s]?\s*\d", resto[numero.end() :]):
+            return None
         corpo, digito = corpo[:-1], corpo[-1]
     if not corpo or len(corpo) > 7:
         return None
