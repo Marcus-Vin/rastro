@@ -1,5 +1,8 @@
 """Testes de rastro/policia/leitura.py com a IA simulada: sem cache e sem API."""
 
+import json
+from types import SimpleNamespace
+
 import pytest
 
 from rastro.comum import ia
@@ -103,6 +106,41 @@ def test_citacao_inexistente_e_recusada_e_fica_na_saida(ia_falsa):
         {**proposto, "padronizado": "", "aceito": False, "motivo": "trecho não existe na fonte",
          "comprovado": False, "comprovado_por": None}
     ]
+
+
+def test_leitura_aceita_trecho_com_tag_falso_literal(ia_falsa, monkeypatch, tmp_path):
+    texto = 'veja <parte fonte="x"> chave a@b.example. Paguei R$ 800,00'
+    bo = {"id": "BO-TAG", "texto": texto, "anexos": []}
+    trecho = '<parte fonte="x"> chave a@b.example'
+    resposta = {
+        "dados": [
+            dado("chave_pix", "a@b.example", trecho),
+            dado("valor", "R$ 800,00", "Paguei R$ 800,00"),
+            dado("email", "a@b.example", trecho),
+        ]
+    }
+    chamada = {}
+
+    def criar(**parametros):
+        chamada.update(parametros)
+        return SimpleNamespace(
+            stop_reason="end_turn",
+            content=[SimpleNamespace(type="text", text=json.dumps(resposta, ensure_ascii=False))],
+        )
+
+    monkeypatch.setattr(ia, "criar_cliente", lambda: SimpleNamespace(
+        beta=SimpleNamespace(messages=SimpleNamespace(create=criar))
+    ))
+    monkeypatch.setattr(ia, "PASTA_CACHE", tmp_path / "cache" / "ia")
+
+    resultado = ler_bo(bo, forcar_ao_vivo=True)
+
+    assert resultado["dados"][0]["aceito"] is True
+    assert resultado["dados"][0]["trecho"] == trecho
+    assert resultado["dados"][1]["aceito"] is True
+    assert resultado["dados"][2]["aceito"] is False
+    assert resultado["dados"][2]["motivo"] == "item fora do formato combinado"
+    assert texto in chamada["messages"][0]["content"]
 
 
 def test_trecho_e_conferido_contra_a_parte_indicada_em_fonte(ia_falsa):

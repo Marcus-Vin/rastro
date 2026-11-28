@@ -271,7 +271,17 @@ def test_cache_com_itens_fora_do_schema_passa_pelo_envelope(ambiente, monkeypatc
 
 
 def test_resposta_com_item_fora_do_schema_e_cacheada(ambiente, monkeypatch):
-    itens = [*LEITURA["dados"], dict(LEITURA["dados"][0], campo="email")]
+    itens = [
+        *LEITURA["dados"],
+        {
+            "campo": "valor",
+            "valor_original": "R$ 500,00",
+            "papel": "golpista",
+            "trecho": "Paguei R$ 500,00",
+            "fonte": "texto",
+        },
+        dict(LEITURA["dados"][0], campo="email"),
+    ]
     usar_cliente(monkeypatch, ClienteFalso(saida={"dados": itens}))
 
     assert ia.chamar("ler_bo", BO, Leitura, forcar_ao_vivo=True) == {"dados": itens}

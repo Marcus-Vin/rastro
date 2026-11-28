@@ -8,11 +8,13 @@ from pathlib import Path
 import pytest
 
 import rastro.policia
+from rastro.comum import ia
 from rastro.comum import normalizar
 from rastro.comum.bancos import BANCOS
 from rastro.comum.ia import CacheAusente
-from rastro.comum.modelos import BO
+from rastro.comum.modelos import BO, Leitura
 from rastro.policia import __main__ as esteira
+from rastro.policia.leitura import ler_bo as ler_bo_real
 
 PASTA_TESTE = Path(esteira.__file__).resolve().parent / "teste"
 ARQUIVOS = ("policia_extracao.json", "grupos_policia.json", "policia_travas.json", "policia_ids.json")
@@ -198,6 +200,28 @@ def test_cache_ausente_sem_rodada_anterior_nao_grava_nada(ambiente, monkeypatch)
     monkeypatch.setattr(rastro.policia, "ler_bo", sem_cache)
     assert _rodar(ambiente, [_bo(1), _bo(2)]) != 0
     assert not (ambiente / "saidas").exists()
+
+
+def test_cache_invalido_nao_sobrescreve_saidas(ambiente, monkeypatch, capsys):
+    bos = [_bo(n) for n in range(1, 5)]
+    assert _rodar(ambiente, bos) == 0
+    saidas_anteriores = {nome: (ambiente / "saidas" / nome).read_bytes() for nome in ARQUIVOS}
+    monkeypatch.setattr(ia, "PASTA_CACHE", ambiente / "cache" / "ia")
+
+    for bo in bos:
+        entrada = {"id": bo["id"], "texto": bo["texto"], "anexos": []}
+        arquivo = ia.caminho_cache("ler_bo", ia.calcular_hash("ler_bo", entrada, Leitura))
+        arquivo.parent.mkdir(parents=True, exist_ok=True)
+        conteudo = '{"saida": {"dados": [' if bo["id"] == "BO-0003" else '{"saida": {"dados": []}}'
+        arquivo.write_text(conteudo, encoding="utf-8")
+
+    monkeypatch.setattr(rastro.policia, "ler_bo", ler_bo_real)
+    capsys.readouterr()
+    assert _rodar(ambiente, bos) == esteira.NAO_GRAVOU
+    assert {nome: (ambiente / "saidas" / nome).read_bytes() for nome in ARQUIVOS} == saidas_anteriores
+    erro = capsys.readouterr().err
+    assert "BO-0003" in erro and "sem cache" in erro
+    assert "Traceback" not in erro
 
 
 def test_bo_que_falha_nao_derruba_os_outros(ambiente, monkeypatch, capsys):
