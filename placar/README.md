@@ -43,7 +43,7 @@ Só o placar enxerga os dois lados, e só para medir. No produto, ninguém enxer
 
 ## O que cada métrica mede
 
-- **Acerto:** dos pares de casos que o sistema juntou, quantos estão mesmo na mesma rede. Mede se ele inventa ligação.
+- **Acerto:** dos pares de casos que o sistema juntou, quantos estão mesmo na mesma rede. Mede se ele inventa ligação. O BO e a contestação da mesma vítima solta ficam de fora: juntar os dois é certo (é a mesma pessoa), mas não é uma rede.
 - **Alcance:** dos pares que existem no gabarito (BOs **e** contestações), quantos o sistema juntou. Mede quanto da rede ele enxerga. A polícia sozinha não vê as contestações, e o banco sozinho não vê os BOs. Por isso o alcance sobe quando os dois lados se cruzam.
 - **Fusões erradas:** quantas vezes o sistema caiu numa armadilha, por exemplo juntando um homônimo honesto, ligando casos por um texto padrão de delegacia ou apontando um comerciante honesto como suspeito. **Tem que ser zero:** uma ligação errada põe um inocente num pedido ao juiz.
 - **Precisão das contas:** das contas apontadas como suspeitas, quantas são mesmo de uma rede.
