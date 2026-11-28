@@ -19,7 +19,7 @@ from itertools import combinations
 from pathlib import Path
 
 from placar import busca_exata
-from placar.comum import ler_json, ler_jsonl, pasta_dados
+from placar.comum import ler_json, ler_jsonl, pasta_dados, pasta_saidas
 from placar.placar import avaliar, padronizar_chave, rede_de
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -515,6 +515,43 @@ def auditar_coerencia(r: Relatorio, c: Corpus) -> None:
     resultado("formatos", problemas, "contas, CPFs e chaves Pix bem formados, e a chave de cada contestação é da conta dela")
 
 
+def auditar_saidas(r: Relatorio, c: Corpus, saidas: Path) -> None:
+    """E. O que os outros blocos gravaram em saidas/ fala do mesmo corpus que o placar lê."""
+    arquivos = sorted(saidas.glob("grupos_*.json"))
+    if not arquivos:
+        r.ok(f"saídas: nenhum grupos_*.json em {saidas}")
+        return
+    contas = set(c.conta) | {e["conta_id"] for e in c.extratos}
+    ids_grupos: dict[str, set[str]] = {}
+    for arq in arquivos:
+        nome = arq.stem.removeprefix("grupos_")
+        dados = ler_json(arq) or {}
+        grupos = dados.get("grupos", [])
+        ids_grupos[nome] = {g.get("grupo_id") for g in grupos}
+        itens = [i for g in grupos for i in g.get("itens", [])]
+        problemas = []
+        if dados.get("sistema") != nome:
+            problemas.append(f"o campo sistema diz {dados.get('sistema')!r}")
+        fora = sorted({i for i in itens if i not in c.por_id})
+        if fora:
+            problemas.append(f"{len(fora)} itens fora do corpus ({', '.join(fora[:3])})")
+        repetidos = sorted(i for i, n in Counter(itens).items() if n > 1)
+        if repetidos:
+            problemas.append(f"{len(repetidos)} itens em mais de um grupo ({', '.join(repetidos[:3])})")
+        sem_conta = sorted({x for g in grupos for x in g.get("contas", []) if x not in contas})
+        if sem_conta:
+            problemas.append(f"{len(sem_conta)} contas que não existem ({', '.join(sem_conta[:3])})")
+        r.checar(not problemas, f"saídas: {arq.name} com {len(grupos)} grupos, todos do corpus de {c.pasta.name}/",
+                 f"saídas: {arq.name}: " + "; ".join(problemas), grave=False)
+    ids = ler_json(saidas / "policia_ids.json")
+    if ids is not None:
+        mal = [v for vs in ids.values() for v in vs if not re.fullmatch(r"(chave|conta):\S.*", str(v))]
+        sem_grupo = sorted(set(ids) - ids_grupos.get("policia", set()))
+        r.checar(not mal and not sem_grupo, f"saídas: policia_ids.json com {len(ids)} redes no formato chave:/conta:",
+                 f"saídas: policia_ids.json com {len(mal)} ids fora do formato chave:/conta: e "
+                 f"{len(sem_grupo)} redes que não estão em grupos_policia.json", grave=False)
+
+
 def auditar_justica(r: Relatorio, c: Corpus) -> None:
     """A. O gabarito não pode punir quem liga certo nem esconder armadilha."""
     # A mesma chave ou conta do golpista em dois grupos nunca é armadilha: a chave a 1 dígito é outra chave.
@@ -718,6 +755,8 @@ def auditar(pasta: Path) -> Relatorio:
     auditar_teto(r, c)
     auditar_duplicatas(r, c)
     auditar_coerencia(r, c)
+    if pasta.resolve() == pasta_dados().resolve():  # saidas/ é do corpus que o placar lê
+        auditar_saidas(r, c, pasta_saidas())
     return r
 
 
