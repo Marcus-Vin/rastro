@@ -41,6 +41,7 @@ MARCOS = (dado("nome", "MARCOS SILVA LIMA"), dado("banco", "AUR"))
     ("MARCOS LIMA", "MARCOS SILVA LIMA"),
     ("MARCOS SILVA LIMA", "M LIMA"),
     ("MARCOS LIMA", "MARCOS LIMA"),
+    ("MARCOS LIMA", "MARCOS L LIMA"),  # a inicial do meio não rouba o sobrenome
 ])
 def test_nome_compativel(a, b):
     assert nome_compativel(a, b)
@@ -51,6 +52,8 @@ def test_nome_compativel(a, b):
     ("M S L", "MARCOS SILVA LIMA"),  # só iniciais
     ("LIMA MARCOS", "MARCOS LIMA"),  # fora de ordem
     ("PAULO LIMA", "MARCOS LIMA"),
+    ("PAULO", "JOAO PAULO SILVA"),  # primeiro pedaço não vale como sobrenome
+    ("LIMA", "MARCOS LIMA"),
     ("MARCOS DE SOUZA", "MARIA DE JESUS"),  # "DE" não é sobrenome
     ("", "MARCOS LIMA"),
 ])

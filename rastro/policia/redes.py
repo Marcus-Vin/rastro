@@ -67,17 +67,20 @@ def nome_compativel(a: str, b: str) -> bool:
     menor, maior = sorted(((a or "").split(), (b or "").split()), key=len)
     if not menor:
         return False
-    sobrenome_em_comum = False
-    posicao = 0
-    for pedaco in menor:
-        while posicao < len(maior) and not _pedaco_bate(pedaco, maior[posicao]):
-            posicao += 1
-        if posicao == len(maior):
-            return False
-        if pedaco == maior[posicao] and len(pedaco) > 1 and posicao > 0 and pedaco not in _PARTICULAS:
-            sobrenome_em_comum = True
-        posicao += 1
-    return sobrenome_em_comum
+
+    def sobrenome(i: int, j: int) -> bool:
+        pedaco = menor[i]
+        return i > 0 and j > 0 and pedaco == maior[j] and len(pedaco) > 1 and pedaco not in _PARTICULAS
+
+    def encaixa(i: int, j: int, achou: bool) -> bool:
+        if i == len(menor):
+            return achou
+        return any(
+            _pedaco_bate(menor[i], maior[k]) and encaixa(i + 1, k + 1, achou or sobrenome(i, k))
+            for k in range(j, len(maior))
+        )
+
+    return encaixa(0, 0, False)
 
 
 # ---------------- o que cada BO traz ----------------
