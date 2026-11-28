@@ -85,6 +85,7 @@ def test_chave_pix_com_cara_de_cpf_e_digitos_errados_e_none(texto):
 
 
 def test_chave_pix_com_a_palavra_cpf_sem_11_digitos_e_none():
+    assert n.chave_pix("CPF ***.123.456-** ref 12345") is None
     assert n.chave_pix("CPF 123456") is None
     assert n.chave_pix("cpf (83) 3222-1234") is None
 
@@ -96,6 +97,8 @@ def test_chave_pix_com_a_palavra_cpf_sem_11_digitos_e_none():
     ("12345678909", "12345678909"),
     ("***.123.456-**", None),
     ("123.456.789", None),
+    ("123 456 789 09", "12345678909"),
+    ("CPF ***.123.456-** ref 12345", None),
     ("sem cpf", None),
 ])
 def test_cpf(texto, esperado):
