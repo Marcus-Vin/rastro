@@ -3,7 +3,7 @@
 import json
 
 from placar import busca_exata
-from placar.placar import avaliar, calcular, contas_do_rif, montar_cruzado, rifs_simulados
+from placar.placar import _chave_minima, avaliar, calcular, contas_do_rif, montar_cruzado, rifs_simulados
 
 GABARITO = {
     "redes": [
@@ -259,3 +259,12 @@ def test_cruzado_com_o_proprio_gabarito_da_100_por_cento(tmp_path):
     escrever(tmp_path, "policia_ids.json", {"G-1": ["chave:83991234567"]})
     cruzado = next(s for s in calcular(GABARITO, tmp_path, tmp_path)["sistemas"] if s["sistema"] == "cruzado")
     assert (cruzado["acerto"], cruzado["alcance"], cruzado["fusoes_erradas"]) == (1.0, 1.0, 0)
+
+
+def test_chave_minima_iguala_as_formas_da_mesma_chave():
+    assert {_chave_minima(k) for k in ["83991234567", "(83) 99123-4567", "+55 83 99123-4567",
+                                       "+5583991234567", "5583991234567"]} == {"83991234567"}
+    uuid = "5c02756b-b2b6-2dd5-e8c3-32be9cd62d8f"
+    assert {_chave_minima(k) for k in [uuid, uuid.replace("-", ""), uuid.upper()]} == {uuid}
+    assert _chave_minima("JP.Ofertas @ mail.example") == "jp.ofertas@mail.example"
+    assert _chave_minima("83991234568") != _chave_minima("83991234567")

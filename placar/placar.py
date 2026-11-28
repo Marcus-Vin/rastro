@@ -126,9 +126,15 @@ def contas_do_rif(rif: dict) -> set[str]:
 def _chave_minima(valor: str) -> str:
     # PROVISÓRIO: trocar por rastro.comum.normalizar
     limpo = re.sub(r"\s+", "", valor).lower()
+    hexa = limpo.replace("-", "")
+    if re.fullmatch(r"[0-9a-f]{32}", hexa):  # chave aleatória: minúsculas, sempre com os hifens
+        return f"{hexa[:8]}-{hexa[8:12]}-{hexa[12:16]}-{hexa[16:20]}-{hexa[20:]}"
     if "@" in limpo or re.search(r"[a-z]", limpo):
-        return limpo  # e-mail ou chave aleatória: só minúsculas
-    return re.sub(r"\D", "", limpo)  # telefone e CPF: só dígitos
+        return limpo  # e-mail: só minúsculas
+    digitos = re.sub(r"\D", "", limpo)  # telefone e CPF: só dígitos, telefone sem +55
+    if (limpo.startswith("+55") or len(digitos) in (12, 13)) and digitos.startswith("55"):
+        digitos = digitos[2:]
+    return digitos
 
 
 def padronizar_chave(valor: str) -> str:
