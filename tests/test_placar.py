@@ -57,6 +57,17 @@ def test_juntar_dentro_da_mesma_rede_nao_e_fusao_errada():
     assert r["alcance"] == round(1 / 7, 2)
 
 
+def test_bo_e_contestacao_da_mesma_vitima_solta_nao_contam_no_acerto():
+    gabarito = dict(GABARITO, soltos=["BO-0005", "MED-0003", "BO-0006"],
+                    vitimas={"V-9": ["BO-0005", "MED-0003"], "V-10": ["BO-0006"]})
+    so_a_mesma_pessoa = avaliar("teste", grupos(["BO-0005", "MED-0003"]), gabarito)
+    assert so_a_mesma_pessoa["acerto"] is None and so_a_mesma_pessoa["fusoes_erradas"] == 0
+    com_a_rede = avaliar("teste", grupos(["BO-0001", "BO-0002"], ["BO-0005", "MED-0003"]), gabarito)
+    assert com_a_rede["acerto"] == 1.0
+    # duas vítimas soltas diferentes continuam sendo erro
+    assert avaliar("teste", grupos(["BO-0005", "BO-0006"]), gabarito)["acerto"] == 0.0
+
+
 def test_comerciante_apontado_como_suspeito_conta_como_erro():
     apontadas = {"AUR-0001-0045123-9", "LIT-0002-0031415-9"}
     r = avaliar("banco", grupos(["MED-0001", "MED-0002"]), GABARITO, apontadas)

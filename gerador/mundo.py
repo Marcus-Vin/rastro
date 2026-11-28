@@ -214,6 +214,7 @@ class Mundo:
         self.datas_de_registro()
         self.armadilhas_de_texto()
         self.montar_extratos()
+        self.sinais_fora_do_corpus()
         self.estatisticas_das_contas()
         return self
 
@@ -480,6 +481,31 @@ class Mundo:
                     semana += timedelta(days=7)
             ls.sort(key=lambda l: (l["em"], l["tipo"]))
 
+    def sinais_fora_do_corpus(self):
+        """Contas de golpe solto que também parecem laranjas, para nenhum sinal sozinho separar as redes.
+
+        O DICT conta as notificações e marcações do Brasil inteiro, não só as das vítimas deste corpus, e o
+        golpista solto também repassa rápido. Sem isso, "notificações >= 2" achava as 19 laranjas com 1 conta
+        de fora (auditoria do placar). Sorteio à parte: não mexe no resto do mundo, nas fichas nem nos textos.
+        """
+        r = random.Random(SEMENTE + 3)
+        soltos = sorted(cid for cid, conta in self.contas.items() if conta["papel"] == "solto")
+        for cid in soltos:
+            if r.random() < 0.12:
+                n = r.randint(1, 4)
+                self.contas[cid]["notificacoes_antigas"] = n
+                self.contas[cid]["marcacoes_antigas"] = r.randint(0, min(n, 2))
+        # só contas sem contestação: o status do MED depende do saldo na hora em que ela foi aberta
+        com_med = {v["conta"] for v in self.vitimas if v["tem_med"]}
+        for cid in soltos:
+            if cid not in com_med and r.random() < 0.3:
+                ls = self.lancamentos[cid]
+                entradas = sorted(l["em"] for l in ls if l["tipo"] == "entrada")
+                saidas = sorted((l for l in ls if l["tipo"] == "saida"), key=lambda l: l["em"])
+                for quando, saida in zip(entradas, saidas):
+                    saida["em"] = quando + timedelta(minutes=r.randint(2, 9))
+                ls.sort(key=lambda l: (l["em"], l["tipo"]))
+
     def estatisticas_das_contas(self):
         ref = datetime.combine(DATA_REFERENCIA, datetime.min.time())
         meds_por_conta = {}
@@ -743,6 +769,25 @@ def gabarito(m: Mundo) -> dict:
         med = next(v["med_id"] for v in m.vitimas if v["conta"] == cid)
         armadilhas.append(dict(tipo="comerciante_honesto", itens=[cid, med], nao_pode_juntar=True,
                                nota="Conta antiga, muitos pagadores, repasse lento e 1 contestação de desacordo comercial: não é suspeita."))
+
+    # Homônimos que o sorteio criou sem querer: mesmo primeiro e último nome do titular, em grupos diferentes.
+    # Ficam declarados para o placar contar como fusão errada quem juntar os dois pelo nome.
+    def primeiro_e_ultimo(nome):
+        partes = nome.split()
+        return f"{partes[0]} {partes[-1]}"
+
+    planejado = primeiro_e_ultimo(m.contas[ana["conta"]]["titular_nome"])  # MARCOS LIMA, a armadilha de cima
+    por_nome = {}
+    for v in sorted(m.vitimas, key=lambda v: v["vid"]):
+        conta = m.contas[v["conta"]]
+        por_nome.setdefault(primeiro_e_ultimo(conta["titular_nome"]), {}).setdefault(grupo(v), (v, conta))
+    for nome, grupos in sorted(por_nome.items()):
+        if nome == planejado or len(grupos) < 2:
+            continue
+        pares = [grupos[g] for g in sorted(grupos)]
+        titulares = " e ".join(f"{c['titular_nome']} ({c['banco']}, CPF {c['titular_cpf_mascarado']})" for _, c in pares)
+        armadilhas.append(dict(tipo="homonimo", itens=[min(item_ids(v)) for v, _ in pares], nao_pode_juntar=True,
+                               nota=f"{nome}: {titulares}. Homônimo do sorteio, não planejado: não juntar pelo nome."))
     das_redes = {c for r in redes for c in r["contas"]}
     vitimas = {f"V-{v['vid'] + 1:04d}": item_ids(v) for v in sorted(m.vitimas, key=lambda v: v["vid"])}
     return dict(vitimas=vitimas, redes=redes, soltos=soltos, armadilhas=armadilhas,

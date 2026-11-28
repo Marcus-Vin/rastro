@@ -4,7 +4,8 @@ Lê `saidas/grupos_<sistema>.json` (o que houver) e `dados/gabarito.json`,
 monta o sistema `cruzado` e grava `saidas/placar.json`.
 
 Métricas, por sistema:
-- acerto: dos pares que o sistema juntou, quantos estão na mesma rede no gabarito;
+- acerto: dos pares que o sistema juntou, quantos estão na mesma rede no gabarito. O BO e a
+  contestação da mesma vítima solta não contam nem a favor nem contra: é a mesma pessoa, não uma rede;
 - alcance: dos pares que existem no gabarito (BOs + contestações), quantos o sistema juntou;
 - fusoes_erradas: pares de armadilha "não pode juntar" que o sistema juntou, mais
   contas honestas de armadilha que ele apontou como suspeitas. Tem que ser zero;
@@ -61,10 +62,17 @@ def contas_de_rede(gabarito: dict) -> set[str]:
     return contas
 
 
+def pares_da_mesma_vitima_solta(gabarito: dict) -> set[frozenset]:
+    """BO + contestação de uma vítima sem rede: juntar é certo, mas não é rede. Fica de fora do acerto."""
+    rede = rede_de(gabarito)
+    return {frozenset(itens) for itens in gabarito.get("vitimas", {}).values()
+            if len(itens) == 2 and not any(i in rede for i in itens)}
+
+
 def avaliar(sistema: str, grupos: list[dict], gabarito: dict,
             contas_apontadas: set[str] | None = None) -> dict:
     itens_grupos = [g["itens"] for g in grupos]
-    juntos = pares(itens_grupos)
+    juntos = pares(itens_grupos) - pares_da_mesma_vitima_solta(gabarito)
     verdade = pares([r["itens"] for r in gabarito["redes"]])
     certos = juntos & verdade
     rede = rede_de(gabarito)
