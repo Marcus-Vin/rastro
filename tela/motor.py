@@ -147,6 +147,58 @@ def _trecho_de(item: dict, ident: str) -> str:
     return ""
 
 
+# ---------------- Agente do grafo (P2) ----------------
+
+class SemGravacao(Exception):
+    """Replay: esta consulta ainda não foi gravada para o grafo que está na tela."""
+
+
+def tem_agente() -> bool:
+    return _importar("rastro.policia.agente", "analisar") is not None
+
+
+def analisar_no_grafo(entrada: dict, itens: dict[str, dict], redes: list[dict], travas: list[dict],
+                      textos: dict[str, str], ao_vivo: bool = False) -> dict:
+    """O que o grafo da tela já sabe sobre uma chave, conta, CPF ou BO, com cada achado conferido.
+
+    O agente consulta o mesmo grafo que a tela desenha (as redes e travas da sessão), e não
+    `saidas/`: os ids de rede que ele cita são os que estão na tela. Ele só lê: não liga BO.
+    """
+    analisar = _importar("rastro.policia.agente", "analisar")
+    memoria = _importar("rastro.policia.agente", "GrafoMemoria")
+    if not analisar or not memoria:
+        raise Indisponivel("o agente do grafo (rastro.policia.agente) não está instalado")
+    from rastro.comum import ia
+
+    grafo = memoria(list(itens.values()), {g["grupo_id"]: g["itens"] for g in redes},
+                    [lig for g in redes for lig in g.get("ligacoes", [])], travas)
+    try:
+        return analisar(entrada, forcar_ao_vivo=ao_vivo, memoria=grafo, textos=textos)
+    except ia.CacheAusente as erro:
+        raise SemGravacao(str(erro)) from erro
+
+
+def resumo_do_rif(rif: dict, grupo: dict, itens: dict[str, dict]) -> dict | None:
+    """O que o RIF reforça, o que traz de novo e o que trava, pelo consumidor do P2 (`ligar_rif`).
+
+    Só calcula: não grava em `saidas/` nem no Neo4j. Sem o consumidor, ou com um RIF de exemplo
+    fora do formato dele, devolve None e a tela mostra só as pistas novas, como antes.
+    """
+    ligar = _funcao("rastro.policia.rif", "ligar_rif")
+    if not ligar:
+        return None
+    try:
+        resumo, _ = ligar(rif, grupo, [itens[i] for i in grupo["itens"] if i in itens])
+    except (KeyError, TypeError, ValueError):
+        return None
+    nos = [n for n in resumo["nos"] if n["tipo"] in ("conta", "chave")]
+    pessoas = [n for n in resumo["nos"] if n["tipo"] == "pessoa"]
+    return {"reforcos": [n for n in nos if n["achado"] == "reforco"],
+            "pistas": [n for n in nos if n["achado"] == "pista_nova"],
+            "pessoas_reforco": [n for n in pessoas if n["achado"] == "reforco"],
+            "travas": resumo["travas"], "fluxos": resumo["fluxos"]}
+
+
 # ---------------- COAF simulado (P5) ----------------
 
 LIMITE_ALVOS = 20
