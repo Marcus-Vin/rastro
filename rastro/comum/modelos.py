@@ -36,6 +36,12 @@ class Contestacao(BaseModel):
     conta_recebedora: str  # conta_id, ex. "AUR-0001-0045123-9"
     chave_pix: str | None = None
     texto: str  # relato da vítima ao banco
+    # Opcionais, inspirados no MED 2.0 (Guia MED v4.4 do BCB):
+    recuperacao_id: str | None = None  # FundsRecoveryId, ex. "RV-2026-000045"
+    situacao_tipo: Literal[
+        "scam", "fraudulent_access", "account_takeover", "coercion"
+    ] | None = None  # SituationType do DICT
+    status: Literal["em_analise", "aprovada", "rejeitada", "cancelada"] | None = None
 
 
 class Conta(BaseModel):
@@ -48,6 +54,9 @@ class Conta(BaseModel):
     pagadores_distintos_30d: int
     repasse_mediano_min: float
     saldo_atual: float
+    # Opcionais: estatísticas que o DICT entrega aos bancos (Guia MED v4.4, 4.3.2)
+    notificacoes_recebidas: int = 0
+    marcacoes_fraude: int = 0
 
 
 # ---------- Zona vermelha: dados/extratos.jsonl (só o cofre lê) ----------
