@@ -1,0 +1,67 @@
+{
+ "id": "BO-0084",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Sérgio Barbosa Medeiros",
+  "genero": "M"
+ },
+ "valor": 310.0,
+ "pago_em": "2026-09-29T18:34",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Torre",
+ "registrado_em": "2026-10-02",
+ "estilo": [
+  "minusculo",
+  "erros_digitacao"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "83 98702-4856",
+  "valor": "R$ 310"
+ },
+ "frases_golpista": [
+  "falta só a última tarefa premium pra liberar tudo",
+  "pra liberar o saque precisa pagar a taxa de ativação da conta"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "83987024856"
+  ],
+  "conta": [
+   "SER-0022-0974425-4"
+  ],
+  "cpf": [
+   "***.877.320-**"
+  ],
+  "telefone_vitima": [
+   "81984660770"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 29/09/2026 18:34\nValor: R$ 310,00\nDestino: FELIPE CORREIA VIEIRA\nCPF: ***.877.320-**\nInstituição: BANCO SERRA\nChave Pix: 83987024856\nID: E99000001202609291834M6VBACJ8VDB"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "pra liberar o saque precisa pagar a taxa de ativação da conta"
+   ]
+  }
+ ]
+}

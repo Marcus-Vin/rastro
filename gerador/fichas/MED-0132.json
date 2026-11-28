@@ -1,0 +1,47 @@
+{
+ "id": "MED-0132",
+ "tipo": "contestacao",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Nelson Oliveira Vieira",
+  "genero": "M"
+ },
+ "valor": 1110.0,
+ "pago_em": "2026-10-24T20:58",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 1.110,00",
+  "nome": "B. P. RODRIGUES",
+  "chave": "84.99589.3597"
+ },
+ "permitidos": {
+  "chave": [
+   "84995893597"
+  ],
+  "conta": [
+   "AUR-0027-0707219-4"
+  ],
+  "telefone_vitima": [
+   "83998735145"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.945.998-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

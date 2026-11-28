@@ -1,0 +1,56 @@
+{
+ "id": "BO-0100",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "José Oliveira Monteiro",
+  "genero": "M"
+ },
+ "valor": 190.0,
+ "pago_em": "2026-09-14T16:23",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-09-14",
+ "estilo": [
+  "minusculo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "(83)987024856",
+  "nome": "felipe correia vieira",
+  "banco": "serra",
+  "valor": "R$ 190"
+ },
+ "frases_golpista": [
+  "todo mundo do grupo já sacou hoje",
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83987024856"
+  ],
+  "conta": [
+   "SER-0022-0974425-4"
+  ],
+  "cpf": [
+   "***.877.320-**"
+  ],
+  "telefone_vitima": [
+   "84981130405"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

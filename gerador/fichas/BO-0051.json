@@ -1,0 +1,69 @@
+{
+ "id": "BO-0051",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Débora Batista Farias",
+  "genero": "F"
+ },
+ "valor": 240.0,
+ "pago_em": "2026-10-25T22:28",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Cabedelo",
+ "registrado_em": "2026-10-25",
+ "estilo": [
+  "longo",
+  "erros_digitacao"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "conta": "agência 0030 conta 0730826-5",
+  "nome": "S. M. ARAUJO",
+  "valor": "R$ 240,00",
+  "telefone_vitima": "84 98163-5661",
+  "sac_banco_vitima": "0800 721 0000"
+ },
+ "frases_golpista": [
+  "pra liberar o saque precisa pagar a taxa de ativação da conta"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "severino.pix7@correio.example"
+  ],
+  "conta": [
+   "AUR-0030-0730826-5"
+  ],
+  "cpf": [
+   "***.225.541-**"
+  ],
+  "telefone_vitima": [
+   "84981635661"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 240,00\nData: 25/10/2026 22:28\nRecebedor: SEVERINO MEDEIROS ARAUJO\nCPF/CNPJ: ***.225.541-**\nInstituição: Banco Aurora\nChave: severino.pix7@correio.example\nE2E: E99000002202610252228H3K0Y2N6ME1"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "todo mundo do grupo já sacou hoje"
+   ]
+  }
+ ]
+}

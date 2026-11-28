@@ -1,0 +1,61 @@
+{
+ "id": "BO-0047",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Vanessa Barbosa Dias",
+  "genero": "F"
+ },
+ "valor": 2090.0,
+ "pago_em": "2026-11-25T19:23",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-11-27",
+ "estilo": [
+  "hora_aproximada",
+  "curto"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "21b2c119-e45f-f2f6-1394-8d5d1b077587",
+  "nome": "antonio moura rodrigues",
+  "banco": "bco litoral",
+  "valor": "R$ 2090"
+ },
+ "frases_golpista": [
+  "não desligue, estou com o setor de fraudes na linha"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "21b2c119-e45f-f2f6-1394-8d5d1b077587"
+  ],
+  "conta": [
+   "LIT-0003-0800479-8"
+  ],
+  "cpf": [
+   "***.393.609-**"
+  ],
+  "telefone_vitima": [
+   "83984830488"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 2.090,00\nPara: ANTONIO MOURA RODRIGUES\nBANCO LITORAL\nAgência: 0003 Conta: 0800479-8\n25/11/2026 19:23\nID da transação: E990000022026112519230LAA7TY867M"
+  }
+ ]
+}

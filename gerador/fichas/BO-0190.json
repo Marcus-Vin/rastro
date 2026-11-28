@@ -1,0 +1,61 @@
+{
+ "id": "BO-0190",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Fábio Pinto Cavalcanti",
+  "genero": "M"
+ },
+ "valor": 4830.0,
+ "pago_em": "2026-10-10T21:23",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "Delegacia de Crimes Cibernéticos",
+ "registrado_em": "2026-10-11",
+ "estilo": [
+  "erros_digitacao",
+  "giria"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "81997254805",
+  "nome": "Thiago",
+  "banco": "bc litoral",
+  "valor": "4830 reais"
+ },
+ "frases_golpista": [
+  "detectamos uma compra suspeita no seu cartão"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "81997254805"
+  ],
+  "conta": [
+   "LIT-0018-0097056-1"
+  ],
+  "cpf": [
+   "***.288.604-**"
+  ],
+  "telefone_vitima": [
+   "83990303268"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 4.830,00\nPara: THIAGO BARBOSA LIMA\nBANCO LITORAL\nAgência: 0018 Conta: 0097056-1\n10/10/2026 21:23\nID da transação: E99000001202610102123F0Z3QSZQHX9"
+  }
+ ]
+}

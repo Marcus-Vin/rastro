@@ -1,0 +1,46 @@
+{
+ "id": "MED-0041",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Mariana Gomes Oliveira",
+  "genero": "F"
+ },
+ "valor": 220.0,
+ "pago_em": "2026-10-31T17:14",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 220",
+  "nome": "F. R. NASCIMENTO"
+ },
+ "permitidos": {
+  "chave": [
+   "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b"
+  ],
+  "conta": [
+   "LIT-0005-0496881-9"
+  ],
+  "telefone_vitima": [
+   "83988527023"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.255.800-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

@@ -1,0 +1,50 @@
+{
+ "id": "MED-0017",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "videogame com dois controles",
+  "preco_anunciado": 1500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Igor Teixeira Vieira",
+  "genero": "M"
+ },
+ "valor": 820.0,
+ "pago_em": "2026-11-08T14:30",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 820,00",
+  "nome": "C. D. BATISTA",
+  "chave": "(81)985254313"
+ },
+ "permitidos": {
+  "chave": [
+   "81985254313"
+  ],
+  "conta": [
+   "LIT-0008-0374878-8"
+  ],
+  "telefone_vitima": [
+   "83982686141"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.729.623-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

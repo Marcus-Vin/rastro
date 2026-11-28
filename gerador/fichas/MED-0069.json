@@ -1,0 +1,46 @@
+{
+ "id": "MED-0069",
+ "tipo": "contestacao",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Edson Ribeiro Correia",
+  "genero": "M"
+ },
+ "valor": 850.0,
+ "pago_em": "2026-10-04T21:19",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 850",
+  "chave": "PRISCILA.OFERTAS23@CAIXAPOSTAL.EXAMPLE"
+ },
+ "permitidos": {
+  "chave": [
+   "priscila.ofertas23@caixapostal.example"
+  ],
+  "conta": [
+   "LIT-0006-0409175-9"
+  ],
+  "telefone_vitima": [
+   "83989135353"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.661.204-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

@@ -1,0 +1,62 @@
+{
+ "id": "BO-0155",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Mariana Moura Medeiros",
+  "genero": "F"
+ },
+ "valor": 700.0,
+ "pago_em": "2026-09-11T15:48",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-09-14",
+ "estilo": [
+  "formal",
+  "minusculo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "tatiane.oficial9 @ caixapostal.example",
+  "banco": "banco litoral",
+  "valor": "700 reais",
+  "telefone_vitima": "+55 83 99800-8050",
+  "sac_banco_vitima": "0800 733 2200"
+ },
+ "frases_golpista": [
+  "a casa tem vista pro mar, só mais uma data livre"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "tatiane.oficial9@caixapostal.example"
+  ],
+  "conta": [
+   "LIT-0004-0428784-9"
+  ],
+  "cpf": [
+   "***.354.729-**"
+  ],
+  "telefone_vitima": [
+   "83998008050"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 11/09/2026 15:48\nValor: R$ 700,00\nDestino: TATIANE CAVALCANTI SILVA\nCPF: ***.354.729-**\nInstituição: BANCO LITORAL\nChave Pix: tatiane.oficial9@caixapostal.example\nID: E990000032026091115487MQ3AG2CT53"
+  }
+ ]
+}

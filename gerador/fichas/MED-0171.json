@@ -1,0 +1,48 @@
+{
+ "id": "MED-0171",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "notebook gamer",
+  "preco_anunciado": 2400
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Simone Carvalho Santos",
+  "genero": "F"
+ },
+ "valor": 640.0,
+ "pago_em": "2026-10-03T20:33",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "640 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "5c02756b-b2b6-2dd5-e8c3-32be9cd62d8f"
+  ],
+  "conta": [
+   "LIT-0018-0827162-8"
+  ],
+  "telefone_vitima": [
+   "84993488020"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.990.519-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

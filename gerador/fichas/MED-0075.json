@@ -1,0 +1,45 @@
+{
+ "id": "MED-0075",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Simone Brito Pereira",
+  "genero": "F"
+ },
+ "valor": 290.0,
+ "pago_em": "2026-09-11T18:15",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "290 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "83984271611"
+  ],
+  "conta": [
+   "AUR-0006-0866602-4"
+  ],
+  "telefone_vitima": [
+   "83981775911"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.218.966-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

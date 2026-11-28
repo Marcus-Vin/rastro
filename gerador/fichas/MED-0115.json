@@ -1,0 +1,46 @@
+{
+ "id": "MED-0115",
+ "tipo": "contestacao",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Severino Farias Costa",
+  "genero": "M"
+ },
+ "valor": 99.52,
+ "pago_em": "2026-11-03T22:46",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "99,52",
+  "nome": "Jose Silva Almeida"
+ },
+ "permitidos": {
+  "chave": [
+   "jose.pix73@correio.example"
+  ],
+  "conta": [
+   "SER-0013-0163492-3"
+  ],
+  "telefone_vitima": [
+   "84994154181"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.580.963-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

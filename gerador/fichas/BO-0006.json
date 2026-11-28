@@ -1,0 +1,55 @@
+{
+ "id": "BO-0006",
+ "tipo": "bo",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Severino Farias Costa",
+  "genero": "M"
+ },
+ "valor": 99.52,
+ "pago_em": "2026-11-03T22:46",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-11-10",
+ "estilo": [
+  "giria"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "JOSE.PIX73@CORREIO.EXAMPLE",
+  "nome": "Jose Almeida",
+  "banco": "bco serra",
+  "valor": "99,52"
+ },
+ "frases_golpista": [
+  "após o pagamento a entrega é feita em 24 horas"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "jose.pix73@correio.example"
+  ],
+  "conta": [
+   "SER-0013-0163492-3"
+  ],
+  "cpf": [
+   "***.580.963-**"
+  ],
+  "telefone_vitima": [
+   "84994154181"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

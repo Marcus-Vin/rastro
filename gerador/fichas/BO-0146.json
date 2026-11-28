@@ -1,0 +1,67 @@
+{
+ "id": "BO-0146",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "André Farias Vieira",
+  "genero": "M"
+ },
+ "valor": 600.0,
+ "pago_em": "2026-10-03T09:58",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Tambaú",
+ "registrado_em": "2026-10-08",
+ "estilo": [
+  "erros_digitacao",
+  "minusculo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "conta": "ag 18 conta 180989-8",
+  "nome": "beatriz rocha melo",
+  "valor": "R$ 600"
+ },
+ "frases_golpista": [
+  "metade agora e metade na entrega das chaves"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "dd3db371-bd05-0bf3-7fa2-c8575c429431"
+  ],
+  "conta": [
+   "LIT-0018-0180989-8"
+  ],
+  "cpf": [
+   "***.881.782-**"
+  ],
+  "telefone_vitima": [
+   "83999505250"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 03/10/2026 09:58\nValor: R$ 600,00\nDestino: BEATRIZ ROCHA MELO\nCPF: ***.881.782-**\nInstituição: BANCO LITORAL\nChave Pix: dd3db371-bd05-0bf3-7fa2-c8575c429431\nID: E99000001202610030958HSATMWFN1Q0"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "metade agora e metade na entrega das chaves"
+   ]
+  }
+ ]
+}

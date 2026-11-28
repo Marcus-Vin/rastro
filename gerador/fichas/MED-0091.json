@@ -1,0 +1,45 @@
+{
+ "id": "MED-0091",
+ "tipo": "contestacao",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Natália Barbosa Cavalcanti",
+  "genero": "F"
+ },
+ "valor": 890.0,
+ "pago_em": "2026-11-07T13:00",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "890 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "83987073792"
+  ],
+  "conta": [
+   "AUR-0011-0161436-9"
+  ],
+  "telefone_vitima": [
+   "83981485786"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.697.706-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

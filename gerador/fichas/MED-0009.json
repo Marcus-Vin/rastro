@@ -1,0 +1,46 @@
+{
+ "id": "MED-0009",
+ "tipo": "contestacao",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Vanessa Medeiros Cavalcanti",
+  "genero": "F"
+ },
+ "valor": 125.01,
+ "pago_em": "2026-10-20T10:28",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "125,01",
+  "nome": "F. P. RIBEIRO"
+ },
+ "permitidos": {
+  "chave": [
+   "83991070592"
+  ],
+  "conta": [
+   "LIT-0024-0224015-8"
+  ],
+  "telefone_vitima": [
+   "81991882052"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.157.531-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

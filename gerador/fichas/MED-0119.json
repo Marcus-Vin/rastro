@@ -1,0 +1,48 @@
+{
+ "id": "MED-0119",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "videogame com dois controles",
+  "preco_anunciado": 1500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Otávio Dias Barbosa",
+  "genero": "M"
+ },
+ "valor": 720.0,
+ "pago_em": "2026-09-05T14:58",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 720"
+ },
+ "permitidos": {
+  "chave": [
+   "8774187e-3c66-dc90-ef6b-b28c3de1d94f"
+  ],
+  "conta": [
+   "AUR-0006-0604490-3"
+  ],
+  "telefone_vitima": [
+   "84987562296"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.858.740-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

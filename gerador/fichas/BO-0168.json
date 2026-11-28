@@ -1,0 +1,68 @@
+{
+ "id": "BO-0168",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": null,
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Rosângela Santos Pinto",
+  "genero": "F"
+ },
+ "valor": 1100.0,
+ "pago_em": "2026-11-23T11:29",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "Delegacia de Crimes Cibernéticos",
+ "registrado_em": "2026-11-28",
+ "estilo": [
+  "formal",
+  "longo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "381e3a80-ade4-5ff9-3b86-d66eefc911d2",
+  "nome": "Daniela Lima",
+  "banco": "bc serra",
+  "valor": "1100 reais"
+ },
+ "frases_golpista": [
+  "é o último lote do robô de investimento"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+ "permitidos": {
+  "chave": [
+   "381e3a80-ade4-5ff9-3b86-d66eefc911d2"
+  ],
+  "conta": [
+   "SER-0018-0975661-7"
+  ],
+  "cpf": [
+   "***.193.411-**"
+  ],
+  "telefone_vitima": [
+   "83996574377"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 1.100,00\nPara: DANIELA MELO LIMA\nBANCO SERRA\nAgência: 0018 Conta: 0975661-7\n23/11/2026 11:29\nID da transação: E99000003202611231129892A9ZC6WWM"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "rendimento garantido de 5% ao dia"
+   ]
+  }
+ ]
+}

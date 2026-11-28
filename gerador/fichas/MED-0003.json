@@ -1,0 +1,48 @@
+{
+ "id": "MED-0003",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": null,
+ "historia": {
+  "produto": "bicicleta elétrica",
+  "preco_anunciado": 2100
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Luciana Nascimento Souza",
+  "genero": "F"
+ },
+ "valor": 650.0,
+ "pago_em": "2026-10-02T10:36",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 650"
+ },
+ "permitidos": {
+  "chave": [
+   "sergio.pix63@mail.example"
+  ],
+  "conta": [
+   "LIT-0022-0469505-3"
+  ],
+  "telefone_vitima": [
+   "83991023087"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.525.413-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

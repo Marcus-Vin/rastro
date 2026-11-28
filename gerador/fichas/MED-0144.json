@@ -1,0 +1,45 @@
+{
+ "id": "MED-0144",
+ "tipo": "contestacao",
+ "golpe": "falso_investimento",
+ "rede": null,
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Thiago Barbosa Teixeira",
+  "genero": "M"
+ },
+ "valor": 2900.0,
+ "pago_em": "2026-10-21T11:49",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 2.900,00"
+ },
+ "permitidos": {
+  "chave": [
+   "sandra.1127@correio.example"
+  ],
+  "conta": [
+   "AUR-0023-0030031-0"
+  ],
+  "telefone_vitima": [
+   "81991178445"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.203.804-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

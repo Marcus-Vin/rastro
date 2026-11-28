@@ -1,0 +1,59 @@
+{
+ "id": "BO-0165",
+ "tipo": "bo",
+ "golpe": "falso_aluguel",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Eliane Vieira Freitas",
+  "genero": "F"
+ },
+ "valor": 880.0,
+ "pago_em": "2026-11-18T16:37",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-11-19",
+ "estilo": [
+  "curto"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "conta": "ag 6 conta 71839-0",
+  "nome": "FERNANDA C RAMOS",
+  "chave": "83991234568",
+  "banco": "banco litoral",
+  "valor": "R$ 880,00",
+  "telefone_vitima": "83 98442-7793",
+  "sac_banco_vitima": "0800 733 2200"
+ },
+ "frases_golpista": [
+  "metade agora e metade na entrega das chaves",
+  "faz a reserva hoje que eu bloqueio a data"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83991234568"
+  ],
+  "conta": [
+   "LIT-0006-0071839-0"
+  ],
+  "cpf": [
+   "***.640.233-**"
+  ],
+  "telefone_vitima": [
+   "83984427793"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

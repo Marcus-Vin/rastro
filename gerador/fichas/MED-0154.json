@@ -1,0 +1,45 @@
+{
+ "id": "MED-0154",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-3",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Helena Teixeira Ribeiro",
+  "genero": "F"
+ },
+ "valor": 90.0,
+ "pago_em": "2026-10-13T22:06",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "90 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "83987024856"
+  ],
+  "conta": [
+   "SER-0022-0974425-4"
+  ],
+  "telefone_vitima": [
+   "81987732546"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.877.320-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

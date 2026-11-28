@@ -1,0 +1,60 @@
+{
+ "id": "BO-0114",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Roberto Teixeira Pereira",
+  "genero": "M"
+ },
+ "valor": 240.0,
+ "pago_em": "2026-10-29T15:48",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-11-01",
+ "estilo": [
+  "longo",
+  "minusculo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b",
+  "banco": "litoral",
+  "valor": "240 reais"
+ },
+ "frases_golpista": [
+  "pra liberar o saque precisa pagar a taxa de ativação da conta"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b"
+  ],
+  "conta": [
+   "LIT-0005-0496881-9"
+  ],
+  "cpf": [
+   "***.255.800-**"
+  ],
+  "telefone_vitima": [
+   "84994379798"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 29/10/2026 15:48\nValor: R$ 240,00\nDestino: FABIANA ROCHA NASCIMENTO\nCPF: ***.255.800-**\nInstituição: BANCO LITORAL\nChave Pix: 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b\nID: E990000022026102915481RTQFNL78UH"
+  }
+ ]
+}

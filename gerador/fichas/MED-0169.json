@@ -1,0 +1,49 @@
+{
+ "id": "MED-0169",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Henrique Carvalho Brito",
+  "genero": "M"
+ },
+ "valor": 910.0,
+ "pago_em": "2026-11-02T19:52",
+ "banco_recebedor": "Banco Serra",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "910 reais",
+  "nome": "Vanessa"
+ },
+ "permitidos": {
+  "chave": [
+   "83995382758"
+  ],
+  "conta": [
+   "SER-0020-0742878-3"
+  ],
+  "telefone_vitima": [
+   "83984511006"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.549.339-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

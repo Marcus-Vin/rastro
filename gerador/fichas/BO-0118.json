@@ -1,0 +1,63 @@
+{
+ "id": "BO-0118",
+ "tipo": "bo",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Mariana Farias Gomes",
+  "genero": "F"
+ },
+ "valor": 540.0,
+ "pago_em": "2026-09-09T14:00",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-09-16",
+ "estilo": [
+  "formal"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "conta": "banco litoral ag 17 cc 659441-7",
+  "nome": "JULIANA P MELO",
+  "valor": "540 reais"
+ },
+ "frases_golpista": [
+  "os ingressos são originais, comprei e não vou poder ir",
+  "tem outro rapaz querendo, preciso confirmar agora"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "juliana.oficial71@caixapostal.example"
+  ],
+  "conta": [
+   "LIT-0017-0659441-7"
+  ],
+  "cpf": [
+   "***.491.776-**"
+  ],
+  "telefone_vitima": [
+   "81990847054"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "tem outro rapaz querendo, preciso confirmar agora"
+   ]
+  }
+ ]
+}

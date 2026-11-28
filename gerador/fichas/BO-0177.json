@@ -1,0 +1,71 @@
+{
+ "id": "BO-0177",
+ "tipo": "bo",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Ana Ribeiro Gomes",
+  "genero": "F"
+ },
+ "valor": 980.0,
+ "pago_em": "2026-11-13T19:20",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Cristo Redentor",
+ "registrado_em": "2026-11-14",
+ "estilo": [
+  "giria"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "17b3f6f8b137ddda52a76d045cc89778",
+  "nome": "Mateus Rocha",
+  "banco": "banco aurora",
+  "valor": "980 reais",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "manda o sinal que eu seguro pra vc"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "17b3f6f8-b137-ddda-52a7-6d045cc89778"
+  ],
+  "conta": [
+   "AUR-0001-0680839-6"
+  ],
+  "cpf": [
+   "***.971.583-**"
+  ],
+  "telefone_vitima": [
+   "83991601275"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Pix enviado\nR$ 980,00\nPara: MATEUS MONTEIRO ROCHA\nBANCO AURORA\nAgência: 0001 Conta: 0680839-6\n13/11/2026 19:20\nID da transação: E99000003202611131920X3ZRPYLEDB8"
+  },
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "só consigo mostrar depois do sinal, to viajando"
+   ]
+  }
+ ]
+}

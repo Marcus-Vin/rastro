@@ -1,0 +1,45 @@
+{
+ "id": "MED-0021",
+ "tipo": "contestacao",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Luciana Costa Araújo",
+  "genero": "F"
+ },
+ "valor": 1100.0,
+ "pago_em": "2026-11-16T22:16",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 1100"
+ },
+ "permitidos": {
+  "chave": [
+   "81984425933"
+  ],
+  "conta": [
+   "AUR-0002-0245059-9"
+  ],
+  "telefone_vitima": [
+   "83990268297"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.528.945-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

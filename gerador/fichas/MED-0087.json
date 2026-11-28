@@ -1,0 +1,48 @@
+{
+ "id": "MED-0087",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Fábio Rodrigues Carvalho",
+  "genero": "M"
+ },
+ "valor": 780.0,
+ "pago_em": "2026-11-10T20:13",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "780 reais"
+ },
+ "permitidos": {
+  "chave": [
+   "83994536202"
+  ],
+  "conta": [
+   "LIT-0020-0390801-1"
+  ],
+  "telefone_vitima": [
+   "81984794859"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.720.670-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

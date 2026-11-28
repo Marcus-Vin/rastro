@@ -1,0 +1,64 @@
+{
+ "id": "BO-0132",
+ "tipo": "bo",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Renata Dias Santos",
+  "genero": "F"
+ },
+ "valor": 3390.0,
+ "pago_em": "2026-09-19T22:25",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-09-20",
+ "estilo": [
+  "hora_aproximada",
+  "formal"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "aline.ofertas19@caixapostal.example",
+  "banco": "litoral",
+  "valor": "3390 reais"
+ },
+ "frases_golpista": [
+  "não desligue, estou com o setor de fraudes na linha"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "aline.ofertas19@caixapostal.example"
+  ],
+  "conta": [
+   "LIT-0026-0032464-7"
+  ],
+  "cpf": [
+   "***.449.261-**"
+  ],
+  "telefone_vitima": [
+   "84988755717"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "é um procedimento padrão de segurança",
+    "aline.ofertas19@caixapostal.example"
+   ]
+  }
+ ]
+}

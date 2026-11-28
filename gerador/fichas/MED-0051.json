@@ -1,0 +1,50 @@
+{
+ "id": "MED-0051",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Natália Vieira Batista",
+  "genero": "F"
+ },
+ "valor": 830.0,
+ "pago_em": "2026-11-17T10:59",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "830 reais",
+  "nome": "F. R. ALMEIDA",
+  "chave": "(83)983884209"
+ },
+ "permitidos": {
+  "chave": [
+   "83983884209"
+  ],
+  "conta": [
+   "AUR-0026-0401506-3"
+  ],
+  "telefone_vitima": [
+   "83987214619"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.889.197-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

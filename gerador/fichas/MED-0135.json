@@ -1,0 +1,46 @@
+{
+ "id": "MED-0135",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Ana Lima Oliveira",
+  "genero": "F"
+ },
+ "valor": 2910.0,
+ "pago_em": "2026-09-28T22:24",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 2.910",
+  "chave": "08F0EC3B-611C-E71D-A182-46F850271622"
+ },
+ "permitidos": {
+  "chave": [
+   "08f0ec3b-611c-e71d-a182-46f850271622"
+  ],
+  "conta": [
+   "AUR-0022-0959032-5"
+  ],
+  "telefone_vitima": [
+   "83982860241"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.169.764-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

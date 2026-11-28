@@ -1,0 +1,46 @@
+{
+ "id": "MED-0067",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Thiago Monteiro Santos",
+  "genero": "M"
+ },
+ "valor": 3300.0,
+ "pago_em": "2026-09-03T11:04",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "curto"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "3.300 reais",
+  "chave": "Aline.ofertas19@caixapostal.example"
+ },
+ "permitidos": {
+  "chave": [
+   "aline.ofertas19@caixapostal.example"
+  ],
+  "conta": [
+   "LIT-0026-0032464-7"
+  ],
+  "telefone_vitima": [
+   "83993683911"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.449.261-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

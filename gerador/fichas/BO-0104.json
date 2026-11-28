@@ -1,0 +1,65 @@
+{
+ "id": "BO-0104",
+ "tipo": "bo",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Mariana Nascimento Araújo",
+  "genero": "F"
+ },
+ "valor": 530.0,
+ "pago_em": "2026-10-05T11:31",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Jaguaribe",
+ "registrado_em": "2026-10-05",
+ "estilo": [
+  "longo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "chave": "sandra.negocios84 @ mail.example",
+  "nome": "SANDRA RIBEIRO GOMES",
+  "banco": "bco serra",
+  "valor": "R$ 530"
+ },
+ "frases_golpista": [
+  "tem outro rapaz querendo, preciso confirmar agora",
+  "os ingressos são originais, comprei e não vou poder ir"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "sandra.negocios84@mail.example"
+  ],
+  "conta": [
+   "SER-0023-0057942-6"
+  ],
+  "cpf": [
+   "***.320.328-**"
+  ],
+  "telefone_vitima": [
+   "83987177500"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "os ingressos são originais, comprei e não vou poder ir",
+    "sandra.negocios84 @ mail.example"
+   ]
+  }
+ ]
+}

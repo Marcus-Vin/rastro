@@ -1,0 +1,46 @@
+{
+ "id": "MED-0008",
+ "tipo": "contestacao",
+ "golpe": "falso_investimento",
+ "rede": null,
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Rafael Rocha Farias",
+  "genero": "M"
+ },
+ "valor": 2480.0,
+ "pago_em": "2026-11-05T20:37",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 2.480",
+  "nome": "gabriela lima souza"
+ },
+ "permitidos": {
+  "chave": [
+   "83986985401"
+  ],
+  "conta": [
+   "LIT-0007-0411511-8"
+  ],
+  "telefone_vitima": [
+   "83994500193"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.192.672-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

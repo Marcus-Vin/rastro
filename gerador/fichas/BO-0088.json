@@ -1,0 +1,55 @@
+{
+ "id": "BO-0088",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": "R-6",
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Renata Souza Gomes",
+  "genero": "F"
+ },
+ "valor": 870.0,
+ "pago_em": "2026-11-04T15:40",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "Delegacia de Crimes Cibernéticos",
+ "registrado_em": "2026-11-04",
+ "estilo": [
+  "erros_digitacao"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "+55 83 98707-3792",
+  "nome": "fernanda lima dias",
+  "banco": "bco aurora",
+  "valor": "R$ 870"
+ },
+ "frases_golpista": [
+  "rendimento garantido de 5% ao dia"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "83987073792"
+  ],
+  "conta": [
+   "AUR-0011-0161436-9"
+  ],
+  "cpf": [
+   "***.697.706-**"
+  ],
+  "telefone_vitima": [
+   "81987409027"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": []
+}

@@ -1,0 +1,60 @@
+{
+ "id": "BO-0174",
+ "tipo": "bo",
+ "golpe": "falso_ingresso",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Paulo Ribeiro Nascimento",
+  "genero": "M"
+ },
+ "valor": 700.0,
+ "pago_em": "2026-11-26T16:51",
+ "banco_recebedor": "Banco Aurora",
+ "delegacia": "DP Bancários",
+ "registrado_em": "2026-11-28",
+ "estilo": [
+  "giria"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "roberto.8049 @ caixapostal.example",
+  "valor": "R$ 700,00",
+  "telefone_vitima": "(83) 99154-6237",
+  "sac_banco_vitima": "0800 701 1100"
+ },
+ "frases_golpista": [
+  "os ingressos são originais, comprei e não vou poder ir"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "roberto.8049@caixapostal.example"
+  ],
+  "conta": [
+   "AUR-0004-0661861-0"
+  ],
+  "cpf": [
+   "***.464.207-**"
+  ],
+  "telefone_vitima": [
+   "83991546237"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 26/11/2026 16:51\nValor: R$ 700,00\nDestino: ROBERTO ARAUJO MELO\nCPF: ***.464.207-**\nInstituição: BANCO AURORA\nChave Pix: roberto.8049@caixapostal.example\nID: E99000001202611261651KKMZW66374E"
+  }
+ ]
+}

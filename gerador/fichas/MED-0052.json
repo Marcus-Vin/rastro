@@ -1,0 +1,46 @@
+{
+ "id": "MED-0052",
+ "tipo": "contestacao",
+ "golpe": "falso_emprego",
+ "rede": "R-5",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Gabriela Vieira Dias",
+  "genero": "F"
+ },
+ "valor": 240.0,
+ "pago_em": "2026-10-29T20:46",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "240 reais",
+  "chave": "severino.pix7 @ correio.example"
+ },
+ "permitidos": {
+  "chave": [
+   "severino.pix7@correio.example"
+  ],
+  "conta": [
+   "AUR-0030-0730826-5"
+  ],
+  "telefone_vitima": [
+   "81986063018"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.225.541-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

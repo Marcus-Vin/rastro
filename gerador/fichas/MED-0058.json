@@ -1,0 +1,46 @@
+{
+ "id": "MED-0058",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": "R-2",
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Rosângela Medeiros Pereira",
+  "genero": "F"
+ },
+ "valor": 2470.0,
+ "pago_em": "2026-09-23T11:25",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "giria"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 2470",
+  "nome": "A. S. OLIVEIRA"
+ },
+ "permitidos": {
+  "chave": [
+   "aline.ofertas19@caixapostal.example"
+  ],
+  "conta": [
+   "LIT-0026-0032464-7"
+  ],
+  "telefone_vitima": [
+   "83994345250"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.449.261-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

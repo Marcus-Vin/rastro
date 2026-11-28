@@ -1,0 +1,45 @@
+{
+ "id": "MED-0043",
+ "tipo": "contestacao",
+ "golpe": "falso_parente",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Sandra Rocha Pinto",
+  "genero": "F"
+ },
+ "valor": 670.0,
+ "pago_em": "2026-10-13T19:09",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 670,00"
+ },
+ "permitidos": {
+  "chave": [
+   "fabio.oficial64@correio.example"
+  ],
+  "conta": [
+   "AUR-0008-0102395-0"
+  ],
+  "telefone_vitima": [
+   "84998101136"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.545.814-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

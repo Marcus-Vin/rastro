@@ -1,0 +1,46 @@
+{
+ "id": "MED-0032",
+ "tipo": "contestacao",
+ "golpe": "encomenda",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Felipe Araújo Cavalcanti",
+  "genero": "M"
+ },
+ "valor": 86.53,
+ "pago_em": "2026-10-29T10:40",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "86,53",
+  "nome": "J. M. MEDEIROS"
+ },
+ "permitidos": {
+  "chave": [
+   "fba5d385-0a41-a963-10b4-d2c6832161ac"
+  ],
+  "conta": [
+   "LIT-0019-0274591-4"
+  ],
+  "telefone_vitima": [
+   "83982401541"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.249.938-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

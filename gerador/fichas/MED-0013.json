@@ -1,0 +1,48 @@
+{
+ "id": "MED-0013",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 150 cilindradas 2018",
+  "preco_anunciado": 3200
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Diego Farias Medeiros",
+  "genero": "M"
+ },
+ "valor": 620.0,
+ "pago_em": "2026-11-27T19:24",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "minusculo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "R$ 620,00"
+ },
+ "permitidos": {
+  "chave": [
+   "7366cdcf-1ba1-cde1-1df5-1cf198d4af11"
+  ],
+  "conta": [
+   "LIT-0029-0397765-5"
+  ],
+  "telefone_vitima": [
+   "84994062589"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.947.190-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

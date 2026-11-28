@@ -1,0 +1,69 @@
+{
+ "id": "BO-0082",
+ "tipo": "bo",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "moto 160 cilindradas 2019",
+  "preco_anunciado": 3500
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Joana Souza Moura",
+  "genero": "F"
+ },
+ "valor": 610.0,
+ "pago_em": "2026-11-12T20:20",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Mangabeira",
+ "registrado_em": "2026-11-13",
+ "estilo": [
+  "hora_aproximada"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "chave": "c7ec02e5-f2a2-5212-efce-f3c4647d7e4a",
+  "nome": "JULIANA B. TEIXEIRA",
+  "valor": "610 reais",
+  "telefone_vitima": "(84) 98242-3053",
+  "sac_banco_vitima": "0800 733 2200",
+  "central_feiraja": "(11) 3090-4412"
+ },
+ "frases_golpista": [
+  "só consigo mostrar depois do sinal, to viajando"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "c7ec02e5-f2a2-5212-efce-f3c4647d7e4a"
+  ],
+  "conta": [
+   "SER-0012-0763615-2"
+  ],
+  "cpf": [
+   "***.403.822-**"
+  ],
+  "telefone_vitima": [
+   "84982423053"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "conversa",
+   "escrever": true,
+   "obrigatorias": [
+    "faz o pix que amanhã cedo eu te entrego",
+    "c7ec02e5-f2a2-5212-efce-f3c4647d7e4a"
+   ]
+  }
+ ]
+}

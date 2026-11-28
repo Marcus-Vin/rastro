@@ -1,0 +1,49 @@
+{
+ "id": "MED-0145",
+ "tipo": "contestacao",
+ "golpe": "anuncio_falso",
+ "rede": "R-1",
+ "historia": {
+  "produto": "notebook gamer",
+  "preco_anunciado": 2400
+ },
+ "persona": null,
+ "vitima": {
+  "nome": "Thiago Ribeiro Carvalho",
+  "genero": "M"
+ },
+ "valor": 630.0,
+ "pago_em": "2026-11-19T19:56",
+ "banco_recebedor": "Banco Aurora",
+ "estilo": [
+  "formal"
+ ],
+ "canal": "telefone",
+ "formas_obrigatorias": {
+  "valor": "R$ 630",
+  "nome": "Mateus Rocha"
+ },
+ "permitidos": {
+  "chave": [
+   "17b3f6f8-b137-ddda-52a7-6d045cc89778"
+  ],
+  "conta": [
+   "AUR-0001-0680839-6"
+  ],
+  "telefone_vitima": [
+   "81993705667"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.971.583-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}

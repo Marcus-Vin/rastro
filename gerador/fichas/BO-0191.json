@@ -1,0 +1,61 @@
+{
+ "id": "BO-0191",
+ "tipo": "bo",
+ "golpe": "falso_emprego",
+ "rede": "R-4",
+ "historia": {},
+ "persona": "Juliana, do RH da Conecta Talentos",
+ "vitima": {
+  "nome": "Otávio Moura Silva",
+  "genero": "M"
+ },
+ "valor": 290.0,
+ "pago_em": "2026-10-07T17:05",
+ "banco_recebedor": "Banco Litoral",
+ "delegacia": "DP Bayeux",
+ "registrado_em": "2026-10-08",
+ "estilo": [
+  "minusculo",
+  "longo"
+ ],
+ "pessoa": "1a",
+ "formas_obrigatorias": {
+  "nome": "FABIANA ROCHA NASCIMENTO",
+  "banco": "bco litoral",
+  "valor": "R$ 290,00"
+ },
+ "frases_golpista": [
+  "é só curtir e avaliar produtos, você ganha de 50 a 300 por dia",
+  "falta só a última tarefa premium pra liberar tudo"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b"
+  ],
+  "conta": [
+   "LIT-0005-0496881-9"
+  ],
+  "cpf": [
+   "***.255.800-**"
+  ],
+  "telefone_vitima": [
+   "81986020495"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 07/10/2026 17:05\nValor: R$ 290,00\nDestino: FABIANA ROCHA NASCIMENTO\nCPF: ***.255.800-**\nInstituição: BANCO LITORAL\nChave Pix: 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b\nID: E99000002202610071705NJ1U2DH8H0S"
+  }
+ ]
+}

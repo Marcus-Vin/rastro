@@ -1,0 +1,3 @@
+Central: detectamos uma compra suspeita no seu cartão
+Central: vou te passar os dados da conta segura
+Joana: ta bom

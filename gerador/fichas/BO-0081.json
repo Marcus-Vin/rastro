@@ -1,0 +1,59 @@
+{
+ "id": "BO-0081",
+ "tipo": "bo",
+ "golpe": "falso_investimento",
+ "rede": null,
+ "historia": {},
+ "persona": "Rafael, assessor da Vértice Invest",
+ "vitima": {
+  "nome": "Karina Monteiro Freitas",
+  "genero": "F"
+ },
+ "valor": 840.0,
+ "pago_em": "2026-10-06T14:18",
+ "banco_recebedor": "Banco Serra",
+ "delegacia": "DP Valentina",
+ "registrado_em": "2026-10-13",
+ "estilo": [
+  "minusculo"
+ ],
+ "pessoa": "3a",
+ "formas_obrigatorias": {
+  "conta": "ag 13 conta 237878-2",
+  "nome": "PRISCILA M SOUZA",
+  "valor": "840 reais"
+ },
+ "frases_golpista": [
+  "é o último lote do robô de investimento"
+ ],
+ "erro_corrigido_pelo_comprovante": null,
+ "paragrafo_escrivao": null,
+ "permitidos": {
+  "chave": [
+   "520e8d1d-899c-a06c-0cb5-01c93f7867e5"
+  ],
+  "conta": [
+   "SER-0013-0237878-2"
+  ],
+  "cpf": [
+   "***.747.647-**"
+  ],
+  "telefone_vitima": [
+   "83985651775"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ]
+ },
+ "anexos": [
+  {
+   "tipo": "comprovante_pix",
+   "texto": "Comprovante Pix\nValor: R$ 840,00\nData: 06/10/2026 14:18\nRecebedor: PRISCILA MEDEIROS SOUZA\nCPF/CNPJ: ***.747.647-**\nInstituição: Banco Serra\nChave: 520e8d1d-899c-a06c-0cb5-01c93f7867e5\nE2E: E99000003202610061418C7YYQN31BMU"
+  }
+ ]
+}

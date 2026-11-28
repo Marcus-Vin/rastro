@@ -1,0 +1,46 @@
+{
+ "id": "MED-0040",
+ "tipo": "contestacao",
+ "golpe": "falsa_central",
+ "rede": null,
+ "historia": {},
+ "persona": null,
+ "vitima": {
+  "nome": "Patrícia Santos Dias",
+  "genero": "F"
+ },
+ "valor": 3020.0,
+ "pago_em": "2026-09-09T10:54",
+ "banco_recebedor": "Banco Litoral",
+ "estilo": [
+  "longo"
+ ],
+ "canal": "chat do app",
+ "formas_obrigatorias": {
+  "valor": "3020 reais",
+  "nome": "Eduardo Rocha Araujo"
+ },
+ "permitidos": {
+  "chave": [
+   "90f51b66-460d-d367-9d0d-1bb89d8eac4f"
+  ],
+  "conta": [
+   "LIT-0001-0076005-7"
+  ],
+  "telefone_vitima": [
+   "83992476335"
+  ],
+  "sac": [
+   "0800 701 1100",
+   "0800 721 0000",
+   "0800 733 2200"
+  ],
+  "central_feiraja": [
+   "(11) 3090-4412"
+  ],
+  "cpf": [
+   "***.199.227-**"
+  ]
+ },
+ "limite_caracteres": 2000
+}
