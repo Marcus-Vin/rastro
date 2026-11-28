@@ -40,7 +40,7 @@ PROIBIDAS = re.compile(r"quadrilha|brecha|golpes resolvidos|mapa de crime|proteg
 
 def digitos(s: str) -> str:
     d = re.sub(r"\D", "", s)
-    return d[2:] if len(d) == 13 and d.startswith("55") else d
+    return d[2:] if len(d) in (12, 13) and d.startswith("55") else d
 
 
 def contem(texto: str, forma: str) -> bool:
