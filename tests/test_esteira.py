@@ -66,7 +66,8 @@ def montar_redes_falso(itens: list[dict]) -> dict:
         for n, (_, ids) in enumerate(sorted(por_chave.items()), start=1)
         if len(ids) > 1
     ]
-    return {"grupos": {"sistema": "policia", "grupos": grupos}, "travas": []}
+    ids = {g["grupo_id"]: [f"chave:{chave}" for chave, bos in por_chave.items() if sorted(bos) == g["itens"]] for g in grupos}
+    return {"grupos": {"sistema": "policia", "grupos": grupos}, "travas": [], "ids": ids}
 
 
 @pytest.fixture
@@ -104,7 +105,6 @@ def test_grava_as_quatro_saidas(ambiente):
         ["BO-0001", "BO-0003", "BO-0005"],
     ]
     assert _saida(ambiente, "policia_travas.json") == []
-    # Só o dado aceito do golpista vira identificador; o telefone da vítima fica de fora.
     assert _saida(ambiente, "policia_ids.json") == {
         "G-1": ["chave:chave0@exemplo.com"],
         "G-2": ["chave:chave1@exemplo.com"],
@@ -333,13 +333,13 @@ def test_montar_redes_que_falha_nao_grava(ambiente, monkeypatch, capsys):
     assert not (ambiente / "saidas").exists()
 
 
-def test_aceita_identificadores_e_grupos_em_lista_vindos_de_montar_redes(ambiente, monkeypatch):
+def test_grava_os_ids_de_montar_redes_e_aceita_grupos_em_lista(ambiente, monkeypatch):
     def com_identificadores(itens):
         redes = montar_redes_falso(itens)
         return {
             "grupos": redes["grupos"]["grupos"],
             "travas": [],
-            "identificadores": {"G-1": ["conta:SER-0012-0077881-4", "chave:b@exemplo.com"]},
+            "ids": {"G-1": ["conta:SER-0012-0077881-4", "chave:b@exemplo.com"]},
         }
 
     monkeypatch.setattr(rastro.policia, "montar_redes", com_identificadores)
@@ -348,12 +348,16 @@ def test_aceita_identificadores_e_grupos_em_lista_vindos_de_montar_redes(ambient
     assert _saida(ambiente, "policia_ids.json") == {"G-1": ["chave:b@exemplo.com", "conta:SER-0012-0077881-4"]}
 
 
-def test_identificadores_incluem_as_contas_da_rede():
-    itens = [ler_bo_falso(_bo(1))]
-    grupos = [{"grupo_id": "G-1", "itens": ["BO-0001"], "contas": ["AUR-0001-0045123-9"], "ligacoes": []}]
-    assert esteira.identificadores_das_redes(grupos, itens) == {
-        "G-1": ["chave:chave1@exemplo.com", "conta:AUR-0001-0045123-9"]
-    }
+def test_montar_redes_sem_ids_nao_grava_nada(ambiente, monkeypatch, capsys):
+    def sem_ids(itens):
+        redes = montar_redes_falso(itens)
+        del redes["ids"]
+        return redes
+
+    monkeypatch.setattr(rastro.policia, "montar_redes", sem_ids)
+    assert _rodar(ambiente, [_bo(1), _bo(3)]) == esteira.NAO_GRAVOU
+    assert "ids" in capsys.readouterr().err
+    assert not (ambiente / "saidas").exists()
 
 
 # ---------------- BOs de teste escritos à mão ----------------

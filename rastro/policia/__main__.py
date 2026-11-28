@@ -14,7 +14,6 @@ from pathlib import Path
 
 import rastro.policia
 from rastro.comum.ia import CacheAusente
-from rastro.comum.normalizar import identificador
 
 RAIZ = Path(__file__).resolve().parents[2]
 ENTRADA = RAIZ / "dados" / "bos.jsonl"
@@ -111,37 +110,14 @@ def ler_todos(bos: list[dict], max_workers: int = MAX_WORKERS):
     return itens, sem_cache, falhas
 
 
-def identificadores_das_redes(grupos: list[dict], itens: list[dict]) -> dict[str, list[str]]:
-    """`{"G-1": ["chave:...", "conta:..."]}`: os alvos do pedido de RIF, rede a rede."""
-    por_bo = {}
-    for item in itens:
-        ids = set()
-        for dado in item["dados"]:
-            if dado.get("aceito") and dado.get("papel") == "golpista":
-                ident = identificador(dado.get("campo"), dado.get("padronizado"))
-                if ident:
-                    ids.add(ident)
-        por_bo[item["id"]] = ids
-    saida = {}
-    for grupo in grupos:
-        ids = {f"conta:{conta}" for conta in grupo.get("contas", [])}
-        for bo_id in grupo["itens"]:
-            ids |= por_bo.get(bo_id, set())
-        saida[grupo["grupo_id"]] = sorted(ids)
-    return saida
-
-
 def montar_saidas(itens: list[dict]) -> dict[str, object]:
     """O conteúdo de cada arquivo de saída, pelo nome do arquivo."""
     redes = _funcao("montar_redes", "redes.py")(itens)
     grupos = redes["grupos"]
     if not isinstance(grupos, dict):
         grupos = {"sistema": "policia", "grupos": grupos}
-    ids = redes.get("identificadores")
-    if ids is None:
-        ids = identificadores_das_redes(grupos["grupos"], itens)
-    elif isinstance(ids, dict):
-        ids = {grupo: sorted(valores) for grupo, valores in ids.items()}
+    # Os identificadores de cada rede são regra de `montar_redes`: a esteira não recalcula.
+    ids = {grupo: sorted(valores) for grupo, valores in redes["ids"].items()}
     return {
         ARQ_EXTRACAO: {"itens": itens},
         ARQ_GRUPOS: grupos,
