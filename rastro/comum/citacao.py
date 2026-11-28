@@ -7,6 +7,8 @@ import unicodedata
 _EMENDA = "@._-"
 # Dígito da conta escrito com espaço depois do hífen: `0161436- 9`.
 _DIGITO_SOLTO = re.compile(r"-\s\d(?!\d)")
+# O valor já termina no dígito: `1234-9`, `1234 - x`, `1234/9`.
+_JA_TEM_DIGITO = re.compile(r"\d\s*[-/]\s*[\dxX]$")
 
 
 def _preparar(texto: str) -> str:
@@ -46,7 +48,7 @@ def _inteiro(valor: str, trecho: str, fonte: str, campo: str | None) -> bool:
     Só na conta um número seguido de `- 9` está sem o dígito; em valor ou
     telefone (`R$ 500- 3 parcelas`) o número está inteiro.
     """
-    conta = campo == "conta" and valor[-1].isdigit()
+    conta = campo == "conta" and valor[-1].isdigit() and not _JA_TEM_DIGITO.search(valor)
     for base in _posicoes(trecho, fonte):
         for dentro in _posicoes(valor, trecho):
             inicio = base + dentro

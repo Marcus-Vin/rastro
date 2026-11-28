@@ -137,6 +137,8 @@ def test_conta_sem_o_digito_depois_de_hifen_e_espaco_recusada():
         ("banco serra ag 0001 cc: 123- 9.", "123"),
         ("banco serra ag 0001, 16.143- 9 foi o destino", "16.143"),
         ("banco serra ag 0001 1234- 9", "banco serra ag 0001 1234"),
+        ("banco serra ag 0001-5 conta 1234- 9", "ag 0001-5 conta 1234"),
+        ("banco serra ag 1 conta 16.143- 9", "16.143"),
     ]:
         assert conferir(fonte, numero, fonte, "conta") == cortado, fonte
         assert conferir(fonte, numero + "- 9", fonte, "conta") == (True, ""), fonte
@@ -148,6 +150,10 @@ def test_conta_inteira_antes_de_hifen_solto_ou_numero_comprido_aceita():
         ("banco serra ag 0001 conta 12345 - 9 pessoas viram", "12345"),
         ("banco serra conta 1234-9 ag 0001- 0593 ramal", "ag 0001"),
         ("banco serra ag 0001 conta 1234-x- 9", "1234-x"),
+        ("banco serra ag 0001 conta 1234-9- 3 dias depois", "conta 1234-9"),
+        ("banco serra ag 0001 conta 1234 - 9- 3 dias depois", "1234 - 9"),
+        ("banco serra ag 0001 conta 1234/9- 3 dias depois", "1234/9"),
+        ("SER-0001-0001234-9- 3 dias depois", "SER-0001-0001234-9"),
     ]:
         assert conferir(fonte, valor, fonte, "conta") == (True, ""), fonte
 
