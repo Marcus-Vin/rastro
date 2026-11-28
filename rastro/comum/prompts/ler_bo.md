@@ -14,7 +14,7 @@ Devolva a lista `dados`. Cada item tem:
 
 - `campo`: um destes, e nenhum outro:
   - `chave_pix`: chave Pix (telefone, e-mail, CPF, CNPJ ou chave aleatória). CPF ou CNPJ inteiro usado como chave é `chave_pix`, não `cpf_mascarado`;
-  - `conta`: conta bancária. O `valor_original` vai do banco até o dígito da conta, como estiver escrito, porque a conta só vale com o banco junto. No comprovante o banco costuma ficar na linha de cima da agência: copie as duas linhas seguidas (`BANCO AURORA` e, na linha de baixo, `Agência: 0011 Conta: 0161436-9`). Se o banco não estiver logo antes ou logo depois da agência e da conta, copie só a agência e a conta; não junte pedaços separados;
+  - `conta`: conta bancária. O `valor_original` vai do banco até o dígito da conta, como estiver escrito, porque a conta só vale com o banco junto. No comprovante o banco costuma ficar na linha de cima da agência: copie as duas linhas seguidas (`BANCO AURORA` e, na linha de baixo, `Agência: 0011 Conta: 0161436-9`). Nesse caso o `trecho` também traz as duas linhas, porque o `valor_original` inteiro tem de estar dentro do `trecho`. Se o banco não estiver logo antes ou logo depois da agência e da conta, copie só a agência e a conta; não junte pedaços separados;
   - `nome`: nome de pessoa ou de titular;
   - `cpf_mascarado`: CPF com parte escondida, como `***.123.456-**`;
   - `banco`: nome ou apelido do banco;
