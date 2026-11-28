@@ -181,8 +181,9 @@ def _resultado(r: dict):
     bos = [e for e in citados if _ID_BO.fullmatch(e) and e in ss.bos]
     if bos:
         st.caption("Abrir um BO citado:")
-        for coluna, bid in zip(st.columns(min(len(bos), 6)), bos[:6]):
-            coluna.button(bid, key=f"an_ver_{bid}", on_click=_abrir_bo, args=(bid,), width="stretch")
+        for inicio in range(0, len(bos), 6):
+            for coluna, bid in zip(st.columns(6), bos[inicio:inicio + 6]):
+                coluna.button(bid, key=f"an_ver_{bid}", on_click=_abrir_bo, args=(bid,), width="stretch")
     redes = [g["grupo_id"] for g in ss.redes]
     rede = next((e for a in aceitos for e in a["evidencias"] if e in redes), None)
     do_grafo = [e for a in aceitos for e in a["evidencias"]]
