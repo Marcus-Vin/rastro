@@ -239,7 +239,6 @@ def test_homonimo_com_cpf_do_meio_diferente_nao_liga():
 @pytest.mark.parametrize("campo, valor, motivo", [
     ("chave_pix", CHAVE, f"mesma chave Pix {CHAVE}"),
     ("conta", "AUR-0001-0045123-9", "mesma conta AUR-0001-0045123-9"),
-    ("telefone", "83988887777", "mesmo telefone do golpista 83988887777"),
     ("e2e", "E12345678202610141902ABCDEF", "mesmo E2E E12345678202610141902ABCDEF"),
 ])
 def test_identificador_identico_liga_mesmo_com_cpf_diferente(campo, valor, motivo):
@@ -283,6 +282,49 @@ def test_mesmo_cpf_do_meio_nao_trava():
                       bo(2, dado("chave_pix", CHAVE), dado("cpf_mascarado", "123456")),
                       bo(3, dado("chave_pix", CHAVE))])
     assert grupos(r) == [["BO-0001", "BO-0002", "BO-0003"]] and r["travas"] == []
+
+
+TELEFONE = "83988887777"
+
+
+def test_mesmo_telefone_do_golpista_com_cpf_diferente_liga_sem_aviso():
+    # Várias contas do mesmo golpista: titulares diferentes são normais, mesmo com nome compatível.
+    r = montar_redes([bo(1, dado("telefone", TELEFONE), *MARCOS, dado("cpf_mascarado", "123456")),
+                      bo(2, dado("telefone", TELEFONE), *MARCOS, dado("cpf_mascarado", "987654")),
+                      bo(3, dado("telefone", TELEFONE), dado("nome", "ANA SOUZA"), dado("cpf_mascarado", "555555"))])
+    assert grupos(r) == [["BO-0001", "BO-0002", "BO-0003"]]
+    assert all(l["tipo"] == "certa" and l["motivo"] == f"mesmo telefone do golpista {TELEFONE}" for l in _ligacoes(r))
+    assert r["travas"] == []
+
+
+def test_chave_pix_igual_ao_telefone_de_outro_bo_com_cpf_diferente_nao_avisa():
+    r = montar_redes([bo(1, dado("chave_pix", CHAVE), dado("cpf_mascarado", "123456")),
+                      bo(2, dado("telefone", CHAVE), dado("cpf_mascarado", "987654"))])
+    assert grupos(r) == [["BO-0001", "BO-0002"]] and r["travas"] == []
+
+
+@pytest.mark.parametrize("campo, valor, motivo", [
+    ("chave_pix", CHAVE, f"mesma chave Pix {CHAVE}"),
+    ("conta", "AUR-0001-0045123-9", "mesma conta AUR-0001-0045123-9"),
+    ("e2e", "E12345678202610141902ABCDEF", "mesmo E2E E12345678202610141902ABCDEF"),
+])
+def test_telefone_e_outro_identificador_com_cpf_diferente_avisa_pelo_outro(campo, valor, motivo):
+    r = montar_redes([bo(1, dado("telefone", TELEFONE), dado(campo, valor), dado("cpf_mascarado", "123456")),
+                      bo(2, dado("telefone", TELEFONE), dado(campo, valor), dado("cpf_mascarado", "987654"))])
+    assert grupos(r) == [["BO-0001", "BO-0002"]]
+    (aviso,) = r["travas"]
+    assert aviso["tipo"] == "cpf_divergente" and aviso["mesma_rede"] is True
+    assert aviso["motivo"].startswith(f"{motivo}, com CPF do meio diferente")
+
+
+def test_mesmo_numero_como_chave_e_como_telefone_avisa_citando_a_chave():
+    # O telefone é o dado comprovado (a ligação cita o telefone); o aviso cita a chave.
+    r = montar_redes([bo(n, dado("chave_pix", CHAVE), dado("telefone", CHAVE, comprovado=True), dado("cpf_mascarado", cpf))
+                      for n, cpf in ((1, "123456"), (2, "987654"))])
+    (ligacao,) = _ligacoes(r)
+    assert ligacao["motivo"] == f"mesmo telefone do golpista {CHAVE}"
+    (aviso,) = r["travas"]
+    assert aviso["tipo"] == "cpf_divergente" and aviso["motivo"].startswith(f"mesma chave Pix {CHAVE}, com CPF")
 
 
 def test_caso_do_review_cpf_diferente_com_bo_do_meio_sem_cpf():

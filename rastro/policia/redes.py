@@ -37,7 +37,10 @@ MINIMO_BOS_GENERICO = 4
 # CPF do meio diferente (decisão do dono do P2): uma chave Pix aponta para uma
 # única conta, então identificador idêntico é o mesmo titular. A ligação certa
 # sempre liga, e o CPF diferente vira o aviso `cpf_divergente` (provável erro de
-# escrita no BO), que não separa. A trava do homônimo só barra a ligação provável.
+# escrita no BO), que não separa. O aviso só sai para chave Pix, conta ou E2E:
+# o mesmo telefone de contato com titulares de CPF diferente é normal (várias
+# contas do mesmo golpista) e liga sem aviso. A trava do homônimo só barra a
+# ligação provável.
 AVISO_CPF_DIVERGENTE = "provável erro de escrita no BO; a ligação se mantém"
 
 # Homônimo em cadeia: A e B têm a trava do homônimo, mas caem na mesma rede por
@@ -164,6 +167,7 @@ class _Calculo:
         self.bos = bos
         self.ligacoes: dict[tuple[str, str], dict] = {}
         self.travas: dict[tuple[str, str, str], dict] = {}
+        self.mesmo_dado: set[tuple[str, str]] = set()
         self._pai = {bo_id: bo_id for bo_id in bos}
 
     # união de conjuntos: só para não repetir ligação entre BOs que já estão juntos
@@ -192,8 +196,8 @@ class _Calculo:
         return " × ".join("/".join(_cpf(c) for c in self.bos[bo].de("cpf_mascarado")) for bo in (a, b))
 
     def travar_homonimo(self, a: str, b: str, visto: str) -> None:
-        # Par já ligado direto por identificador idêntico é o mesmo titular: fica só o aviso.
-        if (a, b, "cpf_divergente") in self.travas:
+        # Par com identificador idêntico já está ligado: não há homônimo a barrar.
+        if (a, b) in self.mesmo_dado:
             return
         self.travar(a, b, "homonimo", f"{visto}, mas o CPF do meio é diferente: {self._cpfs(a, b)}",
                     self.bos[a].trecho("cpf_mascarado"), self.bos[b].trecho("cpf_mascarado"))
@@ -250,11 +254,12 @@ def _ligar_certas(c: _Calculo, genericos: dict[tuple[str, str], str]) -> None:
                     if bo.id not in do_valor or (bo.comprovado(valor, campo) and not bo.comprovado(valor, do_valor[bo.id])):
                         do_valor[bo.id] = campo
 
-    for (_, valor), campo_de in sorted(donos.items()):
+    for (espaco, valor), campo_de in sorted(donos.items()):
         comprovado = {bo_id: c.bos[bo_id].comprovado(valor, campo) for bo_id, campo in campo_de.items()}
         # Dentro de um mesmo valor, liga só o que falta para juntar (árvore): o
         # resultado é o mesmo de ligar todos os pares, com muito menos arestas.
-        # Par com CPF do meio diferente liga sempre direto, com o aviso.
+        # Par com CPF do meio diferente na mesma chave, conta ou E2E liga sempre
+        # direto, com o aviso; no mesmo telefone, liga como qualquer outro par.
         grupo: dict[str, str] = {}
 
         def raiz(bo_id: str) -> str:
@@ -268,9 +273,10 @@ def _ligar_certas(c: _Calculo, genericos: dict[tuple[str, str], str]) -> None:
         # ligação comprovada por duas que não são.
         for a, b in map(sorted, combinations(sorted(campo_de, key=lambda bo_id: (not comprovado[bo_id], bo_id)), 2)):
             motivo = _motivo_certa(campo_de[a], campo_de[b], valor)
-            divergente = _cpf_diferente(c.bos[a], c.bos[b])
-            if divergente:
-                c.avisar_cpf_divergente(a, b, motivo)
+            c.mesmo_dado.add((a, b))
+            campo_do_aviso = "chave_pix" if espaco == 0 else campo_de[a]
+            if _cpf_diferente(c.bos[a], c.bos[b]) and all(valor in c.bos[x].de(campo_do_aviso) for x in (a, b)):
+                c.avisar_cpf_divergente(a, b, _motivo_certa(campo_do_aviso, campo_do_aviso, valor))
             elif raiz(a) == raiz(b):
                 continue
             grupo[raiz(b)] = raiz(a)
