@@ -424,3 +424,14 @@ def test_hora_com_por_volta_so_no_trecho_fica_aproximada(ia_falsa):
 def test_qualificador_so_vale_colado_na_hora(ia_falsa, trecho, aproximada):
     (item,) = ler(ia_falsa, dado("data_hora", "19:02", trecho), bo={"id": "BO-9005", "texto": f"{trecho}."})
     assert (item["padronizado"], item["aproximada"]) == ("19:02", aproximada)
+
+
+@pytest.mark.parametrize("trecho", ["paguei por volta do meio-dia", "paguei perto do meio-dia", "quase ao meio-dia"])
+def test_meio_dia_com_qualificador_so_no_trecho_fica_aproximado(ia_falsa, trecho):
+    (item,) = ler(ia_falsa, dado("data_hora", "meio-dia", trecho), bo={"id": "BO-9006", "texto": f"{trecho}."})
+    assert (item["padronizado"], item["aproximada"]) == ("12:00", True)
+
+
+def test_meio_dia_sem_qualificador_fica_exato(ia_falsa):
+    (item,) = ler(ia_falsa, dado("data_hora", "meio-dia", "paguei ao meio-dia"), bo={"id": "BO-9007", "texto": "paguei ao meio-dia."})
+    assert (item["padronizado"], item["aproximada"]) == ("12:00", False)
