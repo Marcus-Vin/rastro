@@ -110,14 +110,19 @@ def _marca(entrada: dict) -> str:
 
 
 def montar_fonte(entrada: dict) -> str:
-    """Mensagem do usuário: a fonte como dado, entre tags literais."""
+    """Mensagem do usuário: a fonte como dado, entre tags literais.
+
+    O texto vai sem alteração. As partes são numeradas ("2 de 3") e levam um
+    código da entrada, para um </fonte> escrito no BO não encerrar a leitura.
+    """
     marca = _marca(entrada)
     if isinstance(entrada.get("texto"), str):
         partes = [("texto", entrada["texto"])]
         for anexo in entrada.get("anexos") or []:
             partes.append((re.sub(r"[^\w-]", "_", str(anexo.get("tipo"))), anexo.get("texto") or ""))
         corpo = "\n".join(
-            f'<parte-{marca} fonte="{nome}">\n{texto}\n</parte-{marca}>' for nome, texto in partes
+            f'<parte-{marca} fonte="{nome}" parte="{i} de {len(partes)}">\n{texto}\n</parte-{marca}>'
+            for i, (nome, texto) in enumerate(partes, 1)
         )
     else:
         corpo = json.dumps(entrada, ensure_ascii=False, indent=2)
