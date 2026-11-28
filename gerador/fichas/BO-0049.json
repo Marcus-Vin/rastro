@@ -20,7 +20,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "fabiana.oficial40 @ mail.com",
+  "chave": "fabiana.oficial40 @ mail.example",
   "nome": "Fabiana Monteiro Silva",
   "banco": "bc aurora",
   "valor": "2160 reais"
@@ -32,7 +32,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "fabiana.oficial40@mail.com"
+   "fabiana.oficial40@mail.example"
   ],
   "conta": [
    "AUR-0010-0772789-8"

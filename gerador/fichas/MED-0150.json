@@ -18,11 +18,11 @@
  "canal": "chat do app",
  "formas_obrigatorias": {
   "valor": "110 reais",
-  "chave": "daniela.negocios33 @ correio.net"
+  "chave": "daniela.negocios33 @ correio.example"
  },
  "permitidos": {
   "chave": [
-   "daniela.negocios33@correio.net"
+   "daniela.negocios33@correio.example"
   ],
   "conta": [
    "AUR-0030-0499488-3"

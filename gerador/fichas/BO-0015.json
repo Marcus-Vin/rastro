@@ -19,7 +19,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "bruno.oficial5 @ caixapostal.com",
+  "chave": "bruno.oficial5 @ caixapostal.example",
   "banco": "Banco Litoral",
   "valor": "R$ 1.670,00"
  },
@@ -30,7 +30,7 @@
  "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "bruno.oficial5@caixapostal.com"
+   "bruno.oficial5@caixapostal.example"
   ],
   "conta": [
    "LIT-0015-0191722-0"

@@ -34,7 +34,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "nelson.9755@correio.net"
+   "nelson.9755@correio.example"
   ],
   "conta": [
    "AUR-0005-0225199-3"
@@ -57,7 +57,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 530,00\nData: 12/09/2026 19:04\nRecebedor: NELSON PINTO FREITAS\nCPF/CNPJ: ***.416.171-**\nInstituição: Banco Aurora\nChave: nelson.9755@correio.net\nE2E: E9900000120260912190498JQ9WW62JW"
+   "texto": "Comprovante Pix\nValor: R$ 530,00\nData: 12/09/2026 19:04\nRecebedor: NELSON PINTO FREITAS\nCPF/CNPJ: ***.416.171-**\nInstituição: Banco Aurora\nChave: nelson.9755@correio.example\nE2E: E9900000120260912190498JQ9WW62JW"
   }
  ]
 }

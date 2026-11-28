@@ -19,7 +19,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "marcos.ingressos@mail.com",
+  "chave": "marcos.ingressos@mail.example",
   "nome": "MARCOS LIMA",
   "cpf": "***.987.654-**",
   "banco": "Banco Serra",
@@ -33,7 +33,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "marcos.ingressos@mail.com"
+   "marcos.ingressos@mail.example"
   ],
   "conta": [
    "SER-0002-0054410-6"

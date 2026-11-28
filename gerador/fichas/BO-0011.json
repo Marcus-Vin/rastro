@@ -20,7 +20,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "Aline.ofertas19@caixapostal.com",
+  "chave": "Aline.ofertas19@caixapostal.example",
   "nome": "ALINE SANTOS OLIVEIRA",
   "valor": "R$ 2.910"
  },
@@ -32,7 +32,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "aline.ofertas19@caixapostal.com"
+   "aline.ofertas19@caixapostal.example"
   ],
   "conta": [
    "LIT-0026-0032464-7"

@@ -19,7 +19,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "Daniela.negocios33@correio.net",
+  "chave": "Daniela.negocios33@correio.example",
   "banco": "aurora",
   "valor": "R$ 180"
  },
@@ -30,7 +30,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "daniela.negocios33@correio.net"
+   "daniela.negocios33@correio.example"
   ],
   "conta": [
    "AUR-0030-0499488-3"

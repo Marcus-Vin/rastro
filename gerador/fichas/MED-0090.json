@@ -19,11 +19,11 @@
  "formas_obrigatorias": {
   "valor": "2.270 reais",
   "nome": "Fabio Lima Teixeira",
-  "chave": "fabio.3752@mail.com"
+  "chave": "fabio.3752@mail.example"
  },
  "permitidos": {
   "chave": [
-   "fabio.3752@mail.com"
+   "fabio.3752@mail.example"
   ],
   "conta": [
    "SER-0017-0359738-9"

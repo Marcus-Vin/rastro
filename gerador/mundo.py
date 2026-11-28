@@ -6,7 +6,7 @@ Saídas:
 - gerador/saida/mundo.json: o mundo inteiro (só para o P1);
 - gerador/saida/contestacoes_sem_texto.jsonl: os campos estruturados das contestações;
 - gerador/fichas/<id>.json: uma ficha por BO e por contestação, com as formas escritas obrigatórias;
-- dados/contas.jsonl, dados/extratos.jsonl, dados/gabarito.json e dados/lote_novo.json.
+- dados/contas.jsonl, dados/extratos.jsonl, dados/gabarito.json, dados/lote_novo.json e dados/coaf_comunicacoes.jsonl.
 
 Os textos (dados/bos.jsonl e dados/contestacoes.jsonl) saem do gerador/montar.py.
 """
@@ -38,6 +38,8 @@ CENTRAL_FEIRAJA = "(11) 3090-4412"
 ESCRIVAO = ("A vítima foi orientada quanto aos procedimentos junto à instituição financeira "
             "e quanto à guarda dos comprovantes.")
 ALNUM = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789"
+# Só domínios reservados (RFC 2606), para nenhum e-mail real entrar no corpus.
+DOMINIOS_EMAIL = ["mail.example", "correio.example", "caixapostal.example"]
 
 PRIMEIROS_F = ["Ana", "Beatriz", "Camila", "Daniela", "Eliane", "Fabiana", "Gabriela", "Helena", "Isabela", "Joana",
                "Karina", "Larissa", "Mariana", "Natália", "Patrícia", "Renata", "Simone", "Tatiane", "Vanessa", "Yasmin",
@@ -154,7 +156,7 @@ class Mundo:
                 base = nome.lower().split()[0] if nome else "contato"
                 base = base.translate(str.maketrans("áâãéêíóôõúç", "aaaeeiooouc"))
                 sufixo = self.r.choice(["vendas", "ofertas", "pix", "loja", "negocios", "oficial", str(self.r.randint(10, 99))])
-                k = f"{base}.{sufixo}{self.r.randint(1, 99)}@{self.r.choice(['mail.com', 'correio.net', 'caixapostal.com'])}"
+                k = f"{base}.{sufixo}{self.r.randint(1, 99)}@{self.r.choice(DOMINIOS_EMAIL)}"
             else:
                 h = "".join(self.r.choice("0123456789abcdef") for _ in range(32))
                 k = f"{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:]}"
@@ -224,7 +226,7 @@ class Mundo:
             dict(cod="AUR", cid="AUR-0001-0045123-9", titular="MARCOS SILVA LIMA", cpf="***.123.456-**",
                  chave="83991234567", aberta=date(2026, 11, 5)),
             dict(cod="LIT", cid="LIT-0002-0099881-1", titular="JOAO PEREIRA SOUZA", cpf="***.554.210-**",
-                 chave="jp.ofertas.vendas@mail.com", aberta=date(2025, 6, 10)),
+                 chave="jp.ofertas.vendas@mail.example", aberta=date(2025, 6, 10)),
         ]
         for f in fixas:
             self.nova_conta(f["cod"], "laranja", "R-1", f["aberta"], f["titular"], f["cpf"], chave=f["chave"], cid=f["cid"])
@@ -305,7 +307,7 @@ class Mundo:
         # armadilhas de conta: homônimo e vizinho a 1 dígito (sempre com BO)
         especiais = [
             dict(armadilha="homonimo", golpe="falso_ingresso", cod="SER", cid="SER-0002-0054410-6",
-                 titular="MARCOS FERREIRA LIMA", cpf="***.987.654-**", chave="marcos.ingressos@mail.com",
+                 titular="MARCOS FERREIRA LIMA", cpf="***.987.654-**", chave="marcos.ingressos@mail.example",
                  aberta=date(2026, 9, 12), lado="ambos"),
             dict(armadilha="vizinho_1_digito", golpe="falso_aluguel", cod="LIT", cid="LIT-0006-0071839-0",
                  titular="FERNANDA COSTA RAMOS", cpf="***.640.233-**", chave="83991234568",
@@ -487,12 +489,15 @@ class Mundo:
         for v in self.vitimas:
             if v["tem_med"]:
                 recente = ref - v["aberta_em"] < timedelta(days=7)
+                # o MED só devolve o que ainda está na conta quando a contestação é aberta
+                saldo = sum(l["valor"] if l["tipo"] == "entrada" else -l["valor"]
+                            for l in self.lancamentos[v["conta"]] if l["em"] <= v["aberta_em"])
                 if recente:
                     v["status"] = "em_analise"
-                elif v["golpe"] == "desacordo_comercial":
+                elif v["golpe"] == "desacordo_comercial" or saldo < v["valor"]:
                     v["status"] = "rejeitada"
                 else:
-                    v["status"] = "rejeitada" if self.r.random() < 0.65 else "aprovada"
+                    v["status"] = "aprovada"
                 v["aceita_como_fraude"] = (not recente) and v["golpe"] != "desacordo_comercial" and self.r.random() < 0.8
         for cid, conta in self.contas.items():
             ls = self.lancamentos[cid]
@@ -744,6 +749,113 @@ def gabarito(m: Mundo) -> dict:
                 contas_honestas=sorted(c for c in m.contas if c not in das_redes))
 
 
+DESCRICOES_COAF = {
+    "laranja": "Conta recebe Pix de muitos pagadores diferentes, com valores parecidos, e repassa quase tudo em poucos "
+               "minutos para uma mesma conta de outro banco. Saldo mantido perto de zero e movimentação incompatível "
+               "com o perfil do titular.",
+    "solto": "Conta recebe Pix de pessoa sem relação aparente com o titular e transfere o valor no mesmo dia para "
+             "conta de terceiro.",
+    "central": "Conta recebe transferências frequentes de contas recém-movimentadas de outros bancos e saca ou "
+               "transfere os valores no mesmo dia.",
+    "ruido": "Depósitos em espécie fracionados abaixo de R$ 10 mil, seguidos de transferência integral para uma conta "
+             "de terceiro.",
+}
+
+
+def comunicacoes_coaf(m: Mundo) -> list[dict]:
+    """Histórico do COAF simulado (ESCOPO, Bloco 5): o que os bancos já tinham comunicado antes da data de referência.
+
+    Usa um sorteio próprio, para não mexer no mundo nem nas fichas. A movimentação sai agregada dos extratos.
+    """
+    r = random.Random(SEMENTE + 2)
+    corte_max, hoje = date(2026, 11, 25), date(2026, 11, 27)
+    saida = []
+
+    def comunicar(cid, papel, ls, titular, cpf, forcar=False):
+        ents = sorted(l["em"] for l in ls if l["tipo"] == "entrada")
+        if not ents:
+            return False
+        ini = ents[0].date()
+        fim = min(ini + timedelta(days=r.randint(6, 20)), corte_max)
+        no_periodo = [l for l in ls if ini <= l["em"].date() <= fim]
+        if fim < ini or not any(l["tipo"] == "entrada" for l in no_periodo):
+            return False
+        enviado = {}
+        for l in no_periodo:
+            if l["tipo"] == "saida":
+                enviado[l["contraparte"]] = enviado.get(l["contraparte"], 0) + l["valor"]
+        saida.append(dict(banco=cid[:3], comunicada_em=min(fim + timedelta(days=r.randint(1, 3)), hoje).isoformat(),
+                          tipo="suspeita", conta_id=cid, titular_nome=titular, titular_cpf_mascarado=cpf,
+                          movimentacao=dict(periodo=[ini.isoformat(), fim.isoformat()],
+                                            creditos=round(sum(l["valor"] for l in no_periodo if l["tipo"] == "entrada"), 2),
+                                            debitos=round(sum(l["valor"] for l in no_periodo if l["tipo"] == "saida"), 2),
+                                            pagadores_distintos=sum(l["tipo"] == "entrada" for l in no_periodo)),
+                          contrapartes=[dict(conta_id=c, enviado=round(v, 2))
+                                        for c, v in sorted(enviado.items(), key=lambda x: -x[1])],
+                          descricao=DESCRICOES_COAF[papel]))
+        return True
+
+    def pessoa():
+        nome = f"{r.choice(PRIMEIROS_F + PRIMEIROS_M)} {' '.join(r.sample(SOBRENOMES, 2))}"
+        nome = nome.upper().translate(str.maketrans("ÁÂÃÉÊÍÓÔÕÚÇ", "AAAEEIOOOUC"))
+        while True:
+            cpf = f"***.{r.randint(100, 999)}.{r.randint(100, 999)}-**"
+            if cpf not in m.cpfs_usados:
+                m.cpfs_usados.add(cpf)
+                return nome, cpf
+
+    for rid in sorted(m.redes):
+        rede = m.redes[rid]
+        comunicadas = [cid for cid in sorted(rede["contas"])
+                       if r.random() < (0.6 if rid == "R-1" else 0.5)
+                       and comunicar(cid, "laranja", m.lancamentos[cid], m.contas[cid]["titular_nome"],
+                                     m.contas[cid]["titular_cpf_mascarado"])]
+        if rid == "R-1" and not comunicadas:
+            cid = max(rede["contas"], key=lambda c: len(m.lancamentos[c]))
+            assert comunicar(cid, "laranja", m.lancamentos[cid], m.contas[cid]["titular_nome"],
+                             m.contas[cid]["titular_cpf_mascarado"])
+        central = rede["conta_central"]
+        recebido = [dict(l, tipo="entrada", contraparte=cid) for cid in rede["contas"] for l in m.lancamentos[cid]
+                    if l["tipo"] == "saida" and l["contraparte"] == central]
+        if rid == "R-1" or r.random() < 0.5:
+            nome, cpf = pessoa()
+            n = len(saida)
+            if comunicar(central, "central", recebido, nome, cpf):
+                c = saida[n]
+                origens = {l["contraparte"] for l in recebido
+                           if c["movimentacao"]["periodo"][0] <= l["em"].date().isoformat() <= c["movimentacao"]["periodo"][1]}
+                c["movimentacao"]["pagadores_distintos"] = len(origens)
+                c["movimentacao"]["debitos"] = round(c["movimentacao"]["creditos"] * r.uniform(0.95, 0.99), 2)
+    for cid in sorted(c for c, conta in m.contas.items() if conta["papel"] == "solto"):
+        if r.random() < 0.15:
+            comunicar(cid, "solto", m.lancamentos[cid], m.contas[cid]["titular_nome"], m.contas[cid]["titular_cpf_mascarado"])
+    centrais = {rede["conta_central"] for rede in m.redes.values()}
+    for _ in range(3):
+        while True:
+            cod = r.choice(COD_BANCOS)
+            cid = f"{cod}-{r.randint(1, 30):04d}-{r.randint(10000, 999999):07d}-{r.randint(0, 9)}"
+            if cid not in m.contas and cid not in centrais:
+                break
+        nome, cpf = pessoa()
+        ini = date(2026, 9, 1) + timedelta(days=r.randint(0, 50))
+        fim = ini + timedelta(days=r.randint(10, 30))
+        creditos = float(r.randint(30, 90) * 1000)
+        destino = f"{r.choice(COD_BANCOS)}-{r.randint(1, 30):04d}-{r.randint(10000, 999999):07d}-{r.randint(0, 9)}"
+        saida.append(dict(banco=cod, comunicada_em=min(fim + timedelta(days=r.randint(2, 20)), hoje).isoformat(),
+                          tipo="suspeita", conta_id=cid, titular_nome=nome, titular_cpf_mascarado=cpf,
+                          movimentacao=dict(periodo=[ini.isoformat(), fim.isoformat()], creditos=creditos,
+                                            debitos=round(creditos - r.randint(1, 9) * 100, 2),
+                                            pagadores_distintos=r.randint(1, 4)),
+                          contrapartes=[dict(conta_id=destino, enviado=round(creditos - r.randint(1, 9) * 100, 2))],
+                          descricao=DESCRICOES_COAF["ruido"]))
+    saida.sort(key=lambda c: (c["comunicada_em"], c["conta_id"]))
+    contador = {}
+    for c in saida:
+        contador[c["banco"]] = contador.get(c["banco"], 0) + 1
+        c["id"] = f"COM-{c['banco']}-{contador[c['banco']]:04d}"
+    return [dict(id=c.pop("id"), **c) for c in saida]
+
+
 def contas_publicas(m: Mundo) -> list[dict]:
     campos = ["conta_id", "banco", "aberta_em", "titular_nome", "titular_cpf_mascarado", "chaves_pix",
               "pagadores_distintos_30d", "repasse_mediano_min", "saldo_atual", "notificacoes_recebidas", "marcacoes_fraude"]
@@ -789,6 +901,7 @@ def main():
     escrever_jsonl(DADOS / "extratos.jsonl", extratos(m))
     escrever_json(DADOS / "gabarito.json", gabarito(m))
     escrever_json(DADOS / "lote_novo.json", m.lote)
+    escrever_jsonl(DADOS / "coaf_comunicacoes.jsonl", comunicacoes_coaf(m))
     resumo(m)
 
 

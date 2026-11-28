@@ -20,7 +20,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "tatiane.3249 @ caixapostal.com",
+  "chave": "tatiane.3249 @ caixapostal.example",
   "nome": "Tatiane",
   "banco": "banco litoral",
   "valor": "R$ 990",
@@ -35,7 +35,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "tatiane.3249@caixapostal.com"
+   "tatiane.3249@caixapostal.example"
   ],
   "conta": [
    "LIT-0009-0112809-0"
@@ -58,14 +58,14 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 21/11/2026 09:25\nValor: R$ 990,00\nDestino: TATIANE PEREIRA SOUZA\nCPF: ***.369.654-**\nInstituição: BANCO LITORAL\nChave Pix: tatiane.3249@caixapostal.com\nID: E9900000120261121092541TBTL4YNUT"
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 21/11/2026 09:25\nValor: R$ 990,00\nDestino: TATIANE PEREIRA SOUZA\nCPF: ***.369.654-**\nInstituição: BANCO LITORAL\nChave Pix: tatiane.3249@caixapostal.example\nID: E9900000120261121092541TBTL4YNUT"
   },
   {
    "tipo": "conversa",
    "escrever": true,
    "obrigatorias": [
     "amanhã cedo eu te devolvo",
-    "tatiane.3249 @ caixapostal.com"
+    "tatiane.3249 @ caixapostal.example"
    ]
   }
  ]

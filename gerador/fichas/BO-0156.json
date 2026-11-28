@@ -19,7 +19,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "YASMIN.VENDAS85@CAIXAPOSTAL.COM",
+  "chave": "YASMIN.VENDAS85@CAIXAPOSTAL.EXAMPLE",
   "nome": "Yasmin Teixeira Freitas",
   "banco": "bc aurora",
   "valor": "210 reais",
@@ -32,7 +32,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "yasmin.vendas85@caixapostal.com"
+   "yasmin.vendas85@caixapostal.example"
   ],
   "conta": [
    "AUR-0024-0146339-8"
@@ -55,7 +55,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 01/11/2026 16:39\nValor: R$ 210,00\nDestino: YASMIN TEIXEIRA FREITAS\nCPF: ***.779.163-**\nInstituição: BANCO AURORA\nChave Pix: yasmin.vendas85@caixapostal.com\nID: E99000001202611011639VQ8W762341S"
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 01/11/2026 16:39\nValor: R$ 210,00\nDestino: YASMIN TEIXEIRA FREITAS\nCPF: ***.779.163-**\nInstituição: BANCO AURORA\nChave Pix: yasmin.vendas85@caixapostal.example\nID: E99000001202611011639VQ8W762341S"
   }
  ]
 }

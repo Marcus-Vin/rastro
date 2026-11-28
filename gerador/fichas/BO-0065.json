@@ -19,7 +19,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "otavio.loja21@mail.com",
+  "chave": "otavio.loja21@mail.example",
   "nome": "OTAVIO S. OLIVEIRA",
   "banco": "bco aurora",
   "valor": "R$ 135,73"
@@ -31,7 +31,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "otavio.loja21@mail.com"
+   "otavio.loja21@mail.example"
   ],
   "conta": [
    "AUR-0002-0300788-3"

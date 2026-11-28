@@ -20,7 +20,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "Severino.pix7@correio.net",
+  "chave": "Severino.pix7@correio.example",
   "banco": "banco aurora",
   "valor": "R$ 170",
   "telefone_vitima": "83 9 8509 5074",
@@ -33,7 +33,7 @@
  "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "severino.pix7@correio.net"
+   "severino.pix7@correio.example"
   ],
   "conta": [
    "AUR-0030-0730826-5"

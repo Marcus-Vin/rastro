@@ -23,7 +23,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "jp.ofertas.vendas @ mail.com",
+  "chave": "jp.ofertas.vendas @ mail.example",
   "nome": "Joao",
   "banco": "litoral",
   "valor": "830 reais",
@@ -37,7 +37,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "jp.ofertas.vendas@mail.com"
+   "jp.ofertas.vendas@mail.example"
   ],
   "conta": [
    "LIT-0002-0099881-1"

@@ -18,11 +18,11 @@
  "canal": "chat do app",
  "formas_obrigatorias": {
   "valor": "R$ 750",
-  "chave": "Ricardo.loja21@correio.net"
+  "chave": "Ricardo.loja21@correio.example"
  },
  "permitidos": {
   "chave": [
-   "ricardo.loja21@correio.net"
+   "ricardo.loja21@correio.example"
   ],
   "conta": [
    "AUR-0026-0508111-3"

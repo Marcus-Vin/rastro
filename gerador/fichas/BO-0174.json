@@ -19,7 +19,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "roberto.8049 @ caixapostal.com",
+  "chave": "roberto.8049 @ caixapostal.example",
   "valor": "R$ 700,00",
   "telefone_vitima": "(83) 99154-6237",
   "sac_banco_vitima": "0800 701 1100"
@@ -31,7 +31,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "roberto.8049@caixapostal.com"
+   "roberto.8049@caixapostal.example"
   ],
   "conta": [
    "AUR-0004-0661861-0"
@@ -54,7 +54,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 26/11/2026 16:51\nValor: R$ 700,00\nDestino: ROBERTO ARAUJO MELO\nCPF: ***.464.207-**\nInstituição: BANCO AURORA\nChave Pix: roberto.8049@caixapostal.com\nID: E99000001202611261651KKMZW66374E"
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 26/11/2026 16:51\nValor: R$ 700,00\nDestino: ROBERTO ARAUJO MELO\nCPF: ***.464.207-**\nInstituição: BANCO AURORA\nChave Pix: roberto.8049@caixapostal.example\nID: E99000001202611261651KKMZW66374E"
   }
  ]
 }

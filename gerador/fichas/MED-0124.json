@@ -18,11 +18,11 @@
  "canal": "telefone",
  "formas_obrigatorias": {
   "valor": "350 reais",
-  "chave": "severino.pix7 @ correio.net"
+  "chave": "severino.pix7 @ correio.example"
  },
  "permitidos": {
   "chave": [
-   "severino.pix7@correio.net"
+   "severino.pix7@correio.example"
   ],
   "conta": [
    "AUR-0030-0730826-5"

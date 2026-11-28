@@ -20,7 +20,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "aline.ofertas19@caixapostal.com",
+  "chave": "aline.ofertas19@caixapostal.example",
   "banco": "bco litoral",
   "valor": "4.090 reais"
  },
@@ -31,7 +31,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "aline.ofertas19@caixapostal.com"
+   "aline.ofertas19@caixapostal.example"
   ],
   "conta": [
    "LIT-0026-0032464-7"

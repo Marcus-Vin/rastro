@@ -19,7 +19,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "DANIELA.NEGOCIOS33@CORREIO.NET",
+  "chave": "DANIELA.NEGOCIOS33@CORREIO.EXAMPLE",
   "nome": "Daniela Souza Lima",
   "banco": "banco aurora",
   "valor": "R$ 190"
@@ -31,7 +31,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "daniela.negocios33@correio.net"
+   "daniela.negocios33@correio.example"
   ],
   "conta": [
    "AUR-0030-0499488-3"
@@ -54,7 +54,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 190,00\nData: 09/11/2026 18:14\nRecebedor: DANIELA SOUZA LIMA\nCPF/CNPJ: ***.267.381-**\nInstituição: Banco Aurora\nChave: daniela.negocios33@correio.net\nE2E: E99000001202611091814WE7ZH7LJ07D"
+   "texto": "Comprovante Pix\nValor: R$ 190,00\nData: 09/11/2026 18:14\nRecebedor: DANIELA SOUZA LIMA\nCPF/CNPJ: ***.267.381-**\nInstituição: Banco Aurora\nChave: daniela.negocios33@correio.example\nE2E: E99000001202611091814WE7ZH7LJ07D"
   }
  ]
 }

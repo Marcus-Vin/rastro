@@ -19,7 +19,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "severino.pix7@correio.net",
+  "chave": "severino.pix7@correio.example",
   "nome": "severino medeiros araujo",
   "banco": "Banco Aurora",
   "valor": "180 reais"
@@ -31,7 +31,7 @@
  "paragrafo_escrivao": "A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
  "permitidos": {
   "chave": [
-   "severino.pix7@correio.net"
+   "severino.pix7@correio.example"
   ],
   "conta": [
    "AUR-0030-0730826-5"

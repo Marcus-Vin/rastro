@@ -19,7 +19,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "daniela.negocios33@correio.net",
+  "chave": "daniela.negocios33@correio.example",
   "nome": "daniela souza lima",
   "banco": "Banco Aurora",
   "valor": "R$ 290"
@@ -31,7 +31,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "daniela.negocios33@correio.net"
+   "daniela.negocios33@correio.example"
   ],
   "conta": [
    "AUR-0030-0499488-3"

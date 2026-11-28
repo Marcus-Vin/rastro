@@ -19,7 +19,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "larissa.oficial27@correio.net",
+  "chave": "larissa.oficial27@correio.example",
   "banco": "serra",
   "valor": "R$ 950,00",
   "telefone_vitima": "83 9 9685 8439",
@@ -33,7 +33,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "larissa.oficial27@correio.net"
+   "larissa.oficial27@correio.example"
   ],
   "conta": [
    "SER-0028-0169375-5"
@@ -59,7 +59,7 @@
    "escrever": true,
    "obrigatorias": [
     "metade agora e metade na entrega das chaves",
-    "larissa.oficial27@correio.net"
+    "larissa.oficial27@correio.example"
    ]
   }
  ]

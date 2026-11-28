@@ -24,7 +24,7 @@
  },
  "permitidos": {
   "chave": [
-   "jose.vendas86@correio.net"
+   "jose.vendas86@correio.example"
   ],
   "conta": [
    "AUR-0007-0914225-7"

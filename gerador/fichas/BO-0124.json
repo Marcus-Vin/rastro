@@ -20,7 +20,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "ricardo.loja21 @ correio.net",
+  "chave": "ricardo.loja21 @ correio.example",
   "nome": "Ricardo Costa Lima",
   "banco": "aurora",
   "valor": "R$ 750",
@@ -33,7 +33,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "ricardo.loja21@correio.net"
+   "ricardo.loja21@correio.example"
   ],
   "conta": [
    "AUR-0026-0508111-3"

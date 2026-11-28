@@ -20,7 +20,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "Ricardo.6477@mail.com",
+  "chave": "Ricardo.6477@mail.example",
   "nome": "R. C. GOMES",
   "banco": "serra",
   "valor": "R$ 980,00"
@@ -32,7 +32,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "ricardo.6477@mail.com"
+   "ricardo.6477@mail.example"
   ],
   "conta": [
    "SER-0007-0124464-2"

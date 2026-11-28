@@ -19,7 +19,7 @@
  ],
  "pessoa": "3a",
  "formas_obrigatorias": {
-  "chave": "gustavo.oficial95@correio.net",
+  "chave": "gustavo.oficial95@correio.example",
   "nome": "Gustavo Vieira",
   "banco": "bco aurora",
   "valor": "930 reais"
@@ -31,7 +31,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "gustavo.oficial95@correio.net"
+   "gustavo.oficial95@correio.example"
   ],
   "conta": [
    "AUR-0029-0880986-3"
@@ -54,7 +54,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "Comprovante Pix\nValor: R$ 930,00\nData: 27/09/2026 16:25\nRecebedor: GUSTAVO SANTOS VIEIRA\nCPF/CNPJ: ***.223.940-**\nInstituição: Banco Aurora\nChave: gustavo.oficial95@correio.net\nE2E: E990000032026092716256UH73GN7MDJ"
+   "texto": "Comprovante Pix\nValor: R$ 930,00\nData: 27/09/2026 16:25\nRecebedor: GUSTAVO SANTOS VIEIRA\nCPF/CNPJ: ***.223.940-**\nInstituição: Banco Aurora\nChave: gustavo.oficial95@correio.example\nE2E: E990000032026092716256UH73GN7MDJ"
   }
  ]
 }

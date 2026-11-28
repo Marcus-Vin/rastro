@@ -22,11 +22,11 @@
  "formas_obrigatorias": {
   "valor": "R$ 600",
   "nome": "Joao Pereira Souza",
-  "chave": "JP.OFERTAS.VENDAS@MAIL.COM"
+  "chave": "JP.OFERTAS.VENDAS@MAIL.EXAMPLE"
  },
  "permitidos": {
   "chave": [
-   "jp.ofertas.vendas@mail.com"
+   "jp.ofertas.vendas@mail.example"
   ],
   "conta": [
    "LIT-0002-0099881-1"

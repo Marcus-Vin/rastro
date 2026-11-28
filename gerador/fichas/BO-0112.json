@@ -20,7 +20,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "GABRIELA.LOJA53@MAIL.COM",
+  "chave": "GABRIELA.LOJA53@MAIL.EXAMPLE",
   "nome": "Gabriela Lima",
   "banco": "banco aurora",
   "valor": "R$ 1.690,00",
@@ -34,7 +34,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "gabriela.loja53@mail.com"
+   "gabriela.loja53@mail.example"
   ],
   "conta": [
    "AUR-0006-0041498-8"

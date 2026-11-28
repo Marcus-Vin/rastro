@@ -287,7 +287,7 @@ def test_sem_banco_real_nem_palavra_proibida(corpus):
         assert not BANCOS_REAIS.search(t), t
         assert not PROIBIDAS.search(t), t
         for email in EMAIL.findall(t):
-            assert email.endswith(".example"), f"e-mail fora do domínio reservado: {email}"
+            assert email.lower().endswith(".example"), f"e-mail fora do domínio reservado: {email}"
     nomes = {b["nome"] for b in BANCOS.values()}
     assert {c["banco"] for c in corpus["contas"]} <= nomes
 
@@ -321,3 +321,14 @@ def test_montar_recusa_identificador_fora_da_ficha():
     assert problemas("paguei R$ 800.", ["R$ 800"], permitidos) == []
     assert problemas("chave(83) 99123-4567", ["(83) 99123-4567"], permitidos) == []
     assert problemas("central +55 (11) 3090-4412", [], dict(permitidos, central_feiraja=["(11) 3090-4412"])) == []
+
+
+def test_montar_confere_banco_e_agencia_da_conta():
+    from gerador.montar import problemas
+
+    permitidos = {"conta": ["AUR-0001-0045123-9"]}
+    for certo in ["banco aurora ag 1 cc 45123-9", "agência 0001 conta 0045123-9", "Agência: 0001 Conta: 0045123-9",
+                  "AUR-0001-0045123-9", "conta 45123-9"]:
+        assert problemas(certo, [], permitidos) == [], certo
+    for errado in ["Banco Aurora ag 99 cc 45123-9", "bco litoral ag 1 cc 45123-9", "AUR-0002-0045123-9", "conta 45123-8"]:
+        assert problemas(errado, [], permitidos), errado

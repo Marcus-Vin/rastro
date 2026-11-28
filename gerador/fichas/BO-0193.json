@@ -19,7 +19,7 @@
  ],
  "pessoa": "1a",
  "formas_obrigatorias": {
-  "chave": "daniela.negocios33@correio.net",
+  "chave": "daniela.negocios33@correio.example",
   "banco": "bc aurora",
   "valor": "R$ 240",
   "telefone_vitima": "+55 83 98973-8874",
@@ -33,7 +33,7 @@
  "paragrafo_escrivao": null,
  "permitidos": {
   "chave": [
-   "daniela.negocios33@correio.net"
+   "daniela.negocios33@correio.example"
   ],
   "conta": [
    "AUR-0030-0499488-3"
@@ -56,7 +56,7 @@
  "anexos": [
   {
    "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 01/11/2026 16:48\nValor: R$ 240,00\nDestino: DANIELA SOUZA LIMA\nCPF: ***.267.381-**\nInstituição: BANCO AURORA\nChave Pix: daniela.negocios33@correio.net\nID: E99000001202611011648E8753L621YT"
+   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 01/11/2026 16:48\nValor: R$ 240,00\nDestino: DANIELA SOUZA LIMA\nCPF: ***.267.381-**\nInstituição: BANCO AURORA\nChave Pix: daniela.negocios33@correio.example\nID: E99000001202611011648E8753L621YT"
   }
  ]
 }
