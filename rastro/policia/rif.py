@@ -9,7 +9,11 @@ import networkx as nx
 
 from rastro.policia.redes import _CAMPOS_CONTATO, _citacoes, _genericos, _ler_itens, nome_compativel
 from rastro.policia.teste import normalizar  # PROVISÓRIO: trocar por rastro.comum.normalizar
-from rastro.policia.teste.coaf import pedir_rif  # PROVISÓRIO: trocar por rastro.coaf.pedir_rif
+
+try:
+    from rastro.coaf import pedir_rif
+except ImportError:
+    from rastro.policia.teste.coaf import pedir_rif  # PROVISÓRIO: trocar por rastro.coaf.pedir_rif
 
 SAIDAS = Path(__file__).resolve().parents[2] / "saidas"
 LIMITE_ALVOS = 20

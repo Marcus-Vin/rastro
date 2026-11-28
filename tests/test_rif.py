@@ -1,7 +1,11 @@
 import json
+import sys
+from runpy import run_path
+from types import ModuleType
 
 import pytest
 
+from rastro.policia import rif as consumidor
 from rastro.policia.redes import montar_redes
 from rastro.policia.rif import ligar_rif, solicitar_rif
 from rastro.policia.teste.coaf import CHAVE, CONTA, CONTA_CENTRAL, pedir_rif
@@ -31,6 +35,13 @@ def rede(monkeypatch):
     return montado["grupos"]["grupos"][0], montado["ids"], itens
 
 
+def test_prefere_coaf_definitivo_quando_disponivel(monkeypatch):
+    coaf = ModuleType("rastro.coaf")
+    coaf.pedir_rif = object()
+    monkeypatch.setitem(sys.modules, "rastro.coaf", coaf)
+    assert run_path(consumidor.__file__)["pedir_rif"] is coaf.pedir_rif
+
+
 @pytest.mark.parametrize(("itens_da_rede", "quantos_alvos", "motivo"), [
     (["BO-0001", "BO-0004"], 21, "20 alvos"),
     ([], 1, "pelo menos 2 BOs"),
@@ -54,7 +65,7 @@ def test_pedido_e_rif_gravam_apenas_saidas_sigiliosas(rede, tmp_path):
     grupo, ids, itens = rede
     alvo, central = f"conta:{CONTA}", f"conta:{CONTA_CENTRAL}"
     r = solicitar_rif(grupo, ids, itens, delegacia=DELEGACIA, procedimento=PROCEDIMENTO,
-                      pasta_saida=tmp_path)
+                      pasta_saida=tmp_path, consultar=pedir_rif)
     pedido, rif, grafo = r["pedido"], r["rif"], r["grafo"]
     assert pedido["procedimento"] == PROCEDIMENTO
     assert pedido["delegacia"] == DELEGACIA
@@ -131,11 +142,12 @@ def test_fluxos_com_origem_e_hipoteticos(rede, com_origem):
 def test_nada_encontrado_e_recusado_mantem_rifs_anteriores(rede, tmp_path):
     grupo, ids, itens = rede
     inicial = solicitar_rif(grupo, ids, itens, delegacia=DELEGACIA, procedimento=PROCEDIMENTO,
-                            pasta_saida=tmp_path)
+                            pasta_saida=tmp_path, consultar=pedir_rif)
     sem_alvo_conhecido = {grupo["grupo_id"]: ["chave:sem-comunicacao@exemplo.com"]}
     nada = solicitar_rif(grupo, sem_alvo_conhecido, itens, delegacia=DELEGACIA, procedimento=PROCEDIMENTO,
-                         pasta_saida=tmp_path)
-    recusado = solicitar_rif(grupo, ids, itens, delegacia=DELEGACIA, procedimento={}, pasta_saida=tmp_path)
+                         pasta_saida=tmp_path, consultar=pedir_rif)
+    recusado = solicitar_rif(grupo, ids, itens, delegacia=DELEGACIA, procedimento={}, pasta_saida=tmp_path,
+                             consultar=pedir_rif)
     assert nada["resposta"]["status"] == "nada_encontrado"
     assert recusado["resposta"] == {"status": "recusado", "motivo": "Informe o procedimento e o motivo."}
     assert nada["rif"] is recusado["rif"] is nada["grafo"] is recusado["grafo"] is None
