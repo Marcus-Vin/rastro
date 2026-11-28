@@ -90,4 +90,4 @@ O `tests/test_corpus.py` repete as checagens que já passam (coerência, armadil
 ## Perguntas do júri
 
 - **"É só um prompt?"** O placar compara o pipeline com a busca exata e com um prompt único no modelo mais forte. A diferença está nas fusões erradas: o pipeline confere cada trecho e aplica as travas.
-- **"Vocês inventaram os dados?"** Dado real é sigiloso. Montamos um teste difícil, com gabarito e armadilhas, e a auditoria mostra que ele não entrega a resposta: nenhum sinal sozinho separa as contas laranja das honestas.
+- **"Vocês inventaram os dados?"** Dado real é sigiloso. Montamos um teste difícil, com gabarito e armadilhas, e a auditoria mostra que ele não entrega a resposta: ela testa cada sinal da conta em todos os limiares, e o melhor sozinho fica em F1 0,87, sem separar as contas laranja das outras.
