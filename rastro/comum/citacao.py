@@ -7,8 +7,11 @@ import unicodedata
 _EMENDA = "@._-"
 # Dígito da conta escrito com espaço depois do hífen: `0161436- 9`.
 _DIGITO_SOLTO = re.compile(r"-\s\d(?!\d)")
-# Só número comprido tem dígito: `R$ 500- 3 parcelas` é valor inteiro.
-_FIM_DE_CONTA = re.compile(r"\d{5}$")
+_NUMERO_NO_FIM = re.compile(r"\d[\d.]*$")
+_REAIS_ANTES = re.compile(r"r\$\s*$")
+_MARCA_CONTA_ANTES = re.compile(
+    r"\b(?:c\s*/\s*c|cc|ct|conta(?:\s+corrente)?|corrente|poupan[cç]a)\b[\s.:]*(?:n[roº°]?(?!\w)[\s.:]*)?$"
+)
 
 
 def _preparar(texto: str) -> str:
@@ -33,6 +36,25 @@ def _colado(borda: str, vizinho: str, depois: str) -> bool:
     return vizinho == "," and borda.isdigit() and depois.isdigit()
 
 
+def _falta_o_digito(fonte: str, fim: int) -> bool:
+    """O número que termina em `fim` é conta e o dígito dela ficou de fora.
+
+    É conta quando vem depois de `conta`, `cc` etc. ou tem 5 algarismos ou mais.
+    Número depois de `R$` é valor: `R$ 500- 3 parcelas` está inteiro.
+    """
+    if not _DIGITO_SOLTO.match(fonte, fim):
+        return False
+    janela = fonte[max(fim - 80, 0):fim]
+    numero = _NUMERO_NO_FIM.search(janela)
+    if not numero:
+        return False
+    antes = janela[: numero.start()].lower()
+    if _REAIS_ANTES.search(antes):
+        return False
+    algarismos = sum(c.isdigit() for c in numero.group())
+    return algarismos >= 5 or bool(_MARCA_CONTA_ANTES.search(antes))
+
+
 def _posicoes(parte: str, todo: str):
     inicio = todo.find(parte)
     while inicio != -1:
@@ -55,7 +77,7 @@ def _inteiro(valor: str, trecho: str, fonte: str) -> bool:
             solto_antes = not _colado(valor[0], antes[0], antes[1])
             solto_depois = not (
                 _colado(valor[-1], depois[0], depois[1])
-                or (_FIM_DE_CONTA.search(valor) and _DIGITO_SOLTO.match(fonte, fim))
+                or _falta_o_digito(fonte, fim)
             )
             if solto_antes and solto_depois:
                 return True

@@ -138,3 +138,29 @@ def test_conta_sem_o_digito_depois_de_hifen_e_espaco_recusada():
     assert conferir(fonte, "99085- 0593", fonte) == (True, "")
     parcelado = "pagou R$ 500- 3 parcelas"
     assert conferir(parcelado, "R$ 500", parcelado) == (True, "")
+
+
+def test_conta_curta_ou_com_ponto_sem_o_digito_recusada():
+    cortado = (False, "valor é pedaço de um dado maior")
+    for fonte, numero in [
+        ("banco serra ag 0001 conta 1234- 9 em nome dele", "1234"),
+        ("banco serra ag 0001 cc: 123- 9.", "123"),
+        ("banco serra ag 0001 c/c nº 1234- 9", "1234"),
+        ("banco serra ag 0001, 16.143- 9 foi o destino", "16.143"),
+    ]:
+        assert conferir(fonte, numero, fonte) == cortado, fonte
+        assert conferir(fonte, numero + "- 9", fonte) == (True, ""), fonte
+
+
+def test_numero_que_nao_e_conta_antes_de_hifen_e_numero_aceito():
+    for fonte, valor in [
+        ("pagou R$ 500- 3 parcelas", "500"),
+        ("pagou R$ 16.143- 3 parcelas", "R$ 16.143"),
+        ("pagou R$ 16.143- 3 parcelas", "16.143"),
+        ("pagou R$15000- 2 vezes", "15000"),
+        ("pix de 200- 2 dias depois", "200"),
+        ("na conta caiu R$ 1234- 9 dias depois", "1234"),
+        ("tel 99085- 0593", "99085"),
+        ("conta 1234 - 9 pessoas viram", "1234"),
+    ]:
+        assert conferir(fonte, valor, fonte) == (True, ""), fonte
