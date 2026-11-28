@@ -27,12 +27,17 @@ _CONTA_COM_DIGITO = re.compile(r"(?<![\d-])(\d[\d.]*)\s*-\s*([\dx])(?![\w-]|/\d)
 _AGENCIA_SOLTA = re.compile(r"(?<![\d.-])(?<!r\$)(?<!r\$ )(\d{1,4})(?![\d.-])(?!\s*(?:reais|mil)\b)")
 _FORMATO_CPF = re.compile(r"\d{3}\.\d{3}\.\d{3}\s*[-/\u2010-\u2015]")
 _CPF = re.compile(r"(?<!\d)\d{3}[.\s]?\d{3}[.\s]?\d{3}\s*[-/\u2010-\u2015]?\s*\d{2}(?!\d)")
+_CNPJ = re.compile(r"\d{2}\.?\d{3}\.?\d{3}\s*/?\s*\d{4}\s*-?\s*\d{2}")
 _NUMERO = re.compile(r"\d[\d.,]*")
 _HORA_MINUTO = re.compile(r"(?<!\d)(\d{1,2})\s*(?::|h(?:oras?|rs?|s)?)\s*(\d{2})(?!\d)")
 _HORA_CHEIA = re.compile(
     r"(?<![\d/:])(\d{1,2})\s*(?:h(?:oras?|rs?|s)?\b|(?=\s*(?:e\s+meia\s+)?d[aeo]\s+(?:manha|tarde|noite|madrugada)))"
 )
 _HORA_APOS_PREPOSICAO = re.compile(r"\b(?:a|d|pel)as?\s+(\d{1,2})(?![\d/:.,-])")
+# "3 horas atrás" e "há 2 horas" são duração, não hora do dia.
+_DURACAO_ANTES = re.compile(r"\b(?:ha|faz|fazem|durante)\s+(?:umas?\s+|cerca\s+de\s+|mais\s+de\s+)?$")
+_DURACAO_DEPOIS = re.compile(r"(?:\s+e\s+(?:meia|\d{1,2}(?:\s*min\w*)?))?\s+(?:atras|depois)\b")
+_E_MINUTOS = re.compile(r"\s*e\s+(\d{1,2})(?:\s*min\w*\b|(?=\s*(?:$|[.,;)]|d[aeo]\s+(?:manha|tarde|noite|madrugada))))")
 _APROXIMADA = re.compile(
     r"por\s+volta|cerca\s+de|aproximadamente|mais\s+ou\s+menos|\bumas?\b|\bpelas?\b"
     r"|\bperto\b|\bquase\b|\bem\s+torno\b|\+\s*-|~"
@@ -52,6 +57,9 @@ def telefone(texto: str) -> str | None:
     """Só dígitos, com DDD, sem +55. `(83) 99123-4567` -> `83991234567`."""
     if _FORMATO_CPF.search(texto):
         return None
+    if re.match(r"\s*\+(?!\s*55)", texto):
+        return None
+    texto = re.sub(r"\s*\bramal\b.*", "", texto, flags=re.IGNORECASE | re.DOTALL)
     digitos = re.sub(r"\D", "", texto)
     if re.match(r"\s*\+\s*55", texto):
         digitos = digitos[2:]
@@ -72,6 +80,12 @@ def cpf(texto: str) -> str | None:
     if len(digitos) != 11 or not _CPF.search(texto):
         return None
     return digitos
+
+
+def cnpj(texto: str) -> str | None:
+    """Os 14 dígitos, sem conferir o dígito verificador. `12.345.678/0001-90` -> `12345678000190`."""
+    sem_rotulo = re.sub(r"\bcnpj\b[\s:.]*", "", texto, flags=re.IGNORECASE).strip()
+    return re.sub(r"\D", "", sem_rotulo) if _CNPJ.fullmatch(sem_rotulo) else None
 
 
 def cpf_mascarado(texto: str) -> str | None:
@@ -100,7 +114,7 @@ def chave_aleatoria(texto: str) -> str | None:
 
 
 def chave_pix(texto: str) -> str | None:
-    """Descobre se é e-mail, aleatória, CPF ou telefone.
+    """Descobre se é e-mail, aleatória, CPF, telefone ou CNPJ.
 
     Só é CPF quando está escrito como CPF (`123.456.789-09` ou com a palavra
     "CPF"). Onze dígitos sem pontuação são ambíguos e seguem a regra do telefone.
@@ -109,7 +123,7 @@ def chave_pix(texto: str) -> str | None:
         return email(texto)
     if _FORMATO_CPF.search(texto) or re.search(r"\bcpf\b", texto, re.IGNORECASE):
         return cpf(texto)
-    return chave_aleatoria(texto) or telefone(texto)
+    return chave_aleatoria(texto) or telefone(texto) or cnpj(texto)
 
 
 def nome(texto: str) -> str | None:
@@ -218,11 +232,17 @@ def _conta_id(codigo: str, agencia: str, numero: str, digito: str) -> str:
 
 def valor(texto: str) -> float | None:
     """Número. `R$ 3.500,00` -> `3500.0`; `800 reais` -> `800.0`."""
+    texto = re.sub(r"(?<![\d.,])(\d{1,3}(?: \d{3})+)(?=,\d{2}(?!\d))", lambda m: m.group().replace(" ", ""), texto)
     achado = _NUMERO.search(texto)
     if not achado:
         return None
+    depois = texto[achado.end() :].lower()
+    if re.match(r"\s*(?:x(?![a-z])|vezes\b)", depois):
+        return None
     numero = achado.group().rstrip(".,")
-    if "," in numero:
+    if re.fullmatch(r"\d{1,3}(,\d{3})+\.\d{2}", numero):
+        numero = numero.replace(",", "")
+    elif "," in numero:
         numero = numero.replace(".", "").replace(",", ".")
     elif re.fullmatch(r"\d{1,3}(\.\d{3})+", numero):
         numero = numero.replace(".", "")
@@ -230,8 +250,12 @@ def valor(texto: str) -> float | None:
         resultado = float(numero)
     except ValueError:
         return None
-    if re.match(r"\s*mil\b", texto[achado.end() :].lower()):
+    mil = re.match(r"\s*(?:mil\b|k\b)", depois)
+    if mil:
         resultado *= 1000
+        resto = re.match(r"\s*e\s+(\d{1,3}(?:,\d{1,2})?)(?![.,]?\d|\s*centavos)", depois[mil.end() :])
+        if resto:
+            resultado += float(resto.group(1).replace(",", "."))
     return resultado
 
 
@@ -240,24 +264,29 @@ def data_hora(texto: str) -> tuple[str, bool] | None:
     limpo = _sem_acento(texto).lower()
     aproximada = bool(_APROXIMADA.search(limpo))
 
-    if re.search(r"\bmeio[\s-]*dia\b", limpo):
-        hora, minuto, fim = 12, 0, len(limpo)
-    elif re.search(r"\bmeia[\s-]*noite\b", limpo):
-        return "00:00", aproximada
+    fixa = re.search(r"\bmei(?:(o)[\s-]*dia|a[\s-]*noite)\b", limpo)
+    if fixa:
+        hora = 12 if fixa.group(1) else 0
+        minuto = 30 if re.match(r"\s*e\s+meia\b", limpo[fixa.end() :]) else 0
+        return f"{hora:02d}:{minuto:02d}", aproximada
+
+    achado = _HORA_MINUTO.search(limpo)
+    if achado:
+        hora, minuto = int(achado.group(1)), int(achado.group(2))
     else:
-        achado = _HORA_MINUTO.search(limpo)
-        if achado:
-            hora, minuto = int(achado.group(1)), int(achado.group(2))
-        else:
-            achado = _HORA_CHEIA.search(limpo) or _HORA_APOS_PREPOSICAO.search(limpo)
-            if not achado:
-                return None
-            hora, minuto = int(achado.group(1)), 0
-        fim = achado.end()
+        achado = _HORA_CHEIA.search(limpo) or _HORA_APOS_PREPOSICAO.search(limpo)
+        if not achado:
+            return None
+        hora, minuto = int(achado.group(1)), 0
+    fim = achado.end()
+    if _DURACAO_ANTES.search(limpo[: achado.start()]) or _DURACAO_DEPOIS.match(limpo[fim:]):
+        return None
 
     depois = limpo[fim:]
     if minuto == 0 and re.match(r"\s*e\s+meia\b", depois):
         minuto = 30
+    elif minuto == 0 and (minutos := _E_MINUTOS.match(depois)):
+        minuto = int(minutos.group(1))
     periodo = re.search(r"\bd[aeo]\s+(manha|tarde|noite|madrugada)\b", depois)
     if periodo and hora <= 12:
         if periodo.group(1) in ("tarde", "noite") and hora < 12:
@@ -272,9 +301,9 @@ def data_hora(texto: str) -> tuple[str, bool] | None:
 
 
 def e2e(texto: str) -> str | None:
-    """Maiúsculo, sem espaço. Começa com E e só tem letras e números."""
+    """Maiúsculo, sem espaço. Os 32 caracteres do Pix: E, 8 dígitos do ISPB e mais 23 letras ou números."""
     limpo = _sem_espaco(texto).upper()
-    return limpo if re.fullmatch(r"E[0-9A-Z]{8,}", limpo) else None
+    return limpo if re.fullmatch(r"E\d{8}[0-9A-Z]{23}", limpo) else None
 
 
 def frase_golpista(texto: str) -> str | None:

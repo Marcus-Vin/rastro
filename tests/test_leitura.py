@@ -191,6 +191,13 @@ def test_valor_original_vazio_e_recusado(ia_falsa, vazio):
 
 # ---------- formato, papel e dado genérico ----------
 
+@pytest.mark.parametrize("anexos", [[{"texto": "sem tipo"}], "comprovante", ["comprovante"]])
+def test_anexo_malformado_falha_com_mensagem_clara(ia_falsa, anexos):
+    ia_falsa()
+    with pytest.raises(ValueError, match="anexo malformado"):
+        ler_bo({**BO, "anexos": anexos})
+
+
 def test_formato_invalido_e_recusado(ia_falsa):
     (item,) = ler(ia_falsa, dado("chave_pix", "MARCOS S LIMA", "no nome de MARCOS S LIMA"))
     assert (item["aceito"], item["motivo"], item["padronizado"]) == (False, "formato inválido", "")
