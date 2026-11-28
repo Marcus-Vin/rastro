@@ -225,19 +225,32 @@ Tudo em UTF-8, com um objeto por linha nos `.jsonl`.
 
 **`contestacoes.jsonl`** (lado do banco: o que o MED já registra, mais o relato da vítima)
 ```json
-{"id": "MED-0001", "protocolo": "MED-2026-000123", "aberta_em": "2026-10-14T19:40",
+{"id": "MED-0001", "protocolo": "MED-2026-000123", "recuperacao_id": "RV-2026-000045",
+ "aberta_em": "2026-10-14T19:40", "situacao_tipo": "scam", "status": "em_analise",
  "e2e": "E...", "valor": 800.00, "pago_em": "2026-10-14T19:02",
  "conta_recebedora": "AUR-0001-0045123-9", "chave_pix": "83991234567",
- "texto": "relato da vítima ao banco, com as palavras dela"}
+ "texto": "relato da vítima ao banco, com as palavras dela (até 2.000 caracteres)"}
 ```
+
+Campos inspirados no MED 2.0 real (Guia MED v4.4 do BCB, seções 4.2.4 e 6):
+- `situacao_tipo` segue o `SituationType` do DICT: `scam` (golpe, inclusive compra em que o vendedor não envia o produto), `fraudulent_access`, `account_takeover` ou `coercion`. No corpus, quase tudo é `scam`.
+- `recuperacao_id` segue o `FundsRecoveryId`: uma por transação contestada.
+- `status`: `em_analise`, `aprovada`, `rejeitada` ou `cancelada` (o que o app mostra à vítima).
+- `texto`: no app real, o relato livre tem até 2.000 caracteres. O banco não pode exigir BO para abrir o MED, por isso há vítimas só com contestação.
+- A contestação só pode ser aberta até 80 dias depois do Pix: `aberta_em` − `pago_em` ≤ 80 dias.
 
 **`contas.jsonl`** (lado do banco: o comportamento das contas que recebem)
 ```json
 {"conta_id": "AUR-0001-0045123-9", "banco": "Banco Aurora", "aberta_em": "2026-10-08",
  "titular_nome": "MARCOS SILVA LIMA", "titular_cpf_mascarado": "***.123.456-**",
  "chaves_pix": ["83991234567"], "pagadores_distintos_30d": 41,
- "repasse_mediano_min": 3, "saldo_atual": 12.40}
+ "repasse_mediano_min": 3, "saldo_atual": 12.40,
+ "notificacoes_recebidas": 12, "marcacoes_fraude": 4}
 ```
+
+- `notificacoes_recebidas` e `marcacoes_fraude` imitam as estatísticas que o DICT já entrega aos bancos (`GetPersonStatistics` e `GetEntryStatistics`). O próprio BC recomenda usá-las como critério de suspeita (Guia MED v4.4, seção 4.3.2). É o sinal mais defensável da nota da conta.
+- O comerciante honesto pode ter 1 notificação recusada e 0 marcações.
+- Nos dois campos, o padrão `0` quer dizer tanto "zero" quanto "não veio". O corpus sempre traz os dois; se um registro vier sem eles, o P3 não deve tratar a conta como limpa só por isso.
 
 **`extratos.jsonl`** (zona vermelha: só o cofre abre)
 ```json
@@ -245,6 +258,9 @@ Tudo em UTF-8, com um objeto por linha nos `.jsonl`.
   {"em": "2026-10-14T19:02", "tipo": "entrada", "valor": 800.00, "contraparte": "pagador", "e2e": "E..."},
   {"em": "2026-10-14T19:05", "tipo": "saida", "valor": 790.00, "contraparte": "LIT-0002-0099881-1"}]}
 ```
+
+- Mesma linguagem do grafo de rastreamento do MED 2.0 (`TransactionDepth`): a conta que recebeu da vítima é a **camada 1**, e a conta central, para onde as laranjas repassam, é a **camada 2**.
+- O MED 2.0 já segue o dinheiro de **uma** vítima para frente. O que ele não faz, e o Rastro faz, é ligar **vítimas diferentes** entre si (BO + contestação). Não dizer que o Rastro "rastreia o dinheiro" como novidade.
 
 **`gabarito.json`** (só o placar lê)
 ```json
@@ -367,7 +383,7 @@ Tudo em UTF-8, com um objeto por linha nos `.jsonl`.
 - **Sai:** `saidas/banco_suspeitas.json`, `saidas/grupos_banco.json` e `saidas/banco_ids.json`.
 
 1. **Ler (IA, o mesmo leitor do P2).** A contestação já traz conta e E2E estruturados. A IA lê o `texto` do relato e extrai os mesmos campos (chave citada, nome, telefone, frases), com trecho e a mesma conferência.
-2. **Sinais da conta (código):** conta nova (menos de 30 dias), muitos pagadores distintos, repasse rápido (menos de 10 min), saldo zerado e número de contestações. A nota é a soma dos sinais, com os pesos à vista na tela, sem caixa-preta.
+2. **Sinais da conta (código):** conta nova (menos de 30 dias), muitos pagadores distintos, repasse rápido (menos de 10 min), saldo zerado e contestações contra a conta. As marcações de fraude no DICT (`marcacoes_fraude`) saem das mesmas contestações, por isso contam como **um sinal só** com o número de contestações, nunca somadas a ele, para não dar peso 2 ao mesmo indício. A nota é a soma dos sinais, com os pesos à vista na tela, sem caixa-preta. Na tela, dizer que marcações e notificações são o critério que o próprio BC recomenda; os outros sinais são escolha nossa, inspirada no estudo de contas laranja da Serasa Experian (mar/2026).
 3. **Suspeitas:** as contas acima do corte (sugestão: nota 3 ou mais, de 5). O comerciante honesto tem que ficar de fora.
 4. **Grupos do banco:** contestações ligadas pela mesma conta ou chave, com as mesmas regras do P2, importadas de `rastro/comum`.
 5. **Comunicação ao COAF:** cada conta suspeita vira uma comunicação, enviada com `rastro.coaf.receber_comunicacao` (formato no Bloco 5). ~~Lista para o hub~~ (substituído).
@@ -472,6 +488,7 @@ O roteiro usa a plataforma, ao vivo, na ordem: caixa de entrada → rodar o lote
 - **Respostas prontas:**
   - "é só um prompt?" → o placar;
   - "isso não é o Tentáculos?" → "o Tentáculos só enxerga o que o banco comunica; a outra metade está no BO, em texto livre, e o Rastro lê";
+  - "o MED 2.0 já não rastreia o dinheiro?" → "rastreia, para frente, a partir de uma vítima. O que ninguém faz é ligar a Ana às outras vítimas da mesma rede: isso está no BO, e o Rastro lê";
   - "vocês inventaram os dados?" → "dado real é sigiloso; montamos um teste difícil, com gabarito, e você pode testar agora: escreva um BO".
 
 **Pronto quando:**
