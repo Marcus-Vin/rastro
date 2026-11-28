@@ -13,9 +13,10 @@ from rastro.policia.redes import montar_redes
 pytestmark = pytest.mark.skipif(not os.environ.get("NEO4J_URI", "").strip(), reason="NEO4J_URI não definido")
 
 
-def dado(campo, padronizado, papel="golpista", aceito=True):
+def dado(campo, padronizado, papel="golpista", aceito=True, comprovado=False):
     return {"campo": campo, "valor_original": padronizado, "papel": papel, "fonte": "texto",
-            "trecho": f"{campo} {padronizado}", "padronizado": padronizado, "aceito": aceito, "motivo": ""}
+            "trecho": f"{campo} {padronizado}", "padronizado": padronizado, "aceito": aceito, "motivo": "",
+            "comprovado": comprovado}
 
 
 def bo(numero, *dados):
@@ -26,8 +27,8 @@ CHAVE = "83991234567"
 MARCOS = (dado("nome", "MARCOS SILVA LIMA"), dado("banco", "AUR"))
 ITENS = [
     # rede de 4: cadeia, troca de dígitos e homônimo em cadeia (BO-0001 × BO-0004)
-    bo(1, dado("chave_pix", CHAVE), *MARCOS, dado("cpf_mascarado", "123456")),
-    bo(2, dado("chave_pix", CHAVE), dado("conta", "AUR-0001-0045123-9")),
+    bo(1, dado("chave_pix", CHAVE, comprovado=True), *MARCOS, dado("cpf_mascarado", "123456")),
+    bo(2, dado("chave_pix", CHAVE, comprovado=True), dado("conta", "AUR-0001-0045123-9")),
     bo(3, dado("chave_pix", "83991234576"), dado("nome", "M S LIMA"), dado("banco", "AUR")),
     bo(4, dado("chave_pix", CHAVE), dado("conta", "AUR-0001-0045123-9"), dado("cpf_mascarado", "987654")),
     # rede de 2 pelo E2E
@@ -87,6 +88,21 @@ def test_grafo_gravado_tem_os_nos_e_as_arestas(driver):
     assert rede_de["BO-0001"] == rede_de["BO-0004"] == "G-1" and rede_de["BO-0005"] == "G-2"
     assert rede_de["BO-0007"] is None and rede_de["BO-0013"] is None
     assert lig["tipo"] == "provavel" and len(lig["trechos"]) == 2 and "1 dígito" in lig["motivo"]
+    assert lig["comprovada"] is False
+
+
+def test_comprovado_vai_para_as_arestas(driver):
+    r = montar_redes(ITENS)
+    esperadas = {(l["a"], l["b"]): l["comprovada"] for g in r["grupos"]["grupos"] for l in g["ligacoes"]}
+    assert esperadas[("BO-0001", "BO-0002")] is True and sum(esperadas.values()) == 1
+    with driver.session() as sessao:
+        gravadas = {(l["a"], l["b"]): l["c"] for l in sessao.run(
+            "MATCH (a:BO)-[r:LIGADO]->(b:BO) RETURN a.id AS a, b.id AS b, r.comprovada AS c")}
+        citas = {(l["bo"], l["campo"]): l["c"] for l in sessao.run(
+            "MATCH (b:BO)-[r:CITA]->(i:Identificador) RETURN b.id AS bo, i.campo AS campo, r.comprovado AS c")}
+    assert gravadas == esperadas
+    assert citas[("BO-0001", "chave_pix")] is True and citas[("BO-0004", "chave_pix")] is False
+    assert all(c is not None for c in citas.values()) and sum(citas.values()) == 2
 
 
 def test_gravar_duas_vezes_deixa_o_banco_igual(driver):

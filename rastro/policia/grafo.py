@@ -6,8 +6,8 @@ arquivo só grava o que foi decidido e pede ao Neo4j os componentes conexos
 
     (:BO {id, rede})
     (:Identificador {id, campo, valor})
-    (:BO)-[:CITA {trecho, fonte}]->(:Identificador)
-    (:BO)-[:LIGADO {tipo, motivo, trechos}]->(:BO)
+    (:BO)-[:CITA {trecho, fonte, comprovado}]->(:Identificador)
+    (:BO)-[:LIGADO {tipo, motivo, trechos, comprovada}]->(:BO)
     (:BO)-[:TRAVA {tipo, motivo}]->(:BO)
 
 Variáveis (no `.env`): NEO4J_URI, NEO4J_USER e NEO4J_PASSWORD.
@@ -45,13 +45,14 @@ def _regravar(tx, bos: list[str], citacoes: list[dict], ligacoes: list[dict], tr
         "UNWIND $citacoes AS c "
         "MATCH (b:BO {id: c.bo}) "
         "MERGE (i:Identificador {id: c.id}) SET i.campo = c.campo, i.valor = c.valor "
-        "MERGE (b)-[r:CITA]->(i) SET r.trecho = c.trecho, r.fonte = c.fonte",
+        "MERGE (b)-[r:CITA]->(i) SET r.trecho = c.trecho, r.fonte = c.fonte, r.comprovado = c.comprovado",
         citacoes=citacoes,
     )
     tx.run(
         "UNWIND $ligacoes AS l "
         "MATCH (a:BO {id: l.a}), (b:BO {id: l.b}) "
-        "MERGE (a)-[r:LIGADO]->(b) SET r.tipo = l.tipo, r.motivo = l.motivo, r.trechos = l.trechos",
+        "MERGE (a)-[r:LIGADO]->(b) SET r.tipo = l.tipo, r.motivo = l.motivo, r.trechos = l.trechos, "
+        "r.comprovada = l.comprovada",
         ligacoes=ligacoes,
     )
     tx.run(
