@@ -251,6 +251,36 @@ def test_limite_ignora_linha_invalida_depois_do_corte(ambiente):
     assert esteira.main(argumentos) == 0
 
 
+def _troca_que_falha_em(monkeypatch, nome_do_destino: str):
+    original = Path.replace
+
+    def trocar(self, destino):
+        if Path(destino).name == nome_do_destino and self.name.endswith(".tmp"):
+            raise PermissionError("arquivo em uso por outro processo")
+        return original(self, destino)
+
+    monkeypatch.setattr(Path, "replace", trocar)
+
+
+def test_troca_que_falha_no_meio_mantem_o_conjunto_anterior(ambiente, monkeypatch, capsys):
+    assert _rodar(ambiente, [_bo(n) for n in range(1, 7)]) == 0
+    antes = {nome: (ambiente / "saidas" / nome).read_bytes() for nome in ARQUIVOS}
+
+    _troca_que_falha_em(monkeypatch, "grupos_policia.json")
+    assert _rodar(ambiente, [_bo(n) for n in range(1, 5)]) == esteira.NAO_GRAVOU
+
+    assert {nome: (ambiente / "saidas" / nome).read_bytes() for nome in ARQUIVOS} == antes
+    assert sorted(p.name for p in (ambiente / "saidas").iterdir()) == sorted(ARQUIVOS)
+    erro = capsys.readouterr().err
+    assert "arquivo em uso" in erro and "Traceback" not in erro
+
+
+def test_troca_que_falha_na_primeira_rodada_nao_deixa_saida_parcial(ambiente, monkeypatch):
+    _troca_que_falha_em(monkeypatch, "policia_ids.json")
+    assert _rodar(ambiente, [_bo(1), _bo(3)]) == esteira.NAO_GRAVOU
+    assert list((ambiente / "saidas").iterdir()) == []
+
+
 def test_entrada_inexistente_falha_com_mensagem_clara(ambiente, capsys):
     codigo = esteira.main(["--entrada", str(ambiente / "nao_existe.jsonl"), "--saidas", str(ambiente / "saidas")])
     assert codigo == esteira.NAO_GRAVOU

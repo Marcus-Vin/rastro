@@ -151,23 +151,47 @@ def montar_saidas(itens: list[dict]) -> dict[str, object]:
 
 
 def gravar(saidas: dict[str, object], pasta: Path) -> None:
-    """Grava tudo ao lado e troca no fim: rodada interrompida não deixa saída pela metade."""
+    """Publica as saídas como um conjunto: ou entram todas, ou ficam as da rodada anterior.
+
+    Grava tudo ao lado e guarda uma cópia das saídas atuais. Se uma troca
+    falhar (ex.: arquivo aberto em outro programa no Windows), as que já
+    tinham sido trocadas voltam para a cópia.
+    """
     pasta.mkdir(parents=True, exist_ok=True)
-    provisorios = []
+    marca = f"{os.getpid()}"
+    trocas = []  # (provisório, destino, cópia da saída anterior ou None)
+    feitas = []
     try:
         for nome, conteudo in saidas.items():
-            provisorio = pasta / f"{nome}.{os.getpid()}.tmp"
-            provisorios.append((provisorio, pasta / nome))
+            destino = pasta / nome
+            provisorio = pasta / f"{nome}.{marca}.tmp"
+            trocas.append((provisorio, destino, None))
             provisorio.write_text(
                 json.dumps(conteudo, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
                 newline="\n",
             )
-        for provisorio, destino in provisorios:
-            provisorio.replace(destino)
+        for indice, (provisorio, destino, _) in enumerate(trocas):
+            if destino.exists():
+                copia = pasta / f"{destino.name}.{marca}.ant"
+                trocas[indice] = (provisorio, destino, copia)
+                copia.write_bytes(destino.read_bytes())
+        try:
+            for troca in trocas:
+                troca[0].replace(troca[1])
+                feitas.append(troca)
+        except OSError:
+            for _, destino, copia in reversed(feitas):
+                if copia is None:
+                    destino.unlink(missing_ok=True)
+                else:
+                    copia.replace(destino)
+            raise
     finally:
-        for provisorio, _ in provisorios:
+        for provisorio, _, copia in trocas:
             provisorio.unlink(missing_ok=True)
+            if copia is not None:
+                copia.unlink(missing_ok=True)
 
 
 def _argumentos(argv):
@@ -227,7 +251,13 @@ def executar(argv=None) -> int:
         raise
     except Exception as erro:
         raise EsteiraParada(f"montar_redes falhou ({type(erro).__name__}: {erro}); nada foi gravado.") from erro
-    gravar(saidas, argumentos.saidas)
+    try:
+        gravar(saidas, argumentos.saidas)
+    except OSError as erro:
+        raise EsteiraParada(
+            f"não foi possível gravar as saídas em {argumentos.saidas} ({type(erro).__name__}: {erro}); "
+            "as saídas anteriores foram mantidas."
+        ) from erro
 
     grupos = saidas[ARQ_GRUPOS]["grupos"]
     print(
