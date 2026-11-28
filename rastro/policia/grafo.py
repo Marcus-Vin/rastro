@@ -65,6 +65,8 @@ def _ingerir(tx, bos: list[str], citacoes: list[dict], ligacoes: list[dict], tra
         "MATCH (b:BO {id: c.bo}) "
         "MERGE (i:Identificador {id: c.id}) SET i.campo = c.campo, i.valor = c.valor, i.generico = c.generico "
         "FOREACH (_ IN CASE WHEN c.campo = 'conta' THEN [1] ELSE [] END | SET i:Conta) "
+        "FOREACH (_ IN CASE WHEN i:Sigiloso AND i.fonte = 'rif' THEN [1] ELSE [] END | "
+        "REMOVE i:Sigiloso, i.fonte, i.rifs) "
         "MERGE (b)-[r:CITA]->(i) SET r.trecho = c.trecho, r.fonte = c.fonte, r.comprovado = c.comprovado",
         citacoes=citacoes,
     )

@@ -170,10 +170,13 @@ def test_reler_bos_preserva_rif_e_nao_o_inclui_no_resultado(driver, rif):
     assert _dados(driver, "MATCH (n:Identificador) RETURN n.id AS id ORDER BY id") == [
         {"id": id} for id in sorted((CHAVE, CENTRAL, LARANJA))
     ]
+    assert _dados(driver, "MATCH (n:Conta:Sigiloso {id: $id}) RETURN n.rifs AS rifs", id=CENTRAL) == [
+        {"rifs": [rif["rif_id"]]}
+    ]
     montar_redes([_bo(BO, CENTRAL)])
-    assert _dados(driver, "MATCH (:BO)-[:CITA]->(n:Conta:Sigiloso {id: $id}) "
-                  "RETURN n.fonte AS fonte, n.rifs AS rifs", id=CENTRAL) == [
-        {"fonte": "rif", "rifs": [rif["rif_id"]]}
+    assert _dados(driver, "MATCH (:BO)-[:CITA]->(n:Conta {id: $id}) "
+                  "RETURN n:Sigiloso AS sigiloso, n.fonte AS fonte, n.rifs AS rifs", id=CENTRAL) == [
+        {"sigiloso": False, "fonte": None, "rifs": None}
     ]
     assert _arestas(driver, rif) == arestas
 
@@ -218,12 +221,11 @@ def test_cli_e_consultas_do_caminho_laranja_central(driver, rif, tmp_path, monke
     assert all(linha["x"]["id"] not in (CENTRAL, rif["rif_id"]) for linha in resultados[13])
 
 
-def test_consultas_de_bo_nao_mostram_conta_sigilosa_mesmo_quando_citada(driver, rif):
+def test_consultas_de_bo_mostram_conta_do_rif_quando_o_bo_tambem_cita(driver, rif):
     montar_redes([_bo(BO, CHAVE), _bo("BO-0004", CHAVE)])
     grafo.gravar_rifs(driver, [rif])
+    assert _dados(driver, "MATCH (i:Conta:Sigiloso {id: $id}) RETURN count(i) AS n", id=LARANJA) == [{"n": 1}]
     montar_redes([_bo(BO, LARANJA, CHAVE), _bo("BO-0004", LARANJA, CHAVE)])
-    assert _dados(driver, "MATCH (:BO)-[:CITA]->(i:Conta:Sigiloso {id: $id}) RETURN count(*) AS n",
-                  id=LARANJA) == [{"n": 2}]
 
     arquivo_consultas = Path(grafo.__file__).with_name("consultas.cypher")
     consultas = arquivo_consultas.read_text(encoding="utf-8").split(";")
@@ -232,7 +234,10 @@ def test_consultas_de_bo_nao_mostram_conta_sigilosa_mesmo_quando_citada(driver, 
         (consulta,) = [q for q in consultas if f"// {n}." in q]
         resultados[n] = _dados(driver, consulta)
     for n in (1, 13):
-        assert resultados[n] and all(linha["x"]["id"] not in (LARANJA, CENTRAL, rif["rif_id"])
-                                     for linha in resultados[n])
-    assert resultados[2] == []
-    assert {linha["valor"] for linha in resultados[6]} == {CHAVE.removeprefix("chave:")}
+        alvos = {linha["x"]["id"] for linha in resultados[n]}
+        assert LARANJA in alvos
+        assert alvos.isdisjoint({CENTRAL, rif["rif_id"]})
+    assert len(resultados[2]) == 2
+    assert {linha["valor"] for linha in resultados[6]} == {
+        CHAVE.removeprefix("chave:"), LARANJA.removeprefix("conta:"),
+    }
