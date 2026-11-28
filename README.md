@@ -30,9 +30,10 @@ Ver `ESCOPO.md`.
 
 ## O que abre
 
-`python rodar.py` sobe duas páginas, sem login:
+`python rodar.py` sobe três páginas em duas portas, sem login:
 
 - **Abertura**, em http://localhost:8000: o problema, a ponte entre o BO e o COAF e o botão **Entrar na plataforma**.
+- **Análise no grafo**, em http://localhost:8000/analise.html: o investigador informa uma chave Pix, um CPF, uma conta ou cola um BO novo, e o agente do grafo (`rastro/policia/agente.py`) devolve o relatório. Cada achado traz as evidências (BO, rede ou identificador) que abrem num painel ao lado; o que o código recusou aparece riscado com o motivo; a sugestão de modo de agir aparece só como sugestão. A página fala com uma API local (`tela/servidor_web.py`, só em `127.0.0.1`), que chama o agente sem mudar o resultado. Em replay, só respondem as consultas gravadas (os botões "Consultas gravadas"); qualquer outra vira o aviso "consulta não gravada". Para gravar as consultas de `web/consultas_gravadas.json` de novo: `RASTRO_MODO=ao_vivo python -m tela.servidor_web --gravar` (**chama a API e custa dinheiro**). Para ver a página sem agente nem cache: `python -m tela.servidor_web --agente-falso`.
 - **Plataforma do investigador**, em http://localhost:8501: é a ferramenta da polícia. Não há troca de perfil. O banco, o COAF e o juiz aparecem simulados dentro do fluxo.
 
 ## A plataforma do investigador

@@ -64,14 +64,18 @@ def main() -> int:
         for modulo in ETAPAS:
             executar_etapa(modulo, ambiente)
 
-    # A abertura (web/index.html) é uma página estática; o botão Entrar leva à plataforma, sem login.
+    # A porta 8000 serve a abertura, a página de análise e a API do agente; o botão Entrar leva à plataforma.
     abertura = subprocess.Popen(
-        [sys.executable, "-m", "http.server", "8000", "--bind", "127.0.0.1", "--directory", str(RAIZ / "web")],
+        [sys.executable, "-m", "tela.servidor_web", "--porta", "8000"],
         cwd=RAIZ,
+        env=ambiente,
         stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
     )
-    print("Abertura: http://localhost:8000  |  Plataforma: http://localhost:8501", flush=True)
+    print(
+        "Abertura: http://localhost:8000  |  Análise: http://localhost:8000/analise.html"
+        "  |  Plataforma: http://localhost:8501",
+        flush=True,
+    )
     print("Abrindo a plataforma do investigador...", flush=True)
     try:
         subprocess.run(

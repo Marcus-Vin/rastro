@@ -1,0 +1,96 @@
+/* Página de análise: o mesmo visual da abertura (variáveis e fontes de index.html). */
+:root{
+  --tinta:#111214; --tinta2:#1b1c1f; --papel:#f6f5f0; --folha:#fffdf8; --linha:#d9d7cd; --linha2:#ecebe4;
+  --cinza:#5c5a52; --grifo:#ffe14d; --grifo-leve:#fff0a0; --verm:#b42318; --verde:#1d7a46;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--papel);color:var(--tinta2);font:16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+[hidden]{display:none !important}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
+
+.topo{background:var(--tinta);color:#fff}
+.barra{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.marca{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:600;font-size:19px;text-decoration:none}
+.topo nav{display:flex;gap:18px;margin-left:auto}
+.topo nav a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 2px;border-bottom:2px solid transparent}
+.topo nav a:hover{color:#fff;border-bottom-color:var(--grifo)}
+.selo{font:12px "Geist Mono",ui-monospace,monospace;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 10px;white-space:nowrap}
+
+main.wrap{padding-top:36px;padding-bottom:80px}
+h1{font-weight:300;font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.1;margin:0 0 10px}
+h2{font-size:19px;font-weight:600;margin:0 0 12px}
+.sub{color:var(--cinza);max-width:720px;margin:0 0 6px}
+.modo{font:13px "Geist Mono",ui-monospace,monospace;color:var(--cinza);margin:0 0 24px;min-height:20px}
+.faixa{background:var(--verm);color:#fff;font-weight:600;padding:10px 16px;border-radius:8px;margin:0 0 20px}
+
+form{background:var(--folha);border:1px solid var(--linha);border-radius:12px;padding:20px}
+fieldset{border:0;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px 18px}
+legend{font-weight:600;padding:0;margin-bottom:8px}
+.opcao{display:inline-flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
+.campo{margin-bottom:14px}
+.campo label{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+input[type=text],textarea{width:100%;padding:12px 14px;border:1px solid var(--tinta2);border-radius:8px;background:#fff;color:var(--tinta2);font:16px Geist,system-ui,sans-serif}
+textarea{font:15px/1.55 "Source Serif 4",Georgia,serif;resize:vertical}
+.contador{font-size:13px;color:var(--cinza);margin:4px 0 0}
+button{font:inherit;color:inherit}
+.principal{min-height:46px;padding:0 24px;border-radius:999px;border:0;background:var(--grifo);color:var(--tinta);font-weight:600;cursor:pointer}
+.principal:hover{background:#ffe975}
+.principal:disabled{background:var(--linha);color:var(--cinza);cursor:not-allowed}
+.status{margin-left:14px;color:var(--cinza)}
+
+.gravadas{margin-top:22px}
+.gravadas h2{font-size:14px;font-weight:500;color:var(--cinza);margin-bottom:8px}
+.botoes{display:flex;flex-wrap:wrap;gap:8px}
+.botoes button,.ev{min-height:34px;padding:0 12px;border:1px solid var(--linha);border-radius:999px;background:var(--folha);font:14px "Geist Mono",ui-monospace,monospace;cursor:pointer}
+.botoes button:hover,.ev:hover{border-color:var(--tinta2)}
+.botoes button:disabled{cursor:not-allowed;color:var(--cinza)}
+
+.aviso{margin-top:22px;padding:14px 16px;border:1px solid #e6c65a;border-left:5px solid #c79a00;border-radius:8px;background:#fff8dc}
+.aviso p{margin:0 0 10px}
+.aviso p:last-child{margin-bottom:0}
+
+#relatorio{margin-top:30px}
+#relatorio h2:focus{outline:none}
+.cabecalho{background:var(--folha);border:1px solid var(--linha);border-radius:12px;padding:16px 18px;margin-bottom:22px}
+.cabecalho .linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.cabecalho .trecho{font:15px/1.5 "Source Serif 4",Georgia,serif;color:var(--cinza);margin:8px 0 0}
+.chip{display:inline-block;font:13px "Geist Mono",ui-monospace,monospace;border:1px solid var(--linha);border-radius:999px;padding:3px 10px;background:#fff;overflow-wrap:anywhere}
+.chip.azul{background:#e8f0fb;border-color:#b9cdea}
+.bloco{margin-bottom:26px}
+.vazio{color:var(--cinza)}
+.achado{background:var(--folha);border:1px solid var(--linha);border-radius:8px;padding:12px 16px;margin-bottom:10px}
+.achado .tipo{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;margin-right:6px;background:var(--linha2)}
+.achado .tipo.ok{background:#dff3e6;color:var(--verde)}
+.achado .tipo.perigo{background:#fbe4e1;color:var(--verm)}
+.achado .tipo.alerta{background:var(--grifo-leve)}
+.achado .afirmacao{margin:8px 0 6px;overflow-wrap:anywhere}
+.achado .motivo{color:#8a1c12;font-size:15px;margin:0 0 6px;overflow-wrap:anywhere}
+.achado.recusado{background:#faf3f1;border-color:#ecc3bb}
+.achado.recusado .afirmacao{text-decoration:line-through;color:#8a877c}
+.evidencias{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--cinza)}
+.ev{min-height:28px;padding:0 10px;font-size:13px;color:var(--tinta2)}
+span.ev{display:inline-flex;align-items:center;cursor:default;background:transparent;border-style:dotted;overflow-wrap:anywhere}
+span.ev:hover{border-color:var(--linha)}
+details.bloco>summary{font-size:19px;font-weight:600;cursor:pointer;margin-bottom:12px}
+.sugestao{border:2px dashed #bdb9ab;border-radius:8px;padding:12px 16px;margin-bottom:10px;background:transparent}
+.sugestao .par{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:600}
+.sugestao p{margin:6px 0 0;overflow-wrap:anywhere}
+.nota{font-size:14px;color:var(--cinza);margin:-4px 0 12px}
+
+.painel{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:var(--folha);border-left:1px solid var(--tinta2);box-shadow:-12px 0 40px rgba(17,18,20,.18);padding:20px 22px;overflow:auto;z-index:10}
+.painel:focus{outline:none}
+.painel-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.painel-topo h2{margin:0}
+.painel-topo button{min-height:36px;padding:0 14px;border:1px solid var(--tinta2);border-radius:8px;background:#fff;cursor:pointer}
+.painel .meta{font:13px "Geist Mono",ui-monospace,monospace;color:var(--cinza);margin:0 0 12px}
+.painel .relato{font:16px/1.6 "Source Serif 4",Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px}
+.painel .anexo{border:1px dashed #bdb9ab;border-radius:10px;padding:12px 14px;margin:0 0 12px;font:13px/1.6 "Geist Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.painel .anexo b{display:block;font:600 13px Geist,sans-serif;color:var(--cinza);margin-bottom:2px}
+.painel h3{font-size:15px;margin:16px 0 6px}
+.painel ul{margin:0;padding-left:18px}
+.painel li{overflow-wrap:anywhere;margin-bottom:4px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+@media (max-width:640px){.topo nav{margin-left:0}.status{display:block;margin:10px 0 0}}
