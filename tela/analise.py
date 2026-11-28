@@ -116,6 +116,7 @@ def pagina():
     if clicou or ss.pop("_an_rodar", False):
         entrada = _entrada()
         if not entrada:
+            ss.analise = None  # o resultado da consulta anterior não fica na tela como se fosse deste valor
             st.warning("Informe o valor a analisar.")
         else:
             with st.spinner("Consultando o grafo..."):
