@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "c6c3b0b4bb6e610f38568b6c09fb93b87e9ad4b80bf77bf4ab691806e439f342",
+  "data": "2026-11-28T16:59:52+00:00",
+  "entrada": {
+    "id": "MED-0082",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Boa noite. Hoje, por volta das seis da tarde, paguei R$ 640 por Pix para Diego Pinto, que anunciava um videogame com dois controles. Ele disse que entregaria ainda hoje por um motoboy. Esperei até as nove, mandei várias mensagens e percebi que ele tinha me bloqueado. Estou abrindo a contestação agora porque acredito que seja golpe e quero tentar recuperar o valor."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 640",
+        "papel": "vitima",
+        "trecho": "paguei R$ 640 por Pix para Diego Pinto",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Diego Pinto",
+        "papel": "golpista",
+        "trecho": "paguei R$ 640 por Pix para Diego Pinto",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje, por volta das seis da tarde",
+        "papel": "vitima",
+        "trecho": "Hoje, por volta das seis da tarde, paguei",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

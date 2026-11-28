@@ -1,0 +1,55 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "94e7119bae12b8c2fd26d15706477b4a9ce538b2576bcd8081578f1758e3862e",
+  "data": "2026-11-28T16:59:44+00:00",
+  "entrada": {
+    "id": "MED-0046",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Olá. No dia 14 de outubro, depois de uma ligação de uma falsa central de atendimento, fiz um Pix de R$ 2580 para aline santos oliveira. A pessoa dizia que meu saldo estava em risco e que era preciso transferir para uma conta segura. Só percebi o golpe no dia seguinte, quando fui à agência. Demorei alguns dias para abrir esta contestação porque estava reunindo os prints e o protocolo da ligação. Peço a análise e a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2580",
+        "papel": "vitima",
+        "trecho": "fiz um Pix de R$ 2580 para aline santos oliveira",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "aline santos oliveira",
+        "papel": "golpista",
+        "trecho": "fiz um Pix de R$ 2580 para aline santos oliveira",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "14 de outubro",
+        "papel": "vitima",
+        "trecho": "No dia 14 de outubro",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "falsa central de atendimento",
+        "papel": "instituicao",
+        "trecho": "depois de uma ligação de uma falsa central de atendimento",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "meu saldo estava em risco",
+        "papel": "golpista",
+        "trecho": "A pessoa dizia que meu saldo estava em risco",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

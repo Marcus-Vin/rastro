@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "a79b5ae536ae5388e00f88934d9ac4f65a125258409a880106a0b439ffff70ab",
+  "data": "2026-11-28T16:59:39+00:00",
+  "entrada": {
+    "id": "MED-0026",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "mano, anteontem paguei 290 reais de taxa de um trampo online na chave 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b e me tiraram do grupo. quero de volta"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "290 reais",
+        "papel": "vitima",
+        "trecho": "anteontem paguei 290 reais de taxa",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "880ddb67-4f91-9f5c-2b30-7ebfb0beff0b",
+        "papel": "golpista",
+        "trecho": "na chave 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "anteontem",
+        "papel": "vitima",
+        "trecho": "anteontem paguei 290 reais",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

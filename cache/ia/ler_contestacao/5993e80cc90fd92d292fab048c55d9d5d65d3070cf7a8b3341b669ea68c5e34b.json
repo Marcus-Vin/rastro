@@ -1,0 +1,27 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5993e80cc90fd92d292fab048c55d9d5d65d3070cf7a8b3341b669ea68c5e34b",
+  "data": "2026-11-28T16:59:43+00:00",
+  "entrada": {
+    "id": "MED-0047",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Mandei 1.210 reais achando que era minha filha. Era golpe."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "1.210 reais",
+        "papel": "vitima",
+        "trecho": "Mandei 1.210 reais achando que era minha filha.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

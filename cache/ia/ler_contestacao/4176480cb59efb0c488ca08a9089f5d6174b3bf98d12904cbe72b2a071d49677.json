@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "4176480cb59efb0c488ca08a9089f5d6174b3bf98d12904cbe72b2a071d49677",
+  "data": "2026-11-28T17:00:04+00:00",
+  "entrada": {
+    "id": "MED-0147",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei R$ 620,00 de sinal duma moto agora há pouco na chave 7366cdcf-1ba1-cde1-1df5-1cf198d4af11. o vendedor sumiu"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 620,00",
+        "papel": "vitima",
+        "trecho": "paguei R$ 620,00 de sinal duma moto",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "7366cdcf-1ba1-cde1-1df5-1cf198d4af11",
+        "papel": "golpista",
+        "trecho": "na chave 7366cdcf-1ba1-cde1-1df5-1cf198d4af11.",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "agora há pouco",
+        "papel": "vitima",
+        "trecho": "agora há pouco",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

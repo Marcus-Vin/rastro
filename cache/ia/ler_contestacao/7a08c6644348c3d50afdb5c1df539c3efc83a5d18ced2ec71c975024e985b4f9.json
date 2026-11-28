@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "7a08c6644348c3d50afdb5c1df539c3efc83a5d18ced2ec71c975024e985b4f9",
+  "data": "2026-11-28T16:59:37+00:00",
+  "entrada": {
+    "id": "MED-0016",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Fiz um Pix de R$ 400 para a chave (81)993110263 achando que era minha filha. Era golpe."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 400",
+        "papel": "vitima",
+        "trecho": "Fiz um Pix de R$ 400 para a chave",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(81)993110263",
+        "papel": "golpista",
+        "trecho": "para a chave (81)993110263 achando",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "achando que era minha filha",
+        "papel": "vitima",
+        "trecho": "achando que era minha filha. Era golpe.",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

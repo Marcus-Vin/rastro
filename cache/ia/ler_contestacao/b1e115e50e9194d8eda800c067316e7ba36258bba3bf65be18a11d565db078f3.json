@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "b1e115e50e9194d8eda800c067316e7ba36258bba3bf65be18a11d565db078f3",
+  "data": "2026-11-28T16:59:57+00:00",
+  "entrada": {
+    "id": "MED-0112",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei 230 reais de taxa de trabalho online agora há pouco. É golpe."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "230 reais",
+        "papel": "vitima",
+        "trecho": "Paguei 230 reais de taxa de trabalho online",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "agora há pouco",
+        "papel": "vitima",
+        "trecho": "agora há pouco",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

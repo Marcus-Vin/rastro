@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "4d5ae3d7bfea1801141b7bd394213fc34a3a1cfd359300a7be82dabd5d36ae92",
+  "data": "2026-11-28T16:59:40+00:00",
+  "entrada": {
+    "id": "MED-0029",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Na quarta-feira à noite, transferi R$ 710 para a chave 83991234567, de um vendedor chamado Marcos, como pagamento de um celular anunciado na internet. O produto não foi entregue. Solicito a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 710",
+        "papel": "vitima",
+        "trecho": "transferi R$ 710 para a chave 83991234567",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83991234567",
+        "papel": "golpista",
+        "trecho": "transferi R$ 710 para a chave 83991234567",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Marcos",
+        "papel": "golpista",
+        "trecho": "de um vendedor chamado Marcos",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "quarta-feira à noite",
+        "papel": "vitima",
+        "trecho": "Na quarta-feira à noite, transferi",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

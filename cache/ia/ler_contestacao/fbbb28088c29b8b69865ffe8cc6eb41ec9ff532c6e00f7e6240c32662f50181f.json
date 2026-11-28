@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "fbbb28088c29b8b69865ffe8cc6eb41ec9ff532c6e00f7e6240c32662f50181f",
+  "data": "2026-11-28T16:59:40+00:00",
+  "entrada": {
+    "id": "MED-0033",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Acabei de transferir 980 reais para C. M. ROCHA como sinal de uma bicicleta elétrica, e o vendedor bloqueou meu contato. Solicito a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "980 reais",
+        "papel": "vitima",
+        "trecho": "transferir 980 reais para C. M. ROCHA",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "C. M. ROCHA",
+        "papel": "golpista",
+        "trecho": "para C. M. ROCHA como sinal",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}
