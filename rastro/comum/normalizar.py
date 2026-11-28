@@ -53,7 +53,7 @@ def telefone(texto: str) -> str | None:
         digitos = digitos[2:]
     elif digitos.startswith("55") and len(digitos) in (12, 13):
         digitos = digitos[2:]
-    if digitos.startswith("0800"):
+    if digitos.startswith(("0800", "0300", "0500")):
         return digitos if len(digitos) == 11 else None
     if digitos.startswith("0") and len(digitos) in (11, 12):
         digitos = digitos[1:]
