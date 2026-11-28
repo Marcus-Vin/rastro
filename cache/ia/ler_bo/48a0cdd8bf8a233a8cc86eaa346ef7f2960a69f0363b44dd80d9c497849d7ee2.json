@@ -1,0 +1,43 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "48a0cdd8bf8a233a8cc86eaa346ef7f2960a69f0363b44dd80d9c497849d7ee2",
+  "data": "2026-11-28T16:52:31+00:00",
+  "entrada": {
+    "id": "BO-0096",
+    "texto": "Lá pelas 8 da noite paguei R$ 940 de sinal numa bicicleta elétrica do OTAVIO ARAUJO FREITAS. Depositei na agência 10, conta 479835-7. Ele dizia \"faz o pix que amanhã cedo eu te entrego\". Não entregou.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 940",
+        "papel": "vitima",
+        "trecho": "paguei R$ 940 de sinal",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "OTAVIO ARAUJO FREITAS",
+        "papel": "golpista",
+        "trecho": "do OTAVIO ARAUJO FREITAS",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "agência 10, conta 479835-7",
+        "papel": "golpista",
+        "trecho": "Depositei na agência 10, conta 479835-7",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "faz o pix que amanhã cedo eu te entrego",
+        "papel": "golpista",
+        "trecho": "faz o pix que amanhã cedo eu te entrego",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

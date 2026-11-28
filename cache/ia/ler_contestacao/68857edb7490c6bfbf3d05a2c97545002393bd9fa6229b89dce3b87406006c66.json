@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "68857edb7490c6bfbf3d05a2c97545002393bd9fa6229b89dce3b87406006c66",
+  "data": "2026-11-28T16:59:46+00:00",
+  "entrada": {
+    "id": "MED-0058",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "pô, hoje de manhã um cara fingindo ser do banco me fez mandar R$ 2470 pra A. S. OLIVEIRA. quero de volta"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2470",
+        "papel": "vitima",
+        "trecho": "me fez mandar R$ 2470 pra A. S. OLIVEIRA",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "A. S. OLIVEIRA",
+        "papel": "golpista",
+        "trecho": "pra A. S. OLIVEIRA",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje de manhã",
+        "papel": "vitima",
+        "trecho": "hoje de manhã um cara",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "um cara fingindo ser do banco",
+        "papel": "golpista",
+        "trecho": "um cara fingindo ser do banco me fez",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "90b9cb985c76648f40976706a99eb0c681e588b2d973a95e3c7b3f49fca63f04",
+  "data": "2026-11-28T16:53:07+00:00",
+  "entrada": {
+    "id": "BO-0192",
+    "texto": "Relata a comunicante que, na manhã de 16 de setembro, recebeu mensagem por aplicativo informando que uma encomenda em seu nome estava parada no centro de distribuição. A mensagem dizia \"sua encomenda está retida, pague a taxa de liberação\" e trazia um link com o suposto rastreio. Como aguardava a entrega de um presente, a comunicante acreditou na cobrança e efetuou pagamento de 105,17 via Pix para a chave ricardo.negocios38 @ correio.example, em nome de RICARDO A TEIXEIRA, bc aurora. Dias depois, a encomenda verdadeira chegou normalmente, sem qualquer taxa, e a comunicante percebeu que havia sido vítima de golpe.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 105,17\nData: 16/09/2026 11:08\nRecebedor: RICARDO ALMEIDA TEIXEIRA\nCPF/CNPJ: ***.656.270-**\nInstituição: Banco Aurora\nChave: ricardo.negocios38@correio.example\nE2E: E99000001202609161108ZB8BMS8LV4A"
+      },
+      {
+        "tipo": "conversa",
+        "texto": "Entregas: o prazo para pagamento vence hoje\nTatiane: posso pagar amanha?\nEntregas: nao, vence hoje"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "105,17",
+        "papel": "vitima",
+        "trecho": "efetuou pagamento de 105,17 via Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "ricardo.negocios38 @ correio.example",
+        "papel": "golpista",
+        "trecho": "para a chave ricardo.negocios38 @ correio.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "RICARDO A TEIXEIRA",
+        "papel": "golpista",
+        "trecho": "em nome de RICARDO A TEIXEIRA, bc aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc aurora",
+        "papel": "golpista",
+        "trecho": "em nome de RICARDO A TEIXEIRA, bc aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "16 de setembro",
+        "papel": "vitima",
+        "trecho": "na manhã de 16 de setembro",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "sua encomenda está retida, pague a taxa de liberação",
+        "papel": "golpista",
+        "trecho": "sua encomenda está retida, pague a taxa de liberação",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 105,17",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 105,17",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "16/09/2026 11:08",
+        "papel": "vitima",
+        "trecho": "Data: 16/09/2026 11:08",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "RICARDO ALMEIDA TEIXEIRA",
+        "papel": "golpista",
+        "trecho": "Recebedor: RICARDO ALMEIDA TEIXEIRA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.656.270-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.656.270-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Aurora",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "ricardo.negocios38@correio.example",
+        "papel": "golpista",
+        "trecho": "Chave: ricardo.negocios38@correio.example",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202609161108ZB8BMS8LV4A",
+        "papel": "vitima",
+        "trecho": "E2E: E99000001202609161108ZB8BMS8LV4A",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "Entregas",
+        "papel": "golpista",
+        "trecho": "Entregas: o prazo para pagamento vence hoje",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "nao, vence hoje",
+        "papel": "golpista",
+        "trecho": "Entregas: nao, vence hoje",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

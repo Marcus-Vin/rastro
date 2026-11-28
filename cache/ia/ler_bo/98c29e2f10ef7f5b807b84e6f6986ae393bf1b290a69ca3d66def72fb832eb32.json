@@ -1,0 +1,118 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "98c29e2f10ef7f5b807b84e6f6986ae393bf1b290a69ca3d66def72fb832eb32",
+  "data": "2026-11-28T16:52:29+00:00",
+  "entrada": {
+    "id": "BO-0083",
+    "texto": "Eu conheci o Rafael, que se apresentou como assessor da Vértice Invest, num grupo de mensagens sobre renda extra. Durante umas duas semanas ele mandava prints de lucro e dizia que era \"rendimento garantido de 5% ao dia\". Na segunda-feira, dia 9, ele avisou que \"é o último lote do robô de investimento\" e que a vaga ia fechar à meia-noite. Eu fiz um Pix de R$ 1.970,00 para ADRIANA B ARAUJO, bc litoral, que ele disse ser a responsável financeira. No começo o painel mostrava o dinheiro rendendo. Quando pedi o resgate, me cobraram uma taxa, eu me recusei e o painel saiu do ar. Tentei falar com o Rafael e ele me bloqueou.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "Comprovante Pix\nValor: R$ 1.970,00\nData: 09/11/2026 20:51\nRecebedor: ADRIANA BARBOSA ARAUJO\nCPF/CNPJ: ***.313.342-**\nInstituição: Banco Litoral\nChave: 81988447286\nE2E: E99000001202611092051XD7UCKW7R66"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "rendimento garantido de 5% ao dia",
+        "papel": "golpista",
+        "trecho": "dizia que era \"rendimento garantido de 5% ao dia\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "é o último lote do robô de investimento",
+        "papel": "golpista",
+        "trecho": "ele avisou que \"é o último lote do robô de investimento\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Rafael",
+        "papel": "golpista",
+        "trecho": "Eu conheci o Rafael, que se apresentou como assessor da Vértice Invest",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.970,00",
+        "papel": "vitima",
+        "trecho": "Eu fiz um Pix de R$ 1.970,00 para ADRIANA B ARAUJO",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ADRIANA B ARAUJO",
+        "papel": "golpista",
+        "trecho": "Pix de R$ 1.970,00 para ADRIANA B ARAUJO, bc litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bc litoral",
+        "papel": "golpista",
+        "trecho": "para ADRIANA B ARAUJO, bc litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "segunda-feira, dia 9",
+        "papel": "vitima",
+        "trecho": "Na segunda-feira, dia 9, ele avisou",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.970,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 1.970,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "09/11/2026 20:51",
+        "papel": "vitima",
+        "trecho": "Data: 09/11/2026 20:51",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ADRIANA BARBOSA ARAUJO",
+        "papel": "golpista",
+        "trecho": "Recebedor: ADRIANA BARBOSA ARAUJO",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.313.342-**",
+        "papel": "golpista",
+        "trecho": "CPF/CNPJ: ***.313.342-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Litoral",
+        "papel": "golpista",
+        "trecho": "Instituição: Banco Litoral",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "81988447286",
+        "papel": "golpista",
+        "trecho": "Chave: 81988447286",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000001202611092051XD7UCKW7R66",
+        "papel": "vitima",
+        "trecho": "E2E: E99000001202611092051XD7UCKW7R66",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

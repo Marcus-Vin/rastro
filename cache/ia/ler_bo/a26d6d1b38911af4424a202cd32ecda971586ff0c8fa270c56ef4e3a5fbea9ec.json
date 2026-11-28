@@ -1,0 +1,76 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "a26d6d1b38911af4424a202cd32ecda971586ff0c8fa270c56ef4e3a5fbea9ec",
+  "data": "2026-11-28T16:52:31+00:00",
+  "entrada": {
+    "id": "BO-0093",
+    "texto": "Recebi ligação de falsa central do banco. O atendente dizia \"não desligue, estou com o setor de fraudes na linha\". Ele pediu meus dados de acesso e, pouco depois, saiu da minha conta um Pix de R$ 1.970 para a chave 81 99684-0244, de Rosangela Oliveira Brito, bco aurora.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Central: precisamos transferir seu saldo para uma conta segura\nCentral: chave 81 99684-0244\nCentral: me passa o código que chegou por SMS que eu faço a transferência daqui\nDiego: mandei o código"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "não desligue, estou com o setor de fraudes na linha",
+        "papel": "golpista",
+        "trecho": "O atendente dizia \"não desligue, estou com o setor de fraudes na linha\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.970",
+        "papel": "vitima",
+        "trecho": "saiu da minha conta um Pix de R$ 1.970 para a chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "81 99684-0244",
+        "papel": "golpista",
+        "trecho": "para a chave 81 99684-0244, de Rosangela Oliveira Brito",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Rosangela Oliveira Brito",
+        "papel": "golpista",
+        "trecho": "de Rosangela Oliveira Brito, bco aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "bco aurora",
+        "papel": "golpista",
+        "trecho": "Rosangela Oliveira Brito, bco aurora.",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "81 99684-0244",
+        "papel": "golpista",
+        "trecho": "Central: chave 81 99684-0244",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "me passa o código que chegou por SMS que eu faço a transferência daqui",
+        "papel": "golpista",
+        "trecho": "Central: me passa o código que chegou por SMS que eu faço a transferência daqui",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "precisamos transferir seu saldo para uma conta segura",
+        "papel": "golpista",
+        "trecho": "Central: precisamos transferir seu saldo para uma conta segura",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

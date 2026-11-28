@@ -1,0 +1,111 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "1c67e2f54c75dfb6db72e36c9bb17262239da6c66f9917337a262570f95aa70f",
+  "data": "2026-11-28T16:52:47+00:00",
+  "entrada": {
+    "id": "BO-0139",
+    "texto": "Venho registrar um golpe que terminou no sábado, dia 3 de outubro. No fim de setembro, eu estava procurando um trabalho extra e recebi mensagem da Juliana, do RH da Conecta Talentos, com uma vaga para avaliar produtos de casa. Ela me colocou num grupo com várias pessoas, e todo dia aparecia gente mostrando que tinha recebido. Depois de uns dias fazendo tarefas, meu painel mostrava um saldo bom, e quando tentei sacar ela disse que era preciso pagar uma taxa, e que \"todo mundo do grupo já sacou hoje\". Por volta das 19:01 eu fiz um Pix de R$ 240 para a chave 83 9 8427 1611, em nome de Roberto Barbosa, que ela disse ser o financeiro. Depois do pagamento o saque não caiu, e ela começou a pedir mais dinheiro. Eu me recusei e fui removido do grupo.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 03/10/2026 18:01\nValor: R$ 240,00\nDestino: ROBERTO RIBEIRO BARBOSA\nCPF: ***.218.966-**\nInstituição: BANCO AURORA\nChave Pix: 83984271611\nID: E99000003202610031801AEUCP0U699W"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "todo mundo do grupo já sacou hoje",
+        "papel": "golpista",
+        "trecho": "\"todo mundo do grupo já sacou hoje\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "mensagem da Juliana, do RH da Conecta Talentos",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83 9 8427 1611",
+        "papel": "golpista",
+        "trecho": "para a chave 83 9 8427 1611",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Roberto Barbosa",
+        "papel": "golpista",
+        "trecho": "em nome de Roberto Barbosa",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 240",
+        "papel": "vitima",
+        "trecho": "um Pix de R$ 240 para a chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "Por volta das 19:01",
+        "papel": "vitima",
+        "trecho": "Por volta das 19:01 eu fiz um Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "03/10/2026 18:01",
+        "papel": "vitima",
+        "trecho": "Data: 03/10/2026 18:01",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 240,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 240,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ROBERTO RIBEIRO BARBOSA",
+        "papel": "golpista",
+        "trecho": "Destino: ROBERTO RIBEIRO BARBOSA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.218.966-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.218.966-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO AURORA",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO AURORA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83984271611",
+        "papel": "golpista",
+        "trecho": "Chave Pix: 83984271611",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000003202610031801AEUCP0U699W",
+        "papel": "vitima",
+        "trecho": "ID: E99000003202610031801AEUCP0U699W",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}

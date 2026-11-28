@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "4000e6a1d9bb856c57bf0efbf63773b78986d01075308368615e50b953697a88",
+  "data": "2026-11-28T16:52:47+00:00",
+  "entrada": {
+    "id": "BO-0144",
+    "texto": "Relata a vítima que a Juliana do RH da Conecta Talentos meteu o papo de \"falta só a última tarefa premium pra liberar tudo\". Ela pagou R$ 290 pra daniela souza lima, chave daniela.negocios33@correio.example, Banco Aurora, e ficou no zero.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falta só a última tarefa premium pra liberar tudo",
+        "papel": "golpista",
+        "trecho": "\"falta só a última tarefa premium pra liberar tudo\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "daniela souza lima",
+        "papel": "golpista",
+        "trecho": "pagou R$ 290 pra daniela souza lima, chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "daniela.negocios33@correio.example",
+        "papel": "golpista",
+        "trecho": "chave daniela.negocios33@correio.example, Banco",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "daniela.negocios33@correio.example, Banco Aurora, e",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 290",
+        "papel": "vitima",
+        "trecho": "Ela pagou R$ 290 pra",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

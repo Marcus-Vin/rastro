@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "e95e1229651344cfce009743c2fc95e5789348a9b833344788e769d0f6243627",
+  "data": "2026-11-28T16:59:36+00:00",
+  "entrada": {
+    "id": "MED-0012",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "mano, paguei 165,99 de uma taxa de encomenda pra Luciana Correia e era golpe, nem tinha encomenda. devolve aí por favor"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "165,99",
+        "papel": "vitima",
+        "trecho": "paguei 165,99 de uma taxa de encomenda",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Luciana Correia",
+        "papel": "golpista",
+        "trecho": "pra Luciana Correia e era golpe",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

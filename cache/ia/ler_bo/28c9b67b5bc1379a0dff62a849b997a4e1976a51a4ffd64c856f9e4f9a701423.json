@@ -1,0 +1,83 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "28c9b67b5bc1379a0dff62a849b997a4e1976a51a4ffd64c856f9e4f9a701423",
+  "data": "2026-11-28T16:52:54+00:00",
+  "entrada": {
+    "id": "BO-0163",
+    "texto": "Relata o comunicante q lá pelas 11 da manhã recebeu msg \"sua encomenda está retida, pague a taxa de liberação\". Pagou R$ 86,53 na chave fba5d385-0a41-a963-10b4-d2c6832161ac, de Joana, bc litoral. Nao tinha encomeda.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 29/10/2026 10:40\nValor: R$ 86,53\nDestino: JOANA MOURA MEDEIROS\nCPF: ***.249.938-**\nInstituição: BANCO LITORAL\nChave Pix: fba5d385-0a41-a963-10b4-d2c6832161ac\nID: E99000003202610291040BN2JARJ8TLB"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 86,53",
+        "papel": "vitima",
+        "trecho": "Pagou R$ 86,53 na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "fba5d385-0a41-a963-10b4-d2c6832161ac",
+        "papel": "golpista",
+        "trecho": "Chave Pix: fba5d385-0a41-a963-10b4-d2c6832161ac",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "JOANA MOURA MEDEIROS",
+        "papel": "golpista",
+        "trecho": "Destino: JOANA MOURA MEDEIROS",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.249.938-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.249.938-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO LITORAL",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO LITORAL",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 86,53",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 86,53",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "29/10/2026 10:40",
+        "papel": "vitima",
+        "trecho": "Data: 29/10/2026 10:40",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000003202610291040BN2JARJ8TLB",
+        "papel": "vitima",
+        "trecho": "ID: E99000003202610291040BN2JARJ8TLB",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "sua encomenda está retida, pague a taxa de liberação",
+        "papel": "golpista",
+        "trecho": "sua encomenda está retida, pague a taxa de liberação",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "e5b8dfb2f483bda6339d84e917c0bcf9a911c00307c2cda247ca9b5014cc1523",
+  "data": "2026-11-28T16:52:00+00:00",
+  "entrada": {
+    "id": "BO-0005",
+    "texto": "Relata a comunicante que, na manhã de 30 de setembro, recebeu ligação de um homem que se identificou como funcionário do setor de segurança de seu banco. O interlocutor informou que havia movimentações estranhas em sua conta e que, para evitar o prejuízo, \"precisamos transferir seu saldo para uma conta segura\". A comunicante relata que o homem sabia seu nome completo e os últimos números do seu cartão, o que a fez acreditar na ligação. Seguindo as orientações, realizou um Pix de R$ 2.600 para a chave 83 9 9368 6811, que constava em nome de ANDRE R ALMEIDA, Banco Aurora. Logo após a transferência, a ligação caiu. A comunicante procurou sua agência no mesmo dia e foi informada de que o banco não faz esse tipo de contato e que não existe \"conta segura\". Registra a ocorrência para as providências cabíveis.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "data_hora",
+        "valor_original": "30 de setembro",
+        "papel": "vitima",
+        "trecho": "na manhã de 30 de setembro",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "precisamos transferir seu saldo para uma conta segura",
+        "papel": "golpista",
+        "trecho": "\"precisamos transferir seu saldo para uma conta segura\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 2.600",
+        "papel": "vitima",
+        "trecho": "realizou um Pix de R$ 2.600 para a chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "83 9 9368 6811",
+        "papel": "golpista",
+        "trecho": "para a chave 83 9 9368 6811, que constava",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "ANDRE R ALMEIDA",
+        "papel": "golpista",
+        "trecho": "que constava em nome de ANDRE R ALMEIDA, Banco Aurora",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "Banco Aurora",
+        "papel": "golpista",
+        "trecho": "em nome de ANDRE R ALMEIDA, Banco Aurora",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

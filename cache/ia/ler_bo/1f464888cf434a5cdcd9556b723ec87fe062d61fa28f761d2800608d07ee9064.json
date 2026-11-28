@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "1f464888cf434a5cdcd9556b723ec87fe062d61fa28f761d2800608d07ee9064",
+  "data": "2026-11-28T16:52:34+00:00",
+  "entrada": {
+    "id": "BO-0107",
+    "texto": "Paguei 1.080 reais de reserva numa casa de praia de R. S. MONTEIRO, chave 18bde9e0905ef6a6efa523c2f3d5a010, banco serra. Ele dizia \"a casa tem vista pro mar, só mais uma data livre\". Era golpe.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "1.080 reais",
+        "papel": "vitima",
+        "trecho": "Paguei 1.080 reais de reserva",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "R. S. MONTEIRO",
+        "papel": "golpista",
+        "trecho": "casa de praia de R. S. MONTEIRO",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "18bde9e0905ef6a6efa523c2f3d5a010",
+        "papel": "golpista",
+        "trecho": "chave 18bde9e0905ef6a6efa523c2f3d5a010",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco serra",
+        "papel": "instituicao",
+        "trecho": "banco serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "a casa tem vista pro mar, só mais uma data livre",
+        "papel": "golpista",
+        "trecho": "a casa tem vista pro mar, só mais uma data livre",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

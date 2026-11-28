@@ -1,0 +1,48 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "f9720defef20c25ac6be70f9c2d3024ba84d0cf275224bc687106f0769095b25",
+  "data": "2026-11-28T17:00:09+00:00",
+  "entrada": {
+    "id": "MED-0173",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "pô, no sábado à noite um falso atendente me fez mandar 2.950 reais pra 08f0ec3b-611c-e71d-a182-46f850271622. devolve aí"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "2.950 reais",
+        "papel": "vitima",
+        "trecho": "me fez mandar 2.950 reais pra",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "08f0ec3b-611c-e71d-a182-46f850271622",
+        "papel": "golpista",
+        "trecho": "pra 08f0ec3b-611c-e71d-a182-46f850271622. devolve aí",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "no sábado à noite",
+        "papel": "vitima",
+        "trecho": "no sábado à noite um falso atendente",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "falso atendente",
+        "papel": "golpista",
+        "trecho": "um falso atendente me fez mandar",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

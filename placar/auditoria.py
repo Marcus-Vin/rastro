@@ -51,6 +51,45 @@ def texto_completo(item: dict) -> str:
     return "\n".join([item.get("texto", "")] + [a.get("texto", "") for a in item.get("anexos", [])])
 
 
+def auditar_rifs(r: Relatorio, pasta: Path, coaf: list[dict], gab: dict, bos: list[dict],
+                 laranjas: set[str], centrais: set[str]) -> None:
+    from gerador.rifs import montar_rifs, serializar
+
+    caminho = pasta / "rifs.jsonl"
+    if not caminho.exists():
+        r.falha(f"RIFs prontos: sem {caminho.name} (rode python -m gerador.rifs --dados {pasta})")
+        return
+    rifs = ler_jsonl(caminho)
+    comunicadas = {c["conta_id"] for c in coaf}
+    um_por_conta = sorted(x.get("conta_alvo") for x in rifs) == sorted(comunicadas)
+    igual = caminho.read_text(encoding="utf-8") == serializar(montar_rifs(coaf))
+    r.checar(um_por_conta and igual,
+             f"RIFs prontos: {len(rifs)} RIFs, um por conta comunicada, iguais ao gerador (só o histórico do COAF)",
+             f"RIFs prontos: {len(rifs)} RIFs para {len(comunicadas)} contas comunicadas; "
+             f"{'iguais' if igual else 'diferentes'} do gerador (rode python -m gerador.rifs)")
+    ruido = [x for x in rifs if x.get("conta_alvo") not in laranjas | centrais]
+    r.checar(bool(ruido), f"RIFs prontos: {len(ruido)} de {len(rifs)} são de contas fora das redes (ruído)",
+             "RIFs prontos: todos são de contas de rede (ter RIF vira o gabarito)", grave=False)
+    r1 = next((rd for rd in gab["redes"] if rd["rede_id"] == "R-1"), None)
+    if not (r1 and r1.get("conta_central")):
+        return
+    com_rif = {x.get("conta_alvo") for x in rifs} & set(r1["contas"])
+    r.checar(len(com_rif) < len(r1["contas"]),
+             f"RIFs prontos: {len(com_rif)} das {len(r1['contas'])} laranjas da R-1 têm RIF (não entrega a rede)",
+             f"RIFs prontos: todas as {len(r1['contas'])} laranjas da R-1 têm RIF (o RIF entrega a rede)",
+             grave=len(r1["contas"]) > 2)  # o exemplo das 9h35 tem só 2 laranjas, ambas comunicadas
+    textos_r1 = [texto_completo(b) for b in bos if b["id"] in set(r1["itens"])]
+    caminho_ana = [x["id"] for x in rifs if x.get("conta_alvo") in r1["contas"]
+                   and any(cp["conta_id"] == r1["conta_central"] for cp in x.get("contrapartes_principais", []))
+                   and any(k in t for e in x.get("envolvidos", []) if e.get("papel") == "titular"
+                           for k in e.get("chaves_pix", []) for t in textos_r1)]
+    r.checar(bool(caminho_ana),
+             f"RIFs prontos: {len(caminho_ana)} RIFs de laranja da R-1 trazem a central e têm a chave citada "
+             f"num BO da R-1 ({', '.join(caminho_ana)}: o caminho da Ana)",
+             "RIFs prontos: nenhum RIF de laranja da R-1 com a central e a chave citada num BO da R-1 "
+             "(o caminho da Ana não existe)")
+
+
 def auditar(pasta: Path) -> Relatorio:
     from rastro.comum import modelos
 
@@ -147,6 +186,10 @@ def auditar(pasta: Path) -> Relatorio:
                  "COAF: nenhuma comunicação da R-1 tem chave Pix citada num BO da R-1 (o RIF da Ana fica sem caminho)")
         ruido_citado = [c["id"] for c in ruido if any(k in t for k in c.get("chaves_pix", []) for t in todos_bos)]
         r.ok(f"COAF: {len(ruido_citado)} das {len(ruido)} comunicações de ruído têm chave Pix citada em algum BO")
+
+    # 4c. RIFs prontos (gerador/rifs.py): só do histórico, sem entregar a rede
+    if coaf:
+        auditar_rifs(r, pasta, coaf, gab, bos, laranjas, centrais)
 
     # 5. A busca exata (sem IA) não pode resolver o corpus sozinha
     if bos:

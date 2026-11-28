@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "efba90484a9359cf0d20f5909e5ac3a19e29ff5e3b95c9cd28c8d8470312975d",
+  "data": "2026-11-28T16:59:55+00:00",
+  "entrada": {
+    "id": "MED-0103",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Paguei 700 reais de sinal duma moto hoje à noite e o vendedor sumiu."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "700 reais",
+        "papel": "vitima",
+        "trecho": "Paguei 700 reais de sinal",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje à noite",
+        "papel": "vitima",
+        "trecho": "hoje à noite",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "ef1acafb937e73143ecd95879f73ceaf09a7b73bd50ecc99967d74648a876fc0",
+  "data": "2026-11-28T16:52:01+00:00",
+  "entrada": {
+    "id": "BO-0010",
+    "texto": "a vitima relata que viu um notebook gamer no feiraja e a vendedora, Helena Lima Gomes, disse \"preço baixo pq preciso vender rapido\". o número (11) 3090-4412 que aparecia no rodapé do anúncio dava como ocupado. mesmo assim ela pagou R$ 640 na chave aleatoria 5c02756bb2b62dd5e8c332be9cd62d8f, banco litoral. o notebook nunca chegou.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "Helena Lima Gomes",
+        "papel": "golpista",
+        "trecho": "a vendedora, Helena Lima Gomes, disse",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "preço baixo pq preciso vender rapido",
+        "papel": "golpista",
+        "trecho": "disse \"preço baixo pq preciso vender rapido\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "golpista",
+        "trecho": "o número (11) 3090-4412 que aparecia no rodapé do anúncio",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 640",
+        "papel": "vitima",
+        "trecho": "ela pagou R$ 640 na chave",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "5c02756bb2b62dd5e8c332be9cd62d8f",
+        "papel": "golpista",
+        "trecho": "na chave aleatoria 5c02756bb2b62dd5e8c332be9cd62d8f, banco litoral",
+        "fonte": "texto"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "banco litoral",
+        "papel": "golpista",
+        "trecho": "na chave aleatoria 5c02756bb2b62dd5e8c332be9cd62d8f, banco litoral",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

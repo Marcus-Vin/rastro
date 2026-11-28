@@ -83,7 +83,6 @@ def calcular_hash(tarefa: str, entrada: dict, schema: type[BaseModel], prompt: s
         "prompt": ler_prompt(tarefa) if prompt is None else prompt,
         "schema": schema.model_json_schema(),
         "entrada": entrada,
-        "mensagem": montar_fonte(entrada),
     }
     texto = json.dumps(_lf(partes), sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(texto.encode("utf-8")).hexdigest()
@@ -104,28 +103,25 @@ def criar_cliente():
     return Anthropic(max_retries=5)
 
 
-def _marca(entrada: dict) -> str:
-    texto = json.dumps(_lf(entrada), sort_keys=True, ensure_ascii=False)
-    return hashlib.sha256(texto.encode("utf-8")).hexdigest()[:16]
+_MARCA_FONTE = re.compile(r"<(/?)\s*fonte\s*>", re.IGNORECASE)
+
+
+def _como_dado(texto: str) -> str:
+    # O texto não pode fechar o <fonte> por conta própria.
+    return _MARCA_FONTE.sub(r"<\1 fonte>", texto)
 
 
 def montar_fonte(entrada: dict) -> str:
-    """Mensagem do usuário: a fonte como dado, entre tags literais.
-
-    O texto vai sem alteração. As partes são numeradas ("2 de 3") e levam um
-    código da entrada, para um </fonte> escrito no BO não encerrar a leitura.
-    """
-    marca = _marca(entrada)
+    """Mensagem do usuário: a fonte como dado, dentro de <fonte>...</fonte>."""
     if isinstance(entrada.get("texto"), str):
         partes = [("texto", entrada["texto"])]
         for anexo in entrada.get("anexos") or []:
-            partes.append((re.sub(r"[^\w-]", "_", str(anexo.get("tipo"))), anexo.get("texto") or ""))
+            partes.append((anexo["tipo"], anexo["texto"]))
         corpo = "\n".join(
-            f'<parte-{marca} fonte="{nome}" parte="{i} de {len(partes)}">\n{texto}\n</parte-{marca}>'
-            for i, (nome, texto) in enumerate(partes, 1)
+            f'<parte fonte="{nome}">\n{_como_dado(texto)}\n</parte>' for nome, texto in partes
         )
     else:
-        corpo = json.dumps(entrada, ensure_ascii=False, indent=2)
+        corpo = _como_dado(json.dumps(entrada, ensure_ascii=False, indent=2))
     return f"<fonte>\n{corpo}\n</fonte>"
 
 

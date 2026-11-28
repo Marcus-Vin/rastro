@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "17731711d801d728b63010a3bf4632f8dc4622854e596acf7b13a4ecc47f0cb5",
+  "data": "2026-11-28T16:59:49+00:00",
+  "entrada": {
+    "id": "MED-0072",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Solicito a devolução de 90 reais pagos hoje à tarde a Roberto Barbosa, como taxa de trabalho online fraudulento."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "90 reais",
+        "papel": "vitima",
+        "trecho": "devolução de 90 reais pagos hoje à tarde",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "hoje à tarde",
+        "papel": "vitima",
+        "trecho": "90 reais pagos hoje à tarde",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Roberto Barbosa",
+        "papel": "golpista",
+        "trecho": "pagos hoje à tarde a Roberto Barbosa",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

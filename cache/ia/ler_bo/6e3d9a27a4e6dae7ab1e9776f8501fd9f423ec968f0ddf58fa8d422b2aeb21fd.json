@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "6e3d9a27a4e6dae7ab1e9776f8501fd9f423ec968f0ddf58fa8d422b2aeb21fd",
+  "data": "2026-11-28T16:53:02+00:00",
+  "entrada": {
+    "id": "BO-0184",
+    "texto": "Relata o comunicante que a Juliana do RH da Conecta Talentos veio com a conversa de que \"pra liberar o saque precisa pagar a taxa de ativação da conta\". Ele pagou 190 reais na ag 22 conta 974425-4, do FELIPE C. VIEIRA, e ficou no prejuízo.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "pra liberar o saque precisa pagar a taxa de ativação da conta",
+        "papel": "golpista",
+        "trecho": "\"pra liberar o saque precisa pagar a taxa de ativação da conta\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "190 reais",
+        "papel": "vitima",
+        "trecho": "Ele pagou 190 reais na ag 22",
+        "fonte": "texto"
+      },
+      {
+        "campo": "conta",
+        "valor_original": "ag 22 conta 974425-4",
+        "papel": "golpista",
+        "trecho": "ag 22 conta 974425-4",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "FELIPE C. VIEIRA",
+        "papel": "golpista",
+        "trecho": "do FELIPE C. VIEIRA",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Juliana",
+        "papel": "golpista",
+        "trecho": "a Juliana do RH",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

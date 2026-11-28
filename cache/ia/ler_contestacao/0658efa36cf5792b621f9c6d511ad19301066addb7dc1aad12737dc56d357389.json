@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "0658efa36cf5792b621f9c6d511ad19301066addb7dc1aad12737dc56d357389",
+  "data": "2026-11-28T16:59:57+00:00",
+  "entrada": {
+    "id": "MED-0104",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Hoje de manhã mandei 990 reais pra Tatiane Pereira Souza achando que era minha filha. Era golpe."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "990 reais",
+        "papel": "vitima",
+        "trecho": "mandei 990 reais pra Tatiane",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Tatiane Pereira Souza",
+        "papel": "golpista",
+        "trecho": "pra Tatiane Pereira Souza achando",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "Hoje de manhã",
+        "papel": "vitima",
+        "trecho": "Hoje de manhã mandei 990 reais",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

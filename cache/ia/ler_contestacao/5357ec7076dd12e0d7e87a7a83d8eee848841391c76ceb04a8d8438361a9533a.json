@@ -1,0 +1,34 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "5357ec7076dd12e0d7e87a7a83d8eee848841391c76ceb04a8d8438361a9533a",
+  "data": "2026-11-28T17:00:07+00:00",
+  "entrada": {
+    "id": "MED-0161",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "Fiz um pix de 800 reais de sinal de uma moto que vi no FeiraJá. O vendedor, Marcos, parou de responder e me bloqueou no zap. Quero a devolução."
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "800 reais",
+        "papel": "vitima",
+        "trecho": "Fiz um pix de 800 reais de sinal",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Marcos",
+        "papel": "golpista",
+        "trecho": "O vendedor, Marcos, parou de responder",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

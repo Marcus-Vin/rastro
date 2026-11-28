@@ -1,0 +1,41 @@
+{
+  "tarefa": "ler_contestacao",
+  "modelo": "claude-haiku-5-5",
+  "hash": "df556843ab062b80792077fbd87d90574381f25494bbfc271a561acf44e2cc6c",
+  "data": "2026-11-28T17:00:07+00:00",
+  "entrada": {
+    "id": "MED-0162",
+    "texto": "",
+    "anexos": [
+      {
+        "tipo": "contestacao",
+        "texto": "paguei R$ 700 por ingressos na chave (83)993187343 na segunda passada. nada até agora"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 700",
+        "papel": "vitima",
+        "trecho": "paguei R$ 700 por ingressos",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "(83)993187343",
+        "papel": "golpista",
+        "trecho": "na chave (83)993187343",
+        "fonte": "contestacao"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "segunda passada",
+        "papel": "vitima",
+        "trecho": "na segunda passada",
+        "fonte": "contestacao"
+      }
+    ]
+  }
+}

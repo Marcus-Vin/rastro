@@ -1,0 +1,76 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "7ad21cf93cd3a4e4d00652e17c570c32948cd5954721c09f91d99b7b0e20049d",
+  "data": "2026-11-28T16:52:44+00:00",
+  "entrada": {
+    "id": "BO-0126",
+    "texto": "lá pelas 9 da manhã paguei R$ 640 por um celular do feiraja na chave e5a7e9db-152e-bcdf-ae51-19dbe0b78538. o vendedor dizia \"tenho mais 3 interessado, se mandar o sinal hj ela é sua\". liguei no (11) 3090-4412 e no 0800 721 0000. meu cel 83994847794.",
+    "anexos": [
+      {
+        "tipo": "conversa",
+        "texto": "Vendedor: só consigo mostrar depois do sinal, to viajando\nVendedor: chave e5a7e9db-152e-bcdf-ae51-19dbe0b78538\nLarissa: ok"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "valor",
+        "valor_original": "R$ 640",
+        "papel": "vitima",
+        "trecho": "paguei R$ 640 por um celular",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "9 da manhã",
+        "papel": "vitima",
+        "trecho": "lá pelas 9 da manhã",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "e5a7e9db-152e-bcdf-ae51-19dbe0b78538",
+        "papel": "golpista",
+        "trecho": "na chave e5a7e9db-152e-bcdf-ae51-19dbe0b78538",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "e5a7e9db-152e-bcdf-ae51-19dbe0b78538",
+        "papel": "golpista",
+        "trecho": "chave e5a7e9db-152e-bcdf-ae51-19dbe0b78538",
+        "fonte": "conversa"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+        "papel": "golpista",
+        "trecho": "tenho mais 3 interessado, se mandar o sinal hj ela é sua",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "golpista",
+        "trecho": "liguei no (11) 3090-4412",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83994847794",
+        "papel": "vitima",
+        "trecho": "meu cel 83994847794",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Larissa",
+        "papel": "vitima",
+        "trecho": "Larissa: ok",
+        "fonte": "conversa"
+      }
+    ]
+  }
+}

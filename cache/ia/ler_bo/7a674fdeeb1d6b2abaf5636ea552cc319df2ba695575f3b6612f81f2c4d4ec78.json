@@ -1,0 +1,50 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "7a674fdeeb1d6b2abaf5636ea552cc319df2ba695575f3b6612f81f2c4d4ec78",
+  "data": "2026-11-28T16:52:08+00:00",
+  "entrada": {
+    "id": "BO-0027",
+    "texto": "Relata o comunicante que foi convencido a aplicar em uma suposta plataforma de investimentos com \"rendimento garantido de 5% ao dia\", indicada por Rafael, assessor da Vértice Invest. Transferiu 2110 reais via Pix para a chave Gabriela.loja53@mail.example, em nome de G. M. LIMA. Não conseguiu resgatar nenhum valor.",
+    "anexos": []
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "frase_golpista",
+        "valor_original": "rendimento garantido de 5% ao dia",
+        "papel": "golpista",
+        "trecho": "\"rendimento garantido de 5% ao dia\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "Rafael",
+        "papel": "golpista",
+        "trecho": "indicada por Rafael, assessor da Vértice Invest",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "2110 reais",
+        "papel": "vitima",
+        "trecho": "Transferiu 2110 reais via Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "Gabriela.loja53@mail.example",
+        "papel": "golpista",
+        "trecho": "para a chave Gabriela.loja53@mail.example",
+        "fonte": "texto"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "G. M. LIMA",
+        "papel": "golpista",
+        "trecho": "em nome de G. M. LIMA",
+        "fonte": "texto"
+      }
+    ]
+  }
+}

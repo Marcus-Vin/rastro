@@ -1,0 +1,125 @@
+{
+  "tarefa": "ler_bo",
+  "modelo": "claude-haiku-5-5",
+  "hash": "b228c093c681e1a3dde5c1ac6e1213cccc017c530a050cba45c804c962fce51f",
+  "data": "2026-11-28T16:52:55+00:00",
+  "entrada": {
+    "id": "BO-0161",
+    "texto": "Venho registrar que reservei uma casa de temporada anunciada no FeiraJá. O anunciante, EDSON C FREITAS, afirmou \"faz a reserva hoje que eu bloqueio a data\" e \"metade agora e metade na entrega das chaves\". Paguei 1200 reais via Pix para a chave ced10a80-de3a-95eb-8173-de1b931ffa57, serra. O imóvel não existia. Contatei o (11) 3090-4412 da plataforma e o 0800 733 2200 do meu banco. Telefone: 83 9 9058 1061. A vítima foi orientada quanto aos procedimentos junto à instituição financeira e quanto à guarda dos comprovantes.",
+    "anexos": [
+      {
+        "tipo": "comprovante_pix",
+        "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 02/11/2026 22:46\nValor: R$ 1.200,00\nDestino: EDSON COSTA FREITAS\nCPF: ***.380.383-**\nInstituição: BANCO SERRA\nChave Pix: ced10a80-de3a-95eb-8173-de1b931ffa57\nID: E99000003202611022246SM9ULDW133W"
+      }
+    ]
+  },
+  "saida": {
+    "dados": [
+      {
+        "campo": "nome",
+        "valor_original": "EDSON C FREITAS",
+        "papel": "golpista",
+        "trecho": "O anunciante, EDSON C FREITAS, afirmou",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "faz a reserva hoje que eu bloqueio a data",
+        "papel": "golpista",
+        "trecho": "afirmou \"faz a reserva hoje que eu bloqueio a data\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "frase_golpista",
+        "valor_original": "metade agora e metade na entrega das chaves",
+        "papel": "golpista",
+        "trecho": "e \"metade agora e metade na entrega das chaves\"",
+        "fonte": "texto"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "1200 reais",
+        "papel": "vitima",
+        "trecho": "Paguei 1200 reais via Pix",
+        "fonte": "texto"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "ced10a80-de3a-95eb-8173-de1b931ffa57",
+        "papel": "golpista",
+        "trecho": "para a chave ced10a80-de3a-95eb-8173-de1b931ffa57, serra",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "(11) 3090-4412",
+        "papel": "instituicao",
+        "trecho": "Contatei o (11) 3090-4412 da plataforma",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "0800 733 2200",
+        "papel": "instituicao",
+        "trecho": "e o 0800 733 2200 do meu banco",
+        "fonte": "texto"
+      },
+      {
+        "campo": "telefone",
+        "valor_original": "83 9 9058 1061",
+        "papel": "vitima",
+        "trecho": "Telefone: 83 9 9058 1061",
+        "fonte": "texto"
+      },
+      {
+        "campo": "data_hora",
+        "valor_original": "02/11/2026 22:46",
+        "papel": "vitima",
+        "trecho": "Data: 02/11/2026 22:46",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "valor",
+        "valor_original": "R$ 1.200,00",
+        "papel": "vitima",
+        "trecho": "Valor: R$ 1.200,00",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "nome",
+        "valor_original": "EDSON COSTA FREITAS",
+        "papel": "golpista",
+        "trecho": "Destino: EDSON COSTA FREITAS",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "cpf_mascarado",
+        "valor_original": "***.380.383-**",
+        "papel": "golpista",
+        "trecho": "CPF: ***.380.383-**",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "banco",
+        "valor_original": "BANCO SERRA",
+        "papel": "golpista",
+        "trecho": "Instituição: BANCO SERRA",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "chave_pix",
+        "valor_original": "ced10a80-de3a-95eb-8173-de1b931ffa57",
+        "papel": "golpista",
+        "trecho": "Chave Pix: ced10a80-de3a-95eb-8173-de1b931ffa57",
+        "fonte": "comprovante_pix"
+      },
+      {
+        "campo": "e2e",
+        "valor_original": "E99000003202611022246SM9ULDW133W",
+        "papel": "vitima",
+        "trecho": "ID: E99000003202611022246SM9ULDW133W",
+        "fonte": "comprovante_pix"
+      }
+    ]
+  }
+}
