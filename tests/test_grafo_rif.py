@@ -211,6 +211,27 @@ def test_homonimo_em_outro_bo_nao_remove_reforco_valido(driver, rif):
                   "RETURN b.id AS bo", id=TITULAR) == [{"bo": "BO-0004"}]
 
 
+def test_consulta_de_reforcos_exige_bo_compativel_na_rede_atual(driver, rif):
+    _montar_bos()
+    titular = next(no for no in rif["nos"] if no["id"] == TITULAR)
+    titular["bos"] = ["BO-0004"]
+    rif["travas"].append({"tipo": "homonimo", "pessoa": TITULAR, "bo": BO,
+                          "motivo": "CPF do meio diferente"})
+    grafo.gravar_rifs(driver, [rif])
+
+    arquivo_consultas = Path(grafo.__file__).with_name("consultas.cypher")
+    (consulta,) = [q for q in arquivo_consultas.read_text(encoding="utf-8").split(";") if "// 11." in q]
+    assert TITULAR in {linha["alvo"] for linha in _dados(driver, consulta)}
+
+    outra_chave = "chave:11977776666"
+    montar_redes([_bo(BO, LARANJA, CHAVE), _bo("BO-0002", CHAVE),
+                  _bo("BO-0004", outra_chave), _bo("BO-0005", outra_chave)])
+    assert grafo.ler_redes(driver) == {"G-1": [BO, "BO-0002"], "G-2": ["BO-0004", "BO-0005"]}
+    achados = {(linha["alvo"], linha["achado"]) for linha in _dados(driver, consulta)}
+    assert (LARANJA, "reforco") in achados and (CENTRAL, "pista_nova") in achados
+    assert (TITULAR, "reforco") not in achados
+
+
 @pytest.mark.parametrize("variavel", ["RASTRO_NEO4J_RIF", "NEO4J_URI"])
 def test_gravar_rif_exige_as_duas_variaveis(driver, rif, monkeypatch, variavel):
     monkeypatch.delenv(variavel)

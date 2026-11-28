@@ -136,9 +136,9 @@ def _ingerir_rif(tx, rif: dict) -> None:
             if prefixo != "pessoa" or not nome or not re.fullmatch(r"[0-9]{6}|\?", cpf):
                 raise ValueError("Identificador de pessoa do RIF fora do contrato")
             bos_travados = homonimos.get(no["id"], set())
-            so_homonimos = bool(bos_travados) and not set(no["bos"]).difference(bos_travados)
+            bos_validos = [bo for bo in no["bos"] if bo not in bos_travados]
             pessoas.append({**no, "nome": nome, "cpf_meio": None if cpf == "?" else cpf,
-                            "achado": None if so_homonimos else no["achado"]})
+                            "bos": bos_validos, "achado": None if bos_travados and not bos_validos else no["achado"]})
         else:
             conta = no["tipo"] == "conta"
             identificadores.append({**no, "campo": "conta" if conta else "chave_pix", "valor": valor,
@@ -173,7 +173,7 @@ def _ingerir_rif(tx, rif: dict) -> None:
         "FOREACH (_ IN CASE WHEN NOT $id IN coalesce(n.rifs, []) THEN [1] ELSE [] END | "
         "SET n.rifs = coalesce(n.rifs, []) + $id) "
         "MERGE (r)-[a:ENVOLVE {fonte: 'rif', rif: $id}]->(n) "
-        "SET a.papel = p.papel, a.achado = p.achado, a.origem = p.origem",
+        "SET a.papel = p.papel, a.achado = p.achado, a.origem = p.origem, a.bos = p.bos",
         id=rif_id, pessoas=pessoas,
     )
     tx.run(
@@ -185,10 +185,10 @@ def _ingerir_rif(tx, rif: dict) -> None:
         "FOREACH (_ IN CASE WHEN i.tipo = 'conta' THEN [1] ELSE [] END | SET n:Conta, n.banco = i.banco) "
         "FOREACH (_ IN CASE WHEN i.papel = 'contraparte' THEN [1] ELSE [] END | "
         "MERGE (r)-[a:CONTRAPARTE {fonte: 'rif', rif: $id}]->(n) "
-        "SET a.achado = i.achado, a.origem = i.origem) "
+        "SET a.achado = i.achado, a.origem = i.origem, a.bos = i.bos) "
         "FOREACH (_ IN CASE WHEN i.papel = 'titular' THEN [1] ELSE [] END | "
         "MERGE (r)-[a:CONTA_DO_RIF {fonte: 'rif', rif: $id}]->(n) "
-        "SET a.achado = i.achado, a.origem = i.origem)",
+        "SET a.achado = i.achado, a.origem = i.origem, a.bos = i.bos)",
         id=rif_id, identificadores=identificadores,
     )
     tx.run(

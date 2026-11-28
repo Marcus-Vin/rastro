@@ -74,7 +74,11 @@ ORDER BY laranjas DESC, rede, rif, conta_central;
 // 11. Pistas novas e reforços para os BOs da rede atual da Ana.
 MATCH (a:BO {id: "BO-0001"}), (r:RIF)-[:SOBRE]->(b:BO)
 WHERE b = a OR b.rede = a.rede
-MATCH (r)-[x]->(n) WHERE x.achado IS NOT NULL
+MATCH (r)-[x]->(n)
+WHERE x.achado IS NOT NULL AND (x.achado <> "reforco" OR EXISTS {
+    MATCH (origem:BO)
+    WHERE origem.id IN x.bos AND (origem = a OR origem.rede = a.rede)
+})
 RETURN DISTINCT r.id AS rif, x.achado AS achado, type(x) AS relacao, n.id AS alvo
 ORDER BY achado, alvo;
 
