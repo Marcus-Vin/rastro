@@ -776,7 +776,7 @@ def comunicacoes_coaf(m: Mundo) -> list[dict]:
         # As chaves como o banco guarda (contas.jsonl); conta que só aparece nos extratos não tem chave conhecida.
         return list(m.contas[cid]["chaves_pix"]) if cid in m.contas else []
 
-    def comunicar(cid, papel, ls, titular, cpf, forcar=False):
+    def comunicar(cid, papel, ls, titular, cpf, r=r):
         ents = sorted(l["em"] for l in ls if l["tipo"] == "entrada")
         if not ents:
             return False
@@ -820,6 +820,13 @@ def comunicacoes_coaf(m: Mundo) -> list[dict]:
             cid = max(rede["contas"], key=lambda c: len(m.lancamentos[c]))
             assert comunicar(cid, "laranja", m.lancamentos[cid], m.contas[cid]["titular_nome"],
                              m.contas[cid]["titular_cpf_mascarado"])
+        if rid == "R-1":
+            # A conta que recebeu o Pix da Ana (a chave que os BOs dela citam) está sempre no histórico: sem ela,
+            # o pedido de RIF da rede da Ana volta "nada encontrado". Sorteio à parte, para as outras não mudarem.
+            cid = next(v["conta"] for v in m.vitimas if v.get("fixa") == "ana")
+            if cid not in comunicadas:
+                assert comunicar(cid, "laranja", m.lancamentos[cid], m.contas[cid]["titular_nome"],
+                                 m.contas[cid]["titular_cpf_mascarado"], r=random.Random(SEMENTE + 4))
         central = rede["conta_central"]
         recebido = [dict(l, tipo="entrada", contraparte=cid) for cid in rede["contas"] for l in m.lancamentos[cid]
                     if l["tipo"] == "saida" and l["contraparte"] == central]
