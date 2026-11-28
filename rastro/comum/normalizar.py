@@ -278,7 +278,9 @@ def conta_termina_no_digito(texto: str) -> bool:
     texto = re.sub("[\u2010-\u2015\u2212]", "-", texto).strip()
     if _CONTA_ID.fullmatch(texto):
         return True
-    resto = _sem_acento(texto).lower()
+    texto = _sem_acento(texto)
+    achado = _banco_no_texto(texto)
+    resto = achado[1] if achado else texto.lower()
     agencia = _AGENCIA.search(resto)
     if agencia:
         resto = resto[: agencia.start()] + " " + resto[agencia.end() :]
