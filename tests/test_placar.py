@@ -3,7 +3,7 @@
 import json
 
 from placar import busca_exata
-from placar.placar import avaliar, calcular, contas_do_rif, montar_cruzado, rifs_simulados
+from placar.placar import _chave_minima, avaliar, calcular, contas_do_rif, montar_cruzado, rifs_simulados
 
 GABARITO = {
     "redes": [
@@ -159,3 +159,112 @@ def test_busca_exata_acha_chave_aleatoria_e_conta():
         "chave 4f9c2a7e-1b3d-4c8a-9e6f-2d7b8a1c5e30 e banco aurora ag 1 cc 45123-9")
     assert "4f9c2a7e-1b3d-4c8a-9e6f-2d7b8a1c5e30" in achados
     assert any(a.lower().startswith("ag 1 cc 45123-9") for a in achados)
+
+
+LARANJA_A, LARANJA_B = "AUR-0001-0045123-9", "LIT-0002-0099881-1"
+COM_CHAVES = [
+    {"conta_id": LARANJA_A, "chaves_pix": ["83991234567"], "contrapartes": [{"conta_id": CENTRAL, "enviado": 900.0}]},
+    {"conta_id": LARANJA_B, "chaves_pix": ["jp.ofertas@mail.example"],
+     "contrapartes": [{"conta_id": CENTRAL, "enviado": 700.0}]},
+]
+
+
+def test_rede_sem_conta_recebe_rif_pela_chave():
+    policia = [{"grupo_id": "G-1", "itens": ["BO-0001", "BO-0002"], "contas": []}]
+    rifs = rifs_simulados(policia, COM_CHAVES, {"G-1": ["chave:(83) 99123-4567"]})
+    assert len(rifs) == 1 and rifs[0]["pedido_por"] == "G-1"
+    assert {LARANJA_A, CENTRAL} <= contas_do_rif(rifs[0])
+    cruzado = montar_cruzado(policia, [], rifs)
+    assert [g["itens"] for g in cruzado] == [["BO-0001", "BO-0002"]]
+    assert {LARANJA_A, CENTRAL} <= set(cruzado[0]["contas"])
+
+
+def test_duas_redes_pela_chave_de_laranjas_diferentes_viram_uma_pela_central():
+    policia = [{"grupo_id": "G-1", "itens": ["BO-0001"], "contas": []},
+               {"grupo_id": "G-2", "itens": ["BO-0002"], "contas": []}]
+    ids = {"G-1": ["chave:83991234567"], "G-2": ["chave:JP.Ofertas@mail.example"]}
+    rifs = rifs_simulados(policia, COM_CHAVES, ids)
+    assert [r["pedido_por"] for r in rifs] == ["G-1", "G-2"]
+    cruzado = montar_cruzado(policia, [], rifs)
+    assert [g["itens"] for g in cruzado] == [["BO-0001", "BO-0002"]]
+    assert CENTRAL in cruzado[0]["contas"]
+
+
+def test_chave_que_nao_esta_em_comunicacao_nao_acha_nada():
+    policia = [{"grupo_id": "G-1", "itens": ["BO-0003", "BO-0004"], "contas": []}]
+    assert rifs_simulados(policia, COM_CHAVES, {"G-1": ["chave:84999990000"]}) == []
+    assert montar_cruzado(policia, [], []) == [{"grupo_id": "G-1", "itens": ["BO-0003", "BO-0004"],
+                                               "contas": [], "ligacoes": []}]
+
+
+def test_chave_a_um_digito_nao_bate():
+    policia = [{"grupo_id": "G-1", "itens": ["BO-0001", "BO-0002"], "contas": []}]
+    assert rifs_simulados(policia, COM_CHAVES, {"G-1": ["chave:83991234568"]}) == []
+
+
+def test_sem_policia_ids_casa_so_pela_conta():
+    sem_conta = [{"grupo_id": "G-1", "itens": ["BO-0001", "BO-0002"], "contas": []}]
+    assert rifs_simulados(sem_conta, COM_CHAVES) == []
+    com_conta = [{"grupo_id": "G-1", "itens": ["BO-0001"], "contas": [LARANJA_A]}]
+    assert rifs_simulados(com_conta, COM_CHAVES) == rifs_simulados(com_conta, COMUNICACOES)
+
+
+def escrever(pasta, nome, dados):
+    (pasta / nome).write_text(json.dumps(dados, ensure_ascii=False), encoding="utf-8")
+
+
+def test_calcular_pede_pela_chave_de_policia_ids(tmp_path):
+    escrever(tmp_path, "grupos_policia.json", {"sistema": "policia", "grupos": [
+        {"grupo_id": "G-1", "itens": ["BO-0001"], "contas": []},
+        {"grupo_id": "G-2", "itens": ["BO-0002"], "contas": []}]})
+    (tmp_path / "coaf_comunicacoes.jsonl").write_text(
+        "\n".join(json.dumps(c) for c in COM_CHAVES), encoding="utf-8")
+    sem_ids = {s["sistema"]: s for s in calcular(GABARITO, tmp_path, tmp_path)["sistemas"]}
+    assert sem_ids["cruzado"]["alcance"] == sem_ids["policia"]["alcance"]
+    escrever(tmp_path, "policia_ids.json", {"G-1": ["chave:83991234567"], "G-2": ["chave:jp.ofertas@mail.example"]})
+    placar = calcular(GABARITO, tmp_path, tmp_path)
+    por_nome = {s["sistema"]: s for s in placar["sistemas"]}
+    assert placar["rif"] == {"fonte": "simulado", "rifs": 2}
+    assert por_nome["cruzado"]["alcance"] > por_nome["policia"]["alcance"]
+    assert por_nome["cruzado"]["fusoes_erradas"] == 0
+
+
+def test_rifs_gravados_casam_a_rede_pelo_pedido(tmp_path):
+    escrever(tmp_path, "grupos_policia.json", {"sistema": "policia", "grupos": [
+        {"grupo_id": "G-1", "itens": ["BO-0001"], "contas": []},
+        {"grupo_id": "G-2", "itens": ["BO-0002"], "contas": []}]})
+    escrever(tmp_path, "policia_ids.json", {"G-1": ["chave:83991234567"], "G-2": ["chave:jp.ofertas@mail.example"]})
+    escrever(tmp_path, "rifs.json", {"rifs": [
+        {"id": "RIF-0001", "pedido_id": "SEIC-0001", "envolvidos": [{"contas": [LARANJA_A]}],
+         "contrapartes_principais": [{"conta_id": CENTRAL}]},
+        {"id": "RIF-0002", "pedido_id": "SEIC-0002", "envolvidos": [{"contas": [LARANJA_B]}],
+         "contrapartes_principais": [{"conta_id": CENTRAL}]}]})
+    sem_pedidos = {s["sistema"]: s for s in calcular(GABARITO, tmp_path, tmp_path)["sistemas"]}
+    assert sem_pedidos["cruzado"]["alcance"] == sem_pedidos["policia"]["alcance"]
+    escrever(tmp_path, "coaf_pedidos.json", {"pedidos": [
+        {"id": "SEIC-0001", "alvos": ["chave:(83) 99123-4567"]},
+        {"id": "SEIC-0002", "alvos": ["chave:jp.ofertas@mail.example"]}]})
+    placar = calcular(GABARITO, tmp_path, tmp_path)
+    cruzado = next(s for s in placar["sistemas"] if s["sistema"] == "cruzado")
+    assert placar["rif"]["fonte"] == "rifs.json"
+    assert cruzado["r1_achadas"] == 2 and cruzado["acerto"] == 1.0
+
+
+def test_cruzado_com_o_proprio_gabarito_da_100_por_cento(tmp_path):
+    escrever(tmp_path, "grupos_policia.json", {"sistema": "policia", "grupos": [
+        {"grupo_id": f"G-{i}", "itens": r["itens"], "contas": r["contas"]}
+        for i, r in enumerate(GABARITO["redes"], 1)]})
+    (tmp_path / "coaf_comunicacoes.jsonl").write_text(
+        "\n".join(json.dumps(c) for c in COM_CHAVES), encoding="utf-8")
+    escrever(tmp_path, "policia_ids.json", {"G-1": ["chave:83991234567"]})
+    cruzado = next(s for s in calcular(GABARITO, tmp_path, tmp_path)["sistemas"] if s["sistema"] == "cruzado")
+    assert (cruzado["acerto"], cruzado["alcance"], cruzado["fusoes_erradas"]) == (1.0, 1.0, 0)
+
+
+def test_chave_minima_iguala_as_formas_da_mesma_chave():
+    assert {_chave_minima(k) for k in ["83991234567", "(83) 99123-4567", "+55 83 99123-4567",
+                                       "+5583991234567", "5583991234567"]} == {"83991234567"}
+    uuid = "5c02756b-b2b6-2dd5-e8c3-32be9cd62d8f"
+    assert {_chave_minima(k) for k in [uuid, uuid.replace("-", ""), uuid.upper()]} == {uuid}
+    assert _chave_minima("JP.Ofertas @ mail.example") == "jp.ofertas@mail.example"
+    assert _chave_minima("83991234568") != _chave_minima("83991234567")

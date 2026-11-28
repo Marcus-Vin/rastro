@@ -137,6 +137,16 @@ def auditar(pasta: Path) -> Relatorio:
         ruido = [c for c in coaf if c["conta_id"] not in laranjas | centrais]
         r.checar(bool(ruido), f"COAF: {len(ruido)} das {len(coaf)} comunicações são de contas fora das redes (ruído)",
                  "COAF: todas as comunicações são de contas de rede (comunicar vira o gabarito)", grave=False)
+        # O pedido sai com as chaves que os BOs citam: a chave comunicada tem que estar escrita em algum BO.
+        textos_r1 = [texto_completo(b) for b in bos if b["id"] in set(r1["itens"])]
+        todos_bos = [texto_completo(b) for b in bos]
+        pela_chave = [c["id"] for c in coaf if c["conta_id"] in r1["contas"]
+                      and any(k in t for k in c.get("chaves_pix", []) for t in textos_r1)]
+        r.checar(bool(pela_chave),
+                 f"COAF: {len(pela_chave)} comunicações de contas da R-1 têm chave Pix citada num BO da R-1",
+                 "COAF: nenhuma comunicação da R-1 tem chave Pix citada num BO da R-1 (o RIF da Ana fica sem caminho)")
+        ruido_citado = [c["id"] for c in ruido if any(k in t for k in c.get("chaves_pix", []) for t in todos_bos)]
+        r.ok(f"COAF: {len(ruido_citado)} das {len(ruido)} comunicações de ruído têm chave Pix citada em algum BO")
 
     # 5. A busca exata (sem IA) não pode resolver o corpus sozinha
     if bos:

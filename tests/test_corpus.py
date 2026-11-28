@@ -253,6 +253,16 @@ def test_comunicacoes_ao_coaf(corpus):
     assert apontam_central, "o RIF da rede da Ana tem que poder chegar à conta central"
 
 
+def test_comunicacoes_trazem_as_chaves_da_conta(corpus):
+    coms = corpus["coaf"]
+    if not coms:
+        pytest.skip("sem coaf_comunicacoes.jsonl nesta pasta")
+    chaves = {c["conta_id"]: set(c["chaves_pix"]) for c in corpus["contas"]}
+    for c in coms:
+        assert isinstance(c.get("chaves_pix"), list), c["id"]
+        assert set(c["chaves_pix"]) <= chaves.get(c["conta_id"], set()), c["id"]
+
+
 def test_marcacoes_sozinhas_nao_acham_a_r1(corpus):
     marcas = {c["conta_id"]: c.get("marcacoes_fraude", 0) for c in corpus["contas"]}
     r1 = next(r for r in corpus["gabarito"]["redes"] if r["rede_id"] == "R-1")

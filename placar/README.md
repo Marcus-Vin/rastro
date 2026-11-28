@@ -23,12 +23,13 @@ Os dados vêm de `RASTRO_DADOS`, ou de `dados/` se o corpus existir, ou de `dado
 | `cruzado` | **polícia + RIF**: as redes da polícia unidas pelo que o RIF do COAF devolve. **É o número que prova a tese** (o nome `cruzado` ficou no JSON para não quebrar código) |
 
 O `cruzado` é montado pelo próprio placar:
-- cada rede da polícia vira um pedido de RIF com as contas dela;
-- o RIF traz as contas comunicadas ao COAF e as contrapartes delas (ex.: a conta central que recebe de várias laranjas);
+- cada rede da polícia vira um pedido de RIF com os identificadores dela como alvos: os de `saidas/policia_ids.json` (`chave:...` e `conta:...`), mais as contas do grupo. Sem esse arquivo, só as contas;
+- uma comunicação bate com o pedido pela conta (`conta:`) ou por uma das chaves Pix da conta (`chave:` contra as `chaves_pix` da comunicação), sempre por igualdade depois de padronizar: chave a 1 dígito não bate, porque o COAF não faz busca aproximada;
+- o RIF traz as contas comunicadas ao COAF e as contrapartes delas (ex.: a conta central que recebe de várias laranjas), e essas contas passam a valer como contas da rede que pediu, mesmo que ela só tivesse a chave;
 - redes da polícia que caem no mesmo RIF, ou em RIFs com uma conta em comum, viram uma rede só;
 - os grupos do banco cujas contas o RIF traz entram junto, porque foi pela comunicação do banco que o dado chegou ao COAF.
 
-Se o consumidor do RIF já gravou `saidas/rifs.json`, o placar usa esses RIFs. Se não, simula o COAF com `dados/coaf_comunicacoes.jsonl` (o histórico) mais as contas que o banco marcou como suspeitas. O `placar.json` diz qual foi usado em `rif.fonte`.
+Se o consumidor do RIF já gravou `saidas/rifs.json`, o placar usa esses RIFs e liga cada um à rede que o pediu pelo `pedido_id` e pelos alvos do pedido em `saidas/coaf_pedidos.json` (sem esse arquivo, liga só pelas contas). Se não, simula o COAF com `dados/coaf_comunicacoes.jsonl` (o histórico) mais as contas que o banco marcou como suspeitas. O `placar.json` diz qual foi usado em `rif.fonte`.
 
 Só o placar enxerga os dois lados, e só para medir. No produto, ninguém enxerga.
 
