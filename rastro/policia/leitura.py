@@ -162,7 +162,7 @@ def ler_bo(bo: dict, forcar_ao_vivo: bool = False) -> dict:
     entrada = {
         "id": bo["id"],
         "texto": bo.get("texto") or "",
-        "anexos": [{"tipo": a["tipo"], "texto": a["texto"]} for a in bo.get("anexos") or []],
+        "anexos": [{"tipo": a["tipo"], "texto": a.get("texto") or ""} for a in bo.get("anexos") or []],
     }
     resposta = ia.chamar("ler_bo", entrada, Leitura, forcar_ao_vivo=forcar_ao_vivo)
     if resposta.get("recusa"):
