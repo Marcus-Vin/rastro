@@ -1,0 +1,841 @@
+{
+ "sistema": "prompt_unico",
+ "grupos": [
+  {
+   "grupo_id": "G-1",
+   "itens": [
+    "BO-0001",
+    "BO-0026"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0001",
+     "b": "BO-0026",
+     "tipo": "certa",
+     "motivo": "Os dois BOs trazem a mesma chave Pix do golpista, 83991234567 (Marcos Silva Lima, Banco Aurora), o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-2",
+   "itens": [
+    "BO-0072",
+    "BO-0097"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0072",
+     "b": "BO-0097",
+     "tipo": "certa",
+     "motivo": "Os dois BOs trazem a mesma chave Pix do golpista, 83991234576, o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-3",
+   "itens": [
+    "BO-0002",
+    "BO-0030",
+    "BO-0088",
+    "BO-0116",
+    "BO-0125",
+    "BO-0159"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0002",
+     "b": "BO-0030",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83987073792 e/ou a mesma conta Banco Aurora ag 0011 cc 0161436-9 (Fernanda Lima Dias), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0002",
+     "b": "BO-0088",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83987073792 e/ou a mesma conta Banco Aurora ag 0011 cc 0161436-9 (Fernanda Lima Dias), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0002",
+     "b": "BO-0116",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83987073792 e/ou a mesma conta Banco Aurora ag 0011 cc 0161436-9 (Fernanda Lima Dias), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0002",
+     "b": "BO-0125",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83987073792 e/ou a mesma conta Banco Aurora ag 0011 cc 0161436-9 (Fernanda Lima Dias), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0002",
+     "b": "BO-0159",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83987073792 e/ou a mesma conta Banco Aurora ag 0011 cc 0161436-9 (Fernanda Lima Dias), o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-4",
+   "itens": [
+    "BO-0008",
+    "BO-0017",
+    "BO-0051",
+    "BO-0056",
+    "BO-0057",
+    "BO-0062",
+    "BO-0086",
+    "BO-0091",
+    "BO-0148",
+    "BO-0152"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0008",
+     "b": "BO-0017",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix severino.pix7@correio.example e/ou a mesma conta Banco Aurora ag 0030 cc 0730826-5, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0008",
+     "b": "BO-0051",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix severino.pix7@correio.example e/ou a mesma conta Banco Aurora ag 0030 cc 0730826-5, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0008",
+     "b": "BO-0056",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix severino.pix7@correio.example e/ou a mesma conta Banco Aurora ag 0030 cc 0730826-5, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0008",
+     "b": "BO-0057",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix severino.pix7@correio.example e/ou a mesma conta Banco Aurora ag 0030 cc 0730826-5, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0008",
+     "b": "BO-0062",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix severino.pix7@correio.example e/ou a mesma conta Banco Aurora ag 0030 cc 0730826-5, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0008",
+     "b": "BO-0086",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix severino.pix7@correio.example e/ou a mesma conta Banco Aurora ag 0030 cc 0730826-5, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0008",
+     "b": "BO-0091",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix severino.pix7@correio.example e/ou a mesma conta Banco Aurora ag 0030 cc 0730826-5, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0008",
+     "b": "BO-0148",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix severino.pix7@correio.example e/ou a mesma conta Banco Aurora ag 0030 cc 0730826-5, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0008",
+     "b": "BO-0152",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix severino.pix7@correio.example e/ou a mesma conta Banco Aurora ag 0030 cc 0730826-5, o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-5",
+   "itens": [
+    "BO-0009",
+    "BO-0027",
+    "BO-0036",
+    "BO-0112",
+    "BO-0142",
+    "BO-0157",
+    "BO-0178"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0009",
+     "b": "BO-0027",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix gabriela.loja53@mail.example e/ou a mesma conta Banco Aurora ag 0006 cc 0041498-8, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0009",
+     "b": "BO-0036",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix gabriela.loja53@mail.example e/ou a mesma conta Banco Aurora ag 0006 cc 0041498-8, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0009",
+     "b": "BO-0112",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix gabriela.loja53@mail.example e/ou a mesma conta Banco Aurora ag 0006 cc 0041498-8, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0009",
+     "b": "BO-0142",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix gabriela.loja53@mail.example e/ou a mesma conta Banco Aurora ag 0006 cc 0041498-8, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0009",
+     "b": "BO-0157",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix gabriela.loja53@mail.example e/ou a mesma conta Banco Aurora ag 0006 cc 0041498-8, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0009",
+     "b": "BO-0178",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix gabriela.loja53@mail.example e/ou a mesma conta Banco Aurora ag 0006 cc 0041498-8, o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-6",
+   "itens": [
+    "BO-0011",
+    "BO-0021",
+    "BO-0059",
+    "BO-0132",
+    "BO-0133",
+    "BO-0167",
+    "BO-0182",
+    "BO-0186"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0011",
+     "b": "BO-0021",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix aline.ofertas19@caixapostal.example, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0011",
+     "b": "BO-0059",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix aline.ofertas19@caixapostal.example, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0011",
+     "b": "BO-0132",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix aline.ofertas19@caixapostal.example, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0011",
+     "b": "BO-0133",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix aline.ofertas19@caixapostal.example, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0011",
+     "b": "BO-0167",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix aline.ofertas19@caixapostal.example, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0011",
+     "b": "BO-0182",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix aline.ofertas19@caixapostal.example, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0011",
+     "b": "BO-0186",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix aline.ofertas19@caixapostal.example, o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-7",
+   "itens": [
+    "BO-0012",
+    "BO-0043",
+    "BO-0094",
+    "BO-0177",
+    "BO-0179"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0012",
+     "b": "BO-0043",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 17b3f6f8-b137-ddda-52a7-6d045cc89778 (Mateus Monteiro Rocha), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0012",
+     "b": "BO-0094",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 17b3f6f8-b137-ddda-52a7-6d045cc89778 (Mateus Monteiro Rocha), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0012",
+     "b": "BO-0177",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 17b3f6f8-b137-ddda-52a7-6d045cc89778 (Mateus Monteiro Rocha), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0012",
+     "b": "BO-0179",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 17b3f6f8-b137-ddda-52a7-6d045cc89778 (Mateus Monteiro Rocha), o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-8",
+   "itens": [
+    "BO-0013",
+    "BO-0080",
+    "BO-0109"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0013",
+     "b": "BO-0080",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix jp.ofertas.vendas@mail.example, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0013",
+     "b": "BO-0109",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix jp.ofertas.vendas@mail.example, o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-9",
+   "itens": [
+    "BO-0014",
+    "BO-0069"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0014",
+     "b": "BO-0069",
+     "tipo": "certa",
+     "motivo": "Os dois BOs trazem a mesma chave Pix 83995382758 (Vanessa Nascimento Freitas), o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-10",
+   "itens": [
+    "BO-0016",
+    "BO-0022",
+    "BO-0054",
+    "BO-0172"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0016",
+     "b": "BO-0022",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83983884209 e/ou a mesma conta ag 0026 cc 0401506-3 (Fernanda Rodrigues Almeida), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0016",
+     "b": "BO-0054",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83983884209 e/ou a mesma conta ag 0026 cc 0401506-3 (Fernanda Rodrigues Almeida), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0016",
+     "b": "BO-0172",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83983884209 e/ou a mesma conta ag 0026 cc 0401506-3 (Fernanda Rodrigues Almeida), o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-11",
+   "itens": [
+    "BO-0018",
+    "BO-0087",
+    "BO-0160"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0018",
+     "b": "BO-0087",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma conta do golpista, agência 5 conta 0496881-9, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0018",
+     "b": "BO-0160",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma conta do golpista, agência 5 conta 0496881-9, o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-12",
+   "itens": [
+    "BO-0019",
+    "BO-0020",
+    "BO-0040"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0019",
+     "b": "BO-0020",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83990907902, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0019",
+     "b": "BO-0040",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83990907902, o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-13",
+   "itens": [
+    "BO-0023",
+    "BO-0048",
+    "BO-0122",
+    "BO-0139",
+    "BO-0153"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0023",
+     "b": "BO-0048",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83984271611 (Roberto Ribeiro Barbosa), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0023",
+     "b": "BO-0122",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83984271611 (Roberto Ribeiro Barbosa), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0023",
+     "b": "BO-0139",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83984271611 (Roberto Ribeiro Barbosa), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0023",
+     "b": "BO-0153",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83984271611 (Roberto Ribeiro Barbosa), o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-14",
+   "itens": [
+    "BO-0034",
+    "BO-0074",
+    "BO-0079",
+    "BO-0084",
+    "BO-0100",
+    "BO-0102",
+    "BO-0141",
+    "BO-0176",
+    "BO-0180",
+    "BO-0184"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0034",
+     "b": "BO-0074",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83987024856 e/ou a mesma conta ag 22 cc 974425-4 (Felipe Correia Vieira), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0034",
+     "b": "BO-0079",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83987024856 e/ou a mesma conta ag 22 cc 974425-4 (Felipe Correia Vieira), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0034",
+     "b": "BO-0084",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83987024856 e/ou a mesma conta ag 22 cc 974425-4 (Felipe Correia Vieira), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0034",
+     "b": "BO-0100",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83987024856 e/ou a mesma conta ag 22 cc 974425-4 (Felipe Correia Vieira), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0034",
+     "b": "BO-0102",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83987024856 e/ou a mesma conta ag 22 cc 974425-4 (Felipe Correia Vieira), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0034",
+     "b": "BO-0141",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83987024856 e/ou a mesma conta ag 22 cc 974425-4 (Felipe Correia Vieira), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0034",
+     "b": "BO-0176",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83987024856 e/ou a mesma conta ag 22 cc 974425-4 (Felipe Correia Vieira), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0034",
+     "b": "BO-0180",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83987024856 e/ou a mesma conta ag 22 cc 974425-4 (Felipe Correia Vieira), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0034",
+     "b": "BO-0184",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83987024856 e/ou a mesma conta ag 22 cc 974425-4 (Felipe Correia Vieira), o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-15",
+   "itens": [
+    "BO-0073",
+    "BO-0085",
+    "BO-0108",
+    "BO-0111",
+    "BO-0120",
+    "BO-0129",
+    "BO-0151",
+    "BO-0195"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0073",
+     "b": "BO-0085",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 08f0ec3b-611c-e71d-a182-46f850271622 e/ou a mesma conta Banco Aurora ag 0022 cc 0959032-5 (Roberto Nascimento Lima), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0073",
+     "b": "BO-0108",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 08f0ec3b-611c-e71d-a182-46f850271622 e/ou a mesma conta Banco Aurora ag 0022 cc 0959032-5 (Roberto Nascimento Lima), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0073",
+     "b": "BO-0111",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 08f0ec3b-611c-e71d-a182-46f850271622 e/ou a mesma conta Banco Aurora ag 0022 cc 0959032-5 (Roberto Nascimento Lima), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0073",
+     "b": "BO-0120",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 08f0ec3b-611c-e71d-a182-46f850271622 e/ou a mesma conta Banco Aurora ag 0022 cc 0959032-5 (Roberto Nascimento Lima), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0073",
+     "b": "BO-0129",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 08f0ec3b-611c-e71d-a182-46f850271622 e/ou a mesma conta Banco Aurora ag 0022 cc 0959032-5 (Roberto Nascimento Lima), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0073",
+     "b": "BO-0151",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 08f0ec3b-611c-e71d-a182-46f850271622 e/ou a mesma conta Banco Aurora ag 0022 cc 0959032-5 (Roberto Nascimento Lima), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0073",
+     "b": "BO-0195",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 08f0ec3b-611c-e71d-a182-46f850271622 e/ou a mesma conta Banco Aurora ag 0022 cc 0959032-5 (Roberto Nascimento Lima), o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-16",
+   "itens": [
+    "BO-0039",
+    "BO-0076",
+    "BO-0106",
+    "BO-0110",
+    "BO-0130",
+    "BO-0131",
+    "BO-0140",
+    "BO-0144",
+    "BO-0193"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0039",
+     "b": "BO-0076",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix daniela.negocios33@correio.example, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0039",
+     "b": "BO-0106",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix daniela.negocios33@correio.example, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0039",
+     "b": "BO-0110",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix daniela.negocios33@correio.example, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0039",
+     "b": "BO-0130",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix daniela.negocios33@correio.example, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0039",
+     "b": "BO-0131",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix daniela.negocios33@correio.example, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0039",
+     "b": "BO-0140",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix daniela.negocios33@correio.example, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0039",
+     "b": "BO-0144",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix daniela.negocios33@correio.example, o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0039",
+     "b": "BO-0193",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix daniela.negocios33@correio.example, o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-17",
+   "itens": [
+    "BO-0042",
+    "BO-0053",
+    "BO-0061",
+    "BO-0066",
+    "BO-0197"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0042",
+     "b": "BO-0053",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 84985847400 e/ou a mesma conta Banco Serra ag 15 cc 980784-8 (Nelson Medeiros Rocha), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0042",
+     "b": "BO-0061",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 84985847400 e/ou a mesma conta Banco Serra ag 15 cc 980784-8 (Nelson Medeiros Rocha), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0042",
+     "b": "BO-0066",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 84985847400 e/ou a mesma conta Banco Serra ag 15 cc 980784-8 (Nelson Medeiros Rocha), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0042",
+     "b": "BO-0197",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 84985847400 e/ou a mesma conta Banco Serra ag 15 cc 980784-8 (Nelson Medeiros Rocha), o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-18",
+   "itens": [
+    "BO-0052",
+    "BO-0114",
+    "BO-0147",
+    "BO-0162",
+    "BO-0191"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0052",
+     "b": "BO-0114",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b (Fabiana Rocha Nascimento), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0052",
+     "b": "BO-0147",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b (Fabiana Rocha Nascimento), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0052",
+     "b": "BO-0162",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b (Fabiana Rocha Nascimento), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0052",
+     "b": "BO-0191",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 880ddb67-4f91-9f5c-2b30-7ebfb0beff0b (Fabiana Rocha Nascimento), o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  },
+  {
+   "grupo_id": "G-19",
+   "itens": [
+    "BO-0075",
+    "BO-0137",
+    "BO-0158",
+    "BO-0169",
+    "BO-0173"
+   ],
+   "contas": [],
+   "ligacoes": [
+    {
+     "a": "BO-0075",
+     "b": "BO-0137",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83994536202 (Mariana Pinto Monteiro), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0075",
+     "b": "BO-0158",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83994536202 (Mariana Pinto Monteiro), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0075",
+     "b": "BO-0169",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83994536202 (Mariana Pinto Monteiro), o que indica a mesma rede.",
+     "trechos": []
+    },
+    {
+     "a": "BO-0075",
+     "b": "BO-0173",
+     "tipo": "certa",
+     "motivo": "Os BOs trazem a mesma chave Pix 83994536202 (Mariana Pinto Monteiro), o que indica a mesma rede.",
+     "trechos": []
+    }
+   ]
+  }
+ ],
+ "descartes": []
+}
