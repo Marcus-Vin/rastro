@@ -66,7 +66,7 @@ def _conferir_citacao(dado: Dado, bo: dict) -> str:
         return "fonte não existe neste BO"
     motivo = ""
     for parte in partes:
-        certo, motivo = citacao.conferir(dado.trecho, dado.valor_original, parte)
+        certo, motivo = citacao.conferir(dado.trecho, dado.valor_original, parte, dado.campo)
         if certo:
             return ""
     return motivo

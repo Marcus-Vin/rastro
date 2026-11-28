@@ -269,6 +269,29 @@ def conta(texto: str) -> str | None:
     return _conta_id(codigo, numero_agencia, corpo, digito)
 
 
+def conta_termina_no_digito(texto: str) -> bool:
+    """O texto acaba no dígito da conta, escrito à parte do número.
+
+    `cc 45123-9`, `conta 45123 9`, `conta 45123 dv 9` e a conta já no formato: sim.
+    `conta 45123` e `ag 0001-5 conta 45123`: não, o último algarismo é do número.
+    """
+    texto = re.sub("[\u2010-\u2015\u2212]", "-", texto).strip()
+    if _CONTA_ID.fullmatch(texto):
+        return True
+    texto = _sem_acento(texto)
+    achado = _banco_no_texto(texto)
+    resto = achado[1] if achado else texto.lower()
+    agencia = _AGENCIA.search(resto)
+    if agencia:
+        resto = resto[: agencia.start()] + " " + resto[agencia.end() :]
+    resto = resto.rstrip()
+    for padrao in (_CONTA_MARCADA, _CONTA_COM_DIGITO):
+        for numero in padrao.finditer(resto):
+            if any(grupo and numero.end(i) == len(resto) for i, grupo in enumerate(numero.groups()[1:], 2)):
+                return True
+    return False
+
+
 def _conta_id(codigo: str, agencia: str, numero: str, digito: str) -> str:
     return f"{codigo}-{int(agencia):04d}-{int(numero):07d}-{digito.upper()}"
 

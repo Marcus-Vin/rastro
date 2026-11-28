@@ -57,7 +57,7 @@ def _conferir(dado: Dado, relato: str) -> dict:
         return _item(bruto, motivo="valor vazio")
     if dado.fonte != FONTE:
         return _item(bruto, motivo="fonte não existe nesta contestação")
-    certo, motivo = citacao.conferir(dado.trecho, dado.valor_original, relato)
+    certo, motivo = citacao.conferir(dado.trecho, dado.valor_original, relato, dado.campo)
     if not certo:
         return _item(bruto, motivo=motivo)
     padronizado = normalizar.normalizar(dado.campo, dado.valor_original)
