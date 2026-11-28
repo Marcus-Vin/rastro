@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rastro: analisar no grafo</title>
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="analise.css">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap barra">
+    <a class="marca" href="index.html"><img src="logo.svg" alt="" width="28" height="28">Rastro</a>
+    <nav aria-label="Páginas">
+      <a href="index.html">Início</a>
+      <a href="http://localhost:8501/">Entrar na plataforma</a>
+    </nav>
+    <span class="selo">Dados sintéticos</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="faixa" id="faixa-falso" hidden>Agente falso: resultado de teste</p>
+  <h1>Analisar no grafo</h1>
+  <p class="sub">O que os BOs já lidos sabem sobre uma chave Pix, um CPF, uma conta ou um BO novo. A IA consulta o grafo; o código confere cada afirmação.</p>
+  <p class="modo" id="modo"></p>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>Ponto de partida</legend>
+      <label class="opcao"><input type="radio" name="tipo" value="chave" checked> Chave Pix</label>
+      <label class="opcao"><input type="radio" name="tipo" value="cpf"> CPF</label>
+      <label class="opcao"><input type="radio" name="tipo" value="conta"> Conta</label>
+      <label class="opcao"><input type="radio" name="tipo" value="bo"> BO novo</label>
+    </fieldset>
+    <div id="campo-valor" class="campo">
+      <label for="valor" id="rotulo-valor">Chave Pix</label>
+      <input id="valor" name="valor" type="text" maxlength="120" autocomplete="off" spellcheck="false">
+    </div>
+    <div id="campo-bo" class="campo" hidden>
+      <label for="texto">Relato do BO</label>
+      <textarea id="texto" name="texto" rows="9" maxlength="8000" spellcheck="false"></textarea>
+      <p class="contador" id="contador">0 de 8000 caracteres (mínimo 20)</p>
+    </div>
+    <button type="submit" class="principal" id="enviar">Analisar</button>
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+  </form>
+
+  <section class="gravadas" id="gravadas" aria-labelledby="t-gravadas" hidden>
+    <h2 id="t-gravadas">Consultas gravadas</h2>
+    <div class="botoes" id="botoes-gravadas"></div>
+  </section>
+
+  <div class="aviso" id="erro" role="alert" hidden></div>
+  <section id="relatorio" aria-labelledby="t-relatorio" hidden></section>
+</main>
+
+<aside class="painel" id="painel" role="dialog" aria-labelledby="painel-titulo" tabindex="-1" hidden>
+  <div class="painel-topo">
+    <h2 id="painel-titulo"></h2>
+    <button type="button" id="painel-fechar">Fechar</button>
+  </div>
+  <div id="painel-corpo"></div>
+</aside>
+
+<script src="analise.js"></script>
+</body>
+</html>
