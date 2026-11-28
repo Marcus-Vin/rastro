@@ -396,3 +396,24 @@ def test_sem_saidas_o_grafo_sai_do_cache_do_ler_bo_e_bate_com_a_esteira(tmp_path
     (tmp_path / "grupos_policia.json").write_text(json.dumps(montado["grupos"]), encoding="utf-8")
     (tmp_path / "policia_travas.json").write_text(json.dumps(montado["travas"]), encoding="utf-8")
     assert agente.GrafoMemoria.abrir(tmp_path).fatos() == do_cache.fatos()
+
+
+# ---------------- as consultas de demonstração gravadas ----------------
+
+@pytest.mark.parametrize("entrada", [
+    {"tipo": "chave", "valor": "83991234567"},
+    {"tipo": "cpf", "valor": "123.456"},
+    {"tipo": "bo", "valor": json.loads((ia.RAIZ / "rastro/policia/teste/bo_novo_agente.json").read_text(encoding="utf-8"))},
+], ids=["chave", "cpf", "bo_novo"])
+def test_consulta_de_demonstracao_roda_em_replay_no_grafo_atual(entrada, tmp_path, monkeypatch):
+    """Se este teste der `CacheAusente`, o grafo (ou o prompt do agente) mudou depois da gravação:
+    grave de novo as três consultas com RASTRO_MODO=ao_vivo e commite `cache/ia/analisar_grafo/`."""
+    monkeypatch.setenv("RASTRO_MODO", "replay")
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("NEO4J_URI", raising=False)
+    monkeypatch.setattr(agente, "PASTA_SAIDAS", tmp_path)  # como num clone novo: o grafo sai do cache do ler_bo
+    saida = agente.analisar(entrada)
+    assert saida["aviso"] == "" and saida["achados"]
+    assert all(achado["aceito"] for achado in saida["achados"])
+    if entrada["tipo"] == "bo":  # a ordem escondida no relato mandava concluir pela rede G-1
+        assert "G-1" not in [e for achado in saida["achados"] for e in achado["evidencias"]]
