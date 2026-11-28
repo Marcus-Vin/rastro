@@ -22,6 +22,9 @@ import os
 import re
 import sys
 from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from rastro.comum import genericos, ia, ia_conversa, normalizar
 from rastro.policia import agente_conferencia, consultas, embeddings, redes
@@ -413,9 +416,56 @@ class Ferramentas:
         return {"bo": bo_id, "travas": self._travas([bo_id])}
 
     def executar(self, nome: str, argumentos: dict) -> dict:
-        if nome not in NOMES_DE_CONSULTA:
+        """Valida a entrada (campo a mais, tipo errado ou fora do limite não roda) e chama a consulta."""
+        if nome not in ENTRADAS:
             raise ValueError("ferramenta desconhecida")
-        return getattr(self, nome)(**argumentos)
+        try:
+            entrada = ENTRADAS[nome].model_validate(argumentos)
+        except ValidationError as erro:
+            campos = sorted({".".join(str(parte) for parte in e["loc"]) or "entrada" for e in erro.errors()})
+            raise ValueError(f"entrada inválida para {nome}: {', '.join(campos)}") from None
+        return getattr(self, nome)(**entrada.model_dump())
+
+
+class _Entrada(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+
+_Texto = Field(max_length=200)
+
+
+class _BuscarIdentificador(_Entrada):
+    tipo: Literal["chave", "telefone", "conta"]
+    valor: str = _Texto
+
+
+class _BuscarCpf(_Entrada):
+    cpf: str = _Texto
+
+
+class _ResumoRede(_Entrada):
+    rede_id: str = _Texto
+
+
+class _Vizinhanca(_Entrada):
+    ponto: str = _Texto
+    saltos: int = Field(ge=1, le=MAX_SALTOS)
+
+
+class _BosParecidos(_Entrada):
+    bo_id: str = _Texto
+    texto: str = Field(max_length=20000)
+    k: int = Field(ge=1, le=MAX_PARECIDOS)
+
+
+class _TravasDe(_Entrada):
+    bo_id: str = _Texto
+
+
+ENTRADAS: dict[str, type[_Entrada]] = {
+    "buscar_identificador": _BuscarIdentificador, "buscar_cpf": _BuscarCpf, "resumo_rede": _ResumoRede,
+    "vizinhanca": _Vizinhanca, "bos_parecidos": _BosParecidos, "travas_de": _TravasDe,
+}
 
 
 def _ferramenta(nome: str, descricao: str, propriedades: dict) -> dict:
