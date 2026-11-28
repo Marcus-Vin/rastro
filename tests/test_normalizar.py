@@ -16,6 +16,17 @@ UUID = "3f2a9c1e-7b4d-4e8a-9c11-0a1b2c3d4e5f"
     ("083 99123-4567", "83991234567"),
     ("(83) 3222-1234", "8332221234"),
     ("0800 721 0000", "08007210000"),
+    ("0300 789 0000", "03007890000"),
+    ("03007890000", "03007890000"),
+    ("0300-789-0000", "03007890000"),
+    ("0500 123 4567", "05001234567"),
+    ("05001234567", "05001234567"),
+    ("0500.123.4567", "05001234567"),
+    ("0800 721 000", None),
+    ("0300 789 000", None),
+    ("0500 123 45678", None),
+    ("(083) 99123-4567", "83991234567"),
+    ("0 83 99123-4567", "83991234567"),
     ("99123-4567", None),
     ("+55 99123-4567", None),
     ("(55) 99123-4567", "55991234567"),
@@ -62,8 +73,58 @@ def test_chave_pix(texto, esperado):
     assert n.chave_pix(texto) == esperado
 
 
-def test_chave_pix_de_11_digitos_e_telefone_nunca_cpf():
-    assert n.chave_pix("839.912.345-67") == "83991234567"
+@pytest.mark.parametrize("texto, esperado", [
+    ("123.456.789-09", "12345678909"),
+    ("123.456.789/09", "12345678909"),
+    ("123.456.789 - 09", "12345678909"),
+    ("839.912.345-67", "83991234567"),
+    ("CPF 12345678909", "12345678909"),
+    ("cpf: 123.456.789-09", "12345678909"),
+    ("chave Pix CPF 12345678909", "12345678909"),
+])
+def test_chave_pix_escrita_como_cpf_devolve_os_11_digitos(texto, esperado):
+    assert n.chave_pix(texto) == esperado
+    assert n.normalizar("chave_pix", texto) == esperado
+    assert n.identificador("chave_pix", n.normalizar("chave_pix", texto)) == f"chave:{esperado}"
+
+
+@pytest.mark.parametrize("texto", ["123.456.789-0", "123.456.789/0", "123.456.789-091", "123.456.789-"])
+def test_chave_pix_com_cara_de_cpf_e_digitos_errados_e_none(texto):
+    assert n.chave_pix(texto) is None
+    assert n.normalizar("chave_pix", texto) is None
+    assert n.telefone(texto) is None
+
+
+def test_chave_pix_com_a_palavra_cpf_sem_11_digitos_e_none():
+    assert n.chave_pix("CPF ***.123.456-** ref 12345") is None
+    assert n.chave_pix("CPF 123456") is None
+    assert n.chave_pix("cpf (83) 3222-1234") is None
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("123.456.789-09", "12345678909"),
+    ("123.456.789/09", "12345678909"),
+    ("CPF 12345678909", "12345678909"),
+    ("12345678909", "12345678909"),
+    ("***.123.456-**", None),
+    ("123.456.789", None),
+    ("123 456 789 09", "12345678909"),
+    ("CPF ***.123.456-** ref 12345", None),
+    ("sem cpf", None),
+])
+def test_cpf(texto, esperado):
+    assert n.cpf(texto) == esperado
+
+
+def test_chave_pix_de_11_digitos_sem_pontuacao_segue_como_telefone():
+    assert n.chave_pix("83991234567") == "83991234567"
+    assert n.normalizar("chave_pix", "83 99123-4567") == "83991234567"
+
+
+@pytest.mark.parametrize("texto", ["123.456.789-09", "839.912.345-67", "839.912.345/67"])
+def test_telefone_recusa_pontuacao_de_cpf(texto):
+    assert n.telefone(texto) is None
+    assert n.normalizar("telefone", texto) is None
 
 
 @pytest.mark.parametrize("texto, esperado", [
@@ -104,6 +165,21 @@ def test_banco(texto, esperado):
     ("AUR–0001–0045123—9", "AUR-0001-0045123-9"),
     ("banco aurora ag 0001 - 4.512-9", "AUR-0001-0004512-9"),
     ("banco aurora ag 0001—cc 45123-9", "AUR-0001-0045123-9"),
+    ("Banco Aurora ag 1 cc 0045123/9", "AUR-0001-0045123-9"),
+    ("Banco Aurora ag 1 cc 0045123 9", "AUR-0001-0045123-9"),
+    ("Banco Aurora ag 1 cc 0045123 / 9", "AUR-0001-0045123-9"),
+    ("banco aurora 0001/45123-9", "AUR-0001-0045123-9"),
+    ("Banco Aurora ag 1 cc 0045123 99", None),
+    ("Banco Aurora ag 1 cc 0045123/99", None),
+    ("Banco Aurora ag 1 cc 0045123:9", None),
+    ("banco aurora ag 1 cc 45123-9/titular", "AUR-0001-0045123-9"),
+    ("banco aurora ag 1 cc 451239 1.500 reais", None),
+    ("banco aurora ag 1 cc 45123 X", "AUR-0001-0045123-X"),
+    ("banco aurora ag 1 cc 45123/9/2026", None),
+    ("banco aurora ag 1 45123-9/2026", None),
+    ("banco aurora ag 1 cc 45123 9, dia 3", "AUR-0001-0045123-9"),
+    ("banco aurora ag 1 cc 451239, 1.500 reais", "AUR-0001-0045123-9"),
+    ("banco aurora ag 1 dia 12/3 45123-9", "AUR-0001-0045123-9"),
     ("bco litoral ag 2 cc 99881-x", "LIT-0002-0099881-X"),
     ("AUR-0001-0045123-9", "AUR-0001-0045123-9"),
     ("aur-1-45123-9", "AUR-0001-0045123-9"),
