@@ -8,16 +8,22 @@ Uso: python -m placar.auditoria            (lê RASTRO_DADOS, dados/ ou dados/ex
 Sai com código 1 se houver FALHA.
 """
 
+import json
 import re
 import sys
-from collections import Counter
+import unicodedata
+from collections import Counter, defaultdict
+from dataclasses import dataclass
 from datetime import datetime
+from itertools import combinations
 from pathlib import Path
 
 from placar import busca_exata
 from placar.comum import ler_json, ler_jsonl, pasta_dados
-from placar.placar import avaliar, rede_de
+from placar.placar import avaliar, padronizar_chave, rede_de
 
+RAIZ = Path(__file__).resolve().parents[1]
+FICHAS = RAIZ / "gerador" / "fichas"
 DATA_REFERENCIA = datetime(2026, 11, 28)
 BANCOS_REAIS = ["nubank", "itaú", "itau", "bradesco", "santander", "caixa econ", "banco do brasil",
                 "banco inter", "c6 bank", "picpay", "mercado pago", "mercado livre", "olx", "sicredi",
@@ -49,6 +55,129 @@ class Relatorio:
 
 def texto_completo(item: dict) -> str:
     return "\n".join([item.get("texto", "")] + [a.get("texto", "") for a in item.get("anexos", [])])
+
+
+@dataclass
+class Corpus:
+    """Os arquivos de uma pasta de dados, com os mapas que as seções novas usam."""
+
+    pasta: Path
+    bos: list[dict]
+    meds: list[dict]
+    contas: list[dict]
+    extratos: list[dict]
+    gab: dict
+    coaf: list[dict]
+    fichas: dict[str, dict]
+
+    def __post_init__(self) -> None:
+        self.por_id = {x["id"]: x for x in self.bos + self.meds}
+        self.rede = rede_de(self.gab)
+        self.vitima_de = {i: v for v, itens in self.gab.get("vitimas", {}).items() for i in itens}
+        self.conta = {c["conta_id"]: c for c in self.contas}
+        self.laranjas = {c for rd in self.gab["redes"] for c in rd.get("contas", [])}
+
+    def grupo(self, item: str) -> str:
+        """A rede do item; um item solto forma um grupo só com a própria vítima."""
+        return self.rede.get(item) or "solto:" + self.vitima_de.get(item, item)
+
+
+def carregar(pasta: Path) -> Corpus:
+    bos = ler_jsonl(pasta / "bos.jsonl")
+    meds = ler_jsonl(pasta / "contestacoes.jsonl")
+    fichas = {}
+    # As fichas do gerador são do corpus de dados/; o exemplo das 9h35 repete os mesmos ids.
+    if pasta.resolve() == (RAIZ / "dados").resolve():
+        for x in bos + meds:
+            caminho = FICHAS / f"{x['id']}.json"
+            if caminho.exists():
+                fichas[x["id"]] = json.loads(caminho.read_text(encoding="utf-8"))
+    return Corpus(pasta, bos, meds, ler_jsonl(pasta / "contas.jsonl"), ler_jsonl(pasta / "extratos.jsonl"),
+                  ler_json(pasta / "gabarito.json") or {"redes": []}, ler_jsonl(pasta / "coaf_comunicacoes.jsonl"),
+                  fichas)
+
+
+def comprovante(item: dict) -> dict[str, str]:
+    """Os campos do comprovante Pix transcrito: Valor, Data, Recebedor, CPF/CNPJ, Instituição, Chave e E2E."""
+    for anexo in item.get("anexos", []):
+        if anexo.get("tipo") == "comprovante_pix":
+            return dict(re.findall(r"^([^:\n]+): (.+)$", anexo["texto"], re.M))
+    return {}
+
+
+def ids_do_golpista(c: Corpus, item_id: str) -> set[str]:
+    """`chave:` e `conta:` do golpista que o item mostra: na contestação, os campos do MED;
+    no BO, o comprovante e as formas obrigatórias da ficha (o que o texto traz com certeza)."""
+    x = c.por_id[item_id]
+    ids = set()
+    if item_id.startswith("MED-"):
+        ids.add("conta:" + x["conta_recebedora"])
+        if x.get("chave_pix"):
+            ids.add("chave:" + padronizar_chave(x["chave_pix"]))
+        return ids
+    if comprovante(x).get("Chave"):
+        ids.add("chave:" + padronizar_chave(comprovante(x)["Chave"]))
+    ficha = c.fichas.get(item_id, {})
+    formas = ficha.get("formas_obrigatorias", {})
+    if "chave" in formas:
+        ids.add("chave:" + padronizar_chave(formas["chave"]))
+    if "conta" in formas:
+        ids.add("conta:" + ficha["permitidos"]["conta"][0])
+    return ids
+
+
+def chave_de_nome(nome: str) -> str | None:
+    """Primeiro e último nome, sem acento: é assim que uma busca por nome confunde duas pessoas."""
+    simples = unicodedata.normalize("NFKD", nome).encode("ascii", "ignore").decode().upper()
+    partes = [p for p in re.findall(r"[A-Z]+", simples) if len(p) > 1]
+    return f"{partes[0]} {partes[-1]}" if len(partes) >= 2 else None
+
+
+def nomes_do_golpista(c: Corpus, item_id: str) -> set[str]:
+    nomes = [comprovante(c.por_id[item_id]).get("Recebedor", "")]
+    nomes.append(c.fichas.get(item_id, {}).get("formas_obrigatorias", {}).get("nome", ""))
+    return {k for k in map(chave_de_nome, nomes) if k}
+
+
+def colisoes(c: Corpus, valores_por_item: dict[str, set[str]], tipos: set[str] = frozenset()) -> list[str]:
+    """Valores que aparecem em grupos diferentes do gabarito sem uma armadilha (dos `tipos`) que junte esses grupos.
+
+    A armadilha declara o par de grupos com um item de cada ("aqui, um por grupo"), e o
+    placar só conta como fusão errada o que está declarado.
+    """
+    itens_de: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    for item, valores in valores_por_item.items():
+        for v in valores:
+            itens_de[v][c.grupo(item)].append(item)
+    declarados = [{c.grupo(i) for i in a["itens"] if i in c.por_id}
+                  for a in c.gab.get("armadilhas", []) if a["tipo"] in tipos]
+    saida = []
+    for v, grupos in sorted(itens_de.items()):
+        for g1, g2 in combinations(sorted(grupos), 2):
+            if not any(g1 in d and g2 in d for d in declarados):
+                saida.append(f"{v} ({grupos[g1][0]} em {g1}, {grupos[g2][0]} em {g2})")
+    return saida
+
+
+def auditar_justica(r: Relatorio, c: Corpus) -> None:
+    """A. O gabarito não pode punir quem liga certo nem esconder armadilha."""
+    # A mesma chave ou conta do golpista em dois grupos nunca é armadilha: a chave a 1 dígito é outra chave.
+    ids = colisoes(c, {i: ids_do_golpista(c, i) for i in c.por_id})
+    r.checar(not ids, "justiça: nenhuma chave ou conta do golpista em dois grupos",
+             f"justiça: {len(ids)} chaves ou contas do golpista em grupos diferentes: " + "; ".join(ids[:5]))
+    nomes = colisoes(c, {i: nomes_do_golpista(c, i) for i in c.por_id}, {"homonimo"})
+    r.checar(not nomes, "justiça: nenhum nome de recebedor repetido entre grupos sem armadilha de homônimo",
+             f"justiça: nome de recebedor (primeiro e último) repetido em grupos diferentes, sem armadilha de "
+             f"homônimo ({len(nomes)}): " + "; ".join(nomes[:5]))
+    soltas = [itens for itens in c.gab.get("vitimas", {}).values()
+              if len(itens) == 2 and not any(i in c.rede for i in itens) and all(i in c.por_id for i in itens)]
+    if soltas:
+        # Um sistema que só junta o BO e a contestação da mesma pessoa não ligou nada errado.
+        res = avaliar("mesma_vitima", [{"itens": itens} for itens in soltas], c.gab)
+        r.checar(res["acerto"] in (None, 1.0),
+                 f"justiça: juntar o BO e a contestação da mesma vítima solta não conta como erro ({len(soltas)} vítimas)",
+                 f"justiça: o placar conta como erro juntar o BO e a contestação da mesma vítima solta "
+                 f"({len(soltas)} vítimas; acerto {res['acerto']} num sistema que só faz isso)")
 
 
 def auditar_rifs(r: Relatorio, pasta: Path, coaf: list[dict], gab: dict, bos: list[dict],
@@ -249,6 +378,9 @@ def auditar(pasta: Path) -> Relatorio:
         v = list(gab["vitimas"].values())
         ambos = sum(len(x) == 2 for x in v)
         r.ok(f"sobreposição: {ambos / len(v):.0%} das {len(v)} vítimas têm BO e contestação")
+
+    c = carregar(pasta)
+    auditar_justica(r, c)
     return r
 
 
