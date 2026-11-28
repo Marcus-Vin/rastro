@@ -263,3 +263,26 @@ def test_comunicacao_recebida_entra_no_rif_mesmo_com_arquivo_de_prontos(rifs_pro
     assert rif["comunicacoes"] == ["COM-AUR-0001", "COM-SER-0002", "COM-LIT-NOVA"]
     assert rif["contrapartes_principais"] == [{"conta_id": CENTRAL, "recebido": 5230.0, "de": [CONTA_A, CONTA_B]}]
     assert rif["movimentacao"]["creditos"] == 5390.0
+
+
+@pytest.mark.parametrize("usar_prontos", [False, True])
+def test_comunicacao_repetida_nao_dobra_movimentacao(rifs_prontos, monkeypatch, usar_prontos):
+    if not usar_prontos:
+        monkeypatch.setattr(simulado, "RIFS_PRONTOS", simulado.RIFS_PRONTOS.with_name("ausente.jsonl"))
+    pedido = _pedido(f"conta:{CONTA_A}")
+    antes = pedir_rif(pedido)["rif"]
+    com = {
+        "id": "COM-AUR-0001",
+        "conta_id": CONTA_A,
+        "movimentacao": {"creditos": 800.0, "pagadores_distintos": 1},
+    }
+    receber_comunicacao(com)
+    nova = dict(com, id="COM-AUR-NOVA")
+    receber_comunicacao(nova)
+    receber_comunicacao(nova)
+
+    rif = pedir_rif(pedido)["rif"]
+
+    assert rif["comunicacoes"] == [*antes["comunicacoes"], "COM-AUR-NOVA"]
+    assert rif["movimentacao"]["creditos"] == antes["movimentacao"]["creditos"] + 800.0
+    assert rif["movimentacao"]["pagadores_distintos"] == antes["movimentacao"]["pagadores_distintos"] + 1

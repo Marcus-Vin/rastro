@@ -32,6 +32,16 @@ def _ler_jsonl(caminho: Path) -> list[dict]:
         return [json.loads(linha) for linha in arquivo if linha.strip()]
 
 
+def _sem_comunicacoes_repetidas(comunicacoes: list[dict], ids_existentes: set[str] | None = None) -> list[dict]:
+    vistos = set(ids_existentes or ())
+    unicas = []
+    for com in comunicacoes:
+        if com["id"] not in vistos:
+            vistos.add(com["id"])
+            unicas.append(com)
+    return unicas
+
+
 def receber_comunicacao(com: dict) -> dict:
     """Guarda uma comunicação do banco e devolve seu recibo, sem conteúdo."""
     protocolo = com["id"]
@@ -226,13 +236,16 @@ def pedir_rif(pedido: dict) -> dict:
         registrar("COAF simulado", "rif_recusado", "")
         return {"status": "recusado", "rif": None, "motivo": motivo}
     alvos = pedido.get("alvos") or []
+    recebidas = _ler_jsonl(RECEBIDAS)
     if RIFS_PRONTOS.exists():
-        prontos = _selecionar_prontos(alvos, _ler_jsonl(RIFS_PRONTOS))
-        comunicacoes, diretas = _selecionar(alvos, _ler_jsonl(RECEBIDAS))
+        base_pronta = _ler_jsonl(RIFS_PRONTOS)
+        prontos = _selecionar_prontos(alvos, base_pronta)
+        ids_prontos = {id_com for rif in base_pronta for id_com in rif["comunicacoes"]}
+        comunicacoes, diretas = _selecionar(alvos, _sem_comunicacoes_repetidas(recebidas, ids_prontos))
         recebido = _montar_rif(pedido, comunicacoes, diretas) if comunicacoes else None
         rif = _juntar_rifs(pedido, prontos, recebido) if prontos else recebido
     else:
-        base = _ler_jsonl(HISTORICO) + _ler_jsonl(RECEBIDAS)
+        base = _sem_comunicacoes_repetidas(_ler_jsonl(HISTORICO) + recebidas)
         comunicacoes, diretas = _selecionar(alvos, base)
         rif = _montar_rif(pedido, comunicacoes, diretas) if comunicacoes else None
     if rif is None:
