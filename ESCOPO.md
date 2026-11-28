@@ -561,11 +561,14 @@ Rastro Polícia: rede montada ──pedido pelo SEI-C──┘
 {"id": "COM-AUR-0007", "banco": "AUR", "comunicada_em": "2026-10-20",
  "tipo": "suspeita", "conta_id": "AUR-0001-0045123-9",
  "titular_nome": "MARCOS SILVA LIMA", "titular_cpf_mascarado": "***.123.456-**",
+ "chaves_pix": ["83991234567"],
  "movimentacao": {"periodo": ["2026-10-08", "2026-10-19"], "creditos": 31200.0,
                   "debitos": 31050.0, "pagadores_distintos": 41},
  "contrapartes": [{"conta_id": "LIT-0002-0099881-1", "enviado": 29800.0}],
  "descricao": "texto livre da atipicidade, escrito pelo banco"}
 ```
+
+`chaves_pix` é opcional: as chaves Pix da conta, como o banco guarda (sem pontuação). O COAF simulado casa um alvo `chave:` do pedido pelas `chaves_pix` das comunicações, por igualdade depois de padronizar (sem busca aproximada), e um alvo `conta:` pelo `conta_id`.
 
 **Pedido pelo SEI-C:**
 ```json
