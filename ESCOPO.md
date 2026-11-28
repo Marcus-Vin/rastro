@@ -360,8 +360,8 @@ Tudo na `main`. `pytest` passa (103 testes) e `python -m placar.auditoria` passa
 | `extratos.jsonl` | 121 extratos (zona vermelha: só o cofre lê); 6 contas só aparecem aqui, entre elas as centrais |
 | `gabarito.json` | 6 redes, 160 soltos (89 BOs e 71 contestações), 9 armadilhas e o mapa de 250 vítimas |
 | `lote_novo.json` | 14 BOs que "chegaram hoje", com o `BO-0001` (Ana) |
-| `coaf_comunicacoes.jsonl` | 25 comunicações do histórico do COAF (Bloco 5), cada uma com as `chaves_pix` da conta |
-| `rifs.jsonl` | 25 RIFs prontos, um por conta comunicada, gerados só de `coaf_comunicacoes.jsonl` (`python -m gerador.rifs`) |
+| `coaf_comunicacoes.jsonl` | 26 comunicações do histórico do COAF (Bloco 5), cada uma com as `chaves_pix` da conta |
+| `rifs.jsonl` | 26 RIFs prontos, um por conta comunicada, gerados só de `coaf_comunicacoes.jsonl` (`python -m gerador.rifs`) |
 | `exemplo/` | o corpus pequeno das 9h35, com uma armadilha de cada tipo |
 | `ataques/` | 10 BOs de ataque (`ATQ-0001` a `ATQ-0010`) e o resultado esperado em `esperado.json` |
 
@@ -381,7 +381,7 @@ Cada rede tem a sua conta central, que só aparece nos extratos. Os soltos são 
 **O que mudou em relação ao texto original:**
 - **Os textos não saíram da API.** As fichas saem do mundo (`gerador/fichas/`), e os textos foram escritos a partir delas em `gerador/textos/`. O `python -m gerador.montar` junta tudo e recusa texto que não traz literalmente as formas obrigatórias da ficha ou que cita identificador fora dos permitidos. O gabarito continua nascendo em código, antes do texto. Por isso, a linha "Gerar o corpus" de "A IA na prática" (Parte 3) e a estimativa de custo do gerador não se aplicam.
 - **E-mails só em domínio reservado `.example`**, nos BOs, nas contestações, nas contas e nos ataques.
-- **Histórico do COAF (Bloco 5):** 3 comunicações de laranjas da R-1 apontam a conta central como contraparte, e 2 delas têm uma chave Pix citada num BO da R-1. É esse o caminho do RIF da Ana. 13 das 25 comunicações são de contas fora das redes (ruído).
+- **Histórico do COAF (Bloco 5):** 4 comunicações de laranjas da R-1 apontam a conta central como contraparte, e 3 delas têm uma chave Pix citada num BO da R-1. Uma é sempre a da conta que recebeu o Pix da Ana (chave `83991234567`, issue #77): sem ela, o pedido de RIF da rede da Ana voltava "nada encontrado". É esse o caminho do RIF da Ana. 13 das 26 comunicações são de contas fora das redes (ruído).
 - **`chaves_pix` na Comunicação:** os BOs citam a chave Pix do golpista, quase nunca a conta (só 7 dos 200 trazem agência e conta no texto). Sem a chave na comunicação, o RIF não achava a rede. O campo entrou no formato do Bloco 5 (PR #29).
 
 **O placar (`placar/`):**
