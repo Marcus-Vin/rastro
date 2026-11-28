@@ -10,7 +10,6 @@ from tela import motor, visual
 
 
 EXEMPLO = Path(__file__).resolve().parents[1] / "saidas" / "exemplo"
-_FUNCAO_ORIGINAL = motor._funcao  # antes da fixture que a troca
 
 
 class LeituraHTML(HTMLParser):
@@ -51,9 +50,8 @@ class LeituraHTML(HTMLParser):
 
 @pytest.fixture(autouse=True)
 def modo_exemplo(monkeypatch):
+    # No modo exemplo, o motor da tela usa só a versão de exemplo, mesmo com os módulos dos blocos instalados.
     monkeypatch.setenv("RASTRO_TELA", "exemplo")
-    # Mantém a versão de exemplo mesmo quando os módulos dos blocos chegarem.
-    monkeypatch.setattr(motor, "_funcao", lambda modulo, nome: None)
 
 
 @pytest.fixture
@@ -238,7 +236,6 @@ def test_montar_redes_exemplo_agrupa_os_sete_bos_e_preserva_os_soltos():
 
 
 def test_modo_exemplo_nunca_chama_o_motor_real(monkeypatch):
-    monkeypatch.setattr(motor, "_funcao", _FUNCAO_ORIGINAL)
     monkeypatch.setenv("RASTRO_TELA", "exemplo")
     assert motor._funcao("json", "dumps") is None
     assert motor.origem("json", "dumps") == "exemplo da tela"
