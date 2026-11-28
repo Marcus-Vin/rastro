@@ -32,6 +32,14 @@ def test_o_proprio_gabarito_da_100_por_cento():
     assert (r["r1_achadas"], r["r1_total"]) == (4, 4)
 
 
+def test_r1_conta_vitimas_quando_o_gabarito_traz_o_mapa():
+    gabarito = dict(GABARITO, vitimas={"V-1": ["BO-0001", "MED-0001"], "V-2": ["BO-0002"],
+                                       "V-3": ["MED-0002"], "V-4": ["BO-0003"], "V-5": ["BO-0004"]})
+    r = avaliar("teste", grupos(["BO-0001", "BO-0002"], ["MED-0001", "MED-0002"]), gabarito)
+    # 4 itens achados, mas BO-0001 e MED-0001 são a mesma vítima
+    assert (r["r1_achadas"], r["r1_total"]) == (3, 3)
+
+
 def test_juntar_homonimo_e_texto_de_escrivao_conta_como_fusao_errada():
     r = avaliar("teste", grupos(["BO-0001", "BO-0002", "BO-0003", "BO-0005"]), GABARITO)
     # homônimo (0001-0005) + escrivão entre redes (0001-0003, 0002-0003) = 3

@@ -9,7 +9,8 @@ Métricas, por sistema:
 - fusoes_erradas: pares de armadilha "não pode juntar" que o sistema juntou, mais
   contas honestas de armadilha que ele apontou como suspeitas. Tem que ser zero;
 - precisao_contas: das contas apontadas, quantas são de uma rede (só banco e cruzado);
-- r1_achadas: itens da R-1 que o sistema pôs num grupo com outro item da R-1.
+- r1_achadas: vítimas da R-1 que o sistema pôs num grupo com outro item da R-1
+  (sem o mapa `vitimas` no gabarito, conta itens).
 
 O `cruzado` une os grupos da polícia e do banco pelas contas que bateram no hub.
 Só o placar enxerga os dois lados, e só para medir. No produto, ninguém enxerga.
@@ -75,6 +76,11 @@ def avaliar(sistema: str, grupos: list[dict], gabarito: dict,
         da_r1 = r1 & set(itens)
         if len(da_r1) >= 2:
             r1_achadas |= da_r1
+    # Com o mapa de vítimas no gabarito, conta pessoas: BO + contestação da mesma vítima valem 1.
+    vitima_de = {item: v for v, itens in gabarito.get("vitimas", {}).items() for item in itens}
+    if vitima_de:
+        r1_achadas = {vitima_de.get(i, i) for i in r1_achadas}
+        r1 = {vitima_de.get(i, i) for i in r1}
 
     return {
         "sistema": sistema,
