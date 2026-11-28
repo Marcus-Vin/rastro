@@ -1,0 +1,150 @@
+"""A tela com o agente do grafo, o conteúdo dos BOs e o consumidor do RIF. Tudo em replay, sem API."""
+
+import json
+from pathlib import Path
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from rastro.policia import agente
+from tela import analise, motor
+
+
+RAIZ = Path(__file__).resolve().parents[1]
+APP = RAIZ / "app.py"
+
+
+@pytest.fixture(autouse=True)
+def replay(monkeypatch):
+    monkeypatch.setenv("RASTRO_MODO", "replay")
+    monkeypatch.delenv("NEO4J_URI", raising=False)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+
+
+@pytest.fixture(scope="module")
+def grafo():
+    """O grafo dos 200 BOs como a tela o guarda na sessão, pelo cache do `ler_bo` (sem `saidas/`)."""
+    memoria = agente.GrafoMemoria.do_cache()
+    itens = {item["id"]: item for item in memoria.itens}
+    por_rede = {}
+    for lig in memoria._ligacoes:
+        por_rede.setdefault(memoria._rede_de[lig["a"]], []).append(lig)
+    redes = [{"grupo_id": rede, "itens": bos, "ligacoes": por_rede.get(rede, [])}
+             for rede, bos in memoria.redes.items() if len(bos) > 1]
+    return itens, redes, memoria.travas_completas, agente.ler_textos()
+
+
+def _sem_excecao(app):
+    assert not app.exception, [erro.message for erro in app.exception]
+
+
+def _abrir(monkeypatch, pagina):
+    monkeypatch.setenv("RASTRO_TELA", "exemplo")
+    app = AppTest.from_file(str(APP), default_timeout=60).run()
+    _sem_excecao(app)
+    app.session_state["_ir"] = pagina
+    app.run()
+    _sem_excecao(app)
+    return app
+
+
+@pytest.mark.parametrize("entrada, tipos", [
+    ({"tipo": "chave", "valor": "83991234567"}, {"mesma_rede", "trava"}),
+    ({"tipo": "cpf", "valor": "123.456"}, {"citado_em"}),
+])
+def test_o_motor_da_tela_repete_as_consultas_gravadas(grafo, entrada, tipos):
+    saida = motor.analisar_no_grafo(entrada, *grafo)
+    aceitos = {a["tipo"] for a in saida["achados"] if a["aceito"]}
+    assert tipos <= aceitos
+    assert all(a["motivo"] for a in saida["achados"] if not a["aceito"])
+
+
+def test_bo_novo_cai_na_rede_pela_chave_e_nao_entra_no_grafo(grafo):
+    bo = json.loads(analise.BO_NOVO.read_text(encoding="utf-8"))
+    itens, redes, travas, textos = grafo
+    antes = json.dumps([redes, travas], sort_keys=True, ensure_ascii=False)
+    saida = motor.analisar_no_grafo({"tipo": "bo", "valor": bo}, itens, redes, travas, textos)
+    assert any(a["tipo"] == "mesma_rede" and a["aceito"] for a in saida["achados"])
+    assert bo["id"] not in itens
+    assert json.dumps([redes, travas], sort_keys=True, ensure_ascii=False) == antes
+
+
+def test_consulta_sem_gravacao_vira_aviso_e_nao_excecao(grafo):
+    with pytest.raises(motor.SemGravacao):
+        motor.analisar_no_grafo({"tipo": "chave", "valor": "83900000000"}, *grafo)
+
+
+def test_achado_recusado_sai_riscado_com_o_motivo():
+    recusado = {"tipo": "mesma_rede", "aceito": False, "afirmacao": "<b>mesma rede</b>", "motivo": "CPF não liga",
+                "evidencias": ["BO-0001"]}
+    marcado = analise._achado(recusado)
+    assert 'class="rs-achado recusado"' in marcado
+    assert "CPF não liga" in marcado
+    assert "<b>mesma rede</b>" not in marcado  # o texto da IA entra como texto, nunca como HTML
+    assert "recusado" not in analise._achado({**recusado, "aceito": True, "motivo": ""})
+
+
+def test_pagina_de_analise_abre_e_avisa_quando_nao_ha_gravacao(monkeypatch):
+    app = _abrir(monkeypatch, "analise")
+    rotulos = [b.label for b in app.button]
+    assert "Analisar" in rotulos
+    assert any(r.startswith("Chave 83991234567") for r in rotulos)
+    next(b for b in app.button if b.label.startswith("Chave 83991234567")).click().run()
+    _sem_excecao(app)
+    resultado = app.session_state["analise"]
+    assert resultado["saida"] or resultado["sem_gravacao"]
+    assert not resultado["erro"]
+
+
+def test_pagina_do_bo_mostra_o_relato_com_os_dados_grifados(monkeypatch):
+    app = _abrir(monkeypatch, "bo")
+    lido = sorted(app.session_state["lidos"])[0]
+    app.session_state["bo_aberto"] = lido
+    app.run()
+    _sem_excecao(app)
+    assert app.selectbox[0].value == lido
+    assert any("<mark" in m.value for m in app.markdown)
+    # BO ainda não lido: o relato aparece inteiro, sem grifo e sem erro.
+    fora = next(b for b in app.session_state["bos"] if b not in app.session_state["lidos"])
+    app.session_state["bo_aberto"] = fora
+    app.run()
+    _sem_excecao(app)
+    assert not any("<mark" in m.value for m in app.markdown)
+
+
+def test_o_grafo_vivo_destaca_o_citado_sem_criar_ligacao(monkeypatch):
+    monkeypatch.setenv("RASTRO_TELA", "exemplo")
+    app = AppTest.from_file(str(APP), default_timeout=60).run()
+    ss = app.session_state
+    bos = sorted(ss["lidos"])[:2]
+    resultado = {"saida": {"entrada": {"tipo": "chave", "valor": "x"}, "achados": [
+        {"tipo": "citado_em", "aceito": True, "afirmacao": "citado", "motivo": "", "evidencias": bos}],
+        "sugestoes": [{"tipo": "jeito", "a": bos[0], "b": bos[1], "motivo": "relato parecido", "score": 0.93}],
+        "turnos": 1, "avisos": []}, "erro": "", "sem_gravacao": False, "ao_vivo": False}
+    ligacoes = json.dumps(ss["redes"], sort_keys=True, ensure_ascii=False)
+    ss["analise"] = resultado
+    ss["_ir"] = "analise"
+    app.run()
+    _sem_excecao(app)
+    assert len(app.get("iframe")) == 1
+    assert json.dumps(app.session_state["redes"], sort_keys=True, ensure_ascii=False) == ligacoes
+
+
+def test_resumo_do_rif_separa_reforco_pista_e_trava(monkeypatch, grafo):
+    monkeypatch.setenv("RASTRO_TELA", "real")
+    monkeypatch.setattr(motor.dados, "modo", lambda: "real")
+    from rastro.coaf import pedir_rif
+
+    itens, redes, _, _ = grafo
+    for rede in redes:
+        alvos = sorted({x for bo in rede["itens"] for x in motor.identificadores(itens[bo])})
+        resposta = pedir_rif({"id": "SEIC-0001", "delegacia": "DRE", "motivo": "rede de golpe", "alvos": alvos,
+                              "procedimento": {"tipo": "IP", "numero": "IP 1/2026"}, "medidas_anteriores": rede["itens"]})
+        if resposta["status"] == "rif":
+            break
+    else:
+        pytest.skip("nenhuma rede do corpus tem RIF")
+    resumo = motor.resumo_do_rif(resposta["rif"], rede, itens)
+    assert resumo["reforcos"] and all(n["bos"] for n in resumo["reforcos"])
+    assert all(not n["bos"] for n in resumo["pistas"])
+    assert motor.resumo_do_rif({"id": "RIF-X"}, rede, itens) is None

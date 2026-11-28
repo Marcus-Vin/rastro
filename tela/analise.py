@@ -184,10 +184,11 @@ def _resultado(r: dict):
             coluna.button(bid, key=f"an_ver_{bid}", on_click=_abrir_bo, args=(bid,), width="stretch")
     redes = [g["grupo_id"] for g in ss.redes]
     rede = next((e for a in aceitos for e in a["evidencias"] if e in redes), None)
-    if rede:
-        st.markdown(f"##### Rede {html.escape(rede)}, com o que a análise citou em destaque")
-        grafo_vivo.mostrar(foco=rede, altura=480, citados=[e for a in aceitos for e in a["evidencias"]],
-                           sugestoes=saida["sugestoes"])
+    do_grafo = [e for a in aceitos for e in a["evidencias"]]
+    if rede or any(e in ss.lidos for e in do_grafo):
+        titulo = f"Rede {html.escape(rede)}" if rede else "O grafo"
+        st.markdown(f"##### {titulo}, com o que a análise citou em destaque")
+        grafo_vivo.mostrar(foco=rede, altura=480, citados=do_grafo, sugestoes=saida["sugestoes"])
 
 
 # ---------------- Ver um BO ----------------
