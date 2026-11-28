@@ -1,9 +1,30 @@
 [theme]
 base = "light"
-primaryColor = "#1d4ed8"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f1f5f9"
-textColor = "#0f172a"
+primaryColor = "#1b1c1f"
+backgroundColor = "#f6f5f0"
+secondaryBackgroundColor = "#ecebe4"
+textColor = "#1b1c1f"
+linkColor = "#1b1c1f"
+borderColor = "#d9d7cd"
+dataframeBorderColor = "#e2dfd3"
+dataframeHeaderBackgroundColor = "#ecebe4"
+showWidgetBorder = true
+showSidebarBorder = false
+baseRadius = "4px"
+buttonRadius = "4px"
+font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap, sans-serif"
+codeFont = "Geist Mono:https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap, monospace"
+headingFontWeights = [650, 600]
+metricValueFontSize = "2rem"
+metricValueFontWeight = 600
+yellowColor = "#e0b100"
+redColor = "#b42318"
+greenColor = "#1d7a46"
+chartCategoricalColors = ["#1b1c1f", "#e0b100", "#8a877c", "#b42318", "#1d7a46"]
 
 [browser]
 gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
