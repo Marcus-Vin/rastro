@@ -4,7 +4,7 @@ import html
 
 import streamlit as st
 
-from tela import dados, estado, guia, motor, nav
+from tela import dados, estado, grafo_vivo, guia, motor, nav
 from tela.visual import chip, chips, destacar, fontes_do_bo, grafo_dinheiro, grafo_rede, mostrar_leitura, reais, selo, topo
 
 
@@ -48,6 +48,8 @@ def caixa_entrada():
                 status.update(label="Lote lido.", state="complete", expanded=False)
             estado.avisar(estado.resumo_do_lote())
             st.rerun()
+
+    grafo_vivo.mostrar(tocar=grafo_vivo.tocar_agora())
 
     linhas = []
     for bid in ss.lote:
@@ -162,8 +164,9 @@ def dossie():
         ss.aba_dossie = "Mapa"
     abas = st.tabs(ABAS, key="aba_dossie", on_change="rerun")
     with abas[0]:
-        st.graphviz_chart(grafo_rede(g, ss.lidos, ss.bos, ss.travas), width="content")
-        st.caption("Branco: BO · Amarelo: a Ana · Preto: conta · Cinza: chave Pix · Tracejado: provável")
+        grafo_vivo.mostrar(foco=atual, altura=520)
+        with st.expander("Ver como diagrama"):
+            st.graphviz_chart(grafo_rede(g, ss.lidos, ss.bos, ss.travas), width="content")
     with abas[1]:
         _ligacoes(g)
     with abas[2]:
