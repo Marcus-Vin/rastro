@@ -59,18 +59,5 @@
    "(11) 3090-4412"
   ]
  },
- "anexos": [
-  {
-   "tipo": "comprovante_pix",
-   "texto": "COMPROVANTE DE TRANSFERÊNCIA PIX\nData: 18/11/2026 20:13\nValor: R$ 700,00\nDestino: MARCOS SILVA LIMA\nCPF: ***.123.456-**\nInstituição: BANCO AURORA\nChave Pix: 83991234567\nID: E99000002202611182013TJ7LF3B7F9R"
-  },
-  {
-   "tipo": "conversa",
-   "escrever": true,
-   "obrigatorias": [
-    "faz o pix que amanhã cedo eu te entrego",
-    "83991234567"
-   ]
-  }
- ]
+ "anexos": []
 }
