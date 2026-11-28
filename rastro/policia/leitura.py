@@ -1,7 +1,8 @@
 """Leitura de um BO: a IA propõe os dados e o código confere cada um.
 
 ESCOPO.md, Bloco 2, passos 1 a 4. O dado recusado não some: fica na saída com
-`aceito=False` e o `motivo`, porque a tela mostra o que foi descartado.
+`aceito=False` e o `motivo`, porque a tela mostra o que foi descartado. O dado
+aceito é marcado como comprovado (está num anexo) ou sem comprovação (só no relato).
 """
 
 import re
@@ -14,11 +15,8 @@ from rastro.comum.modelos import Dado, Leitura
 
 AVISO_RECUSA = "a IA recusou este BO; tratado como não sei"
 
-# Ranking de confiança: comprovante > conversa > texto.
-CONFIANCA = {"comprovante_pix": 3, "conversa": 2, "texto": 1}
-
-# A frase é texto livre: frases diferentes no mesmo BO não são um erro a corrigir.
-CAMPOS_SEM_RANKING = frozenset({"frase_golpista"})
+# Anexos que comprovam um dado, do mais forte para o mais fraco. O relato não comprova.
+FONTES_QUE_COMPROVAM = ("comprovante_pix", "conversa")
 
 _NOME_DO_CAMPO = {
     "chave_pix": "chave Pix",
@@ -48,6 +46,8 @@ class DadoConferido(Dado):
     padronizado: str = ""
     aceito: bool = False
     motivo: str = ""
+    comprovado: bool = False
+    comprovado_por: str | None = None  # "comprovante_pix" ou "conversa"
     identificador: str | None = None  # só chave_pix e conta aceitas
     aproximada: bool | None = None  # só data_hora
 
@@ -114,31 +114,22 @@ def _conferir(dado: Dado, bo: dict) -> DadoConferido:
     return conferido
 
 
-def _tipo_da_chave(dado: DadoConferido) -> str:
-    """E-mail, chave aleatória e telefone são chaves diferentes: uma não corrige a outra."""
-    if dado.campo != "chave_pix":
-        return ""
-    if "@" in dado.padronizado:
-        return "email"
-    return "aleatoria" if "-" in dado.padronizado else "telefone"
+def _marcar_comprovados(dados: list[DadoConferido]) -> None:
+    """Comprovado é o dado aceito cujo (campo, padronizado) aparece, aceito, num anexo do BO.
 
-
-def _aplicar_ranking(dados: list[DadoConferido]) -> None:
-    """No mesmo campo, valores diferentes: vale o da fonte de maior confiança.
-
-    Só entra na disputa o dado que passou em todas as conferências.
+    Nenhum dado é recusado aqui: o relato que discorda do comprovante continua
+    aceito, só que sem comprovação.
     """
-    aceitos_por_campo: dict[tuple[str, str], list[DadoConferido]] = {}
+    fontes: dict[tuple[str, str], set[str]] = {}
     for dado in dados:
-        if dado.aceito and dado.campo not in CAMPOS_SEM_RANKING:
-            aceitos_por_campo.setdefault((dado.campo, _tipo_da_chave(dado)), []).append(dado)
-    for aceitos in aceitos_por_campo.values():
-        melhor = max(aceitos, key=lambda d: CONFIANCA[d.fonte]).fonte
-        valem = {d.padronizado for d in aceitos if d.fonte == melhor}
-        for dado in aceitos:
-            if dado.fonte != melhor and dado.padronizado not in valem:
-                dado.aceito = False
-                dado.motivo = f"corrigido por fonte melhor ({melhor})"
+        if dado.aceito:
+            fontes.setdefault((dado.campo, dado.padronizado), set()).add(dado.fonte)
+    for dado in dados:
+        if not dado.aceito:
+            continue
+        achadas = fontes[(dado.campo, dado.padronizado)]
+        dado.comprovado_por = next((f for f in FONTES_QUE_COMPROVAM if f in achadas), None)
+        dado.comprovado = dado.comprovado_por is not None
 
 
 def _fora_do_formato(bruto) -> dict | None:
@@ -146,15 +137,26 @@ def _fora_do_formato(bruto) -> dict | None:
     if not isinstance(bruto, dict):
         return None
     item = {chave: bruto[chave] if isinstance(bruto.get(chave), str) else "" for chave in _CHAVES_DA_IA}
-    return {**item, "padronizado": "", "aceito": False, "motivo": "item fora do formato combinado"}
+    return {**item, "padronizado": "", "aceito": False, "motivo": "item fora do formato combinado",
+            "comprovado": False, "comprovado_por": None}
+
+
+def _em_dict(dado: DadoConferido) -> dict:
+    saida = dado.model_dump(mode="json")
+    for opcional in ("identificador", "aproximada"):
+        if saida[opcional] is None:
+            del saida[opcional]
+    return saida
 
 
 def ler_bo(bo: dict, forcar_ao_vivo: bool = False) -> dict:
     """Lê um BO com a IA e confere cada dado. Devolve o item de `policia_extracao.json`.
 
-    `{"id", "dados": [{campo, valor_original, papel, trecho, fonte, padronizado, aceito, motivo}]}`.
-    Dado aceito de chave_pix ou conta traz também `identificador`; data_hora
-    com hora aproximada traz `aproximada`. Recusa da IA vira `dados` vazio,
+    `{"id", "dados": [{campo, valor_original, papel, trecho, fonte, padronizado, aceito, motivo,
+    comprovado, comprovado_por}]}`. `comprovado` diz se o dado aceito também está num
+    anexo do BO (`comprovado_por`: `comprovante_pix` ou `conversa`); o que só está no
+    relato fica aceito e sem comprovação. Dado aceito de chave_pix ou conta traz também
+    `identificador`; data_hora traz `aproximada`. Recusa da IA vira `dados` vazio,
     com `aviso` e `recusa=True`. Replay sem cache levanta `ia.CacheAusente`.
     """
     entrada = {
@@ -176,12 +178,9 @@ def ler_bo(bo: dict, forcar_ao_vivo: bool = False) -> dict:
                 itens.append(recusado)
 
     conferidos = [item for item in itens if isinstance(item, DadoConferido)]
-    _aplicar_ranking(conferidos)
+    _marcar_comprovados(conferidos)
     for dado in conferidos:
         if dado.aceito:
             dado.identificador = normalizar.identificador(dado.campo, dado.padronizado)
-    dados = [
-        item.model_dump(mode="json", exclude_none=True) if isinstance(item, DadoConferido) else item
-        for item in itens
-    ]
+    dados = [_em_dict(item) if isinstance(item, DadoConferido) else item for item in itens]
     return {"id": bo["id"], "dados": dados}

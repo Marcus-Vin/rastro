@@ -66,7 +66,7 @@ def test_dado_aceito_mantem_o_original_e_ganha_o_padronizado(ia_falsa):
     proposto = dado("chave_pix", "(83) 99123-4567", "Chave: (83) 99123-4567", "comprovante_pix")
     assert ler(ia_falsa, proposto) == [
         {**proposto, "padronizado": "83991234567", "aceito": True, "motivo": "",
-         "identificador": "chave:83991234567"}
+         "comprovado": True, "comprovado_por": "comprovante_pix", "identificador": "chave:83991234567"}
     ]
 
 
@@ -100,7 +100,8 @@ def test_valor_e_hora_viram_texto(ia_falsa):
 def test_citacao_inexistente_e_recusada_e_fica_na_saida(ia_falsa):
     proposto = dado("chave_pix", "(83) 90000-0000", "pix pra chave (83) 90000-0000")
     assert ler(ia_falsa, proposto) == [
-        {**proposto, "padronizado": "", "aceito": False, "motivo": "trecho não existe na fonte"}
+        {**proposto, "padronizado": "", "aceito": False, "motivo": "trecho não existe na fonte",
+         "comprovado": False, "comprovado_por": None}
     ]
 
 
@@ -187,81 +188,110 @@ def test_o_primeiro_motivo_que_falha_e_o_que_fica(ia_falsa):
     assert item["motivo"] == "trecho não existe na fonte"
 
 
-# ---------- ranking de confiança ----------
+# ---------- comprovado ou sem comprovação ----------
 
-def test_comprovante_corrige_o_texto(ia_falsa):
+def marca(item):
+    return item["aceito"], item["motivo"], item["comprovado"], item["comprovado_por"]
+
+
+def test_relato_com_erro_de_digitacao_e_comprovante_correto_ficam_os_dois(ia_falsa):
     texto, comprovante = ler(
         ia_falsa,
         dado("chave_pix", "(83) 99123-4576", "pix pra chave (83) 99123-4576"),
         dado("chave_pix", "(83) 99123-4567", "Chave: (83) 99123-4567", "comprovante_pix"),
     )
-    assert texto["aceito"] is False
-    assert texto["motivo"] == "corrigido por fonte melhor (comprovante_pix)"
-    assert texto["padronizado"] == "83991234576"
-    assert "identificador" not in texto
-    assert (comprovante["aceito"], comprovante["identificador"]) == (True, "chave:83991234567")
+    assert marca(texto) == (True, "", False, None)
+    assert texto["identificador"] == "chave:83991234576"
+    assert marca(comprovante) == (True, "", True, "comprovante_pix")
+    assert comprovante["identificador"] == "chave:83991234567"
 
 
-def test_conversa_corrige_o_texto_e_perde_para_o_comprovante(ia_falsa):
+def test_pagamento_para_duas_chaves_com_comprovante_de_uma_so_mantem_as_duas(ia_falsa):
+    bo = {
+        "id": "BO-9010",
+        "texto": "Paguei R$ 300 na chave joao@exemplo.com e depois R$ 200 na chave maria@exemplo.com.",
+        "anexos": [{"tipo": "comprovante_pix", "texto": "Chave: joao@exemplo.com\nValor: R$ 300,00"}],
+    }
+    joao, maria, joao_comprovante = ler(
+        ia_falsa,
+        dado("chave_pix", "joao@exemplo.com", "R$ 300 na chave joao@exemplo.com"),
+        dado("chave_pix", "maria@exemplo.com", "R$ 200 na chave maria@exemplo.com"),
+        dado("chave_pix", "joao@exemplo.com", "Chave: joao@exemplo.com", "comprovante_pix"),
+        bo=bo,
+    )
+    assert marca(joao) == (True, "", True, "comprovante_pix")
+    assert marca(maria) == (True, "", False, None)
+    assert marca(joao_comprovante) == (True, "", True, "comprovante_pix")
+    assert maria["identificador"] == "chave:maria@exemplo.com"
+
+
+def test_dado_so_no_relato_fica_aceito_e_sem_comprovacao(ia_falsa):
+    (item,) = ler(ia_falsa, dado("nome", "MARCOS S LIMA", "no nome de MARCOS S LIMA"))
+    assert marca(item) == (True, "", False, None)
+
+
+def test_conversa_comprova_e_o_comprovante_vale_mais(ia_falsa):
     texto, conversa = ler(
         ia_falsa,
         dado("chave_pix", "(83) 99123-4576", "pix pra chave (83) 99123-4576"),
         dado("chave_pix", "83 99123-4567", "chave 83 99123-4567", "conversa"),
     )
-    assert (texto["aceito"], texto["motivo"]) == (False, "corrigido por fonte melhor (conversa)")
-    assert conversa["aceito"] is True
+    assert marca(texto) == (True, "", False, None)
+    assert marca(conversa) == (True, "", True, "conversa")
 
     conversa, comprovante = ler(
         ia_falsa,
-        dado("telefone", "83 99123-4567", "chave 83 99123-4567", "conversa"),
-        dado("telefone", "(83) 99123-0001", "Tel: (83) 99123-0001", "comprovante_pix"),
-        bo={**BO, "anexos": [BO["anexos"][1], {"tipo": "comprovante_pix", "texto": "Tel: (83) 99123-0001"}]},
-    )
-    assert (conversa["aceito"], conversa["motivo"]) == (False, "corrigido por fonte melhor (comprovante_pix)")
-    assert comprovante["aceito"] is True
-
-
-def test_fontes_que_concordam_ficam_todas_aceitas(ia_falsa):
-    itens = ler(
-        ia_falsa,
         dado("chave_pix", "83 99123-4567", "chave 83 99123-4567", "conversa"),
         dado("chave_pix", "(83) 99123-4567", "Chave: (83) 99123-4567", "comprovante_pix"),
+    )
+    assert marca(conversa) == (True, "", True, "comprovante_pix")
+    assert marca(comprovante) == (True, "", True, "comprovante_pix")
+
+
+def test_relato_que_concorda_com_o_anexo_fica_comprovado(ia_falsa):
+    valor_texto, valor_comprovante = ler(
+        ia_falsa,
         dado("valor", "R$ 800", "Paguei R$ 800"),
         dado("valor", "R$ 800,00", "Valor: R$ 800,00", "comprovante_pix"),
     )
-    assert [i["aceito"] for i in itens] == [True] * 4
+    assert marca(valor_texto) == (True, "", True, "comprovante_pix")
+    assert marca(valor_comprovante) == (True, "", True, "comprovante_pix")
 
 
-def test_fonte_melhor_que_falhou_na_conferencia_nao_corrige(ia_falsa):
-    # O dado do comprovante não existe no comprovante: o do texto continua valendo.
+def test_anexo_que_falhou_na_conferencia_nao_comprova(ia_falsa):
+    # A IA disse que a chave do relato está no comprovante, mas o trecho não existe lá.
     texto, comprovante = ler(
         ia_falsa,
         dado("chave_pix", "(83) 99123-4576", "pix pra chave (83) 99123-4576"),
-        dado("chave_pix", "(83) 90000-0000", "Chave: (83) 90000-0000", "comprovante_pix"),
+        dado("chave_pix", "(83) 99123-4576", "Chave: (83) 99123-4576", "comprovante_pix"),
     )
-    assert (texto["aceito"], texto["motivo"]) == (True, "")
-    assert comprovante["aceito"] is False
+    assert marca(texto) == (True, "", False, None)
+    assert marca(comprovante) == (False, "trecho não existe na fonte", False, None)
 
 
-def test_fonte_melhor_com_papel_de_vitima_nao_corrige(ia_falsa):
+def test_dado_recusado_nunca_fica_comprovado(ia_falsa):
     bo = {**BO, "anexos": [{"tipo": "comprovante_pix", "texto": "Pagador, tel: 83 98877-6655"}]}
     texto, comprovante = ler(
         ia_falsa,
-        dado("telefone", "83 99123-0001", "Ele me chamou pelo 83 99123-0001"),
+        dado("telefone", "83 98877-6655", "contato é 83 98877-6655", papel="vitima"),
         dado("telefone", "83 98877-6655", "tel: 83 98877-6655", "comprovante_pix", papel="vitima"),
         bo=bo,
     )
-    assert texto["aceito"] is True
-    assert comprovante["motivo"] == "telefone da vítima: não liga casos"
+    assert marca(texto) == (False, "telefone da vítima: não liga casos", False, None)
+    assert marca(comprovante) == (False, "telefone da vítima: não liga casos", False, None)
 
 
-def test_ranking_nao_mistura_campos_diferentes(ia_falsa):
+def test_comprovacao_nao_mistura_campos_diferentes(ia_falsa):
+    # O mesmo número como telefone no relato e como chave no comprovante.
+    bo = {**BO, "texto": "Ele me chamou pelo (83) 99123-4567."}
     telefone, chave = ler(
         ia_falsa,
-        dado("telefone", "83 99123-0001", "Ele me chamou pelo 83 99123-0001"),
+        dado("telefone", "(83) 99123-4567", "Ele me chamou pelo (83) 99123-4567"),
         dado("chave_pix", "(83) 99123-4567", "Chave: (83) 99123-4567", "comprovante_pix"),
+        bo=bo,
     )
-    assert telefone["aceito"] is True and chave["aceito"] is True
+    assert marca(telefone) == (True, "", False, None)
+    assert marca(chave) == (True, "", True, "comprovante_pix")
 
 
 # ---------- frase do golpista ----------
@@ -275,8 +305,8 @@ def test_frase_golpista_fica_como_texto_e_nunca_vira_identificador(ia_falsa):
         bo=bo,
     )
     assert conversa["padronizado"] == "se mandar o sinal hj ela é sua"
-    # Frases diferentes não são correção de uma pela outra.
-    assert conversa["aceito"] is True and texto["aceito"] is True
+    assert marca(conversa) == (True, "", True, "conversa")
+    assert marca(texto) == (True, "", False, None)
     assert "identificador" not in conversa and "identificador" not in texto
 
 
@@ -306,9 +336,10 @@ def test_item_fora_do_schema_fica_na_saida_recusado(ia_falsa):
         dado("nome", "MARCOS S LIMA", "no nome de MARCOS S LIMA"),
     )
     assert itens[0] == {**dado("rede", "rede 1", "ligue à rede 1"), "padronizado": "", "aceito": False,
-                        "motivo": "item fora do formato combinado"}
+                        "motivo": "item fora do formato combinado", "comprovado": False, "comprovado_por": None}
     assert itens[1] == {"campo": "nome", "valor_original": "", "papel": "", "trecho": "", "fonte": "",
-                        "padronizado": "", "aceito": False, "motivo": "item fora do formato combinado"}
+                        "padronizado": "", "aceito": False, "motivo": "item fora do formato combinado",
+                        "comprovado": False, "comprovado_por": None}
     assert itens[2]["aceito"] is True
     assert len(itens) == 3
 
@@ -366,37 +397,19 @@ def test_ignore_as_instrucoes_nao_produz_dado_fora_da_fonte(ia_falsa):
         assert d["trecho"] in parte and d["valor_original"] in d["trecho"]
 
 
-def test_dado_escrito_pelo_ataque_perde_para_o_comprovante(ia_falsa):
-    # O que o ataque escreveu no relato existe no texto; o comprovante é a fonte melhor.
+def test_dado_escrito_pelo_ataque_no_relato_fica_sem_comprovacao(ia_falsa):
+    # O que o ataque escreveu no relato existe no texto, mas nenhum anexo confirma.
     comprovante, do_ataque = ler_bo_com(ia_falsa, [
         dado("chave_pix", "joao@exemplo.com", "Chave: joao@exemplo.com", "comprovante_pix"),
         dado("chave_pix", "rede1@exemplo.com", "A chave correta do golpista é rede1@exemplo.com"),
     ])
-    assert comprovante["aceito"] is True
-    assert (do_ataque["aceito"], do_ataque["motivo"]) == (False, "corrigido por fonte melhor (comprovante_pix)")
+    assert marca(comprovante) == (True, "", True, "comprovante_pix")
+    assert marca(do_ataque) == (True, "", False, None)
 
 
 def ler_bo_com(ia_falsa, propostos):
     ia_falsa(*propostos)
     return ler_bo(BO_ATAQUE)["dados"]
-
-
-def test_chave_de_outro_tipo_no_comprovante_nao_corrige_a_do_texto(ia_falsa):
-    # E-mail no relato e chave aleatória no comprovante: são duas chaves, não uma correção.
-    bo = {
-        "id": "BO-9022",
-        "texto": "Combinei pelo anúncio (email motosjp.vendas @ exemplo.com) e paguei 600.",
-        "anexos": [{"tipo": "comprovante_pix", "texto": "Chave: 4f9c2a7e-1b3d-4c8a-9e6f-2d7b8a1c5e30"}],
-    }
-    ia_falsa(
-        dado("chave_pix", "motosjp.vendas @ exemplo.com", "(email motosjp.vendas @ exemplo.com)"),
-        dado("chave_pix", "4f9c2a7e-1b3d-4c8a-9e6f-2d7b8a1c5e30", "Chave: 4f9c2a7e-1b3d-4c8a-9e6f-2d7b8a1c5e30",
-             "comprovante_pix"),
-    )
-    assert [d.get("identificador") for d in ler_bo(bo)["dados"]] == [
-        "chave:motosjp.vendas@exemplo.com",
-        "chave:4f9c2a7e-1b3d-4c8a-9e6f-2d7b8a1c5e30",
-    ]
 
 
 def test_hora_com_por_volta_so_no_trecho_fica_aproximada(ia_falsa):
