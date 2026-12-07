@@ -5,7 +5,7 @@
 > Sugestão do Nícolas para o time, 28/11/2026, manhã. **Nada aqui está fechado até o time aprovar.** Os pontos a alinhar estão no fim.
 
 > ⚠️ **Mudança de 28/11/2026: o RIF substitui o hub cego.** A ponte entre o banco e a polícia deixa de ser o PSI e passa a ser o canal que a lei já prevê: banco → comunicação ao COAF → pedido da polícia pelo SEI-C → RIF. Na demo, o COAF e o SEI-C são simulados. Detalhe no **Bloco 5**; a pesquisa jurídica com as fontes está em `docs/RIF.md`. O que muda para cada um:
-> - **P2:** a rede montada vira a base do pedido de RIF; o consumidor do RIF fica do lado da polícia (dono a definir; issue #18).
+> - **P2:** a rede montada vira a base do pedido de RIF; o consumidor do RIF fica com o P2 (issue #18).
 > - **P3:** o PSI cai. O Rastro Banco passa a mandar as contas suspeitas ao COAF simulado. O cofre (extrato só com o juiz) e o log continuam.
 > - **P4:** os passos 4 a 6 da plataforma mudam: "consultar o banco pelo hub" vira "pedir RIF ao COAF".
 > - **P1:** o placar troca "cruzado no hub" por "polícia + RIF". O corpus ganha o histórico de comunicações que o COAF já tem (Bloco 5).
@@ -680,27 +680,38 @@ Rastro Polícia: rede montada ──pedido pelo SEI-C──┘
 {"id": "RIF-0001", "modalidade": "intercambio", "pedido_id": "SEIC-0001",
  "produzido_em": "2026-11-28", "destinatario": "DP Mangabeira",
  "envolvidos": [{"nome": "MARCOS SILVA LIMA", "cpf_mascarado": "***.123.456-**",
-                 "contas": ["AUR-0001-0045123-9"], "papel": "titular"}],
+                 "contas": ["AUR-0001-0045123-9"], "chaves_pix": ["83991234567"], "papel": "titular"}],
  "comunicacoes": ["COM-AUR-0007", "COM-LIT-0002"],
  "movimentacao": {"periodo": ["2026-10-08", "2026-10-30"], "creditos": 31200.0,
                   "debitos": 31050.0, "pagadores_distintos": 41},
- "contrapartes_principais": [{"conta_id": "LIT-0002-0099881-1", "recebido": 29800.0}],
+ "contrapartes_principais": [{"conta_id": "LIT-0002-0099881-1", "recebido": 29800.0,
+                              "de": ["AUR-0001-0045123-9"]}],
  "narrativa": "texto livre do COAF consolidando as comunicações",
  "aviso": "Relatório de inteligência. Não é prova. Uso restrito ao procedimento informado."}
 ```
 
 - A movimentação vem **agregada**. O extrato continua só no cofre, com juiz.
+- **Dois campos opcionais (decididos pelo P5 em 28/11):** `envolvidos[].chaves_pix`, as chaves das contas do envolvido, tiradas das comunicações; e `contrapartes_principais[].de`, as contas do RIF que enviaram para aquela contraparte (`comunicacao.conta_id` → `contrapartes[].conta_id`). Sem o `de`, o caminho até a contraparte é hipótese. O COAF simulado já devolve as chaves padronizadas pelo `normalizar.chave_pix` (onze dígitos soltos ficam como estão), e o consumidor monta o identificador com `normalizar.identificador("chave_pix", ...)` (→ `chave:...`). Uma chave CPF de 11 dígitos sem pontuação é lida como telefone, a não ser que comece com zero; hoje as chaves de 11 dígitos das comunicações são todas celulares. Os dois campos são acréscimo da demo, não algo inferido do RIF real.
 - Os identificadores saem do mesmo `rastro/comum/normalizar.py`, para o RIF ligar na rede pelas mesmas regras.
 - **A história da Ana muda um passo:** o RIF aponta a conta central como a principal contraparte das laranjas; o extrato, depois do juiz, confirma o caminho do dinheiro. Isso ajusta o item 8 de "A alinhar".
 
-### O consumidor do RIF (lado da polícia; dono a definir, provavelmente P2)
+### O consumidor do RIF (lado da polícia, P2)
 
-> Especificado na issue #18, que espera o ok do P5 para ficar com o P2. Depende do `rastro.coaf.pedir_rif`.
+> Especificado na issue #18. O P5 confirmou em 28/11 que fica com o P2. Depende do `rastro.coaf.pedir_rif`.
 
 - **Monta o pedido a partir da rede:** os alvos são os identificadores da rede; `medidas_anteriores`, os BOs; o motivo é escrito pelo código, com os números da rede.
 - **Liga o RIF à rede:** as contas e pessoas do RIF que já estão na rede reforçam a ligação; as que não estão (ex.: a conta central) viram **pistas novas**, marcadas como "veio do RIF".
 - 🟡 **Lê a `narrativa` com o mesmo leitor dos BOs**, com trecho citado e conferência.
 - **Saídas:** `saidas/coaf_pedidos.json` e `saidas/rifs.json`.
+- **Grafo BO ↔ RIF:** é calculado em `networkx` no `rastro/policia/rif.py`, com os mesmos identificadores do `montar_redes`.
+  - **Pessoa:** id `pessoa:<nome de normalizar.nome>|<6 dígitos do meio do CPF>`. Envolvido sem CPF não vira pessoa; só as contas e chaves dele entram. O id nunca funde pessoas: o nome abreviado ("M S LIMA") só liga ao BO pelo `nome_compativel`.
+  - **Homônimo:** nome compatível com o de um BO e CPF do meio diferente vira trava `homonimo` entre o RIF e o BO, e a pessoa não reforça a rede. Isso é diferente do `cpf_divergente` do `montar_redes`, em que a mesma chave mantém a ligação.
+  - **Fluxo:** com `de`, sai uma aresta de cada conta de `de` para a contraparte, com `hipotese=false`. Sem `de`, sai uma aresta de cada conta do RIF, com `hipotese=true`. O `valor` (o `recebido`) só é preenchido quando há uma única origem; senão fica `null`.
+- **No Neo4j (opcional, como o resto do grafo; feito em `rastro/policia/grafo.py`, PR #41):**
+  - **Nós:** a conta do RIF é o mesmo nó `:Identificador:Conta` do BO (id `conta:...`); toda conta ou chave que está num RIF ganha também `:Sigiloso` enquanto o RIF estiver gravado, mesmo a que um BO já citava; com o RIF gravado, as consultas do Browser (`consultas.cypher`) deixam esse identificador de fora, e as do agente (`consultas.py`) valem pela aresta `CITA` do BO e nunca devolvem propriedade do RIF. O RIF é `(:RIF:Sigiloso {id, pedido_id})` e a pessoa é `(:Pessoa:Sigiloso)`.
+  - **Arestas, todas com `fonte: "rif"` e `rif: <id>`:** `(:RIF)-[:SOBRE]->(:BO)`, `(:RIF)-[:ENVOLVE]->(:Pessoa)`, `(:RIF)-[:CONTA_DO_RIF]->(:Identificador)`, `(:RIF)-[:CONTRAPARTE]->(:Identificador)`, `(:Pessoa)-[:TITULAR]->(:Identificador)`, `(:Identificador)-[:ENVIOU_PARA {valor, hipotese}]->(:Identificador)` e o homônimo `(:RIF)-[:TRAVA {tipo: "homonimo"}]->(:BO)`.
+  - **Convivência com a ingestão dos BOs (#30):** a ingestão dos BOs não apaga aresta com `fonte: "rif"` nem nó `:Sigiloso`, e reler um RIF só refaz as arestas daquele RIF.
+  - **Sigilo:** consulta que não é do RIF filtra `NOT x:Sigiloso`. O RIF só é gravado com `NEO4J_URI` e `RASTRO_NEO4J_RIF=1`, e nunca vai para as saídas `policia_*`. O Browser com o RIF é só para a demo local: ele não passa pelo log, então a abertura que conta no log é a da tela.
 
 ### O RIF continua sigiloso dentro da polícia
 
@@ -899,7 +910,7 @@ Usar `Literal` do Python nos campos com lista fechada, para o schema travar os v
 - **O Neo4j fica no projeto como a camada de visualização e consulta:** o investigador e o jurado abrem o Neo4j Browser (http://localhost:7474) e veem os BOs, os identificadores, as ligações e as travas, com consultas Cypher prontas em `rastro/policia/consultas.cypher`.
 - **O Neo4j não decide nada:** recebe o resultado do Python e guarda. A ingestão é por `MERGE`, sem apagar o grafo a cada chamada, para ele persistir e poder ser consultado. Sem o plugin GDS.
 - **É opcional para rodar a demo:** sem `NEO4J_URI` no `.env`, tudo funciona sem Docker, como antes. Com o banco fora do ar, cai no networkx com um aviso.
-- **Grafo:** `(:BO {id, rede})`, `(:Identificador {id, campo, valor})`, `(:BO)-[:CITA]->(:Identificador)`, `(:BO)-[:LIGADO]->(:BO)` e `(:BO)-[:TRAVA]->(:BO)`. Rótulo novo de outro bloco se combina antes. Depois, o RIF pode entrar como `:Conta`, `:Pessoa` e `ENVIOU_PARA` (#18).
+- **Grafo:** `(:BO {id, rede})`, `(:Identificador {id, campo, valor})`, `(:BO)-[:CITA]->(:Identificador)`, `(:BO)-[:LIGADO]->(:BO)` e `(:BO)-[:TRAVA]->(:BO)`. Rótulo novo de outro bloco se combina antes. O RIF entra como `:RIF:Sigiloso`, `:Pessoa:Sigiloso` e `ENVIOU_PARA`, com `fonte: "rif"` (Bloco 5, consumidor do RIF).
 - **Nunca entra extrato no Neo4j:** o extrato continua só no cofre, com juiz.
 - **BO registrado na tela:** a tela dá ids `BO-N001`, `BO-N002`… a cada sessão. Com o grafo persistindo, o `BO-N001` de uma sessão sobrescreve o da anterior. A tela precisa de um id único por sessão, ou de limpar esses BOs ao começar.
 - **Para mostrar no pitch (P4):** um botão "abrir no Neo4j Browser" no dossiê da rede, com a consulta da rede já preenchida. Sem isso, o grafo vira uma aba solta.
