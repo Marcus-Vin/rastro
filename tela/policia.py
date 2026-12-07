@@ -495,11 +495,20 @@ def _pedido(g: dict):
 
 
 def _contas_possiveis(g: dict) -> tuple[list[str], list[str]]:
-    """As contas da rede e, se veio RIF, as pistas novas dele: só essas podem ir ao juiz."""
+    """(contas dos alvos, todas as que podem ir ao juiz): as da rede e, se veio RIF, as dele.
+
+    Do RIF entram as contas dos titulares comunicados (quando os BOs só citam a chave Pix, é o RIF
+    que diz qual conta está por trás dela) e as pistas novas, que só contam no segundo grupo.
+    """
     resp = st.session_state.rifs.get(g["grupo_id"]) or {}
     contas_rede = list(g.get("contas", []))
-    pistas = [x["conta"] for x in pistas_do_rif(g, resp["rif"])] if resp.get("status") == "rif" else []
-    return contas_rede, contas_rede + pistas
+    if resp.get("status") != "rif":
+        return contas_rede, contas_rede
+    rif = resp["rif"]
+    titulares = [c for e in rif["envolvidos"] if e.get("papel") == "titular" for c in e["contas"]]
+    pistas = [x["conta"] for x in pistas_do_rif(g, rif)]
+    dos_alvos = list(dict.fromkeys(contas_rede + titulares))
+    return dos_alvos, list(dict.fromkeys(dos_alvos + pistas))
 
 
 def enviar_ao_juiz(g: dict):
@@ -582,8 +591,10 @@ def _caminho_do_dinheiro(p: dict):
     extratos = p["extratos"]
     pedidas = [c for c in p["pedido"]["contas"] if c in p.get("rede_contas", p["pedido"]["contas"])]
     centrais = [e for e in extratos if e["conta_id"] not in pedidas]
+    # A central pedida conta mesmo sem extrato próprio: o repasse aparece no extrato de quem enviou.
+    ids_centrais = {c for c in p["pedido"]["contas"] if c not in pedidas} | {e["conta_id"] for e in centrais}
     chegou = sum(l["valor"] for e in extratos if e["conta_id"] in pedidas for l in e["lancamentos"]
-                 if l["tipo"] == "saida" and l["contraparte"] in {c["conta_id"] for c in centrais})
+                 if l["tipo"] == "saida" and l["contraparte"] in ids_centrais)
     saiu = sum(l["valor"] for e in centrais for l in e["lancamentos"] if l["tipo"] == "saida")
     st.markdown("##### O caminho do dinheiro")
     c1, c2, c3 = st.columns(3)
