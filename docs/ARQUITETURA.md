@@ -54,9 +54,11 @@ No começo, as redes são recalculadas inteiras a cada lote (o `montar_redes` é
 
 ## O banco de dados (primeira versão)
 
+**Por que Postgres, se a entrada não tem formato fixo:** o que é bagunçado é só a entrada, e ela fica como veio numa coluna `JSONB` (com índice GIN) e no arquivo original no R2; campo novo não pede migração. O que o motor produz tem forma fixa (identificadores, trechos, ligações, redes, casos, pedidos, log), e o trabalho central do Rastro é cruzar por identificador, que é o forte das tabelas e dos joins. De quebra: transação para o cofre e o log encadeado, busca de texto em português nos relatos e `pgvector` para os relatos parecidos do agente.
+
 | Tabela | O que guarda |
 |---|---|
-| `envios` | cada arquivo ou texto enviado: quem, quando, formato, mapa de colunas, resultado da validação |
+| `envios` | cada arquivo ou texto enviado: quem, quando, formato, mapa de colunas, resultado da validação; o registro bruto fica em `bruto` (`JSONB`), como veio |
 | `bos`, `contestacoes`, `contas`, `comunicacoes_coaf` | os dados de entrada, no formato de `modelos.py` |
 | `leituras` | o resultado de `ler_bo` por BO: cada dado, trecho, aceito ou recusado e o motivo |
 | `identificadores` | `chave:...`, `conta:...`, telefone e E2E padronizados, com o BO de onde vieram |
