@@ -34,12 +34,18 @@ ORDER BY bo_a, bo_b;
 
 // 6. Os identificadores que mais ligam BOs dentro de cada rede (as chaves e contas centrais).
 //    Dado genérico (telefone ou e-mail de muitos BOs) não liga e fica de fora.
+//    Chave Pix, telefone e e-mail contam juntos pelo valor, como no montar_redes:
+//    a chave de um BO pode ser o telefone do golpista em outro.
 MATCH (b:BO)-[c:CITA]->(i:Identificador)
 WHERE b.rede IS NOT NULL AND NOT coalesce(i.generico, false)
   AND coalesce(c.fonte, "bo") <> "rif" AND NOT b:Sigiloso AND NOT i:Sigiloso
-WITH b.rede AS rede, i, count(b) AS bos
+WITH b.rede AS rede, i.valor AS valor,
+     CASE WHEN i.campo IN ["chave_pix", "telefone", "email"] THEN "contato" ELSE i.campo END AS espaco,
+     i.campo AS campo, b
+ORDER BY campo
+WITH rede, espaco, valor, collect(DISTINCT campo) AS campos, count(DISTINCT b) AS bos
 WHERE bos >= 2
-RETURN rede, i.campo AS campo, i.valor AS valor, bos
+RETURN rede, campos, valor, bos
 ORDER BY bos DESC, rede, valor;
 
 // 7. Ligações só no relato (sem comprovante nos dois BOs).

@@ -114,6 +114,15 @@ def test_dado_generico_fica_marcado_e_fora_dos_centrais(driver):
     assert CHAVE in valores and "08007210000" not in valores
 
 
+def test_centrais_contam_chave_e_telefone_de_mesmo_valor_juntos(driver):
+    montar_redes([bo(1, dado("chave_pix", CHAVE)), bo(2, dado("telefone", CHAVE))])
+    consulta = (Path(__file__).resolve().parents[1] / "rastro/policia/consultas.cypher").read_text(encoding="utf-8")
+    centrais = [q for q in consulta.split(";") if "// 6." in q][0]
+    with driver.session() as sessao:
+        linhas = sessao.run(centrais).data()
+    assert linhas == [{"rede": "G-1", "campos": ["chave_pix", "telefone"], "valor": CHAVE, "bos": 2}]
+
+
 def test_aviso_cpf_divergente_vai_para_o_grafo_como_trava(driver):
     r = montar_redes(ITENS)
     (aviso,) = [t for t in r["travas"] if t["tipo"] == "cpf_divergente"]
