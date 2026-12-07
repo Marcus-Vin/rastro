@@ -16,10 +16,10 @@
 |---|---|---|
 | Tela | **Next.js**, na **Vercel** | Deploy pelo GitHub: um link de prévia por PR e produção a cada merge na `main`. |
 | API | **FastAPI**, num web service do **Render** | Fina: valida, chama `rastro/` e devolve. O motor continua em Python. |
-| Trabalhos longos | Fila como nós `:Trabalho` no Neo4j, processada pela própria API (thread) no começo | Ler um lote leva minutos. No plano grátis do Render não há background worker; quando houver plano pago, o mesmo código roda num worker separado. |
-| Banco | **Neo4j**, o único banco: no **AuraDB Free** (nuvem da Neo4j) por enquanto | O Render não tem Neo4j gerenciado. O AuraDB Free tem limite de nós e relações e pausa sem uso (conferir as condições atuais); tratar como banco de teste. Depois: AuraDB pago ou Neo4j em Docker num private service do Render com disco (pago). Restrições e índices criados por um script versionado (`api/esquema.cypher`). |
+| Trabalhos longos | Fila como nós `:Trabalho` no Neo4j, processada pela própria API (thread) no começo | Ler um lote leva minutos. No plano grátis do Render não há background worker; quando houver plano pago, o mesmo código roda num worker separado. Um deploy ou o Render dormindo mata a thread no meio do lote, e o trabalho fica `em_andamento` para sempre: ao subir, a API retoma os trabalhos `em_andamento` a partir de `feitos` (cada BO lido é gravado antes do próximo, e o `ler_bo` usa o cache, então refazer o BO interrompido custa no máximo uma chamada). |
+| Banco | **Neo4j**, o único banco: no **AuraDB Free** (nuvem da Neo4j) por enquanto | O Render não tem Neo4j gerenciado. O AuraDB Free tem 200 mil nós, 400 mil relações e 1 GB, uma instância por conta, pausa depois de 72 horas sem consulta e é apagado depois de 30 dias pausado; tratar como banco de teste. Para ter ideia: os 200 BOs do corpus viram 339 nós e 314 relações (só a parte da polícia, sem RIF, caso e extrato). Depois: AuraDB pago ou Neo4j em Docker num private service do Render com disco (pago). Restrições e índices criados por um script versionado (`api/esquema.cypher`). |
 | Arquivos | Cloudflare R2 (ou S3) | O arquivo original enviado (inclusive o extrato que o banco mandou), para refazer a leitura. R2 guarda arquivo, não é banco. |
-| Login | Auth.js (tem adaptador para Neo4j), na tela; a API confere o token | Acesso por caso. |
+| Login | Auth.js (`@auth/neo4j-adapter`), na tela; a API confere o token | Acesso por caso. As restrições compostas que o adaptador sugere são só do Enterprise: aqui, restrições simples de unicidade em `api/esquema.cypher`. |
 | Segredos | Variáveis de ambiente da Vercel e do Render | A chave da Anthropic fica só na API. A chave do juiz fica só no simulado do juiz, nunca na plataforma. |
 
 **Limites do plano grátis do Render a lembrar:** o web service dorme depois de 15 minutos sem acesso (o primeiro acesso demora), tem 750 horas por mês e perde os arquivos locais a cada deploy. Por isso nada pode ficar em disco na API.
@@ -87,7 +87,7 @@ No começo, as redes são recalculadas inteiras a cada lote (o `montar_redes` é
 
 **O extrato entra no grafo como qualquer outra entrada.** A plataforma não guarda nem lacra extrato: ela só tem o que o banco mandou depois da ordem do juiz. O caminho é: o agente redige o pedido ao juiz (com os trechos dos BOs e o RIF), o investigador revisa e envia, o juiz simulado decide (pode tirar contas ou encurtar o período) e assina, e o banco simulado manda o extrato. O investigador envia esse arquivo como um `:Envio` ligado ao `:PedidoJudicial`, e os lançamentos entram como `(:Conta)-[:PAGOU]->(:Conta)`, com `sigiloso: true` e `origem: <id do pedido judicial>`. Antes de gravar, o código confere que a decisão existe e a assinatura vale, e que o extrato só traz as contas e o período deferidos; o que vier a mais é marcado e mostrado, não entra. A partir daí, o caminho do dinheiro até a conta central é uma consulta Cypher como qualquer outra.
 
-**Proteção dentro do grafo:** o Neo4j Community não tem permissão por nó ou relação. Ninguém fala com o Neo4j direto: só a API, que filtra o que é `:Sigiloso` ou `sigiloso: true` pelo acesso do usuário ao caso.
+**Proteção dentro do grafo:** nem o Neo4j Community nem o AuraDB Free têm permissão por nó ou relação (o controle fino é só do Enterprise, do AuraDB Business Critical e do VDC). Ninguém fala com o Neo4j direto: só a API, que filtra o que é `:Sigiloso` ou `sigiloso: true` pelo acesso do usuário ao caso. O agente passa pelo mesmo filtro: as consultas dele recebem o caso e só devolvem o sigiloso desse caso, e nunca o de outro.
 
 ## A investigação
 
@@ -105,7 +105,7 @@ triagem → rede confirmada → RIF pedido → RIF recebido → pedido ao juiz �
 
 ## O agente
 
-Hoje: só lê, seis ferramentas fixas sobre o grafo, uma consulta e um relatório (`rastro/policia/agente.py`). Depois:
+Hoje: só lê, seis ferramentas fixas sobre o grafo, uma consulta e um relatório (`rastro/policia/agente.py`). As consultas dele (`rastro/policia/consultas.py`) tiram todo `:Sigiloso` e toda aresta do RIF, então ele nunca vê o RIF, nem de quem tem acesso ao caso. Depois:
 
 | Capacidade | O que faz | O que o código confere |
 |---|---|---|
@@ -131,12 +131,12 @@ O que não muda: **a IA propõe e o código confere**. A IA nunca junta redes, n
 |---|---|---|
 | 1 | `api/` com FastAPI, conexão com o Neo4j e o esquema (restrições e índices); carga do corpus sintético | `pytest` passa com um Neo4j local (Docker) e a carga põe os 200 BOs no grafo |
 | 2 | o motor lê e grava no grafo (leituras, identificadores, ligações, redes), no lugar de `saidas/`; o Neo4j deixa de ser opcional | as redes do grafo são as mesmas da esteira atual, e o placar continua igual |
-| 3 | rotas de leitura (BOs, redes, busca) e a fila de trabalhos | um lote enviado pela API é lido em segundo plano, com progresso |
+| 3 | rotas de leitura (BOs, redes, busca) e a fila de trabalhos | um lote enviado pela API é lido em segundo plano, com progresso, e um lote interrompido no meio (processo morto) termina quando a API sobe de novo |
 | 4 | `app/` com Next.js: Triagem, Rede e Consulta, lendo a API; deploy na Vercel e no Render | link de prévia por PR funcionando |
 | 5 | Entrada em formato genérico (CSV, JSON, planilha, texto), com o mapa de colunas | um CSV com colunas de nomes diferentes entra sem mudar código |
 | 6 | Caso: estados, linha do tempo, notas, avisos | o fluxo do caso vai da triagem ao relatório |
 | 7 | `simulado/` (COAF, juiz e banco como serviços à parte); RIF e pedido ao juiz como etapas do caso; o extrato recebido entra no grafo, conferido contra a decisão; o log no grafo | a jornada inteira da demo roda na tela nova |
-| 8 | agente no caso (perguntas, rascunhos, próximo passo) | cada resposta tem fonte, e o que não tem é descartado |
+| 8 | agente no caso (perguntas, rascunhos, próximo passo) | cada resposta tem fonte, e o que não tem é descartado; o agente vê o RIF e o extrato do caso aberto e nada sigiloso de outro caso |
 | 9 | login e acesso por caso; tirar o Streamlit | quem não tem acesso ao caso não vê o caso nem o RIF |
 
 ## A decidir
