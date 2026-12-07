@@ -1,5 +1,7 @@
 # Escopo de hoje: o que vamos construir
 
+> **Registro do hackathon (28/11/2026).** Para onde o projeto vai depois dele está em `docs/ARQUITETURA.md`; quando os dois discordarem, vale a arquitetura.
+
 > Sugestão do Nícolas para o time, 28/11/2026, manhã. **Nada aqui está fechado até o time aprovar.** Os pontos a alinhar estão no fim.
 
 > ⚠️ **Mudança de 28/11/2026: o RIF substitui o hub cego.** A ponte entre o banco e a polícia deixa de ser o PSI e passa a ser o canal que a lei já prevê: banco → comunicação ao COAF → pedido da polícia pelo SEI-C → RIF. Na demo, o COAF e o SEI-C são simulados. Detalhe no **Bloco 5**; a pesquisa jurídica com as fontes está em `docs/RIF.md`. O que muda para cada um:
