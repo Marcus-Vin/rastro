@@ -342,6 +342,9 @@ def hash_evento(ev: dict) -> str:
 
 
 def verificar_cadeia(eventos: list[dict]) -> dict:
+    f = _funcao("rastro.hub.log", "verificar_eventos")
+    if f:
+        return f(eventos)
     anterior = None
     for ev in eventos:
         if anterior is not None and ev["hash_anterior"] != anterior:
@@ -358,9 +361,15 @@ def _log_local() -> list[dict]:
     return st.session_state["_log"]
 
 
-def registrar(ator: str, acao: str, detalhe: str) -> dict:
+# O cofre do P3 registra sozinho a assinatura, a abertura e a recusa; a tela não repete.
+DO_COFRE = {("juiz", "pedido_assinado"), ("cofre", "cofre_aberto"), ("cofre", "recusa")}
+
+
+def registrar(ator: str, acao: str, detalhe: str) -> dict | None:
     f = _funcao("rastro.hub.log", "registrar")
     if f:
+        if (ator, acao) in DO_COFRE and _funcao("rastro.hub.cofre", "abrir"):
+            return None
         return f(ator, acao, detalhe)
     eventos = _log_local()
     ev = {"seq": len(eventos) + 1, "em": agora(), "ator": ator, "acao": acao, "detalhe": detalhe,
