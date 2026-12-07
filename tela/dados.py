@@ -70,6 +70,10 @@ def bos() -> list[dict]:
     do_banco = banco_grafo.bos()
     if do_banco:
         return do_banco
+    return bos_dos_arquivos()
+
+
+def bos_dos_arquivos() -> list[dict]:
     return _ler_jsonl((DADOS if modo() == "real" else EXEMPLO) / "bos.jsonl")
 
 
@@ -87,6 +91,10 @@ def extracao_policia() -> dict[str, dict]:
     do_banco = banco_grafo.leituras()
     if do_banco:
         return do_banco
+    return leituras_dos_arquivos()
+
+
+def leituras_dos_arquivos() -> dict[str, dict]:
     return {i["id"]: i for i in _ler_json(_base() / "policia_extracao.json", {"itens": []})["itens"]}
 
 

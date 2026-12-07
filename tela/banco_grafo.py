@@ -2,6 +2,7 @@
 
 Só vale no modo real e com NEO4J_URI definido (no `.env` ou no ambiente). Sem ele, com o banco fora
 do ar ou com o banco ainda sem os BOs, a tela segue pelos arquivos: a demo não depende de Docker.
+A cada abertura a tela regrava no banco o que os arquivos têm (`sincronizar`) e só então consulta.
 `FONTE` guarda de onde veio cada coisa, para a barra lateral mostrar.
 """
 
@@ -35,6 +36,24 @@ def _consultar(funcao: str, *argumentos):
     except Exception as erro:  # noqa: BLE001 - o banco é opcional: a tela não para por causa dele
         FONTE["aviso"] = f"Neo4j indisponível ({type(erro).__name__}); a tela usou os arquivos"
         return None
+
+
+def sincronizar() -> None:
+    """Leva ao banco o que os arquivos têm agora, para a esteira rodada de novo ou o corpus trocado não ficarem velhos lá.
+
+    Os BOs escritos na tela não estão nos arquivos e seguem no banco como estavam.
+    """
+    _consultar("gravar_conteudo", dados.bos_dos_arquivos(), list(dados.leituras_dos_arquivos().values()))
+
+
+def ids() -> set[str]:
+    """Os ids dos BOs que o banco já tem, para um BO escrito na tela não tomar o id de outro."""
+    return {bo["id"] for bo in _consultar("ler_bos") or []}
+
+
+def guardar_bo(bo: dict) -> None:
+    """Grava o BO escrito na tela antes da leitura: se a leitura falhar, ele volta para a fila na próxima abertura."""
+    _consultar("gravar_conteudo", [bo], [])
 
 
 def bos() -> list[dict] | None:

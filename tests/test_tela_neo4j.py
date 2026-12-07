@@ -76,3 +76,38 @@ def test_banco_fora_do_ar_na_montagem_vale_a_memoria(banco):
     banco.update(gravar_conteudo=RuntimeError("fora do ar"))
     assert banco_grafo.montagem(BOS, ITENS, GRUPOS, TRAVAS) == (GRUPOS, TRAVAS)
     assert banco_grafo.FONTE["redes"] == "memória"
+
+
+def test_a_abertura_regrava_no_banco_o_que_os_arquivos_tem(banco):
+    banco_grafo.sincronizar()
+    (funcao, (bos, itens)), = banco["chamadas"]
+    assert funcao == "gravar_conteudo" and len(bos) == 200
+    assert itens == list(dados.leituras_dos_arquivos().values())
+
+
+def test_bo_escrito_na_tela_nao_toma_id_que_o_banco_ja_tem_e_e_guardado_na_hora(banco, monkeypatch):
+    from types import SimpleNamespace
+
+    from tela import estado
+
+    sessao = SimpleNamespace(bos={"BO-0001": BOS[0]}, lote=[])
+    monkeypatch.setattr(estado.st, "session_state", sessao)
+    banco.update(ler_bos=[{**BOS[0], "id": "BO-N001"}, {**BOS[0], "id": "BO-N003"}])
+    assert estado.novo_bo("relato novo", "") == "BO-N004"
+    assert banco["chamadas"][-1] == ("gravar_conteudo", ([sessao.bos["BO-N004"]], []))
+
+
+def test_bo_escrito_na_tela_sem_leitura_volta_para_a_fila_ao_reabrir(banco, monkeypatch):
+    from tela import estado, motor
+
+    class Sessao(dict):
+        __getattr__ = dict.get
+        __setattr__ = dict.__setitem__
+
+    sessao = Sessao()
+    monkeypatch.setattr(estado.st, "session_state", sessao)
+    monkeypatch.setattr(motor, "montar_redes", lambda itens, bos=None: ([], []))
+    banco.update(ler_bos=BOS + [{**BOS[0], "id": "BO-N001"}, {**BOS[0], "id": "BO-N002"}],
+                 ler_leituras=[ITENS[0], {"id": "BO-N002", "dados": []}])
+    estado.iniciar()
+    assert sessao.lote == ["BO-0001", "BO-N001"] and set(sessao.lidos) == {"BO-N002"}  # o BO-0001 é do lote do dia

@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import streamlit as st
 
-from tela import dados, motor
+from tela import banco_grafo, dados, motor
 
 ANA = "BO-0001"
 
@@ -13,9 +13,12 @@ def iniciar():
     ss = st.session_state
     if ss.get("iniciado"):
         return
+    banco_grafo.sincronizar()
     todos = {b["id"]: b for b in dados.bos()}
-    lote = [i for i in dados.lote_novo() if i in todos]
     extracao = dados.extracao_policia()
+    lote = [i for i in dados.lote_novo() if i in todos]
+    # BO escrito na tela e guardado no Neo4j sem leitura (a leitura falhou): volta para a fila.
+    lote += [i for i in todos if i.startswith("BO-N") and i not in extracao]
     ss.bos = todos
     ss.lote = lote
     ss.lidos = {i: extracao[i] for i in todos if i in extracao and i not in lote}
@@ -114,11 +117,15 @@ def processar_lote(ao_vivo: bool, escrever):
 
 def novo_bo(texto: str, delegacia: str) -> str:
     ss = st.session_state
-    n = sum(1 for i in ss.bos if i.startswith("BO-N")) + 1
+    usados = set(ss.bos) | banco_grafo.ids()
+    n = sum(1 for i in usados if i.startswith("BO-N")) + 1
+    while f"BO-N{n:03d}" in usados:
+        n += 1
     bid = f"BO-N{n:03d}"
     ss.bos[bid] = {"id": bid, "delegacia": delegacia or "Plantão", "registrado_em": motor.agora()[:10],
                    "texto": texto, "anexos": []}
     ss.lote.append(bid)
+    banco_grafo.guardar_bo(ss.bos[bid])
     return bid
 
 
