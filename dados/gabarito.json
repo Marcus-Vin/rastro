@@ -1470,6 +1470,24 @@
    ],
    "nao_pode_juntar": true,
    "nota": "Conta antiga, muitos pagadores, repasse lento e 1 contestação de desacordo comercial: não é suspeita."
+  },
+  {
+   "tipo": "homonimo",
+   "itens": [
+    "BO-0193",
+    "BO-0168"
+   ],
+   "nao_pode_juntar": true,
+   "nota": "DANIELA LIMA: DANIELA SOUZA LIMA (Banco Aurora, CPF ***.267.381-**) e DANIELA MELO LIMA (Banco Serra, CPF ***.193.411-**). Homônimo do sorteio, não planejado: não juntar pelo nome."
+  },
+  {
+   "tipo": "homonimo",
+   "itens": [
+    "MED-0001",
+    "MED-0036"
+   ],
+   "nao_pode_juntar": true,
+   "nota": "MARIANA MONTEIRO: MARIANA PINTO MONTEIRO (Banco Litoral, CPF ***.720.670-**) e MARIANA FREITAS MONTEIRO (Banco Serra, CPF ***.710.137-**). Homônimo do sorteio, não planejado: não juntar pelo nome."
   }
  ],
  "contas_honestas": [

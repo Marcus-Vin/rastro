@@ -43,7 +43,7 @@ Só o placar enxerga os dois lados, e só para medir. No produto, ninguém enxer
 
 ## O que cada métrica mede
 
-- **Acerto:** dos pares de casos que o sistema juntou, quantos estão mesmo na mesma rede. Mede se ele inventa ligação.
+- **Acerto:** dos pares de casos que o sistema juntou, quantos estão mesmo na mesma rede. Mede se ele inventa ligação. O BO e a contestação da mesma vítima solta ficam de fora: juntar os dois é certo (é a mesma pessoa), mas não é uma rede.
 - **Alcance:** dos pares que existem no gabarito (BOs **e** contestações), quantos o sistema juntou. Mede quanto da rede ele enxerga. A polícia sozinha não vê as contestações, e o banco sozinho não vê os BOs. Por isso o alcance sobe quando os dois lados se cruzam.
 - **Fusões erradas:** quantas vezes o sistema caiu numa armadilha, por exemplo juntando um homônimo honesto, ligando casos por um texto padrão de delegacia ou apontando um comerciante honesto como suspeito. **Tem que ser zero:** uma ligação errada põe um inocente num pedido ao juiz.
 - **Precisão das contas:** das contas apontadas como suspeitas, quantas são mesmo de uma rede.
@@ -72,7 +72,22 @@ No `placar.json`, além de `fracao_em_redes`, `bos_em_redes`, `bos_ano` e `siste
 | telefone de central de marketplace | não usar para ligar |
 | comerciante honesto com muitos pagadores | não marcar como suspeito |
 
+## O que a auditoria confere
+
+`python -m placar.auditoria` sai com código 1 se houver FALHA. Além do formato, da cobertura do gabarito, da conta central só no extrato, dos RIFs prontos e do vocabulário, ela confere:
+
+| Seção | O que confere |
+|---|---|
+| Justiça do gabarito | nenhuma chave ou conta do golpista em dois grupos; nome de recebedor repetido entre grupos só com armadilha de homônimo; juntar o BO e a contestação da mesma vítima solta não conta como erro |
+| Armadilhas | cada uma das 8 existe de fato: a chave a 1 dígito da chave da rede, o vizinho de outro titular e outro banco, as frases do roteiro em redes com contas diferentes, o 0800 e o telefone da vítima, o telefone genérico em 3 ou mais grupos, o comerciante antigo com muitos pagadores e repasse lento |
+| Sinais da conta | cada sinal em todos os limiares: FALHA se separa perfeitamente as laranjas das honestas, ALERTA se o F1 passa de 0,9 |
+| Teto | o máximo que a polícia, o banco e a polícia + RIF conseguem lendo o texto sem erro, calculado pelo próprio placar |
+| Coerência | BO e contestação da mesma vítima (E2E, valor, hora e conta), comprovante e extrato, formato das contas, dos CPFs e das chaves |
+| Saídas | os `saidas/grupos_*.json` só citam itens e contas do corpus que o placar lê |
+
+O `tests/test_corpus.py` repete as checagens que já passam (coerência, armadilhas, colisões de chave e conta) e confere que `dados/` é o que o gerador produz hoje.
+
 ## Perguntas do júri
 
 - **"É só um prompt?"** O placar compara o pipeline com a busca exata e com um prompt único no modelo mais forte. A diferença está nas fusões erradas: o pipeline confere cada trecho e aplica as travas.
-- **"Vocês inventaram os dados?"** Dado real é sigiloso. Montamos um teste difícil, com gabarito e armadilhas, e a auditoria mostra que ele não entrega a resposta: nenhum sinal sozinho separa as contas laranja das honestas.
+- **"Vocês inventaram os dados?"** Dado real é sigiloso. Montamos um teste difícil, com gabarito e armadilhas, e a auditoria mostra que ele não entrega a resposta: ela testa cada sinal da conta em todos os limiares, e o melhor sozinho fica em F1 0,87, sem separar as contas laranja das outras.

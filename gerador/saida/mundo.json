@@ -438,7 +438,7 @@
    "papel": "solto",
    "rede": null,
    "pagadores_distintos_30d": 1,
-   "repasse_mediano_min": 38.0,
+   "repasse_mediano_min": 8.0,
    "saldo_atual": 0.0,
    "notificacoes_recebidas": 0,
    "marcacoes_fraude": 0
@@ -509,11 +509,13 @@
    ],
    "papel": "solto",
    "rede": null,
+   "notificacoes_antigas": 4,
+   "marcacoes_antigas": 2,
    "pagadores_distintos_30d": 0,
    "repasse_mediano_min": 71.0,
    "saldo_atual": 0.0,
-   "notificacoes_recebidas": 1,
-   "marcacoes_fraude": 1
+   "notificacoes_recebidas": 5,
+   "marcacoes_fraude": 3
   },
   "LIT-0029-0843559-6": {
    "conta_id": "LIT-0029-0843559-6",
@@ -708,7 +710,7 @@
    "papel": "solto",
    "rede": null,
    "pagadores_distintos_30d": 1,
-   "repasse_mediano_min": 84.0,
+   "repasse_mediano_min": 9.0,
    "saldo_atual": 0.0,
    "notificacoes_recebidas": 0,
    "marcacoes_fraude": 0
@@ -744,7 +746,7 @@
    "papel": "solto",
    "rede": null,
    "pagadores_distintos_30d": 1,
-   "repasse_mediano_min": 221.0,
+   "repasse_mediano_min": 3.0,
    "saldo_atual": 87.0,
    "notificacoes_recebidas": 0,
    "marcacoes_fraude": 0
@@ -779,10 +781,12 @@
    ],
    "papel": "solto",
    "rede": null,
+   "notificacoes_antigas": 1,
+   "marcacoes_antigas": 0,
    "pagadores_distintos_30d": 0,
    "repasse_mediano_min": 131.0,
    "saldo_atual": 30.0,
-   "notificacoes_recebidas": 1,
+   "notificacoes_recebidas": 2,
    "marcacoes_fraude": 0
   },
   "LIT-0018-0827162-8": {
@@ -816,7 +820,7 @@
    "papel": "solto",
    "rede": null,
    "pagadores_distintos_30d": 0,
-   "repasse_mediano_min": 161.0,
+   "repasse_mediano_min": 7.0,
    "saldo_atual": 0.0,
    "notificacoes_recebidas": 0,
    "marcacoes_fraude": 0
@@ -959,11 +963,13 @@
    ],
    "papel": "solto",
    "rede": null,
+   "notificacoes_antigas": 2,
+   "marcacoes_antigas": 1,
    "pagadores_distintos_30d": 1,
    "repasse_mediano_min": 189.0,
    "saldo_atual": 71.0,
-   "notificacoes_recebidas": 0,
-   "marcacoes_fraude": 0
+   "notificacoes_recebidas": 2,
+   "marcacoes_fraude": 1
   },
   "SER-0017-0359738-9": {
    "conta_id": "SER-0017-0359738-9",
@@ -1211,10 +1217,12 @@
    ],
    "papel": "solto",
    "rede": null,
+   "notificacoes_antigas": 4,
+   "marcacoes_antigas": 0,
    "pagadores_distintos_30d": 0,
    "repasse_mediano_min": 216.0,
    "saldo_atual": 41.0,
-   "notificacoes_recebidas": 0,
+   "notificacoes_recebidas": 4,
    "marcacoes_fraude": 0
   },
   "LIT-0013-0865946-8": {
@@ -1337,11 +1345,13 @@
    ],
    "papel": "solto",
    "rede": null,
+   "notificacoes_antigas": 4,
+   "marcacoes_antigas": 1,
    "pagadores_distintos_30d": 1,
    "repasse_mediano_min": 46.0,
    "saldo_atual": 197.0,
-   "notificacoes_recebidas": 1,
-   "marcacoes_fraude": 0
+   "notificacoes_recebidas": 5,
+   "marcacoes_fraude": 1
   },
   "AUR-0003-0506965-6": {
    "conta_id": "AUR-0003-0506965-6",
@@ -1517,11 +1527,13 @@
    ],
    "papel": "solto",
    "rede": null,
+   "notificacoes_antigas": 2,
+   "marcacoes_antigas": 2,
    "pagadores_distintos_30d": 1,
    "repasse_mediano_min": 146.0,
    "saldo_atual": 16.5,
-   "notificacoes_recebidas": 1,
-   "marcacoes_fraude": 1
+   "notificacoes_recebidas": 3,
+   "marcacoes_fraude": 3
   },
   "LIT-0003-0800479-8": {
    "conta_id": "LIT-0003-0800479-8",
@@ -1535,10 +1547,12 @@
    ],
    "papel": "solto",
    "rede": null,
+   "notificacoes_antigas": 1,
+   "marcacoes_antigas": 0,
    "pagadores_distintos_30d": 1,
    "repasse_mediano_min": 55.0,
    "saldo_atual": 209.0,
-   "notificacoes_recebidas": 1,
+   "notificacoes_recebidas": 2,
    "marcacoes_fraude": 0
   },
   "LIT-0002-0197280-1": {
@@ -1589,11 +1603,13 @@
    ],
    "papel": "solto",
    "rede": null,
+   "notificacoes_antigas": 4,
+   "marcacoes_antigas": 2,
    "pagadores_distintos_30d": 0,
    "repasse_mediano_min": 65.0,
    "saldo_atual": 0.0,
-   "notificacoes_recebidas": 1,
-   "marcacoes_fraude": 1
+   "notificacoes_recebidas": 5,
+   "marcacoes_fraude": 3
   },
   "SER-0005-0890838-5": {
    "conta_id": "SER-0005-0890838-5",
@@ -1697,10 +1713,12 @@
    ],
    "papel": "solto",
    "rede": null,
+   "notificacoes_antigas": 4,
+   "marcacoes_antigas": 0,
    "pagadores_distintos_30d": 0,
    "repasse_mediano_min": 74.0,
    "saldo_atual": 0.0,
-   "notificacoes_recebidas": 1,
+   "notificacoes_recebidas": 5,
    "marcacoes_fraude": 1
   },
   "SER-0026-0955502-7": {
@@ -1715,11 +1733,13 @@
    ],
    "papel": "solto",
    "rede": null,
+   "notificacoes_antigas": 4,
+   "marcacoes_antigas": 1,
    "pagadores_distintos_30d": 0,
    "repasse_mediano_min": 150.0,
    "saldo_atual": 7.59,
-   "notificacoes_recebidas": 1,
-   "marcacoes_fraude": 0
+   "notificacoes_recebidas": 5,
+   "marcacoes_fraude": 1
   },
   "SER-0026-0845323-1": {
    "conta_id": "SER-0026-0845323-1",
@@ -1896,7 +1916,7 @@
    "papel": "solto",
    "rede": null,
    "pagadores_distintos_30d": 0,
-   "repasse_mediano_min": 28.0,
+   "repasse_mediano_min": 8.0,
    "saldo_atual": 36.5,
    "notificacoes_recebidas": 0,
    "marcacoes_fraude": 0
@@ -2183,10 +2203,12 @@
    ],
    "papel": "solto",
    "rede": null,
+   "notificacoes_antigas": 4,
+   "marcacoes_antigas": 0,
    "pagadores_distintos_30d": 0,
-   "repasse_mediano_min": 101.0,
+   "repasse_mediano_min": 8.0,
    "saldo_atual": 0.0,
-   "notificacoes_recebidas": 0,
+   "notificacoes_recebidas": 4,
    "marcacoes_fraude": 0
   },
   "SER-0012-0568579-9": {

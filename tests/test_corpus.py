@@ -302,6 +302,58 @@ def test_sem_banco_real_nem_palavra_proibida(corpus):
     assert {c["banco"] for c in corpus["contas"]} <= nomes
 
 
+def falhas_da_auditoria(secao, pasta: Path) -> list[str]:
+    from placar.auditoria import Relatorio, carregar
+
+    r = Relatorio()
+    secao(r, carregar(pasta))
+    return [msg for nivel, msg in r.linhas if nivel == "FALHA"]
+
+
+def test_coerencia_entre_arquivos(corpus):
+    """BO e contestação da mesma vítima, comprovante e extrato, e o formato das contas e das chaves."""
+    from placar.auditoria import auditar_coerencia
+
+    assert falhas_da_auditoria(auditar_coerencia, corpus["pasta"]) == []
+
+
+def test_armadilhas_existem_no_texto_e_nos_sinais(corpus):
+    from placar.auditoria import auditar_armadilhas
+
+    assert falhas_da_auditoria(auditar_armadilhas, corpus["pasta"]) == []
+
+
+def test_nenhuma_chave_ou_conta_do_golpista_em_dois_grupos(corpus):
+    from placar.auditoria import carregar, colisoes, ids_do_golpista
+
+    c = carregar(corpus["pasta"])
+    assert colisoes(c, {i: ids_do_golpista(c, i) for i in c.por_id}) == []
+
+
+def test_dados_batem_com_o_gerador(tmp_path, monkeypatch):
+    """dados/, as fichas e as contestações sem texto são o que o gerador produz hoje: nada editado à mão."""
+    from gerador import montar, mundo
+
+    if not (RAIZ / "dados" / "bos.jsonl").exists():
+        pytest.skip("corpus ainda não montado")
+    m = mundo.Mundo().montar()
+    for f in mundo.fichas(m):
+        assert json.loads((mundo.FICHAS / f"{f['id']}.json").read_text(encoding="utf-8")) == f, f["id"]
+    mundo.escrever_jsonl(tmp_path / "contestacoes_sem_texto.jsonl", mundo.contestacoes_sem_texto(m))
+    assert (tmp_path / "contestacoes_sem_texto.jsonl").read_text(encoding="utf-8") == \
+        montar.SEM_TEXTO.read_text(encoding="utf-8")
+    mundo.escrever_jsonl(tmp_path / "contas.jsonl", mundo.contas_publicas(m))
+    mundo.escrever_jsonl(tmp_path / "extratos.jsonl", mundo.extratos(m))
+    mundo.escrever_json(tmp_path / "gabarito.json", mundo.gabarito(m))
+    mundo.escrever_json(tmp_path / "lote_novo.json", m.lote)
+    mundo.escrever_jsonl(tmp_path / "coaf_comunicacoes.jsonl", mundo.comunicacoes_coaf(m))
+    monkeypatch.setattr(montar, "DADOS", tmp_path)
+    assert montar.montar(), "o montar recusou algum texto"
+    for nome in ("contas.jsonl", "extratos.jsonl", "gabarito.json", "lote_novo.json", "coaf_comunicacoes.jsonl",
+                 "bos.jsonl", "contestacoes.jsonl"):
+        assert (tmp_path / nome).read_text(encoding="utf-8") == (RAIZ / "dados" / nome).read_text(encoding="utf-8"), nome
+
+
 def test_textos_trazem_as_formas_da_ficha():
     from gerador.montar import FICHAS, problemas
 
