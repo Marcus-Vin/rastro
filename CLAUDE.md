@@ -1,6 +1,6 @@
 # Rastro: instruções para o agente
 
-O Rastro lê BOs de golpe e contestações do MED. A polícia liga os BOs em redes e, com a rede montada, pede o RIF ao COAF (simulado), que devolve o que os bancos já tinham comunicado. O extrato só sai com a assinatura do juiz. Os dados são 100% sintéticos.
+O Rastro lê BOs de golpe e contestações do MED. A polícia liga os BOs em redes e, com a rede montada, pede o RIF ao COAF (simulado), que devolve o que os bancos já tinham comunicado. O extrato só sai do banco com a ordem do juiz; a polícia nunca fala direto com o banco. Os dados são 100% sintéticos.
 
 O projeto nasceu no Hack IA Brasil 2026. **O hackathon acabou, e as regras dele não valem mais** (dono por bloco, congelamento das 14h, acordo do time para mexer em arquivo compartilhado). O que foi feito no dia está no `ESCOPO.md`; para onde o projeto vai está no `docs/ARQUITETURA.md`. **Leia a arquitetura antes de escrever código.** Quando os dois discordarem, vale a arquitetura.
 
@@ -23,7 +23,7 @@ O projeto nasceu no Hack IA Brasil 2026. **O hackathon acabou, e as regras dele 
 ## Dados
 
 - **O motor nunca lê `dados/gabarito.json`.** Só o `placar/` lê. Se o motor for ajustado olhando a resposta, o placar perde o valor.
-- **`dados/extratos.jsonl` (e o extrato lacrado no R2) é a zona vermelha.** Só o código do cofre lê, e só ele grava no grafo os lançamentos das contas autorizadas.
+- **`dados/extratos.jsonl` é a zona vermelha:** é o que o banco simulado guarda. Só o banco simulado lê. A plataforma nunca lê esse arquivo; ela só recebe o extrato que o banco simulado manda depois da ordem do juiz.
 - `saidas/` da raiz não é versionada (só `saidas/exemplo/`). Não commite saída gerada localmente.
 - **`cache/ia/`**: uma pasta por tarefa, arquivos com nome por hash. Não apague a pasta inteira nem o cache de outra tarefa.
 
