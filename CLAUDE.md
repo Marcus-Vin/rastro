@@ -23,7 +23,7 @@ O projeto nasceu no Hack IA Brasil 2026. **O hackathon acabou, e as regras dele 
 ## Dados
 
 - **O motor nunca lê `dados/gabarito.json`.** Só o `placar/` lê. Se o motor for ajustado olhando a resposta, o placar perde o valor.
-- **`dados/extratos.jsonl` (e, no banco, a tabela de extratos) é a zona vermelha.** Só o código do cofre lê.
+- **`dados/extratos.jsonl` (e o extrato lacrado no R2) é a zona vermelha.** Só o código do cofre lê, e só ele grava no grafo os lançamentos das contas autorizadas.
 - `saidas/` da raiz não é versionada (só `saidas/exemplo/`). Não commite saída gerada localmente.
 - **`cache/ia/`**: uma pasta por tarefa, arquivos com nome por hash. Não apague a pasta inteira nem o cache de outra tarefa.
 
@@ -33,7 +33,7 @@ O projeto nasceu no Hack IA Brasil 2026. **O hackathon acabou, e as regras dele 
 - Para testar, chame a API com 1 a 3 entradas antes de rodar todas. No máximo `max_workers=8`; baixe para 4 se o erro 429 se repetir.
 - **A chave fica só no `.env` (local) ou nas variáveis de ambiente do serviço.** Nunca em código, log, saída, commit ou cache. Antes de cada commit, confira se nada parecido com `sk-ant-` entrou no diff.
 - As chaves do "juiz" ficam em `segredos/`, fora do Git.
-- **Neo4j** é opcional, só para visualizar e consultar. Sem `NEO4J_URI`, tudo roda sem Docker. O `tests/test_grafo.py` regrava o banco apontado: nunca rode contra o Neo4j de outra pessoa.
+- **Neo4j** vai ser o único banco (ver `docs/ARQUITETURA.md`); até a etapa 2 entrar, ainda é opcional, e sem `NEO4J_URI` tudo roda sem Docker. O `tests/test_grafo.py` regrava o banco apontado: nunca rode contra o Neo4j de outra pessoa.
 
 ## Regras do código
 

@@ -5,7 +5,7 @@
 ## O objetivo
 
 1. **Entrada em qualquer formato:** o investigador sobe CSV, JSON, JSONL, planilha, PDF/TXT ou cola um relato, e o Rastro transforma no formato do `rastro/comum/modelos.py`.
-2. **Banco de dados no lugar de `dados/` e `saidas/`:** tudo o que o app lê e produz fica no Postgres. No começo, os dados continuam sintéticos (carregados do corpus atual).
+2. **O grafo como banco, no lugar de `dados/` e `saidas/`:** tudo o que o app lê e produz fica no Neo4j, porque o que o Rastro quer é relacionar os dados. No começo, os dados continuam sintéticos (carregados do corpus atual).
 3. **Uma investigação de verdade:** o caso é o centro da tela, com estado, linha do tempo, notas e responsáveis.
 4. **Um agente que ajuda dentro do caso**, sem decidir por ninguém.
 5. **Uma aplicação web** no lugar do Streamlit.
@@ -16,11 +16,10 @@
 |---|---|---|
 | Tela | **Next.js**, na **Vercel** | Deploy pelo GitHub: um link de prévia por PR e produção a cada merge na `main`. |
 | API | **FastAPI**, num web service do **Render** | Fina: valida, chama `rastro/` e devolve. O motor continua em Python. |
-| Trabalhos longos | Fila numa tabela do Postgres, processada pela própria API (thread) no começo | Ler um lote leva minutos. No plano grátis do Render não há background worker; quando houver plano pago, o mesmo código roda num worker separado. |
-| Banco | **Render Postgres**, plano grátis por enquanto | **O banco grátis expira em 30 dias** (14 dias de carência) e tem 1 GB. Tratar como banco de teste até subir de plano. Migrações com **Alembic**; só Postgres padrão, para poder trocar de lugar com `pg_dump`/`pg_restore`. |
-| Arquivos enviados | Cloudflare R2 (ou S3) | O arquivo original fica guardado, para refazer a leitura. |
-| Login | Auth.js, na tela; a API confere o token | Acesso por caso. |
-| Grafo | Neo4j opcional, só para visualizar | O Postgres é a fonte da verdade. |
+| Trabalhos longos | Fila como nós `:Trabalho` no Neo4j, processada pela própria API (thread) no começo | Ler um lote leva minutos. No plano grátis do Render não há background worker; quando houver plano pago, o mesmo código roda num worker separado. |
+| Banco | **Neo4j**, o único banco: no **AuraDB Free** (nuvem da Neo4j) por enquanto | O Render não tem Neo4j gerenciado. O AuraDB Free tem limite de nós e relações e pausa sem uso (conferir as condições atuais); tratar como banco de teste. Depois: AuraDB pago ou Neo4j em Docker num private service do Render com disco (pago). Restrições e índices criados por um script versionado (`api/esquema.cypher`). |
+| Arquivos | Cloudflare R2 (ou S3) | O arquivo original enviado, para refazer a leitura, e os extratos ainda lacrados (cifrados). R2 guarda arquivo, não é banco. |
+| Login | Auth.js (tem adaptador para Neo4j), na tela; a API confere o token | Acesso por caso. |
 | Segredos | Variáveis de ambiente da Vercel e do Render | A chave da Anthropic e a chave do juiz ficam só na API. |
 
 **Limites do plano grátis do Render a lembrar:** o web service dorme depois de 15 minutos sem acesso (o primeiro acesso demora), tem 750 horas por mês e perde os arquivos locais a cada deploy. Por isso nada pode ficar em disco na API.
@@ -29,9 +28,9 @@
 
 ```
 rastro/        o motor (leitura, normalização, redes, RIF, cofre, agente): continua igual
-api/           FastAPI: rotas, acesso ao banco (SQLAlchemy), fila de trabalhos, Alembic
+api/           FastAPI: rotas, acesso ao Neo4j, fila de trabalhos, esquema (restrições e índices)
 app/           Next.js: as telas
-dados/         corpus sintético: vira a carga inicial do banco
+dados/         corpus sintético: vira a carga inicial do grafo
 placar/        a medição contra o gabarito (continua fora do app)
 ```
 
@@ -43,35 +42,49 @@ O `web/` (página de abertura) entra no `app/`. O Streamlit (`app.py`, `tela/`) 
 arquivo ou texto
   → entrada: detecta o formato, propõe o mapa de colunas (a IA sugere, o investigador confirma)
   → valida no formato de modelos.py (BO, Contestacao, Conta) e mostra o que foi recusado e por quê
-  → grava (sem duplicar: o mesmo conteúdo enviado duas vezes vira o mesmo registro)
+  → grava no grafo como (:Envio) e (:BO) (sem duplicar: o mesmo conteúdo enviado duas vezes vira o mesmo nó)
   → fila: ler_bo de cada BO novo (IA + conferência dos trechos)
-  → identificadores e ligações contra o que já está no banco
+  → identificadores e ligações contra o que já está no grafo
   → redes recalculadas (montar_redes), com as travas
   → aviso no caso, se o BO novo entrou numa rede que já tem caso
 ```
 
 No começo, as redes são recalculadas inteiras a cada lote (o `montar_redes` é rápido para alguns milhares de BOs). Ligação incremental só se ficar lento.
 
-## O banco de dados (primeira versão)
+## O grafo (primeira versão)
 
-**Por que Postgres, se a entrada não tem formato fixo:** o que é bagunçado é só a entrada, e ela fica como veio numa coluna `JSONB` (com índice GIN) e no arquivo original no R2; campo novo não pede migração. O que o motor produz tem forma fixa (identificadores, trechos, ligações, redes, casos, pedidos, log), e o trabalho central do Rastro é cruzar por identificador, que é o forte das tabelas e dos joins. De quebra: transação para o cofre e o log encadeado, busca de texto em português nos relatos e `pgvector` para os relatos parecidos do agente.
+**Por que só o Neo4j:** o que o Rastro quer é relacionar os dados (BO com chave, chave com conta, conta com RIF, conta com conta pelo extrato), e é isso que o grafo faz. O dado bruto não precisa de outro banco: ele entra como um nó `:Envio`, com o registro original em texto (o Neo4j não guarda JSON aninhado como propriedade, e o bruto só serve para refazer a leitura), e o arquivo original fica no R2.
 
-| Tabela | O que guarda |
+**Quem decide as ligações continua sendo o código** (`ler_bo`, `normalizar` e `redes.py`). O grafo guarda o resultado; ele não liga nada sozinho. O que já existe em `rastro/policia/grafo.py` e `grafo_rif.py` (ingestão por `MERGE`) é a base.
+
+| Nó | O que guarda |
 |---|---|
-| `envios` | cada arquivo ou texto enviado: quem, quando, formato, mapa de colunas, resultado da validação; o registro bruto fica em `bruto` (`JSONB`), como veio |
-| `bos`, `contestacoes`, `contas`, `comunicacoes_coaf` | os dados de entrada, no formato de `modelos.py` |
-| `leituras` | o resultado de `ler_bo` por BO: cada dado, trecho, aceito ou recusado e o motivo |
-| `identificadores` | `chave:...`, `conta:...`, telefone e E2E padronizados, com o BO de onde vieram |
-| `ligacoes`, `travas`, `redes` | o que o `montar_redes` devolve, com a versão do cálculo |
-| `casos` | o caso: rede de origem, estado, responsáveis, prioridade |
-| `eventos_caso` | a linha do tempo: notas, mudanças de estado, BO novo na rede, documentos |
-| `pedidos_rif`, `rifs` | o pedido ao COAF simulado e o que voltou (sigiloso, cada abertura vai para o log) |
-| `pedidos_judiciais` | as contas pedidas, a fundamentação, a assinatura Ed25519 |
-| `extratos` | zona vermelha: só o código do cofre lê, só das contas autorizadas |
-| `log` | o log encadeado por hash (quem viu e fez o quê) |
-| `trabalhos` | a fila: tipo, estado, progresso, erro |
-| `conversas_agente` | as conversas do agente por caso |
-| `usuarios`, `acessos` | quem pode ver qual caso |
+| `:Envio` | cada arquivo ou texto enviado: quem, quando, formato, mapa de colunas, resultado da validação e o registro bruto |
+| `:BO`, `:Contestacao` | os dados de entrada, no formato de `modelos.py` |
+| `:Identificador` (e `:Conta`) | `chave:...`, `conta:...`, telefone e E2E padronizados |
+| `:Rede` | a rede que o `montar_redes` montou, com a versão do cálculo |
+| `:Pessoa`, `:RIF`, `:ComunicacaoCOAF` | o que veio do COAF simulado (rótulo `:Sigiloso`, como hoje) |
+| `:Caso`, `:Evento` | a investigação e a linha do tempo dela |
+| `:PedidoRIF`, `:PedidoJudicial` | os pedidos, a fundamentação e a assinatura Ed25519 |
+| `:Registro` | o log encadeado por hash (cada registro aponta o anterior) |
+| `:Trabalho`, `:Conversa` | a fila de trabalhos e as conversas do agente por caso |
+| `:Usuario` | quem pode ver qual caso |
+
+| Relação | Entre |
+|---|---|
+| `VEIO_DE` | `(:BO)` → `(:Envio)` |
+| `CITA {trecho, fonte, comprovado}` | `(:BO)` → `(:Identificador)` |
+| `LIGADO {tipo, motivo, trechos}`, `TRAVA {tipo, motivo}` | `(:BO)` → `(:BO)` |
+| `EM` | `(:BO)` → `(:Rede)` |
+| `INVESTIGA` | `(:Caso)` → `(:Rede)` |
+| `TEM` | `(:Caso)` → `(:Evento)`, `(:PedidoRIF)`, `(:PedidoJudicial)` |
+| `SOBRE`, `ENVOLVE`, `CONTRAPARTE`... | o RIF e o que ele aponta (como em `grafo_rif.py`) |
+| `PAGOU {valor, em, e2e, sigiloso, origem}` | `(:Conta)` → `(:Conta)`, só depois do cofre (abaixo) |
+| `ACESSA` | `(:Usuario)` → `(:Caso)` |
+
+**O extrato entra no grafo, mas só quando o cofre abre.** Antes da assinatura do juiz, o extrato fica lacrado fora do grafo (no R2, cifrado), como está no banco de verdade: nenhuma consulta e nenhum agente chega nele. Quando o pedido assinado abre o cofre, o código do cofre pega **só as contas autorizadas** e grava os lançamentos no grafo como `(:Conta)-[:PAGOU]->(:Conta)`, com `sigiloso: true` e `origem: <id do pedido judicial>`, e a abertura vai para o log. A partir daí, o caminho do dinheiro até a conta central é uma consulta Cypher como qualquer outra.
+
+**Proteção dentro do grafo:** o Neo4j Community não tem permissão por nó ou relação. Ninguém fala com o Neo4j direto: só a API, que filtra o que é `:Sigiloso` ou `sigiloso: true` pelo acesso do usuário ao caso.
 
 ## A investigação
 
@@ -113,19 +126,19 @@ O que não muda: **a IA propõe e o código confere**. A IA nunca junta redes, n
 
 | # | O que entra | Pronto quando |
 |---|---|---|
-| 1 | `api/` com FastAPI, SQLAlchemy, Alembic e a primeira migração; carga do corpus sintético | `pytest` passa com um Postgres local (Docker) e a carga põe os 200 BOs no banco |
-| 2 | o motor lê e grava no banco (leituras, identificadores, ligações, redes), no lugar de `saidas/` | as redes do banco são as mesmas da esteira atual, e o placar continua igual |
+| 1 | `api/` com FastAPI, conexão com o Neo4j e o esquema (restrições e índices); carga do corpus sintético | `pytest` passa com um Neo4j local (Docker) e a carga põe os 200 BOs no grafo |
+| 2 | o motor lê e grava no grafo (leituras, identificadores, ligações, redes), no lugar de `saidas/`; o Neo4j deixa de ser opcional | as redes do grafo são as mesmas da esteira atual, e o placar continua igual |
 | 3 | rotas de leitura (BOs, redes, busca) e a fila de trabalhos | um lote enviado pela API é lido em segundo plano, com progresso |
 | 4 | `app/` com Next.js: Triagem, Rede e Consulta, lendo a API; deploy na Vercel e no Render | link de prévia por PR funcionando |
 | 5 | Entrada em formato genérico (CSV, JSON, planilha, texto), com o mapa de colunas | um CSV com colunas de nomes diferentes entra sem mudar código |
 | 6 | Caso: estados, linha do tempo, notas, avisos | o fluxo do caso vai da triagem ao relatório |
-| 7 | RIF, pedido ao juiz e cofre como etapas do caso, com o log no banco | a jornada inteira da demo roda na tela nova |
+| 7 | RIF, pedido ao juiz e cofre como etapas do caso; o extrato autorizado entra no grafo; o log no grafo | a jornada inteira da demo roda na tela nova |
 | 8 | agente no caso (perguntas, rascunhos, próximo passo) | cada resposta tem fonte, e o que não tem é descartado |
 | 9 | login e acesso por caso; tirar o Streamlit | quem não tem acesso ao caso não vê o caso nem o RIF |
 
 ## A decidir
 
-- Nome dos serviços e região do Render (a API e o Postgres na mesma região).
-- Quando sair do plano grátis do Render (antes de pôr qualquer dado que não possa ser perdido).
+- Nome dos serviços e região (a API no Render e o AuraDB na mesma região, se possível).
+- Quando sair do AuraDB Free (antes de pôr qualquer dado que não possa ser perdido).
 - R2 ou S3 para os arquivos.
-- Se o Neo4j continua (só visualização) ou sai.
+- Se o log encadeado fica no grafo ou num arquivo só de acréscimo no R2.
