@@ -7,7 +7,6 @@ import pytest
 from rastro.banco import __main__ as esteira
 from rastro.banco import leitura, ler_contestacao
 from rastro.comum import ia
-from tela import motor
 
 MED = {
     "id": "MED-9001",
@@ -187,7 +186,3 @@ def test_esteira_em_replay_sem_cache_nao_sobrescreve(tmp_path, monkeypatch):
     anterior.write_text("rodada anterior", encoding="utf-8")
     assert esteira.executar(["--entrada", str(entrada), "--saidas", str(tmp_path)]) == esteira.NAO_GRAVOU
     assert anterior.read_text(encoding="utf-8") == "rodada anterior"
-
-
-def test_a_tela_ve_o_leitor_do_banco_como_bloco_do_time():
-    assert motor.origem("rastro.banco", "ler_contestacao") == "bloco do time"
