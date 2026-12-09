@@ -269,6 +269,19 @@ def conta(texto: str) -> str | None:
     return _conta_id(codigo, numero_agencia, corpo, digito)
 
 
+def conta_sem_banco(texto: str) -> str | None:
+    """`<agência 4>-<conta 7>-<dígito>` de uma conta escrita sem o banco.
+
+    `agência 5, conta 496881-9` -> `0005-0496881-9`. Com um banco no texto, None
+    (aí vale `conta`). Não é identificador: só serve para achar a conta completa.
+    """
+    if _bancos_citados(_sem_acento(re.sub("[\u2010-\u2015\u2212]", "-", texto))):
+        return None
+    codigo = next(iter(BANCOS))
+    completa = conta(f"{BANCOS[codigo]['nome']} {texto}")
+    return completa.split("-", 1)[1] if completa else None
+
+
 def conta_termina_no_digito(texto: str) -> bool:
     """O texto acaba no dígito da conta, escrito à parte do número.
 

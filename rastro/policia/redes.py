@@ -101,6 +101,8 @@ class _BO:
         self.id = bo_id
         self.valores: dict[str, dict[str, dict]] = {}
         self._comprovados: set[tuple[str, str]] = set()
+        # Contas que o BO trouxe sem o banco, completadas pela conta de outro BO.
+        self.completadas: set[str] = set()
         # Todo telefone e e-mail lido no BO, de qualquer papel: só para a regra dos 15%.
         self.citados: dict[str, set[str]] = {}
 
@@ -128,7 +130,7 @@ class _BO:
 
     @property
     def bancos(self) -> set[str]:
-        return set(self.de("banco")) | {conta.split("-", 1)[0] for conta in self.de("conta")}
+        return set(self.de("banco")) | {conta.split("-", 1)[0] for conta in self.de("conta") if conta not in self.completadas}
 
 
 def _ler_itens(itens: list[dict]) -> dict[str, _BO]:
@@ -143,7 +145,33 @@ def _ler_itens(itens: list[dict]) -> dict[str, _BO]:
             if not dado.get("aceito") or dado.get("papel") != "golpista":
                 continue
             bo.acrescentar(dado)
+    _completar_contas_sem_banco(itens, bos)
     return dict(sorted(bos.items()))
+
+
+def _completar_contas_sem_banco(itens: list[dict], bos: dict[str, _BO]) -> None:
+    """A conta lida sem o banco ganha o banco da única conta completa com a mesma agência, número e dígito.
+
+    Com contas de bancos diferentes, ou de um banco que o BO não cita, ela fica de fora.
+    """
+    completas: dict[str, set[str]] = {}
+    for bo in bos.values():
+        for conta in bo.de("conta"):
+            completas.setdefault(conta.split("-", 1)[1], set()).add(conta)
+    for item in itens:
+        bo = bos[item["id"]]
+        for dado in item.get("dados") or []:
+            if dado.get("campo") != "conta" or dado.get("papel") != "golpista" or not dado.get("sem_banco"):
+                continue
+            candidatas = completas.get(dado["sem_banco"], set())
+            if len(candidatas) != 1:
+                continue
+            (conta,) = candidatas
+            if bo.de("banco") and conta.split("-", 1)[0] not in bo.de("banco"):
+                continue
+            if conta not in bo.de("conta"):
+                bo.acrescentar({**dado, "padronizado": conta, "aceito": True, "comprovado": False})
+                bo.completadas.add(conta)
 
 
 def _cpf(valor: str) -> str:
@@ -277,6 +305,8 @@ def _ligar_certas(c: _Calculo, genericos: dict[tuple[str, str], str]) -> None:
         # ligação comprovada por duas que não são.
         for a, b in map(sorted, combinations(sorted(campo_de, key=lambda bo_id: (not comprovado[bo_id], bo_id)), 2)):
             motivo = _motivo_certa(campo_de[a], campo_de[b], valor)
+            if any(valor in c.bos[x].completadas for x in (a, b) if campo_de[x] == "conta"):
+                motivo += " (o banco veio de outro BO)"
             c.mesmo_dado.add((a, b))
             campo_do_aviso = "chave_pix" if espaco == 0 else campo_de[a]
             if _cpf_diferente(c.bos[a], c.bos[b]) and all(valor in c.bos[x].de(campo_do_aviso) for x in (a, b)):
@@ -302,9 +332,14 @@ def _ligar_provaveis(c: _Calculo) -> None:
     for campo in ("chave_pix", "conta"):
         rotulo = "chave" if campo == "chave_pix" else "conta"
         donos: dict[str, list[str]] = {}
+        # Com as contas completadas: o BO que traz as duas já junta os dois lados.
+        quem_traz: dict[str, set[str]] = {}
         for bo in c.bos.values():
             for valor in bo.de(campo):
-                donos.setdefault(valor, []).append(bo.id)
+                quem_traz.setdefault(valor, set()).add(bo.id)
+                # O banco completado por outro BO não serve de prova para a ligação provável.
+                if valor not in bo.completadas:
+                    donos.setdefault(valor, []).append(bo.id)
         for v, w in combinations(sorted(donos), 2):
             if not _a_um_digito(v, w):
                 continue
@@ -339,7 +374,7 @@ def _ligar_provaveis(c: _Calculo) -> None:
                                 bo_a.comprovado(valor_a, campo) and bo_b.comprovado(valor_b, campo))
             # Um BO que traz as duas (relato com erro de digitação e comprovante certo)
             # já junta os dois lados por ligação certa: não há vizinho a avisar.
-            if ligou or set(donos[v]) & set(donos[w]):
+            if ligou or quem_traz[v] & quem_traz[w]:
                 continue
             # Vizinho: um aviso por BO do lado com menos BOs, para não encher a tela.
             lado = donos[v] if len(donos[v]) <= len(donos[w]) else donos[w]
