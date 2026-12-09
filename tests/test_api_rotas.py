@@ -276,3 +276,12 @@ def test_bo_sigiloso_nao_sai_em_nenhuma_rota(com_redes, driver):
     assert "BO-0001" not in [b["bo"] for b in com_redes.get("/busca", params={"q": "chave1@exemplo.com"}).json()["bos"]]
     assert "BO-0001" not in [b["bo"] for b in com_redes.get("/busca", params={"q": "123.451"}).json()["cpf"]["bos"]]
     assert sorted(r["bos"] for r in com_redes.get("/redes").json()) == [2, 3]
+
+
+@COM_NEO4J
+def test_busca_acha_bo_com_id_de_outro_formato(driver):
+    with TestClient(app) as cliente:
+        criado = cliente.post("/lotes", json={"bos": [{**_bo(1), "id": "bo-2026-07"}]}).json()
+        _esperar(cliente, criado["id"])
+        resultado = cliente.get("/busca", params={"q": " bo-2026-07 "}).json()
+    assert resultado["tipo"] == "bo" and resultado["bos"][0]["bo"] == "bo-2026-07"
