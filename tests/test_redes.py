@@ -612,3 +612,10 @@ def test_conta_sem_banco_nao_escolhe_entre_bancos_diferentes_pelo_banco_do_bo():
     r = montar_redes([bo(1, dado("conta", "AUR-0005-0496881-9")), bo(2, dado("conta", "SER-0005-0496881-9")),
                       bo(3, sem_banco("0005-0496881-9"), dado("banco", "SER"))])
     assert grupos(r) == []
+
+
+def test_banco_completado_nao_sustenta_ligacao_provavel():
+    r = montar_redes([bo(1, dado("conta", "AUR-0005-0496881-9")),
+                      bo(2, sem_banco("0005-0496881-9"), dado("nome", "MARCOS SILVA LIMA")),
+                      bo(3, dado("conta", "AUR-0005-0496881-8"), dado("nome", "MARCOS SILVA LIMA"))])
+    assert grupos(r) == [["BO-0001", "BO-0002"]]

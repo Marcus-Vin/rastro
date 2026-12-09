@@ -130,7 +130,7 @@ class _BO:
 
     @property
     def bancos(self) -> set[str]:
-        return set(self.de("banco")) | {conta.split("-", 1)[0] for conta in self.de("conta")}
+        return set(self.de("banco")) | {conta.split("-", 1)[0] for conta in self.de("conta") if conta not in self.completadas}
 
 
 def _ler_itens(itens: list[dict]) -> dict[str, _BO]:
@@ -334,7 +334,9 @@ def _ligar_provaveis(c: _Calculo) -> None:
         donos: dict[str, list[str]] = {}
         for bo in c.bos.values():
             for valor in bo.de(campo):
-                donos.setdefault(valor, []).append(bo.id)
+                # O banco completado por outro BO não serve de prova para a ligação provável.
+                if valor not in bo.completadas:
+                    donos.setdefault(valor, []).append(bo.id)
         for v, w in combinations(sorted(donos), 2):
             if not _a_um_digito(v, w):
                 continue
