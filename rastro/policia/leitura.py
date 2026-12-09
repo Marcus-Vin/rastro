@@ -50,6 +50,7 @@ class DadoConferido(Dado):
     comprovado: bool = False
     comprovado_por: str | None = None  # "comprovante_pix" ou "conversa"
     identificador: str | None = None  # só chave_pix e conta aceitas
+    sem_banco: str | None = None  # só conta recusada sem o banco: `<agência>-<conta>-<dígito>`
     aproximada: bool | None = None  # só data_hora
 
 
@@ -137,6 +138,11 @@ def _conferir(dado: Dado, bo: dict, bancos: dict[str, set[str]] | None = None) -
     padronizado = normalizar.normalizar(dado.campo, dado.valor_original)
     if padronizado is None and dado.campo == "conta":
         padronizado = _conta_com_banco_de_fora(dado, bancos or {})
+    if padronizado is None and dado.campo == "conta":
+        conferido.sem_banco = normalizar.conta_sem_banco(dado.valor_original)
+        if conferido.sem_banco:
+            conferido.motivo = "conta sem o banco"
+            return conferido
     if padronizado is None:
         conferido.motivo = "formato inválido"
         return conferido
@@ -182,7 +188,7 @@ def _fora_do_formato(bruto) -> dict | None:
 
 def _em_dict(dado: DadoConferido) -> dict:
     saida = dado.model_dump(mode="json")
-    for opcional in ("identificador", "aproximada"):
+    for opcional in ("identificador", "aproximada", "sem_banco"):
         if saida[opcional] is None:
             del saida[opcional]
     return saida
@@ -195,7 +201,8 @@ def ler_bo(bo: dict, forcar_ao_vivo: bool = False) -> dict:
     comprovado, comprovado_por}]}`. `comprovado` diz se o dado aceito também está num
     anexo do BO (`comprovado_por`: `comprovante_pix` ou `conversa`); o que só está no
     relato fica aceito e sem comprovação. Dado aceito de chave_pix ou conta traz também
-    `identificador`; data_hora traz `aproximada`. Recusa da IA vira `dados` vazio,
+    `identificador`; data_hora traz `aproximada`; conta recusada por vir sem o banco
+    traz `sem_banco` (`<agência>-<conta>-<dígito>`), que as redes completam. Recusa da IA vira `dados` vazio,
     com `aviso` e `recusa=True`. Replay sem cache levanta `ia.CacheAusente`.
     """
     anexos = bo.get("anexos") or []

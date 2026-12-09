@@ -565,3 +565,44 @@ def test_duas_chaves_no_mesmo_bo_juntam_quem_tem_cada_uma():
     assert grupos(r) == [["BO-0001", "BO-0002", "BO-0003"]]
     assert all(l["a"] != l["b"] and l["tipo"] == "certa" for l in _ligacoes(r))
     assert r["travas"] == []
+
+
+def sem_banco(parcial, trecho=None):
+    return {"campo": "conta", "valor_original": parcial, "papel": "golpista", "fonte": "texto",
+            "trecho": trecho or f"conta {parcial}", "padronizado": "", "aceito": False,
+            "motivo": "conta sem o banco", "sem_banco": parcial}
+
+
+def test_conta_sem_banco_liga_pela_unica_conta_completa_igual():
+    r = montar_redes([bo(1, dado("conta", "AUR-0005-0496881-9")), bo(2, sem_banco("0005-0496881-9"))])
+    assert grupos(r) == [["BO-0001", "BO-0002"]]
+    (ligacao,) = _ligacoes(r)
+    assert ligacao["tipo"] == "certa"
+    assert ligacao["motivo"] == "mesma conta AUR-0005-0496881-9 (o banco veio de outro BO)"
+    assert r["ids"] == {"G-1": ["conta:AUR-0005-0496881-9"]}
+
+
+def test_conta_sem_banco_nao_liga_com_contas_de_bancos_diferentes():
+    r = montar_redes([bo(1, dado("conta", "AUR-0005-0496881-9")), bo(2, dado("conta", "SER-0005-0496881-9")),
+                      bo(3, sem_banco("0005-0496881-9"))])
+    assert grupos(r) == []
+
+
+def test_conta_sem_banco_nao_liga_com_banco_que_o_bo_nao_cita():
+    r = montar_redes([bo(1, dado("conta", "AUR-0005-0496881-9")),
+                      bo(2, sem_banco("0005-0496881-9"), dado("banco", "SER"))])
+    assert grupos(r) == []
+    r = montar_redes([bo(1, dado("conta", "AUR-0005-0496881-9")),
+                      bo(2, sem_banco("0005-0496881-9"), dado("banco", "AUR"))])
+    assert grupos(r) == [["BO-0001", "BO-0002"]]
+
+
+def test_contas_sem_banco_nao_ligam_entre_si_sem_a_conta_completa():
+    r = montar_redes([bo(1, sem_banco("0005-0496881-9")), bo(2, sem_banco("0005-0496881-9"))])
+    assert grupos(r) == []
+
+
+def test_conta_sem_banco_de_vitima_nao_liga():
+    vitima = {**sem_banco("0005-0496881-9"), "papel": "vitima"}
+    r = montar_redes([bo(1, dado("conta", "AUR-0005-0496881-9")), bo(2, vitima)])
+    assert grupos(r) == []

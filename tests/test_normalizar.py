@@ -404,3 +404,19 @@ def test_chave_pix_com_rotulo_no_valor(texto, esperado):
 def test_chave_pix_cpf_com_zero_na_frente(texto):
     """Issue #59: as três formas do mesmo CPF dão o mesmo identificador."""
     assert n.chave_pix(texto) == "01234567890"
+
+
+@pytest.mark.parametrize(
+    "texto, esperado",
+    [
+        ("agência 5, conta 496881-9", "0005-0496881-9"),
+        ("agência 0026 conta 0401506-3", "0026-0401506-3"),
+        ("ag 3 conta 421497-2", "0003-0421497-2"),
+        ("banco aurora ag 1 cc 45123-9", None),
+        ("AUR-0001-0045123-9", None),
+        ("237878-2", None),
+        ("conta 161436-9", None),
+    ],
+)
+def test_conta_sem_banco(texto, esperado):
+    assert n.conta_sem_banco(texto) == esperado

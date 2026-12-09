@@ -580,7 +580,8 @@ def test_conta_sem_banco_usa_o_unico_banco_do_golpista_na_mesma_fonte(ia_falsa):
 def test_conta_sem_banco_nenhum_fica_recusada(ia_falsa):
     bo = {"id": "BO-9009", "texto": "depositou 890 reais na ag 11 conta 161436-9."}
     (item,) = ler(ia_falsa, dado("conta", "ag 11 conta 161436-9", "na ag 11 conta 161436-9"), bo=bo)
-    assert (item["aceito"], item["motivo"]) == (False, "formato inválido")
+    assert (item["aceito"], item["motivo"], item.get("identificador")) == (False, "conta sem o banco", None)
+    assert item["sem_banco"] == "0011-0161436-9"
 
 
 def test_conta_sem_banco_nao_usa_banco_da_vitima_nem_banco_em_duvida(ia_falsa):
