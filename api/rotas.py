@@ -148,7 +148,7 @@ def _ids_procurados(texto: str) -> list[tuple[str, str]]:
     return saida
 
 
-_PARECE_BO = re.compile(r"BO-", re.IGNORECASE)
+_PARECE_BO = re.compile(r"BO-[\w-]+", re.IGNORECASE)  # sem "@" nem ".": e-mail que começa com "bo-" é chave
 
 
 def _cpf_do_meio(texto: str) -> str | None:
@@ -181,7 +181,7 @@ def buscar(request: Request, q: str = Query(..., min_length=1, max_length=200)) 
     # o id do BO vem de quem enviou o lote: vale como está ou em maiúsculas
     linhas = _rodar(request, consultas.REDE_DOS_BOS, bos=sorted({texto, texto.upper()}))
     achados = [{"bo": l["bo"], "rede": l["rede"]} for l in linhas]
-    if _PARECE_BO.match(texto):  # "BO-..." não é chave, conta nem CPF: os dígitos dele não viram CPF do meio
+    if _PARECE_BO.fullmatch(texto):  # "BO-..." não é chave, conta nem CPF: os dígitos dele não viram CPF do meio
         return {"q": q, "tipo": "bo", "bos": achados}
 
     procurados = _ids_procurados(texto)
