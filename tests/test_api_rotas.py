@@ -305,3 +305,14 @@ def test_busca_por_id_de_bo_sem_prefixo_mostra_o_bo_e_os_identificadores(driver)
     assert resultado["tipo"] == "identificador"
     assert resultado["bo"] == [{"bo": "83991234567", "rede": resultado["bo"][0]["rede"]}]
     assert resultado["procurados"]
+
+
+@COM_NEO4J
+def test_busca_por_email_que_comeca_com_bo_procura_a_chave(driver):
+    bo = {**_bo(1), "texto": "Paguei no pix bo-pagamentos@exemplo.com e o golpista sumiu."}
+    with TestClient(app) as cliente:
+        criado = cliente.post("/lotes", json={"bos": [bo]}).json()
+        _esperar(cliente, criado["id"])
+        resultado = cliente.get("/busca", params={"q": "bo-pagamentos@exemplo.com"}).json()
+    assert resultado["tipo"] == "identificador"
+    assert {"tipo": "chave", "id": "chave:bo-pagamentos@exemplo.com"} in resultado["procurados"]
