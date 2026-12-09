@@ -10,7 +10,7 @@ python -m placar.prompt_unico # concorrente "prompt único" (replay; ao vivo só
 python -m placar.auditoria    # confere se o corpus não está fácil demais nem vazando a resposta
 ```
 
-Os dados vêm de `RASTRO_DADOS`, ou de `dados/` se o corpus existir, ou de `dados/exemplo/`. O placar lê os `saidas/grupos_*.json` que existirem (e `saidas/rifs.json`, se houver) e grava `saidas/placar.json`.
+Os dados vêm de `RASTRO_DADOS`, ou de `dados/` se o corpus existir, ou de `dados/exemplo/`. O placar lê os `saidas/grupos_*.json` que existirem (e `saidas/rifs.json`, se houver) e grava `saidas/placar.json`. Com `NEO4J_URI`, as redes da polícia vêm do grafo, gravadas por `python -m rastro.policia`.
 
 ## Os sistemas comparados
 
@@ -23,7 +23,7 @@ Os dados vêm de `RASTRO_DADOS`, ou de `dados/` se o corpus existir, ou de `dado
 | `cruzado` | **polícia + RIF**: as redes da polícia unidas pelo que o RIF do COAF devolve. **É o número que prova a tese** (o nome `cruzado` ficou no JSON para não quebrar código) |
 
 O `cruzado` é montado pelo próprio placar:
-- cada rede da polícia vira um pedido de RIF com os identificadores dela como alvos: os de `saidas/policia_ids.json` (`chave:...` e `conta:...`), mais as contas do grupo. Sem esse arquivo, só as contas;
+- cada rede da polícia vira um pedido de RIF com os identificadores dela como alvos: os gravados no grafo pela esteira (ou, sem `NEO4J_URI`, os de `saidas/policia_ids.json`), `chave:...` e `conta:...`, mais as contas do grupo. Sem eles, só as contas;
 - uma comunicação bate com o pedido pela conta (`conta:`) ou por uma das chaves Pix da conta (`chave:` contra as `chaves_pix` da comunicação), sempre por igualdade depois de padronizar: chave a 1 dígito não bate, porque o COAF não faz busca aproximada;
 - o RIF traz as contas comunicadas ao COAF e as contrapartes delas (ex.: a conta central que recebe de várias laranjas), e essas contas passam a valer como contas da rede que pediu, mesmo que ela só tivesse a chave;
 - redes da polícia que caem no mesmo RIF, ou em RIFs com uma conta em comum, viram uma rede só;

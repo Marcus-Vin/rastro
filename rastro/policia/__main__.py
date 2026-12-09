@@ -1,13 +1,13 @@
 """Esteira do Rastro Polícia: `python -m rastro.policia`.
 
-Lê os BOs, chama `ler_bo` em paralelo, monta as redes e grava as saídas do P2
-em `saidas/`. Roda em replay por padrão (RASTRO_MODO); em replay, BO sem cache
-vira falha; as saídas são gravadas com os demais BOs lidos, e ficam intactas
-quando nenhum BO é lido.
+Lê do Neo4j os BOs que ainda não foram lidos, chama `ler_bo` em paralelo,
+grava cada leitura no BO e recalcula as redes com todas as leituras que já
+estão no grafo, para um BO novo ligar nos antigos. Os BOs entram antes, pela
+carga (`python -m api.carga`). Roda em replay por padrão (RASTRO_MODO); em
+replay, BO sem cache vira falha e fica sem leitura até a próxima rodada.
 """
 
 import argparse
-import json
 import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -17,60 +17,15 @@ import rastro.policia
 from rastro.comum.ia import CacheAusente
 
 RAIZ = Path(__file__).resolve().parents[2]
-ENTRADA = RAIZ / "dados" / "bos.jsonl"
-SAIDAS = RAIZ / "saidas"
 MAX_WORKERS = 8
 
-ARQ_EXTRACAO = "policia_extracao.json"
-ARQ_GRUPOS = "grupos_policia.json"
-ARQ_TRAVAS = "policia_travas.json"
-ARQ_IDS = "policia_ids.json"
-
 OK = 0
-COM_FALHA = 1  # saídas gravadas, mas algum BO falhou
-NAO_GRAVOU = 2  # nada foi gravado (entrada ou peça ausente)
+COM_FALHA = 1  # redes gravadas, mas algum BO falhou
+NAO_GRAVOU = 2  # nada foi gravado (grafo fora do ar ou sem BO)
 
 
 class EsteiraParada(Exception):
     """A rodada não tem como continuar; a mensagem vai para o usuário."""
-
-
-def carregar_bos(caminho: Path, limite: int | None = None) -> tuple[list[dict], list[tuple[str, str]]]:
-    """Devolve (BOs na ordem do arquivo, falhas de leitura do arquivo).
-
-    Com `limite`, para depois de N BOs válidos: o que vem depois não é lido.
-    """
-    if not caminho.is_file():
-        raise EsteiraParada(
-            f"entrada não encontrada: {caminho}. Use --entrada <caminho> "
-            "(ex.: rastro/policia/teste/bos.jsonl)."
-        )
-    bos, falhas, vistos = [], [], set()
-    # Só "\n" separa os BOs: o texto de um BO pode trazer U+2028 e outros separadores.
-    for numero, bruta in enumerate(caminho.read_bytes().split(b"\n"), start=1):
-        if limite is not None and len(bos) >= limite:
-            break
-        if not bruta.strip():
-            continue
-        onde = f"linha {numero}"
-        try:
-            bo = json.loads(bruta.decode("utf-8"))
-        except UnicodeDecodeError:
-            falhas.append((onde, "não está em UTF-8"))
-            continue
-        except json.JSONDecodeError as erro:
-            falhas.append((onde, f"JSON inválido: {erro.msg}"))
-            continue
-        if not isinstance(bo, dict) or not isinstance(bo.get("id"), str) or not bo["id"]:
-            falhas.append((onde, "BO sem id"))
-        elif not isinstance(bo.get("texto"), str):
-            falhas.append((bo["id"], "BO sem texto"))
-        elif bo["id"] in vistos:
-            falhas.append((bo["id"], f"id repetido na {onde}"))
-        else:
-            vistos.add(bo["id"])
-            bos.append(bo)
-    return bos, falhas
 
 
 def _funcao(nome: str, arquivo: str):
@@ -111,91 +66,13 @@ def ler_todos(bos: list[dict], max_workers: int = MAX_WORKERS):
     return itens, sem_cache, falhas
 
 
-def montar_saidas(itens: list[dict]) -> dict[str, object]:
-    """O conteúdo de cada arquivo de saída, pelo nome do arquivo."""
-    redes = _funcao("montar_redes", "redes.py")(itens)
-    grupos = redes["grupos"]
-    if not isinstance(grupos, dict):
-        grupos = {"sistema": "policia", "grupos": grupos}
-    # Os identificadores de cada rede são regra de `montar_redes`: a esteira não recalcula.
-    ids = {grupo: sorted(valores) for grupo, valores in redes["ids"].items()}
-    return {
-        ARQ_EXTRACAO: {"itens": itens},
-        ARQ_GRUPOS: grupos,
-        ARQ_TRAVAS: redes["travas"],
-        ARQ_IDS: ids,
-    }
-
-
-class RestauracaoIncompleta(OSError):
-    """A troca falhou e nem todas as saídas voltaram; as cópias que faltam ficam no disco."""
-
-    def __init__(self, causa: OSError, pendentes: list[tuple[Path, Path | None]]):
-        super().__init__(str(causa))
-        self.causa = causa
-        self.pendentes = pendentes
-
-
-def gravar(saidas: dict[str, object], pasta: Path) -> None:
-    """Publica as saídas como um conjunto: ou entram todas, ou ficam as da rodada anterior.
-
-    Grava tudo ao lado e guarda uma cópia das saídas atuais. Se uma troca
-    falhar (ex.: arquivo aberto em outro programa no Windows), as que já
-    tinham sido trocadas voltam para a cópia.
-    """
-    pasta.mkdir(parents=True, exist_ok=True)
-    marca = f"{os.getpid()}"
-    trocas = []  # (provisório, destino, cópia da saída anterior ou None)
-    feitas = []
-    pendentes = []  # (destino, cópia) das saídas que não voltaram
-    try:
-        for nome, conteudo in saidas.items():
-            destino = pasta / nome
-            provisorio = pasta / f"{nome}.{marca}.tmp"
-            trocas.append((provisorio, destino, None))
-            provisorio.write_text(
-                json.dumps(conteudo, ensure_ascii=False, indent=2) + "\n",
-                encoding="utf-8",
-                newline="\n",
-            )
-        for indice, (provisorio, destino, _) in enumerate(trocas):
-            if destino.exists():
-                copia = pasta / f"{destino.name}.{marca}.ant"
-                trocas[indice] = (provisorio, destino, copia)
-                copia.write_bytes(destino.read_bytes())
-        try:
-            for troca in trocas:
-                troca[0].replace(troca[1])
-                feitas.append(troca)
-        except OSError as erro:
-            # Cada volta é tentada por si: uma que falha não impede as outras.
-            for _, destino, copia in reversed(feitas):
-                try:
-                    if copia is None:
-                        destino.unlink(missing_ok=True)
-                    else:
-                        copia.replace(destino)
-                except OSError:
-                    pendentes.append((destino, copia))
-            if pendentes:
-                raise RestauracaoIncompleta(erro, pendentes) from erro
-            raise
-    finally:
-        guardadas = {copia for _, copia in pendentes}
-        for provisorio, _, copia in trocas:
-            provisorio.unlink(missing_ok=True)
-            if copia is not None and copia not in guardadas:
-                copia.unlink(missing_ok=True)
-
-
 def _argumentos(argv):
     parser = argparse.ArgumentParser(
         prog="python -m rastro.policia",
-        description="Lê os BOs, monta as redes e grava as saídas do Rastro Polícia.",
+        description="Lê os BOs do grafo, monta as redes e grava tudo no Neo4j.",
     )
-    parser.add_argument("--entrada", type=Path, default=ENTRADA, help="arquivo .jsonl de BOs (padrão: dados/bos.jsonl)")
-    parser.add_argument("--saidas", type=Path, default=SAIDAS, help="pasta das saídas (padrão: saidas/)")
-    parser.add_argument("--limite", type=int, default=None, metavar="N", help="roda só os N primeiros BOs")
+    parser.add_argument("--limite", type=int, default=None, metavar="N", help="lê só os N primeiros BOs ainda não lidos")
+    parser.add_argument("--reler", action="store_true", help="lê de novo os BOs que já têm leitura")
     parser.add_argument(
         "--workers",
         type=int,
@@ -216,17 +93,35 @@ def _listar(titulo: str, linhas: list[str]) -> None:
         print(f"  - {linha}", file=sys.stderr)
 
 
-def executar(argv=None) -> int:
-    argumentos = _argumentos(argv)
-    bos, falhas = carregar_bos(argumentos.entrada, argumentos.limite)
-    print(f"rastro.policia: {len(bos)} BOs de {argumentos.entrada}, {argumentos.workers} em paralelo", flush=True)
+def _conectar():
+    from dotenv import load_dotenv
 
-    itens, sem_cache, falhas_leitura = ler_todos(bos, argumentos.workers)
-    falhas += falhas_leitura
-    falhas.extend(
-        (bo_id, f"sem resposta gravada: {mensagem}")
-        for bo_id, mensagem in sem_cache
-    )
+    from rastro.policia import grafo
+
+    load_dotenv(RAIZ / ".env")
+    if not os.environ.get("NEO4J_URI", "").strip():
+        raise EsteiraParada("NEO4J_URI não definido: a esteira grava no Neo4j (veja o README).")
+    try:
+        return grafo.conectar()
+    except Exception as erro:
+        raise EsteiraParada(f"Neo4j fora do ar ({type(erro).__name__}: {erro}); nada foi gravado.") from erro
+
+
+def rodar(driver, argumentos) -> int:
+    from rastro.policia import grafo
+
+    bos = grafo.ler_bos(driver)
+    if not bos:
+        raise EsteiraParada("nenhum BO no grafo; carregue antes com `python -m api.carga`.")
+    a_ler = [bo for bo in bos if argumentos.reler or not bo["lido"]]
+    a_ler = [{chave: valor for chave, valor in bo.items() if chave != "lido"} for bo in a_ler]
+    if argumentos.limite is not None:
+        a_ler = a_ler[: argumentos.limite]
+    print(f"rastro.policia: {len(a_ler)} BOs para ler de {len(bos)} no grafo, {argumentos.workers} em paralelo",
+          flush=True)
+
+    itens, sem_cache, falhas = ler_todos(a_ler, argumentos.workers)
+    falhas.extend((bo_id, f"sem resposta gravada: {mensagem}") for bo_id, mensagem in sem_cache)
     if falhas:
         _listar(f"{len(falhas)} BO(s) com falha:", [f"{bo_id}: {motivo}" for bo_id, motivo in falhas])
     if sem_cache:
@@ -234,40 +129,32 @@ def executar(argv=None) -> int:
             "Para gravar a resposta desses BOs, rode com RASTRO_MODO=ao_vivo (peça ao dono do P2).",
             file=sys.stderr,
         )
-    if not itens:
-        raise EsteiraParada("nenhum BO foi lido; nada foi gravado.")
+    grafo.gravar_leituras(driver, itens)
 
+    todas = grafo.ler_leituras(driver)
+    if not todas:
+        raise EsteiraParada("nenhum BO do grafo tem leitura; nada foi gravado.")
     try:
-        saidas = montar_saidas(itens)
+        redes = _funcao("montar_redes", "redes.py")(todas, driver=driver)
     except EsteiraParada:
         raise
     except Exception as erro:
-        raise EsteiraParada(f"montar_redes falhou ({type(erro).__name__}: {erro}); nada foi gravado.") from erro
-    try:
-        gravar(saidas, argumentos.saidas)
-    except RestauracaoIncompleta as erro:
-        linhas = [
-            f"  {destino.name}: " + (f"a anterior está em {copia.name}" if copia else "apagar (não havia anterior)")
-            for destino, copia in erro.pendentes
-        ]
         raise EsteiraParada(
-            f"não foi possível gravar as saídas em {argumentos.saidas} "
-            f"({type(erro.causa).__name__}: {erro.causa}) e nem todas voltaram. "
-            "As saídas estão misturadas; restaure à mão:\n" + "\n".join(linhas)
-        ) from erro
-    except OSError as erro:
-        raise EsteiraParada(
-            f"não foi possível gravar as saídas em {argumentos.saidas} ({type(erro).__name__}: {erro}); "
-            "as saídas anteriores foram mantidas."
+            f"montar_redes falhou ({type(erro).__name__}: {erro}); as redes anteriores foram mantidas."
         ) from erro
 
-    grupos = saidas[ARQ_GRUPOS]["grupos"]
     print(
-        f"rastro.policia: {len(itens)} BOs lidos, {len(grupos)} redes, "
-        f"{len(saidas[ARQ_TRAVAS])} travas, {len(falhas)} falhas; saídas em {argumentos.saidas}",
+        f"rastro.policia: {len(itens)} BOs lidos agora, {len(todas)} no total, {len(redes['grupos']['grupos'])} redes, "
+        f"{len(redes['travas'])} travas, {len(falhas)} falhas; gravado no Neo4j",
         flush=True,
     )
     return COM_FALHA if falhas else OK
+
+
+def executar(argv=None) -> int:
+    argumentos = _argumentos(argv)
+    with _conectar() as driver:
+        return rodar(driver, argumentos)
 
 
 def main(argv=None) -> int:

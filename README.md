@@ -24,14 +24,17 @@ O projeto roda no modo replay: as respostas da IA já estão gravadas em `cache/
 
 Copie `.env.example` para `.env`, preencha `ANTHROPIC_API_KEY` e troque `RASTRO_MODO=ao_vivo`.
 
-## A API (etapa 1 do `docs/ARQUITETURA.md`)
+## A API e o grafo (etapas 1 e 2 do `docs/ARQUITETURA.md`)
 
-Com um Neo4j local (`docker compose --env-file .env -f rastro/policia/docker-compose.neo4j.yml up -d`) e `NEO4J_URI`, `NEO4J_USER` e `NEO4J_PASSWORD` no `.env`:
+O Neo4j é obrigatório. Com um Neo4j local (`docker compose --env-file .env -f rastro/policia/docker-compose.neo4j.yml up -d`) e `NEO4J_URI`, `NEO4J_USER` e `NEO4J_PASSWORD` no `.env`:
 
 ```bash
 python -m api.carga          # põe os 200 BOs de dados/bos.jsonl no grafo; rodar de novo não muda nada
+python -m rastro.policia     # lê os BOs ainda não lidos e grava leituras e redes no grafo (--reler lê todos)
 uvicorn api.app:app --reload # GET /saude: o Neo4j no ar e o esquema (api/esquema.cypher) aplicado
 ```
+
+A esteira da polícia não grava mais em `saidas/`: o placar e a plataforma leem as redes da polícia do grafo.
 
 ## Como o projeto está organizado
 
@@ -67,7 +70,7 @@ Com o ambiente acima instalado, execute na raiz do repositório:
 python rodar.py
 ```
 
-O comando força `RASTRO_MODO=replay`, mesmo que o `.env` indique outro modo. Executa as etapas do motor que já existem (`rastro.policia`, `rastro.banco`, `rastro.coaf`, `rastro.hub` e `placar`), pula as ausentes e abre as duas páginas.
+O comando força `RASTRO_MODO=replay`, mesmo que o `.env` indique outro modo. Executa as etapas do motor que já existem (`api.carga`, `rastro.policia`, `rastro.banco`, `rastro.coaf`, `rastro.hub` e `placar`), pula as ausentes e abre as duas páginas.
 
 Para abrir só as páginas, com as saídas locais:
 
@@ -75,7 +78,7 @@ Para abrir só as páginas, com as saídas locais:
 python rodar.py --so-tela
 ```
 
-Sem as saídas reais, a plataforma abre no **modo exemplo**, indicado na própria tela. Os arquivos ficam em `saidas/exemplo/` e podem ser regenerados com `python -m tela.gerar_exemplo`. Os números do modo exemplo são ilustrativos; para avaliar o resultado, use o placar calculado sobre o corpus sintético.
+Sem leitura da polícia no grafo, a plataforma abre no **modo exemplo**, indicado na própria tela. Os arquivos ficam em `saidas/exemplo/` e podem ser regenerados com `python -m tela.gerar_exemplo`. Os números do modo exemplo são ilustrativos; para avaliar o resultado, use o placar calculado sobre o corpus sintético.
 
 `python rodar.py --ao-vivo` roda as etapas com a chave do `.env`: **chama a API e custa dinheiro**.
 

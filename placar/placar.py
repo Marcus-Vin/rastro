@@ -1,7 +1,9 @@
 """Placar: mede cada sistema contra o gabarito. É o número que prova a tese.
 
 Lê `saidas/grupos_<sistema>.json` (o que houver) e `dados/gabarito.json`,
-monta o sistema `cruzado` e grava `saidas/placar.json`.
+monta o sistema `cruzado` e grava `saidas/placar.json`. Com `NEO4J_URI`, as
+redes da polícia e os identificadores de cada uma vêm do grafo, não de
+`grupos_policia.json` e `policia_ids.json`.
 
 Métricas, por sistema:
 - acerto: dos pares que o sistema juntou, quantos estão na mesma rede no gabarito. O BO e a
@@ -29,11 +31,12 @@ Só o placar enxerga os dois lados, e só para medir. No produto, ninguém enxer
 Uso: python -m placar.placar
 """
 
+import os
 import re
 from itertools import combinations
 from pathlib import Path
 
-from placar.comum import Uniao, gravar_json, ler_json, ler_jsonl, pasta_dados, pasta_saidas
+from placar.comum import RAIZ, Uniao, gravar_json, ler_json, ler_jsonl, pasta_dados, pasta_saidas
 
 try:
     from rastro.comum.normalizar import chave_pix as _chave_pix_comum
@@ -360,7 +363,21 @@ def montar_cruzado(policia: list[dict], banco: list[dict], rifs: list[dict]) -> 
     return grupos
 
 
-def calcular(gabarito: dict, saidas: Path, dados: Path) -> dict:
+def policia_do_grafo() -> dict | None:
+    """As redes da polícia gravadas no Neo4j pela esteira (`ler_montagem`), ou None sem `NEO4J_URI`."""
+    from dotenv import load_dotenv
+
+    load_dotenv(RAIZ / ".env")
+    if not os.environ.get("NEO4J_URI", "").strip():
+        return None
+    from rastro.policia import grafo
+
+    with grafo.conectar() as driver:
+        return grafo.ler_montagem(driver)
+
+
+def calcular(gabarito: dict, saidas: Path, dados: Path, policia: dict | None = None) -> dict:
+    """`policia` é a montagem lida do grafo; sem ela, a polícia vem de `grupos_policia.json`."""
     grupos = {}
     for nome in SISTEMAS:
         if nome == "cruzado":
@@ -368,6 +385,8 @@ def calcular(gabarito: dict, saidas: Path, dados: Path) -> dict:
         lido = ler_json(saidas / f"grupos_{nome}.json")
         if lido is not None:
             grupos[nome] = lido["grupos"]
+    if policia is not None:
+        grupos["policia"] = policia["grupos"]["grupos"]
 
     suspeitas = ler_json(saidas / "banco_suspeitas.json")
     contas_banco = ({c["conta_id"] for c in suspeitas["contas"] if c.get("suspeita")} if suspeitas
@@ -378,7 +397,7 @@ def calcular(gabarito: dict, saidas: Path, dados: Path) -> dict:
         apontadas["banco"] = contas_banco
     rif = None
     if "policia" in grupos:
-        policia_ids = ler_policia_ids(saidas)
+        policia_ids = policia["ids"] if policia is not None else ler_policia_ids(saidas)
         rifs = ler_rifs(saidas)
         fonte = "rifs.json"
         if rifs is None:
@@ -445,7 +464,7 @@ def main() -> dict:
     gabarito = ler_json(dados / "gabarito.json")
     if gabarito is None:
         raise SystemExit(f"Sem gabarito em {dados / 'gabarito.json'}: o placar não tem com o que comparar.")
-    placar = calcular(gabarito, saidas, dados)
+    placar = calcular(gabarito, saidas, dados, policia_do_grafo())
     gravar_json(saidas / "placar.json", placar)
     print(tabela(placar))
     return placar

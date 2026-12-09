@@ -1,15 +1,14 @@
 """Liga os BOs lidos pelo mesmo golpista e monta as redes (ESCOPO, Bloco 2, passos 5 a 7).
 
 Este arquivo é Python puro: decide quem liga com quem e o que fica barrado.
-As redes saem do `networkx`. O banco de grafos (`grafo.py`, Neo4j) é opcional
-e só guarda o resultado, para a visualização e as consultas Cypher.
+As redes saem do `networkx`. O banco de grafos (`grafo.py`, Neo4j) só guarda o
+resultado: a esteira (`python -m rastro.policia`) grava nele, e a tela e as
+consultas Cypher leem dele.
 
 Só entram os dados aceitos e de papel golpista. Dado de vítima, de instituição
 ou recusado na conferência não liga nada.
 """
 
-import logging
-import os
 from itertools import combinations
 from pathlib import Path
 
@@ -22,9 +21,10 @@ from rastro.comum.normalizar import identificador
 
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
-_log = logging.getLogger(__name__)
 
 SISTEMA = "policia"
+# Sobe quando muda uma regra de ligação, de trava ou de rede: vai em cada (:Rede) do grafo.
+VERSAO_REDES = 1
 
 # Telefone ou e-mail em mais de 15% dos BOs é dado genérico e não liga.
 # PONTO ABERTO: o ESCOPO também pede "em BOs de tipos de golpe diferentes", mas
@@ -429,33 +429,30 @@ def _citacoes(bos: dict[str, _BO]) -> list[dict]:
 
 
 def _gravar_no_neo4j(bos: dict[str, _BO], ligacoes: list[dict], travas: list[dict],
-                     redes: dict[str, list[str]]) -> None:
+                     redes: dict[str, list[str]], driver) -> None:
     from rastro.policia import grafo
 
-    with grafo.conectar() as driver:
-        grafo.gravar(driver, sorted(bos), _citacoes(bos), ligacoes, travas, redes)
+    grafo.gravar(driver, sorted(bos), _citacoes(bos), ligacoes, travas, redes, VERSAO_REDES)
 
 
-def montar_redes(itens: list[dict]) -> dict:
+def montar_redes(itens: list[dict], driver=None) -> dict:
     """Liga os BOs lidos por `ler_bo` e monta as redes da polícia.
 
     Devolve `{"grupos": <grupos_policia.json>, "travas": <policia_travas.json>,
     "ids": <policia_ids.json>}`. `ids` é `{"G-1": ["chave:...", "conta:..."]}`,
     os alvos do pedido de RIF de cada rede.
 
-    As redes saem do `networkx`. Com `NEO4J_URI` definido, o resultado também é
-    gravado no Neo4j (sem apagar o grafo); com o banco fora do ar, só sai um
-    aviso no log. O retorno não depende do Neo4j.
+    As redes saem do `networkx`. Só com `driver` o resultado é gravado no Neo4j,
+    e um erro do banco sobe (é o caminho da esteira). Sem `driver`, nada é
+    gravado: a tela e o agente montam redes parciais que não podem substituir as
+    do grafo. O retorno não depende do Neo4j.
     """
     bos = _ler_itens(itens)
     ligacoes, travas = calcular_ligacoes(itens)
 
     redes = nomear_redes(componentes_networkx(sorted(bos), ligacoes))
-    if os.environ.get("NEO4J_URI", "").strip():
-        try:
-            _gravar_no_neo4j(bos, ligacoes, travas, redes)
-        except Exception as erro:  # noqa: BLE001 - a tela não pode parar porque o banco caiu
-            _log.warning("Neo4j indisponível (%s: %s); grafo não gravado.", type(erro).__name__, erro)
+    if driver is not None:
+        _gravar_no_neo4j(bos, ligacoes, travas, redes, driver)
 
     rede_de = {bo_id: grupo_id for grupo_id, itens_da_rede in redes.items() for bo_id in itens_da_rede}
     grupos, ids = [], {}

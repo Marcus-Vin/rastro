@@ -1,6 +1,7 @@
 """Leitura dos arquivos que a plataforma mostra.
 
-Modo "real": lê `saidas/` e `dados/`. Se `saidas/` ainda não existe, `preparar` roda a esteira em replay.
+Modo "real": a leitura e as redes da polícia vêm do Neo4j; o resto, de `saidas/` e `dados/`. Se o grafo
+ainda não tem leitura, `preparar` roda a carga e a esteira em replay.
 Modo "exemplo": lê `saidas/exemplo/` (gerado por `python -m tela.gerar_exemplo`); só com RASTRO_TELA=exemplo
 ou se a esteira falhar.
 A variável RASTRO_TELA=exemplo|real força um dos dois.
@@ -8,6 +9,7 @@ A variável RASTRO_TELA=exemplo|real força um dos dois.
 
 import json
 import os
+from functools import cache
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -16,18 +18,36 @@ EXEMPLO = SAIDAS / "exemplo"
 DADOS = RAIZ / "dados"
 
 
+@cache
+def _policia_do_grafo() -> tuple[list[dict], dict] | None:
+    """(leituras, montagem) gravadas no Neo4j pela esteira, ou None sem banco ou sem leitura."""
+    from dotenv import load_dotenv
+
+    load_dotenv(RAIZ / ".env")
+    if not os.environ.get("NEO4J_URI", "").strip():
+        return None
+    from rastro.policia import grafo
+
+    try:
+        with grafo.conectar() as driver:
+            leituras = grafo.ler_leituras(driver)
+            return (leituras, grafo.ler_montagem(driver)) if leituras else None
+    except Exception:  # noqa: BLE001 - sem o banco, a tela abre no modo exemplo
+        return None
+
+
 def modo() -> str:
     forcado = os.environ.get("RASTRO_TELA", "").strip().lower()
     if forcado in ("exemplo", "real"):
         return forcado
-    return "real" if (SAIDAS / "policia_extracao.json").exists() else "exemplo"
+    return "real" if _policia_do_grafo() else "exemplo"
 
 
 _TENTOU = False
 
 
 def preparar():
-    """Sem `saidas/` e sem RASTRO_TELA, roda a esteira em replay uma vez, para a tela abrir com o corpus real.
+    """Sem leitura no grafo e sem RASTRO_TELA, roda a esteira em replay uma vez, para a tela abrir com o corpus real.
 
     Usa só respostas gravadas (não chama a API). Se a esteira não gravar a leitura da polícia, a tela
     segue no modo exemplo.
@@ -36,13 +56,14 @@ def preparar():
     if _TENTOU or os.environ.get("RASTRO_TELA", "").strip().lower() in ("exemplo", "real"):
         return
     _TENTOU = True
-    if (SAIDAS / "policia_extracao.json").exists():
+    if _policia_do_grafo():
         return
     import rodar
 
     ambiente = {**os.environ, "RASTRO_MODO": "replay", "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
     for modulo in rodar.ETAPAS:
         rodar.executar_etapa(modulo, ambiente)
+    _policia_do_grafo.cache_clear()
 
 
 def _base() -> Path:
@@ -74,8 +95,14 @@ def lote_novo() -> list[str]:
     return _ler_json((DADOS if modo() == "real" else EXEMPLO) / "lote_novo.json", [])
 
 
+def _montagem_policia() -> tuple[list[dict], dict] | None:
+    return _policia_do_grafo() if modo() == "real" else None
+
+
 def extracao_policia() -> dict[str, dict]:
-    return {i["id"]: i for i in _ler_json(_base() / "policia_extracao.json", {"itens": []})["itens"]}
+    do_grafo = _montagem_policia()
+    itens = do_grafo[0] if do_grafo else _ler_json(EXEMPLO / "policia_extracao.json", {"itens": []})["itens"]
+    return {i["id"]: i for i in itens}
 
 
 def extracao_banco() -> dict[str, dict]:
@@ -83,11 +110,13 @@ def extracao_banco() -> dict[str, dict]:
 
 
 def grupos_policia() -> list[dict]:
-    return _ler_json(_base() / "grupos_policia.json", {"grupos": []})["grupos"]
+    do_grafo = _montagem_policia()
+    return do_grafo[1]["grupos"]["grupos"] if do_grafo else _ler_json(EXEMPLO / "grupos_policia.json", {"grupos": []})["grupos"]
 
 
 def travas_policia() -> list[dict]:
-    return _ler_json(_base() / "policia_travas.json", [])
+    do_grafo = _montagem_policia()
+    return do_grafo[1]["travas"] if do_grafo else _ler_json(EXEMPLO / "policia_travas.json", [])
 
 
 def banco_suspeitas() -> list[dict]:

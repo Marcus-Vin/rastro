@@ -33,7 +33,7 @@ O projeto nasceu no Hack IA Brasil 2026. **O hackathon acabou, e as regras dele 
 - Para testar, chame a API com 1 a 3 entradas antes de rodar todas. No máximo `max_workers=8`; baixe para 4 se o erro 429 se repetir.
 - **A chave fica só no `.env` (local) ou nas variáveis de ambiente do serviço.** Nunca em código, log, saída, commit ou cache. Antes de cada commit, confira se nada parecido com `sk-ant-` entrou no diff.
 - As chaves do "juiz" ficam em `segredos/`, fora do Git.
-- **Neo4j** vai ser o único banco (ver `docs/ARQUITETURA.md`); até a etapa 2 entrar, ainda é opcional, e sem `NEO4J_URI` tudo roda sem Docker. O `tests/test_grafo.py` regrava o banco apontado: nunca rode contra o Neo4j de outra pessoa.
+- **Neo4j** é o único banco (ver `docs/ARQUITETURA.md`). A esteira da polícia grava a leitura e as redes nele, e não mais em `saidas/`; sem `NEO4J_URI`, ela para. Os testes do grafo e da esteira regravam o banco apontado: nunca rode contra o Neo4j de outra pessoa.
 
 ## Regras do código
 

@@ -8,9 +8,18 @@ from pathlib import Path
 import pytest
 
 from rastro.policia import grafo, grafo_rif
-from rastro.policia.redes import montar_redes
+from rastro.policia import redes
 
 pytestmark = pytest.mark.skipif(not os.environ.get("NEO4J_URI", "").strip(), reason="NEO4J_URI não definido")
+
+
+def montar_redes(itens):
+    """O `montar_redes` gravando no Neo4j apontado, como a esteira faz."""
+    from rastro.policia import grafo as _grafo
+
+    with _grafo.conectar() as d:
+        return redes.montar_redes(itens, driver=d)
+
 
 LARANJA = "conta:AUR-0001-0045123-9"
 CENTRAL = "conta:LIT-0002-0099881-1"
