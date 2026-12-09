@@ -24,6 +24,15 @@ O projeto roda no modo replay: as respostas da IA já estão gravadas em `cache/
 
 Copie `.env.example` para `.env`, preencha `ANTHROPIC_API_KEY` e troque `RASTRO_MODO=ao_vivo`.
 
+## A API (etapa 1 do `docs/ARQUITETURA.md`)
+
+Com um Neo4j local (`docker compose --env-file .env -f rastro/policia/docker-compose.neo4j.yml up -d`) e `NEO4J_URI`, `NEO4J_USER` e `NEO4J_PASSWORD` no `.env`:
+
+```bash
+python -m api.carga          # põe os 200 BOs de dados/bos.jsonl no grafo; rodar de novo não muda nada
+uvicorn api.app:app --reload # GET /saude: o Neo4j no ar e o esquema (api/esquema.cypher) aplicado
+```
+
 ## Como o projeto está organizado
 
 Ver `ESCOPO.md`.
