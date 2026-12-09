@@ -24,7 +24,7 @@ O projeto roda no modo replay: as respostas da IA já estão gravadas em `cache/
 
 Copie `.env.example` para `.env`, preencha `ANTHROPIC_API_KEY` e troque `RASTRO_MODO=ao_vivo`.
 
-## A API e o grafo (etapas 1 e 2 do `docs/ARQUITETURA.md`)
+## A API e o grafo (etapas 1 a 3 do `docs/ARQUITETURA.md`)
 
 O Neo4j é obrigatório. Com um Neo4j local (`docker compose --env-file .env -f rastro/policia/docker-compose.neo4j.yml up -d`) e `NEO4J_URI`, `NEO4J_USER` e `NEO4J_PASSWORD` no `.env`:
 
@@ -33,6 +33,19 @@ python -m api.carga          # põe os 200 BOs de dados/bos.jsonl no grafo; roda
 python -m rastro.policia     # lê os BOs ainda não lidos e grava leituras e redes no grafo (--reler lê todos)
 uvicorn api.app:app --reload # GET /saude: o Neo4j no ar e o esquema (api/esquema.cypher) aplicado
 ```
+
+Rotas da API (só dados da polícia: nada `:Sigiloso` nem do RIF):
+
+| Rota | O que faz |
+|---|---|
+| `GET /bos?rede=G-1&pagina=1&por_pagina=50` | lista os BOs |
+| `GET /bos/{id}` | o BO, a leitura, o que ele cita, ligações e travas |
+| `GET /redes`, `GET /redes/{id}` | as redes; a rede com BOs, identificadores, ligações e travas |
+| `GET /busca?q=...` | por BO, chave Pix, CPF (6 dígitos do meio ou inteiro), conta, telefone ou E2E |
+| `POST /lotes` | `{"bos": [...]}` no formato de `modelos.BO`: grava e põe a leitura na fila (202) |
+| `GET /trabalhos`, `GET /trabalhos/{id}` | o andamento do lote (`feitos`/`total`, `falhas`, `redes`) |
+
+A fila é uma thread da própria API. Se a API cair no meio de um lote, ele continua de onde parou quando ela voltar.
 
 A esteira da polícia não grava mais em `saidas/`: o placar e a plataforma leem as redes da polícia do grafo.
 
