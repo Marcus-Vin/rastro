@@ -9,13 +9,15 @@ import sys
 
 
 RAIZ = Path(__file__).resolve().parent
-ETAPAS = ("rastro.policia", "rastro.banco", "rastro.coaf", "rastro.hub", "placar")
+ETAPAS = ("api.carga", "rastro.policia", "rastro.banco", "rastro.coaf", "rastro.hub", "placar")
 
 
 def executar_etapa(modulo: str, ambiente: dict[str, str]) -> None:
     """Uma etapa ausente ou com erro não impede as próximas."""
     try:
-        entrada = importlib.util.find_spec(f"{modulo}.__main__")
+        entrada = importlib.util.find_spec(modulo)
+        if entrada is not None and entrada.submodule_search_locations is not None:
+            entrada = importlib.util.find_spec(f"{modulo}.__main__")
     except ModuleNotFoundError:
         entrada = None
     except Exception as erro:
