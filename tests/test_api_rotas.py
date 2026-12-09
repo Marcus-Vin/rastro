@@ -317,6 +317,15 @@ def test_busca_por_id_de_bo_com_ponto_nao_vira_cpf_do_meio(driver):
 
 
 @COM_NEO4J
+def test_busca_por_id_de_bo_com_digitos_de_telefone_nao_procura_o_telefone(driver):
+    with TestClient(app) as cliente:
+        criado = cliente.post("/lotes", json={"bos": [_bo(1), {**_bo(2), "id": "BO-83991234567"}]}).json()
+        _esperar(cliente, criado["id"])
+        resultado = cliente.get("/busca", params={"q": "BO-83991234567"}).json()
+    assert resultado == {"q": "BO-83991234567", "tipo": "bo", "bos": [{"bo": "BO-83991234567", "rede": resultado["bos"][0]["rede"]}]}
+
+
+@COM_NEO4J
 def test_busca_por_email_que_comeca_com_bo_procura_a_chave(driver):
     bo = {**_bo(1), "texto": "Paguei no pix bo-pagamentos@exemplo.com e o golpista sumiu."}
     with TestClient(app) as cliente:
