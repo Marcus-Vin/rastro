@@ -38,7 +38,7 @@ _GRAVAR = (
     "UNWIND $bos AS b "
     "MERGE (n:BO {id: b.id}) "
     "SET n.delegacia = b.delegacia, n.registrado_em = b.registrado_em, n.texto = b.texto, "
-    "n.anexos_tipos = b.anexos_tipos, n.anexos_textos = b.anexos_textos, n.origem = $origem"
+    "n.anexos_tipos = b.anexos_tipos, n.anexos_textos = b.anexos_textos, n.origem = coalesce(n.origem, $origem)"
 )
 
 
@@ -58,8 +58,8 @@ def ler_bos(pasta: Path = DADOS) -> list[BO]:
     return bos
 
 
-def carregar(driver: Driver, bos: list[BO]) -> int:
-    """Grava os BOs e devolve quantos nós foram criados (0 numa carga repetida)."""
+def carregar(driver: Driver, bos: list[BO], origem: str = ORIGEM) -> int:
+    """Grava os BOs e devolve quantos nós foram criados (0 numa carga repetida). A origem é a da primeira carga."""
     # o Neo4j não guarda lista de mapas: cada anexo vira um par tipo/texto nas duas listas
     registros = [{"id": bo.id, "delegacia": bo.delegacia, "registrado_em": bo.registrado_em, "texto": bo.texto,
                   "anexos_tipos": [a.tipo for a in bo.anexos], "anexos_textos": [a.texto for a in bo.anexos]}
@@ -68,7 +68,7 @@ def carregar(driver: Driver, bos: list[BO]) -> int:
     divergentes = [r["id"] for r in driver.execute_query(_DIVERGENTES, bos=registros).records]
     if divergentes:
         raise ValueError(f"{len(divergentes)} BOs já estão no grafo com outro conteúdo: {', '.join(divergentes[:5])}")
-    resultado = driver.execute_query(_GRAVAR, bos=registros, origem=ORIGEM)
+    resultado = driver.execute_query(_GRAVAR, bos=registros, origem=origem)
     return resultado.summary.counters.nodes_created
 
 
