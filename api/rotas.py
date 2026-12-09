@@ -174,6 +174,17 @@ def _bos_com_cpf(request: Request, meio: str) -> list[dict]:
     return achados
 
 
+def _por_identificador(request: Request, procurados: list[tuple[str, str]]) -> dict:
+    citacoes = _rodar(request, consultas.CITACOES_POR_ID, ids=[i for _, i in procurados]) if procurados else []
+    redes = {l["bo"]: l["rede"] for l in
+             _rodar(request, consultas.REDE_DOS_BOS, bos=sorted({c["bo"] for c in citacoes}))}
+    return {
+        "procurados": [{"tipo": tipo, "id": identificador} for tipo, identificador in procurados],
+        "bos": [{"bo": c["bo"], "rede": redes.get(c["bo"]), "id": c["id"], "trecho": c["trecho"],
+                 "comprovado": c["comprovado"]} for c in citacoes],
+    }
+
+
 @rotas.get("/busca")
 def buscar(request: Request, q: str = Query(..., min_length=1, max_length=200)) -> dict:
     """Procura por BO, chave Pix, CPF, conta, telefone ou E2E. Os nomes são padronizados como na leitura."""
@@ -181,22 +192,14 @@ def buscar(request: Request, q: str = Query(..., min_length=1, max_length=200)) 
     # o id do BO vem de quem enviou o lote: vale como está ou em maiúsculas
     linhas = _rodar(request, consultas.REDE_DOS_BOS, bos=sorted({texto, texto.upper()}))
     achados = [{"bo": l["bo"], "rede": l["rede"]} for l in linhas]
-    if _PARECE_BO.fullmatch(texto):  # "BO-..." não é chave, conta nem CPF: os dígitos dele não viram CPF do meio
-        return {"q": q, "tipo": "bo", "bos": achados}
+    # id de BO (achado, ou "BO-..." que não está no grafo) não vira CPF do meio
+    if achados or _PARECE_BO.fullmatch(texto):
+        resultado = {"q": q, "tipo": "bo", "bos": achados}
+        if achados and (procurados := _ids_procurados(texto)):
+            resultado["identificador"] = _por_identificador(request, procurados)
+        return resultado
 
-    procurados = _ids_procurados(texto)
-    citacoes = _rodar(request, consultas.CITACOES_POR_ID, ids=[i for _, i in procurados]) if procurados else []
-    redes = {l["bo"]: l["rede"] for l in
-             _rodar(request, consultas.REDE_DOS_BOS, bos=sorted({c["bo"] for c in citacoes}))}
-    resultado = {
-        "q": q,
-        "tipo": "identificador",
-        "procurados": [{"tipo": tipo, "id": identificador} for tipo, identificador in procurados],
-        "bos": [{"bo": c["bo"], "rede": redes.get(c["bo"]), "id": c["id"], "trecho": c["trecho"],
-                 "comprovado": c["comprovado"]} for c in citacoes],
-    }
-    if achados:
-        resultado["bo"] = achados
+    resultado = {"q": q, "tipo": "identificador", **_por_identificador(request, _ids_procurados(texto))}
     if meio := _cpf_do_meio(texto):
         resultado["cpf"] = {
             "cpf_do_meio": f"{meio[:3]}.{meio[3:]}",
