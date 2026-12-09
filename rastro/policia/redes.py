@@ -332,8 +332,11 @@ def _ligar_provaveis(c: _Calculo) -> None:
     for campo in ("chave_pix", "conta"):
         rotulo = "chave" if campo == "chave_pix" else "conta"
         donos: dict[str, list[str]] = {}
+        # Com as contas completadas: o BO que traz as duas já junta os dois lados.
+        quem_traz: dict[str, set[str]] = {}
         for bo in c.bos.values():
             for valor in bo.de(campo):
+                quem_traz.setdefault(valor, set()).add(bo.id)
                 # O banco completado por outro BO não serve de prova para a ligação provável.
                 if valor not in bo.completadas:
                     donos.setdefault(valor, []).append(bo.id)
@@ -371,7 +374,7 @@ def _ligar_provaveis(c: _Calculo) -> None:
                                 bo_a.comprovado(valor_a, campo) and bo_b.comprovado(valor_b, campo))
             # Um BO que traz as duas (relato com erro de digitação e comprovante certo)
             # já junta os dois lados por ligação certa: não há vizinho a avisar.
-            if ligou or set(donos[v]) & set(donos[w]):
+            if ligou or quem_traz[v] & quem_traz[w]:
                 continue
             # Vizinho: um aviso por BO do lado com menos BOs, para não encher a tela.
             lado = donos[v] if len(donos[v]) <= len(donos[w]) else donos[w]
