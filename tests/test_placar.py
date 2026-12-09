@@ -243,6 +243,21 @@ def test_calcular_pede_pela_chave_de_policia_ids(tmp_path):
     assert por_nome["cruzado"]["fusoes_erradas"] == 0
 
 
+def test_policia_do_grafo_vale_mais_que_os_arquivos(tmp_path):
+    (tmp_path / "coaf_comunicacoes.jsonl").write_text(
+        "\n".join(json.dumps(c) for c in COM_CHAVES), encoding="utf-8")
+    grupos = {"sistema": "policia", "grupos": [
+        {"grupo_id": "G-1", "itens": ["BO-0001"], "contas": []},
+        {"grupo_id": "G-2", "itens": ["BO-0002"], "contas": []}]}
+    ids = {"G-1": ["chave:83991234567"], "G-2": ["chave:jp.ofertas@mail.example"]}
+    escrever(tmp_path, "grupos_policia.json", grupos)
+    escrever(tmp_path, "policia_ids.json", ids)
+    dos_arquivos = calcular(GABARITO, tmp_path, tmp_path)
+    (tmp_path / "grupos_policia.json").unlink()
+    (tmp_path / "policia_ids.json").unlink()
+    assert calcular(GABARITO, tmp_path, tmp_path, {"grupos": grupos, "travas": [], "ids": ids}) == dos_arquivos
+
+
 def test_rifs_gravados_casam_a_rede_pelo_pedido(tmp_path):
     escrever(tmp_path, "grupos_policia.json", {"sistema": "policia", "grupos": [
         {"grupo_id": "G-1", "itens": ["BO-0001"], "contas": []},
