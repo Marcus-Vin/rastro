@@ -195,7 +195,8 @@ def buscar(request: Request, q: str = Query(..., min_length=1, max_length=200)) 
     # id de BO (achado, ou "BO-..." que não está no grafo) não vira CPF do meio
     if achados or _PARECE_BO.fullmatch(texto):
         resultado = {"q": q, "tipo": "bo", "bos": achados}
-        if achados and (procurados := _ids_procurados(texto)):
+        # os dígitos de um "BO-..." não são telefone, conta nem chave
+        if achados and not texto.upper().startswith("BO-") and (procurados := _ids_procurados(texto)):
             resultado["identificador"] = _por_identificador(request, procurados)
         return resultado
 
