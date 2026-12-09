@@ -334,3 +334,15 @@ def test_busca_por_email_que_comeca_com_bo_procura_a_chave(driver):
         resultado = cliente.get("/busca", params={"q": "bo-pagamentos@exemplo.com"}).json()
     assert resultado["tipo"] == "identificador"
     assert {"tipo": "chave", "id": "chave:bo-pagamentos@exemplo.com"} in resultado["procurados"]
+
+
+@COM_NEO4J
+def test_busca_por_email_que_tambem_e_id_de_bo_mostra_o_bo_e_a_chave(driver):
+    chave = "bo-pagamentos@exemplo.com"
+    citando = {**_bo(1), "texto": f"Paguei no pix {chave} e o golpista sumiu."}
+    with TestClient(app) as cliente:
+        criado = cliente.post("/lotes", json={"bos": [citando, {**_bo(2), "id": chave}]}).json()
+        _esperar(cliente, criado["id"])
+        resultado = cliente.get("/busca", params={"q": chave}).json()
+    assert resultado["tipo"] == "bo" and [b["bo"] for b in resultado["bos"]] == [chave]
+    assert {"tipo": "chave", "id": f"chave:{chave}"} in resultado["identificador"]["procurados"]
