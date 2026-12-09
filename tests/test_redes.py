@@ -606,3 +606,9 @@ def test_conta_sem_banco_de_vitima_nao_liga():
     vitima = {**sem_banco("0005-0496881-9"), "papel": "vitima"}
     r = montar_redes([bo(1, dado("conta", "AUR-0005-0496881-9")), bo(2, vitima)])
     assert grupos(r) == []
+
+
+def test_conta_sem_banco_nao_escolhe_entre_bancos_diferentes_pelo_banco_do_bo():
+    r = montar_redes([bo(1, dado("conta", "AUR-0005-0496881-9")), bo(2, dado("conta", "SER-0005-0496881-9")),
+                      bo(3, sem_banco("0005-0496881-9"), dado("banco", "SER"))])
+    assert grupos(r) == []

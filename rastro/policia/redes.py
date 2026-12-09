@@ -164,11 +164,11 @@ def _completar_contas_sem_banco(itens: list[dict], bos: dict[str, _BO]) -> None:
             if dado.get("campo") != "conta" or dado.get("papel") != "golpista" or not dado.get("sem_banco"):
                 continue
             candidatas = completas.get(dado["sem_banco"], set())
-            if bo.de("banco"):
-                candidatas = {conta for conta in candidatas if conta.split("-", 1)[0] in bo.de("banco")}
             if len(candidatas) != 1:
                 continue
             (conta,) = candidatas
+            if bo.de("banco") and conta.split("-", 1)[0] not in bo.de("banco"):
+                continue
             if conta not in bo.de("conta"):
                 bo.acrescentar({**dado, "padronizado": conta, "aceito": True, "comprovado": False})
                 bo.completadas.add(conta)
