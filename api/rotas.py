@@ -24,7 +24,6 @@ rotas = APIRouter()
 ORIGEM_LOTE = "api"
 MAX_POR_PAGINA = 200
 MAX_POR_LOTE = 1000
-_BO_ID = re.compile(r"BO-\d+", re.IGNORECASE)
 
 
 def _driver(request: Request):
@@ -176,9 +175,9 @@ def _bos_com_cpf(request: Request, meio: str) -> list[dict]:
 def buscar(request: Request, q: str = Query(..., min_length=1, max_length=200)) -> dict:
     """Procura por BO, chave Pix, CPF, conta, telefone ou E2E. Os nomes são padronizados como na leitura."""
     texto = q.strip()
-    if _BO_ID.fullmatch(texto):
-        bo_id = texto.upper()
-        linhas = _rodar(request, consultas.REDE_DOS_BOS, bos=[bo_id])
+    # o id do BO vem de quem enviou o lote: vale como está ou em maiúsculas
+    linhas = _rodar(request, consultas.REDE_DOS_BOS, bos=sorted({texto, texto.upper()}))
+    if linhas:
         return {"q": q, "tipo": "bo", "bos": [{"bo": l["bo"], "rede": l["rede"]} for l in linhas]}
 
     procurados = _ids_procurados(texto)
