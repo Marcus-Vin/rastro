@@ -1,6 +1,6 @@
 """O grafo no Neo4j. Só roda com NEO4J_URI definido (ver rastro/policia/docker-compose.neo4j.yml).
 
-Atenção: estes testes apagam os nós :BO e :Identificador do banco apontado antes de cada teste.
+Atenção: estes testes apagam os nós :BO, :Identificador e :Rede do banco apontado antes de cada teste.
 """
 
 import os
@@ -55,7 +55,7 @@ def driver():
 
     with grafo.conectar() as d:
         with d.session() as sessao:
-            for rotulo in grafo.ROTULOS_DO_P2:
+            for rotulo in (*grafo.ROTULOS_DO_P2, "Rede"):
                 sessao.run(f"MATCH (n:{rotulo}) DETACH DELETE n").consume()
         yield d
 
@@ -151,7 +151,8 @@ def test_comprovado_vai_para_as_arestas(driver):
 def test_gravar_duas_vezes_deixa_o_banco_igual(driver):
     def retrato():
         with driver.session() as sessao:
-            nos = sessao.run("MATCH (n) WHERE n:BO OR n:Identificador RETURN labels(n) AS l, properties(n) AS p ORDER BY n.id").data()
+            nos = sessao.run("MATCH (n) WHERE n:BO OR n:Identificador OR n:Rede "
+                             "RETURN labels(n) AS l, properties(n) AS p ORDER BY n.id").data()
             arestas = sessao.run("MATCH (a:BO)-[r]->(b) RETURN a.id AS a, type(r) AS t, properties(r) AS p, b.id AS b "
                                  "ORDER BY a, t, b, p.tipo").data()
         return nos, arestas
@@ -160,6 +161,49 @@ def test_gravar_duas_vezes_deixa_o_banco_igual(driver):
     antes = retrato()
     montar_redes(ITENS)
     assert retrato() == antes
+
+
+def test_cada_rede_vira_no_com_a_versao_e_os_bos_apontam_para_ela(driver):
+    r = montar_redes(ITENS)
+    with driver.session() as sessao:
+        redes_no_grafo = sessao.run("MATCH (r:Rede) RETURN r.id AS id, r.versao AS versao, r.bos AS bos "
+                                    "ORDER BY id").data()
+        em = sessao.run("MATCH (b:BO)-[:EM]->(r:Rede) RETURN r.id AS rede, b.id AS bo, b.rede AS propriedade").data()
+    assert redes_no_grafo == [{"id": g["grupo_id"], "versao": redes.VERSAO_REDES, "bos": len(g["itens"])}
+                              for g in sorted(r["grupos"]["grupos"], key=lambda g: g["grupo_id"])]
+    assert all(linha["rede"] == linha["propriedade"] for linha in em)
+    assert sorted(linha["bo"] for linha in em) == sorted(i for g in r["grupos"]["grupos"] for i in g["itens"])
+
+
+def test_rede_que_sumiu_sai_do_grafo(driver):
+    montar_redes(ITENS)
+    montar_redes(ITENS[4:6])
+    assert _contar(driver, "MATCH (r:Rede) RETURN count(r)") == 1
+    assert _contar(driver, "MATCH (:BO)-[e:EM]->() RETURN count(e)") == 2
+
+
+def test_ler_montagem_devolve_o_que_o_montar_redes_devolveu(driver):
+    from rastro.policia import grafo
+
+    r = montar_redes(ITENS)
+    assert grafo.ler_montagem(driver) == r
+
+
+def test_leitura_e_bo_voltam_do_grafo_como_entraram(driver):
+    from api import carga
+    from rastro.comum.modelos import BO
+    from rastro.policia import grafo
+
+    registro = {"id": "BO-0001", "delegacia": "1ª DP", "registrado_em": "2026-10-14", "texto": "Paguei à vista.",
+                "anexos": [{"tipo": "comprovante_pix", "texto": "Valor: R$ 800,00"},
+                           {"tipo": "conversa", "texto": "oi, é o João"}]}
+    carga.carregar(driver, [BO.model_validate(registro)])
+    assert grafo.ler_bos(driver) == [{**registro, "lido": False}]
+    grafo.gravar_leituras(driver, [ITENS[0]])
+    assert grafo.ler_bos(driver)[0]["lido"] is True
+    assert grafo.ler_leituras(driver) == [ITENS[0]]
+    with pytest.raises(ValueError, match="não está no grafo"):
+        grafo.gravar_leituras(driver, [ITENS[1]])
 
 
 def test_nao_apaga_o_grafo_nem_o_que_e_de_outra_frente(driver):

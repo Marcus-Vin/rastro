@@ -1,18 +1,25 @@
 """O grafo da polícia no Neo4j: BOs, identificadores, ligações, travas e redes.
 
 Aqui não há regra de ligação nem conta de rede: quem decide o que liga é o
-`redes.py`, e as redes saem do `networkx`. O Neo4j só guarda o resultado,
-para a visualização no Browser e as consultas Cypher (`consultas.cypher`).
+`redes.py`, e as redes saem do `networkx`. O Neo4j guarda o resultado, e é de
+onde a tela, o placar e as consultas Cypher (`consultas.cypher`) leem.
 
-    (:BO {id, rede})
+    (:BO {id, delegacia, registrado_em, texto, anexos_tipos, anexos_textos, leitura, rede})
     (:Identificador {id, campo, valor, generico})
+    (:Rede {id, versao, bos})
     (:BO)-[:CITA {trecho, fonte, comprovado}]->(:Identificador)
     (:BO)-[:LIGADO {tipo, motivo, trechos, comprovada}]->(:BO)
-    (:BO)-[:TRAVA {tipo, motivo}]->(:BO)
+    (:BO)-[:TRAVA {tipo, motivo, trechos}]->(:BO)
+    (:BO)-[:EM]->(:Rede)
+
+O BO entra pela carga (`api/carga.py`). A `leitura` é a saída do `ler_bo` em
+texto JSON, porque o Neo4j não guarda mapa aninhado; os anexos vão em duas
+listas paralelas pelo mesmo motivo.
 
 A ingestão é por `MERGE` e não apaga o grafo: o BO e os identificadores entram
 ou se atualizam, e só as arestas dos BOs que vieram na chamada são refeitas.
-A `rede` gravada nos BOs é sempre a da última chamada (os ids `G-n` são dela).
+A `rede` gravada nos BOs e os nós `:Rede` são sempre os da última chamada (os
+ids `G-n` são dela).
 
 Variáveis (no `.env`): NEO4J_URI, NEO4J_USER e NEO4J_PASSWORD.
 O RIF só é gravado com RASTRO_NEO4J_RIF=1 na instalação da polícia.
@@ -20,6 +27,7 @@ O RIF só é gravado com RASTRO_NEO4J_RIF=1 na instalação da polícia.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 from typing import TYPE_CHECKING
@@ -49,17 +57,25 @@ def conectar() -> Driver:
 
 
 def _ingerir(tx, bos: list[str], citacoes: list[dict], ligacoes: list[dict], travas: list[dict],
-             redes: dict[str, list[str]]) -> None:
+             redes: dict[str, list[str]], versao: int) -> None:
     rede_de = [{"bo": bo, "rede": rede} for rede, itens in redes.items() for bo in itens]
     tx.run("UNWIND $bos AS id MERGE (:BO {id: id})", bos=bos)
     # os ids G-n são da chamada: rede de BO que não veio nela poderia repetir um nome
     tx.run("MATCH (b:BO) WHERE b.rede IS NOT NULL REMOVE b.rede")
+    tx.run("MATCH (r:Rede) DETACH DELETE r")
+    tx.run(
+        "UNWIND $redes AS r CREATE (:Rede {id: r.id, versao: $versao, bos: size(r.bos)})",
+        redes=[{"id": rede, "bos": itens} for rede, itens in redes.items()], versao=versao,
+    )
     tx.run(
         "UNWIND $bos AS id MATCH (b:BO {id: id})-[r:CITA|LIGADO|TRAVA]-() "
         "WHERE coalesce(r.fonte, '') <> 'rif' DELETE r",
         bos=bos,
     )
-    tx.run("UNWIND $pares AS p MATCH (b:BO {id: p.bo}) SET b.rede = p.rede", pares=rede_de)
+    tx.run(
+        "UNWIND $pares AS p MATCH (b:BO {id: p.bo}), (r:Rede {id: p.rede}) SET b.rede = p.rede MERGE (b)-[:EM]->(r)",
+        pares=rede_de,
+    )
     tx.run(
         "UNWIND $citacoes AS c "
         "MATCH (b:BO {id: c.bo}) "
@@ -78,7 +94,7 @@ def _ingerir(tx, bos: list[str], citacoes: list[dict], ligacoes: list[dict], tra
     tx.run(
         "UNWIND $travas AS t "
         "MATCH (a:BO {id: t.a}), (b:BO {id: t.b}) "
-        "MERGE (a)-[r:TRAVA {tipo: t.tipo}]->(b) SET r.motivo = t.motivo",
+        "MERGE (a)-[r:TRAVA {tipo: t.tipo}]->(b) SET r.motivo = t.motivo, r.trechos = t.trechos",
         travas=travas,
     )
     # identificador que nenhum BO cita mais (o BO foi relido sem ele)
@@ -94,7 +110,7 @@ def _garantir_ids(sessao, rotulos: tuple[str, ...]) -> None:
 
 
 def gravar(driver: Driver, bos: list[str], citacoes: list[dict], ligacoes: list[dict], travas: list[dict],
-           redes: dict[str, list[str]]) -> None:
+           redes: dict[str, list[str]], versao: int = 1) -> None:
     """Grava no Neo4j o que o `redes.py` decidiu, numa transação só, sem apagar o grafo.
 
     Os BOs de `bos` entram ou se atualizam, e as arestas deles são refeitas; BO
@@ -103,7 +119,7 @@ def gravar(driver: Driver, bos: list[str], citacoes: list[dict], ligacoes: list[
     """
     with driver.session() as sessao:
         _garantir_ids(sessao, ROTULOS_DO_P2)
-        sessao.execute_write(_ingerir, bos, citacoes, ligacoes, travas, redes)
+        sessao.execute_write(_ingerir, bos, citacoes, ligacoes, travas, redes, versao)
 
 
 def rif_habilitado() -> bool:
@@ -236,3 +252,74 @@ def ler_redes(driver: Driver) -> dict[str, list[str]]:
             "RETURN rede, collect(id) AS bos"
         )
         return {linha["rede"]: linha["bos"] for linha in linhas}
+
+
+def ler_bos(driver: Driver) -> list[dict]:
+    """Os BOs carregados no grafo, no formato de `dados/bos.jsonl`, com `lido` se já têm leitura."""
+    linhas = driver.execute_query(
+        "MATCH (b:BO) WHERE b.texto IS NOT NULL "
+        "RETURN b.id AS id, b.delegacia AS delegacia, b.registrado_em AS registrado_em, b.texto AS texto, "
+        "coalesce(b.anexos_tipos, []) AS tipos, coalesce(b.anexos_textos, []) AS textos, "
+        "b.leitura IS NOT NULL AS lido ORDER BY id"
+    ).records
+    return [{"id": l["id"], "delegacia": l["delegacia"], "registrado_em": l["registrado_em"], "texto": l["texto"],
+             "anexos": [{"tipo": tipo, "texto": texto} for tipo, texto in zip(l["tipos"], l["textos"])],
+             "lido": l["lido"]}
+            for l in linhas]
+
+
+def gravar_leituras(driver: Driver, itens: list[dict]) -> None:
+    """Guarda em cada (:BO) a saída do `ler_bo`. O BO já tem de estar no grafo."""
+    leituras = [{"id": item["id"], "leitura": json.dumps(item, ensure_ascii=False)} for item in itens]
+    resultado = driver.execute_query(
+        "UNWIND $leituras AS l MATCH (b:BO {id: l.id}) SET b.leitura = l.leitura RETURN count(b) AS n",
+        leituras=leituras,
+    )
+    if resultado.records[0]["n"] != len(leituras):
+        raise ValueError("leitura de BO que não está no grafo")
+
+
+def ler_leituras(driver: Driver) -> list[dict]:
+    """A leitura gravada de cada BO, na ordem do id."""
+    linhas = driver.execute_query(
+        "MATCH (b:BO) WHERE b.leitura IS NOT NULL RETURN b.leitura AS leitura ORDER BY b.id"
+    ).records
+    return [json.loads(linha["leitura"]) for linha in linhas]
+
+
+def ler_montagem(driver: Driver) -> dict:
+    """O que o `montar_redes` devolveu na última gravação, lido do grafo: `{"grupos", "travas", "ids"}`."""
+    from rastro.policia.redes import SISTEMA, tratar_trava_na_mesma_rede
+
+    with driver.session() as sessao:
+        rede_de = {linha["id"]: linha["rede"] for linha in sessao.run(
+            "MATCH (b:BO)-[:EM]->(r:Rede) RETURN b.id AS id, r.id AS rede")}
+        citados: dict[str, dict[str, set[str]]] = {}
+        for linha in sessao.run(
+                "MATCH (b:BO)-[:EM]->(r:Rede), (b)-[c:CITA]->(i:Identificador) "
+                "WHERE i.campo IN ['chave_pix', 'conta'] AND coalesce(c.fonte, '') <> 'rif' "
+                "RETURN r.id AS rede, i.campo AS campo, i.id AS id, i.valor AS valor"):
+            por_campo = citados.setdefault(linha["rede"], {"ids": set(), "contas": set()})
+            por_campo["ids"].add(linha["id"])
+            if linha["campo"] == "conta":
+                por_campo["contas"].add(linha["valor"])
+        ligacoes = [linha.data() for linha in sessao.run(
+            "MATCH (a:BO)-[l:LIGADO]->(b:BO) WHERE coalesce(l.fonte, '') <> 'rif' "
+            "RETURN a.id AS a, b.id AS b, l.tipo AS tipo, l.motivo AS motivo, l.trechos AS trechos, "
+            "l.comprovada AS comprovada ORDER BY a, b")]
+        travas = [linha.data() for linha in sessao.run(
+            "MATCH (a:BO)-[t:TRAVA]->(b:BO) WHERE coalesce(t.fonte, '') <> 'rif' "
+            "RETURN a.id AS a, b.id AS b, t.tipo AS tipo, t.motivo AS motivo, coalesce(t.trechos, []) AS trechos "
+            "ORDER BY a, b, tipo")]
+    redes: dict[str, list[str]] = {}
+    for bo, rede in rede_de.items():
+        redes.setdefault(rede, []).append(bo)
+    grupos, ids = [], {}
+    for rede, itens in sorted(redes.items(), key=lambda par: int(par[0].split("-")[1])):
+        do_grupo = citados.get(rede, {"ids": set(), "contas": set()})
+        ids[rede] = sorted(do_grupo["ids"])
+        grupos.append({"grupo_id": rede, "itens": sorted(itens), "contas": sorted(do_grupo["contas"]),
+                       "ligacoes": [lig for lig in ligacoes if rede_de.get(lig["a"]) == rede]})
+    return {"grupos": {"sistema": SISTEMA, "grupos": grupos},
+            "travas": tratar_trava_na_mesma_rede(travas, rede_de),
+            "ids": ids}
