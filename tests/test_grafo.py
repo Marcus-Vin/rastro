@@ -9,7 +9,6 @@ from pathlib import Path
 import pytest
 
 from rastro.policia import redes
-from rastro.policia.redes import montar_redes
 
 pytestmark = pytest.mark.skipif(not os.environ.get("NEO4J_URI", "").strip(), reason="NEO4J_URI não definido")
 
@@ -61,11 +60,15 @@ def driver():
 
 
 def _sem_neo4j(itens):
-    uri = os.environ.pop("NEO4J_URI")
-    try:
-        return montar_redes(itens)
-    finally:
-        os.environ["NEO4J_URI"] = uri
+    return redes.montar_redes(itens)
+
+
+def montar_redes(itens):
+    """O `montar_redes` gravando no Neo4j apontado, como a esteira faz."""
+    from rastro.policia import grafo as _grafo
+
+    with _grafo.conectar() as d:
+        return redes.montar_redes(itens, driver=d)
 
 
 def _contar(driver, consulta):
@@ -161,6 +164,13 @@ def test_gravar_duas_vezes_deixa_o_banco_igual(driver):
     antes = retrato()
     montar_redes(ITENS)
     assert retrato() == antes
+
+
+def test_sem_driver_nao_grava_redes_parciais_por_cima_das_do_grafo(driver):
+    montar_redes(ITENS)
+    antes = _ler_redes(driver)
+    redes.montar_redes(ITENS[4:6])
+    assert _ler_redes(driver) == antes
 
 
 def test_cada_rede_vira_no_com_a_versao_e_os_bos_apontam_para_ela(driver):

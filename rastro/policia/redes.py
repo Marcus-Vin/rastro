@@ -9,8 +9,6 @@ Só entram os dados aceitos e de papel golpista. Dado de vítima, de instituiç�
 ou recusado na conferência não liga nada.
 """
 
-import logging
-import os
 from itertools import combinations
 from pathlib import Path
 
@@ -23,7 +21,6 @@ from rastro.comum.normalizar import identificador
 
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
-_log = logging.getLogger(__name__)
 
 SISTEMA = "policia"
 # Sobe quando muda uma regra de ligação, de trava ou de rede: vai em cada (:Rede) do grafo.
@@ -432,14 +429,10 @@ def _citacoes(bos: dict[str, _BO]) -> list[dict]:
 
 
 def _gravar_no_neo4j(bos: dict[str, _BO], ligacoes: list[dict], travas: list[dict],
-                     redes: dict[str, list[str]], driver=None) -> None:
+                     redes: dict[str, list[str]], driver) -> None:
     from rastro.policia import grafo
 
-    if driver is not None:
-        grafo.gravar(driver, sorted(bos), _citacoes(bos), ligacoes, travas, redes, VERSAO_REDES)
-        return
-    with grafo.conectar() as driver:
-        grafo.gravar(driver, sorted(bos), _citacoes(bos), ligacoes, travas, redes, VERSAO_REDES)
+    grafo.gravar(driver, sorted(bos), _citacoes(bos), ligacoes, travas, redes, VERSAO_REDES)
 
 
 def montar_redes(itens: list[dict], driver=None) -> dict:
@@ -449,10 +442,10 @@ def montar_redes(itens: list[dict], driver=None) -> dict:
     "ids": <policia_ids.json>}`. `ids` é `{"G-1": ["chave:...", "conta:..."]}`,
     os alvos do pedido de RIF de cada rede.
 
-    As redes saem do `networkx`. Com `driver`, o resultado é gravado nele, e um
-    erro do banco sobe (é o caminho da esteira). Sem `driver` e com `NEO4J_URI`
-    definido, também é gravado, mas com o banco fora do ar só sai um aviso no
-    log. O retorno não depende do Neo4j.
+    As redes saem do `networkx`. Só com `driver` o resultado é gravado no Neo4j,
+    e um erro do banco sobe (é o caminho da esteira). Sem `driver`, nada é
+    gravado: a tela e o agente montam redes parciais que não podem substituir as
+    do grafo. O retorno não depende do Neo4j.
     """
     bos = _ler_itens(itens)
     ligacoes, travas = calcular_ligacoes(itens)
@@ -460,11 +453,6 @@ def montar_redes(itens: list[dict], driver=None) -> dict:
     redes = nomear_redes(componentes_networkx(sorted(bos), ligacoes))
     if driver is not None:
         _gravar_no_neo4j(bos, ligacoes, travas, redes, driver)
-    elif os.environ.get("NEO4J_URI", "").strip():
-        try:
-            _gravar_no_neo4j(bos, ligacoes, travas, redes)
-        except Exception as erro:  # noqa: BLE001 - a tela não pode parar porque o banco caiu
-            _log.warning("Neo4j indisponível (%s: %s); grafo não gravado.", type(erro).__name__, erro)
 
     rede_de = {bo_id: grupo_id for grupo_id, itens_da_rede in redes.items() for bo_id in itens_da_rede}
     grupos, ids = [], {}
