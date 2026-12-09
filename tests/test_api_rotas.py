@@ -285,3 +285,23 @@ def test_busca_acha_bo_com_id_de_outro_formato(driver):
         _esperar(cliente, criado["id"])
         resultado = cliente.get("/busca", params={"q": " bo-2026-07 "}).json()
     assert resultado["tipo"] == "bo" and resultado["bos"][0]["bo"] == "bo-2026-07"
+
+
+@COM_NEO4J
+def test_busca_de_bo_que_nao_existe_nao_vira_cpf_do_meio(driver):
+    with TestClient(app) as cliente:
+        criado = cliente.post("/lotes", json={"bos": [_bo(1)]}).json()
+        _esperar(cliente, criado["id"])
+        resultado = cliente.get("/busca", params={"q": "BO-123456"}).json()
+    assert resultado == {"q": "BO-123456", "tipo": "bo", "bos": []}
+
+
+@COM_NEO4J
+def test_busca_por_id_de_bo_sem_prefixo_mostra_o_bo_e_os_identificadores(driver):
+    with TestClient(app) as cliente:
+        criado = cliente.post("/lotes", json={"bos": [{**_bo(1), "id": "83991234567"}]}).json()
+        _esperar(cliente, criado["id"])
+        resultado = cliente.get("/busca", params={"q": "83991234567"}).json()
+    assert resultado["tipo"] == "identificador"
+    assert resultado["bo"] == [{"bo": "83991234567", "rede": resultado["bo"][0]["rede"]}]
+    assert resultado["procurados"]
