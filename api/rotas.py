@@ -148,6 +148,9 @@ def _ids_procurados(texto: str) -> list[tuple[str, str]]:
     return saida
 
 
+_PARECE_BO = re.compile(r"BO-", re.IGNORECASE)
+
+
 def _cpf_do_meio(texto: str) -> str | None:
     digitos = re.sub(r"\D", "", texto)
     if len(digitos) == 6 or (len(digitos) == 11 and normalizar.cpf(texto)):
@@ -177,8 +180,9 @@ def buscar(request: Request, q: str = Query(..., min_length=1, max_length=200)) 
     texto = q.strip()
     # o id do BO vem de quem enviou o lote: vale como está ou em maiúsculas
     linhas = _rodar(request, consultas.REDE_DOS_BOS, bos=sorted({texto, texto.upper()}))
-    if linhas:
-        return {"q": q, "tipo": "bo", "bos": [{"bo": l["bo"], "rede": l["rede"]} for l in linhas]}
+    achados = [{"bo": l["bo"], "rede": l["rede"]} for l in linhas]
+    if _PARECE_BO.match(texto):  # "BO-..." não é chave, conta nem CPF: os dígitos dele não viram CPF do meio
+        return {"q": q, "tipo": "bo", "bos": achados}
 
     procurados = _ids_procurados(texto)
     citacoes = _rodar(request, consultas.CITACOES_POR_ID, ids=[i for _, i in procurados]) if procurados else []
@@ -191,6 +195,8 @@ def buscar(request: Request, q: str = Query(..., min_length=1, max_length=200)) 
         "bos": [{"bo": c["bo"], "rede": redes.get(c["bo"]), "id": c["id"], "trecho": c["trecho"],
                  "comprovado": c["comprovado"]} for c in citacoes],
     }
+    if achados:
+        resultado["bo"] = achados
     if meio := _cpf_do_meio(texto):
         resultado["cpf"] = {
             "cpf_do_meio": f"{meio[:3]}.{meio[3:]}",
