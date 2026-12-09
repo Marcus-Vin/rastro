@@ -27,18 +27,17 @@ DADOS = RAIZ / "dados"
 ARQUIVO = "bos.jsonl"
 ORIGEM = "corpus_sintetico"
 
-_DIVERGENTES = (
-    "UNWIND $bos AS b MATCH (n:BO {id: b.id}) "
-    "WHERE n.delegacia <> b.delegacia OR n.registrado_em <> b.registrado_em OR n.texto <> b.texto "
-    "OR n.anexos_tipos <> b.anexos_tipos OR n.anexos_textos <> b.anexos_textos "
-    "RETURN n.id AS id ORDER BY id"
-)
-
+# Numa transação só: o MERGE trava o id, então dois envios do mesmo BO novo com
+# conteúdos diferentes não passam os dois; o segundo vê o primeiro e é desfeito.
 _GRAVAR = (
     "UNWIND $bos AS b "
     "MERGE (n:BO {id: b.id}) "
-    "SET n.delegacia = b.delegacia, n.registrado_em = b.registrado_em, n.texto = b.texto, "
-    "n.anexos_tipos = b.anexos_tipos, n.anexos_textos = b.anexos_textos, n.origem = coalesce(n.origem, $origem)"
+    "SET n.delegacia = coalesce(n.delegacia, b.delegacia), n.registrado_em = coalesce(n.registrado_em, b.registrado_em), "
+    "n.texto = coalesce(n.texto, b.texto), n.anexos_tipos = coalesce(n.anexos_tipos, b.anexos_tipos), "
+    "n.anexos_textos = coalesce(n.anexos_textos, b.anexos_textos), n.origem = coalesce(n.origem, $origem) "
+    "WITH n, b WHERE n.delegacia <> b.delegacia OR n.registrado_em <> b.registrado_em OR n.texto <> b.texto "
+    "OR n.anexos_tipos <> b.anexos_tipos OR n.anexos_textos <> b.anexos_textos "
+    "RETURN n.id AS id ORDER BY id"
 )
 
 
@@ -65,11 +64,16 @@ def carregar(driver: Driver, bos: list[BO], origem: str = ORIGEM) -> int:
                   "anexos_tipos": [a.tipo for a in bo.anexos], "anexos_textos": [a.texto for a in bo.anexos]}
                  for bo in bos]
     esquema.aplicar(driver)
-    divergentes = [r["id"] for r in driver.execute_query(_DIVERGENTES, bos=registros).records]
-    if divergentes:
-        raise ValueError(f"{len(divergentes)} BOs já estão no grafo com outro conteúdo: {', '.join(divergentes[:5])}")
-    resultado = driver.execute_query(_GRAVAR, bos=registros, origem=origem)
-    return resultado.summary.counters.nodes_created
+
+    def gravar(tx) -> int:
+        resultado = tx.run(_GRAVAR, bos=registros, origem=origem)
+        divergentes = [r["id"] for r in resultado]
+        if divergentes:  # a exceção desfaz a transação inteira
+            raise ValueError(f"{len(divergentes)} BOs já estão no grafo com outro conteúdo: {', '.join(divergentes[:5])}")
+        return resultado.consume().counters.nodes_created
+
+    with driver.session() as sessao:
+        return sessao.execute_write(gravar)
 
 
 def main(argv: list[str] | None = None) -> None:

@@ -149,3 +149,39 @@ def test_a_carga_so_le_os_bos_de_dados(driver, monkeypatch, capsys):
     carga.main(["--dados", str(carga.DADOS)])
     assert "200 BOs no grafo" in capsys.readouterr().out
     assert {p.name for p in lidos if p.is_relative_to(carga.DADOS.resolve())} == {"bos.jsonl"}
+
+
+@COM_NEO4J
+def test_carga_com_um_bo_divergente_nao_grava_nenhum(driver):
+    novo = carga.ler_bos()[1]
+    carga.carregar(driver, [carga.ler_bos()[0]])
+    divergente = carga.ler_bos()[0].model_copy(update={"texto": "outro texto"})
+    with pytest.raises(ValueError, match="BO-0001"):
+        carga.carregar(driver, [divergente, novo])
+    assert driver.execute_query("MATCH (b:BO {id: $id}) RETURN count(b) AS n", id=novo.id).records[0]["n"] == 0
+
+
+@COM_NEO4J
+def test_dois_envios_do_mesmo_bo_novo_com_conteudos_diferentes_so_um_passa(driver):
+    import threading
+
+    bo = carga.ler_bos()[0]
+    versoes = [bo, bo.model_copy(update={"texto": "outro texto"})]
+    largada = threading.Barrier(2)
+    erros = []
+
+    def enviar(versao):
+        largada.wait()
+        try:
+            carga.carregar(driver, [versao])
+        except ValueError as erro:
+            erros.append(erro)
+
+    threads = [threading.Thread(target=enviar, args=(v,)) for v in versoes]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert len(erros) == 1
+    texto = driver.execute_query("MATCH (b:BO {id: $id}) RETURN b.texto AS t", id=bo.id).records[0]["t"]
+    assert texto in (bo.texto, "outro texto")
