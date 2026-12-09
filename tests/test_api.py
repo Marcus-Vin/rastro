@@ -116,6 +116,17 @@ def test_a_carga_poe_os_200_bos_e_repetir_nao_muda_nada(driver):
 
 
 @COM_NEO4J
+def test_a_carga_nao_troca_um_bo_de_outro_corpus(driver):
+    carga.carregar(driver, carga.ler_bos())
+    antes = _contar(driver)
+    with pytest.raises(ValueError, match="BO-0001"):
+        carga.carregar(driver, carga.ler_bos(carga.DADOS / "exemplo"))
+    texto = driver.execute_query("MATCH (b:BO {id: 'BO-0001'}) RETURN b.texto AS t").records[0]["t"]
+    assert texto == carga.ler_bos()[0].texto
+    assert _contar(driver) == antes
+
+
+@COM_NEO4J
 def test_a_carga_guarda_o_bo_como_esta_no_corpus(driver):
     bo = carga.ler_bos()[0]
     carga.carregar(driver, [bo])

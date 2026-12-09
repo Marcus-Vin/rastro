@@ -4,7 +4,8 @@ Só os BOs entram (`bos.jsonl`), porque a polícia não fala com o banco: as
 contas e as comunicações ao COAF são dos simulados (etapa 7), e a contestação
 que a vítima traz entra pela etapa 5. O extrato e o gabarito nunca são lidos.
 
-A carga é por `MERGE`: rodar de novo não cria nem muda nada.
+A carga é por `MERGE`: rodar de novo não cria nem muda nada. Um BO que já está
+no grafo com outro conteúdo (de outro corpus, como `dados/exemplo/`) para a carga.
 """
 
 from __future__ import annotations
@@ -25,6 +26,13 @@ RAIZ = Path(__file__).resolve().parents[1]
 DADOS = RAIZ / "dados"
 ARQUIVO = "bos.jsonl"
 ORIGEM = "corpus_sintetico"
+
+_DIVERGENTES = (
+    "UNWIND $bos AS b MATCH (n:BO {id: b.id}) "
+    "WHERE n.delegacia <> b.delegacia OR n.registrado_em <> b.registrado_em OR n.texto <> b.texto "
+    "OR n.anexos_tipos <> b.anexos_tipos OR n.anexos_textos <> b.anexos_textos "
+    "RETURN n.id AS id ORDER BY id"
+)
 
 _GRAVAR = (
     "UNWIND $bos AS b "
@@ -57,6 +65,9 @@ def carregar(driver: Driver, bos: list[BO]) -> int:
                   "anexos_tipos": [a.tipo for a in bo.anexos], "anexos_textos": [a.texto for a in bo.anexos]}
                  for bo in bos]
     esquema.aplicar(driver)
+    divergentes = [r["id"] for r in driver.execute_query(_DIVERGENTES, bos=registros).records]
+    if divergentes:
+        raise ValueError(f"{len(divergentes)} BOs já estão no grafo com outro conteúdo: {', '.join(divergentes[:5])}")
     resultado = driver.execute_query(_GRAVAR, bos=registros, origem=ORIGEM)
     return resultado.summary.counters.nodes_created
 
@@ -75,6 +86,8 @@ def main(argv: list[str] | None = None) -> None:
     try:
         with grafo.conectar() as driver:
             criados = carregar(driver, bos)
+    except ValueError as erro:
+        parser.exit(1, f"{erro}\n")
     except Exception as erro:
         parser.exit(1, f"Os BOs não puderam ser gravados no Neo4j ({type(erro).__name__}).\n")
     print(f"{len(bos)} BOs no grafo ({criados} novos).")
