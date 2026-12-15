@@ -209,6 +209,33 @@ def test_erros_de_entrada_e_rotas_sem_neo4j(monkeypatch):
         assert cliente.get("/envios/qualquer").status_code == 503
 
 
+def test_recusa_cabecalho_repetido_celulas_extras_e_xlsx_descomprimido_excessivo(monkeypatch):
+    with pytest.raises(ValueError, match="repetidas"):
+        entrada.ler_entrada(b"id,texto,texto\n1,a,b\n", nome_arquivo="dup.csv")
+
+    xlsx_dup = _xlsx_bytes(["id", "texto", "texto"], [["1", "a", "b"]])
+    with pytest.raises(ValueError, match="repetidas"):
+        entrada.ler_entrada(xlsx_dup, nome_arquivo="dup.xlsx")
+
+    csv_extra = (
+        "id,delegacia,registrado_em,texto\n"
+        "BO-1,DP,2026-10-14,Relato normal\n"
+        "BO-2,DP,2026-10-14,Relato com, virgula solta\n"
+    ).encode("utf-8")
+    lida = entrada.ler_entrada(csv_extra, nome_arquivo="extra.csv")
+    mapa, _ = entrada.sugerir_mapa(lida.colunas)
+    aceitos, recusados, _ = entrada.validar_registros(lida, mapa)
+    assert [b.id for b in aceitos] == ["BO-1"]
+    assert len(recusados) == 1
+    assert recusados[0]["linha"] == 3
+    assert "colunas" in recusados[0]["motivo"]
+
+    monkeypatch.setattr(entrada, "MAX_XLSX_DESCOMPRIMIDO", 10)
+    xlsx_ok = _xlsx_bytes(["id", "texto"], [["1", "a"]])
+    with pytest.raises(ValueError, match="descomprimido"):
+        entrada.ler_entrada(xlsx_ok, nome_arquivo="bomba.xlsx")
+
+
 # ---------------- testes com Neo4j ----------------
 
 @pytest.fixture

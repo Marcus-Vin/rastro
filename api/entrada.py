@@ -201,6 +201,19 @@ def _colunas_unicas(registros: list[dict]) -> list[str]:
     return colunas
 
 
+def _validar_cabecalho(colunas: list[str]) -> None:
+    vistas: set[str] = set()
+    repetidas: list[str] = []
+    for col in colunas:
+        if not col:
+            continue
+        if col in vistas and col not in repetidas:
+            repetidas.append(col)
+        vistas.add(col)
+    if repetidas:
+        raise ValueError(f"colunas repetidas no cabeçalho: {', '.join(repetidas)}")
+
+
 def _ler_csv(texto: str) -> tuple[list[str], list[LinhaBruta]]:
     if not texto.strip():
         raise ValueError("CSV vazio")
@@ -212,10 +225,18 @@ def _ler_csv(texto: str) -> tuple[list[str], list[LinhaBruta]]:
     colunas = [c.strip() for c in cabecalho_raw]
     if not any(colunas):
         raise ValueError("CSV sem nomes de coluna")
+    _validar_cabecalho(colunas)
 
     linhas: list[LinhaBruta] = []
     for numero, valores in enumerate(leitor, start=2):
         if not any(v.strip() for v in valores):
+            continue
+        if len(valores) > len(colunas) and any(v.strip() for v in valores[len(colunas):]):
+            linhas.append(LinhaBruta(
+                linha=numero,
+                registro=None,
+                erro=f"linha com {len(valores)} colunas (cabeçalho tem {len(colunas)})",
+            ))
             continue
         registro = {col: (valores[i].strip() if i < len(valores) else "") for i, col in enumerate(colunas) if col}
         linhas.append(LinhaBruta(linha=numero, registro=registro))
@@ -314,6 +335,7 @@ def _ler_xlsx(conteudo: bytes) -> tuple[list[str], list[LinhaBruta], str]:
                 break
         if not colunas:
             raise ValueError("planilha vazia")
+        _validar_cabecalho(colunas)
 
         linhas: list[LinhaBruta] = []
         dicts: list[dict] = []
