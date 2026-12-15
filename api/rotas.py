@@ -1,0 +1,250 @@
+"""As rotas de leitura (BOs, redes, busca) e de lotes e trabalhos.
+
+Só saem dados da polícia: nenhuma rota devolve BO `:Sigiloso` nem aresta ou nó do
+RIF (`fonte = "rif"`), porque o acesso por caso ainda não existe (etapa 9). As
+consultas são as de `rastro/policia/consultas.py` ou textos fixos daqui; não há
+Cypher livre.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+
+from fastapi import APIRouter, HTTPException, Query, Request, status
+from pydantic import BaseModel, Field, field_validator
+
+from api import carga, fila
+from rastro.comum import normalizar
+from rastro.comum.modelos import BO
+from rastro.policia import consultas
+
+rotas = APIRouter()
+
+ORIGEM_LOTE = "api"
+MAX_POR_PAGINA = 200
+MAX_POR_LOTE = 1000
+
+
+def _driver(request: Request):
+    return request.app.state.driver()
+
+
+def _rodar(request: Request, consulta: str, **parametros) -> list[dict]:
+    return consultas.rodar(_driver(request), consulta, **parametros)
+
+
+# ---------------- BOs ----------------
+
+_LISTA_DE_BOS = (
+    "MATCH (b:BO) WHERE b.texto IS NOT NULL AND NOT b:Sigiloso AND ($rede IS NULL OR b.rede = $rede) "
+    "WITH b ORDER BY b.id "
+    "WITH collect(b) AS todos "
+    "RETURN size(todos) AS total, [b IN todos[$pular..$pular + $limite] | {id: b.id, delegacia: b.delegacia, "
+    "registrado_em: b.registrado_em, rede: b.rede, lido: b.leitura IS NOT NULL}] AS itens"
+)
+
+_UM_BO = (
+    "MATCH (b:BO {id: $id}) WHERE b.texto IS NOT NULL AND NOT b:Sigiloso "
+    "RETURN b.id AS id, b.delegacia AS delegacia, b.registrado_em AS registrado_em, b.texto AS texto, "
+    "coalesce(b.anexos_tipos, []) AS tipos, coalesce(b.anexos_textos, []) AS textos, b.rede AS rede, "
+    "b.leitura AS leitura"
+)
+
+
+@rotas.get("/bos")
+def listar_bos(request: Request, rede: str | None = None, pagina: int = Query(1, ge=1),
+               por_pagina: int = Query(50, ge=1, le=MAX_POR_PAGINA)) -> dict:
+    linha = _rodar(request, _LISTA_DE_BOS, rede=rede, pular=(pagina - 1) * por_pagina, limite=por_pagina)[0]
+    return {"total": linha["total"], "pagina": pagina, "por_pagina": por_pagina, "itens": linha["itens"]}
+
+
+@rotas.get("/bos/{bo_id}")
+def abrir_bo(request: Request, bo_id: str) -> dict:
+    linhas = _rodar(request, _UM_BO, id=bo_id)
+    if not linhas:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"{bo_id} não está no grafo")
+    bo = linhas[0]
+    return {
+        "id": bo["id"], "delegacia": bo["delegacia"], "registrado_em": bo["registrado_em"], "texto": bo["texto"],
+        "anexos": [{"tipo": tipo, "texto": texto} for tipo, texto in zip(bo["tipos"], bo["textos"])],
+        "rede": bo["rede"],
+        "leitura": json.loads(bo["leitura"]) if bo["leitura"] else None,
+        "citacoes": _rodar(request, consultas.CITACOES_POR_BO, bos=[bo_id]),
+        "ligacoes": _rodar(request, consultas.LIGACOES, bos=[bo_id]),
+        "travas": _rodar(request, consultas.TRAVAS, bos=[bo_id]),
+    }
+
+
+# ---------------- redes ----------------
+
+_LISTA_DE_REDES = (
+    "MATCH (r:Rede) OPTIONAL MATCH (b:BO)-[:EM]->(r) WHERE NOT b:Sigiloso "
+    "WITH r, count(b) AS bos, min(b.registrado_em) AS primeiro, max(b.registrado_em) AS ultimo "
+    "RETURN r.id AS id, r.versao AS versao, bos, primeiro, ultimo "
+    "ORDER BY bos DESC, toInteger(split(id, '-')[1])"
+)
+
+_UMA_REDE = (
+    "MATCH (r:Rede {id: $rede}) OPTIONAL MATCH (b:BO)-[:EM]->(r) WHERE NOT b:Sigiloso "
+    "WITH r, b ORDER BY b.id "
+    "RETURN r.id AS id, r.versao AS versao, [x IN collect(b) | {id: x.id, delegacia: x.delegacia, "
+    "registrado_em: x.registrado_em}] AS bos"
+)
+
+
+@rotas.get("/redes")
+def listar_redes(request: Request) -> list[dict]:
+    return _rodar(request, _LISTA_DE_REDES)
+
+
+def _identificadores(citacoes: list[dict]) -> list[dict]:
+    por_id: dict[str, dict] = {}
+    for c in citacoes:
+        item = por_id.setdefault(c["id"], {"id": c["id"], "campo": c["campo"], "valor": c["valor"],
+                                           "generico": c["generico"], "bos": []})
+        if c["bo"] not in item["bos"]:
+            item["bos"].append(c["bo"])
+    return sorted(por_id.values(), key=lambda item: (-len(item["bos"]), item["id"]))
+
+
+@rotas.get("/redes/{rede_id}")
+def abrir_rede(request: Request, rede_id: str) -> dict:
+    linhas = _rodar(request, _UMA_REDE, rede=rede_id)
+    if not linhas:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"a rede {rede_id} não está no grafo")
+    rede = linhas[0]
+    ids = [bo["id"] for bo in rede["bos"]]
+    return {**rede,
+            "identificadores": _identificadores(_rodar(request, consultas.CITACOES_POR_BO, bos=ids)),
+            "ligacoes": _rodar(request, consultas.LIGACOES, bos=ids),
+            "travas": _rodar(request, consultas.TRAVAS, bos=ids)}
+
+
+# ---------------- busca ----------------
+
+def _ids_procurados(texto: str) -> list[tuple[str, str]]:
+    """(tipo, identificador) que o texto pode ser, padronizado como na leitura."""
+    candidatos = []
+    if conta := normalizar.conta(texto):
+        candidatos.append(("conta", normalizar.identificador("conta", conta)))
+    if e2e := normalizar.e2e(texto):
+        candidatos.append(("e2e", f"e2e:{e2e}"))
+    if telefone := normalizar.telefone(texto):
+        candidatos.append(("telefone", f"telefone:{telefone}"))
+    digitos = re.sub(r"\D", "", texto)
+    if len(digitos) == 11 and normalizar.cpf(texto):
+        # o CPF inteiro como chave Pix fica no formato de CPF (só dígitos seria telefone)
+        formatado = f"{digitos[:3]}.{digitos[3:6]}.{digitos[6:9]}-{digitos[9:]}"
+        if chave := normalizar.chave_pix(formatado):
+            candidatos.append(("chave", normalizar.identificador("chave_pix", chave)))
+    if chave := normalizar.chave_pix(texto):
+        candidatos.append(("chave", normalizar.identificador("chave_pix", chave)))
+    vistos, saida = set(), []
+    for tipo, identificador in candidatos:
+        if identificador not in vistos:
+            vistos.add(identificador)
+            saida.append((tipo, identificador))
+    return saida
+
+
+_PARECE_BO = re.compile(r"BO-[\w-]+", re.IGNORECASE)  # sem "@" nem ".": e-mail que começa com "bo-" é chave
+
+
+def _cpf_do_meio(texto: str) -> str | None:
+    digitos = re.sub(r"\D", "", texto)
+    if len(digitos) == 6 or (len(digitos) == 11 and normalizar.cpf(texto)):
+        return normalizar.cpf_mascarado(texto)
+    return None
+
+
+_LEITURAS_VISIVEIS = (
+    "MATCH (b:BO) WHERE b.leitura IS NOT NULL AND NOT b:Sigiloso "
+    "RETURN b.id AS bo, b.rede AS rede, b.leitura AS leitura ORDER BY bo"
+)
+
+
+def _bos_com_cpf(request: Request, meio: str) -> list[dict]:
+    achados = []
+    for linha in _rodar(request, _LEITURAS_VISIVEIS):
+        for dado in json.loads(linha["leitura"]).get("dados", []):
+            if dado.get("campo") == "cpf_mascarado" and dado.get("aceito") and dado.get("padronizado") == meio:
+                achados.append({"bo": linha["bo"], "rede": linha["rede"], "trecho": dado.get("trecho", "")})
+                break
+    return achados
+
+
+def _por_identificador(request: Request, procurados: list[tuple[str, str]]) -> dict:
+    citacoes = _rodar(request, consultas.CITACOES_POR_ID, ids=[i for _, i in procurados]) if procurados else []
+    redes = {l["bo"]: l["rede"] for l in
+             _rodar(request, consultas.REDE_DOS_BOS, bos=sorted({c["bo"] for c in citacoes}))}
+    return {
+        "procurados": [{"tipo": tipo, "id": identificador} for tipo, identificador in procurados],
+        "bos": [{"bo": c["bo"], "rede": redes.get(c["bo"]), "id": c["id"], "trecho": c["trecho"],
+                 "comprovado": c["comprovado"]} for c in citacoes],
+    }
+
+
+@rotas.get("/busca")
+def buscar(request: Request, q: str = Query(..., min_length=1, max_length=200)) -> dict:
+    """Procura por BO, chave Pix, CPF, conta, telefone ou E2E. Os nomes são padronizados como na leitura."""
+    texto = q.strip()
+    # o id do BO vem de quem enviou o lote: vale como está ou em maiúsculas
+    linhas = _rodar(request, consultas.REDE_DOS_BOS, bos=sorted({texto, texto.upper()}))
+    achados = [{"bo": l["bo"], "rede": l["rede"]} for l in linhas]
+    # id de BO (achado, ou "BO-..." que não está no grafo) não vira CPF do meio
+    if achados or _PARECE_BO.fullmatch(texto):
+        resultado = {"q": q, "tipo": "bo", "bos": achados}
+        # os dígitos de um "BO-..." não são telefone, conta nem chave; um e-mail com "@" ainda pode ser chave
+        if achados and ("@" in texto or not texto.upper().startswith("BO-")) and (procurados := _ids_procurados(texto)):
+            resultado["identificador"] = _por_identificador(request, procurados)
+        return resultado
+
+    resultado = {"q": q, "tipo": "identificador", **_por_identificador(request, _ids_procurados(texto))}
+    if meio := _cpf_do_meio(texto):
+        resultado["cpf"] = {
+            "cpf_do_meio": f"{meio[:3]}.{meio[3:]}",
+            "aviso": "CPF do meio são 6 dígitos: não prova que é a mesma pessoa nem liga casos",
+            "bos": _bos_com_cpf(request, meio),
+        }
+    return resultado
+
+
+# ---------------- lotes e trabalhos ----------------
+
+class Lote(BaseModel):
+    bos: list[BO] = Field(min_length=1, max_length=MAX_POR_LOTE)
+
+    @field_validator("bos")
+    @classmethod
+    def _sem_repetido(cls, bos: list[BO]) -> list[BO]:
+        ids = [bo.id for bo in bos]
+        if len(ids) != len(set(ids)):
+            raise ValueError("id de BO repetido no lote")
+        return bos
+
+
+@rotas.post("/lotes", status_code=status.HTTP_202_ACCEPTED)
+def enviar_lote(request: Request, lote: Lote) -> dict:
+    """Grava os BOs no grafo e põe a leitura deles na fila. Acompanhe em `/trabalhos/{id}`."""
+    driver = _driver(request)
+    try:
+        carga.carregar(driver, lote.bos, origem=ORIGEM_LOTE)
+    except ValueError as erro:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(erro)) from erro
+    trabalho = fila.criar(driver, [bo.id for bo in lote.bos])
+    request.app.state.avisar_fila()
+    return trabalho
+
+
+@rotas.get("/trabalhos")
+def listar_trabalhos(request: Request, limite: int = Query(50, ge=1, le=200)) -> list[dict]:
+    return fila.listar(_driver(request), limite)
+
+
+@rotas.get("/trabalhos/{trabalho_id}")
+def abrir_trabalho(request: Request, trabalho_id: str) -> dict:
+    trabalho = fila.ler(_driver(request), trabalho_id)
+    if trabalho is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "trabalho não encontrado")
+    return trabalho
