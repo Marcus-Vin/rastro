@@ -326,7 +326,7 @@ async def criar_envio(
         lida, mapa_final, delegacia_padrao=delegacia, registrado_em_padrao=registrado_em
     )
     driver = _driver(request)
-    envio, gravados = entrada.gravar_envio(
+    envio, trabalho = entrada.gravar_envio(
         driver,
         lida,
         mapa_final,
@@ -335,11 +335,7 @@ async def criar_envio(
         linhas_por_id=linhas_por_id,
         enviado_por=enviado_por,
     )
-    trabalho = None
-    if gravados:
-        trabalho = fila.criar(driver, [bo.id for bo in gravados])
-        entrada.vincular_trabalho(driver, envio["id"], trabalho["id"])
-        envio["trabalho_id"] = trabalho["id"]
+    if trabalho is not None:
         request.app.state.avisar_fila()
     else:
         response.status_code = status.HTTP_200_OK

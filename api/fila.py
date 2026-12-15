@@ -36,15 +36,21 @@ def _agora() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
-def criar(driver: Driver, bos: list[str]) -> dict:
-    """Põe na fila a leitura destes BOs, que já têm de estar no grafo."""
+def criar_na_transacao(tx, bos: list[str]) -> dict:
+    """Cria `(:Trabalho)` dentro de uma transação aberta."""
     agora = _agora()
-    registro = driver.execute_query(
+    registro = tx.run(
         "CREATE (t:Trabalho {id: $id, tipo: $tipo, estado: $estado, bos: $bos, total: size($bos), feitos: 0, "
         "falhas: [], criado_em: $agora, atualizado_em: $agora}) " + _RETORNO,
         id=uuid.uuid4().hex, tipo=TIPO, estado=PENDENTE, bos=bos, agora=agora,
-    ).records[0]
+    ).single()
     return dict(registro)
+
+
+def criar(driver: Driver, bos: list[str]) -> dict:
+    """Põe na fila a leitura destes BOs, que já têm de estar no grafo."""
+    with driver.session() as sessao:
+        return sessao.execute_write(criar_na_transacao, bos)
 
 
 def ler(driver: Driver, trabalho_id: str) -> dict | None:

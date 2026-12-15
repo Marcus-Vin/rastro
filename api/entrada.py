@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING
 import openpyxl
 from pydantic import ValidationError
 
-from api import esquema
+from api import esquema, fila
 from rastro.comum.modelos import BO
 
 if TYPE_CHECKING:
@@ -640,12 +640,12 @@ def gravar_envio(
     linhas_por_id: dict[str, int] | None = None,
     enviado_por: str = "api",
     origem: str = "envio",
-) -> tuple[dict, list[BO]]:
-    """Grava `(:Envio)` e os `(:BO)-[:VEIO_DE]->(:Envio)` aceitos no Neo4j.
+) -> tuple[dict, dict | None]:
+    """Grava `(:Envio)`, `(:BO)-[:VEIO_DE]->(:Envio)` e `(:Trabalho)` numa única transação.
 
-    BOs que já existem no grafo com o mesmo conteúdo são reaproveitados (sem duplicar)
-    e ligados ao novo `:Envio`. BOs com o mesmo ID mas conteúdo diferente são movidos
-    para `recusados` e não sobrescrevem o nó existente.
+    O `MERGE` trava o ID do BO antes de comparar o conteúdo: BOs idênticos são reaproveitados
+    sem duplicar, e BOs com o mesmo ID e conteúdo divergente vão para `recusados` sem
+    sobrescrever o nó existente nem entrar na fila.
     """
     esquema.aplicar(driver)
     envio_id = uuid.uuid4().hex
@@ -661,45 +661,45 @@ def gravar_envio(
         }
         for bo in aceitos
     ]
-    bo_por_id = {bo.id: bo for bo in aceitos}
 
-    def _executar(tx) -> tuple[dict, list[BO]]:
-        existentes: dict[str, dict] = {}
-        if registros_bo:
-            consulta_existentes = tx.run(
-                "MATCH (n:BO) WHERE n.id IN $ids "
-                "RETURN n.id AS id, n.delegacia AS delegacia, n.registrado_em AS registrado_em, "
-                "n.texto AS texto, coalesce(n.anexos_tipos, []) AS anexos_tipos, "
-                "coalesce(n.anexos_textos, []) AS anexos_textos",
-                ids=[r["id"] for r in registros_bo],
-            )
-            existentes = {r["id"]: dict(r) for r in consulta_existentes}
-
-        validos: list[dict] = []
+    def _executar(tx) -> tuple[dict, dict | None]:
+        ids_validos: list[str] = []
         erros_finais = list(recusados)
-        for reg in registros_bo:
-            atual = existentes.get(reg["id"])
-            if atual is not None and atual["texto"] is not None and (
-                atual["delegacia"] != reg["delegacia"]
-                or atual["registrado_em"] != reg["registrado_em"]
-                or atual["texto"] != reg["texto"]
-                or atual["anexos_tipos"] != reg["anexos_tipos"]
-                or atual["anexos_textos"] != reg["anexos_textos"]
-            ):
-                erros_finais.append({
-                    "linha": (linhas_por_id or {}).get(reg["id"]),
-                    "bo_id": reg["id"],
-                    "motivo": f"{reg['id']} já está no grafo com outro conteúdo",
-                })
-            else:
-                validos.append(reg)
+        if registros_bo:
+            verificados = tx.run(
+                "UNWIND $bos AS b "
+                "MERGE (n:BO {id: b.id}) "
+                "SET n.delegacia = coalesce(n.delegacia, b.delegacia), "
+                "n.registrado_em = coalesce(n.registrado_em, b.registrado_em), "
+                "n.texto = coalesce(n.texto, b.texto), "
+                "n.anexos_tipos = coalesce(n.anexos_tipos, b.anexos_tipos), "
+                "n.anexos_textos = coalesce(n.anexos_textos, b.anexos_textos), "
+                "n.origem = coalesce(n.origem, $origem) "
+                "RETURN b.id AS id, "
+                "(n.delegacia = b.delegacia AND n.registrado_em = b.registrado_em "
+                "AND n.texto = b.texto AND coalesce(n.anexos_tipos, []) = b.anexos_tipos "
+                "AND coalesce(n.anexos_textos, []) = b.anexos_textos) AS igual",
+                bos=registros_bo,
+                origem=origem,
+            )
+            for item in verificados:
+                if item["igual"]:
+                    ids_validos.append(item["id"])
+                else:
+                    erros_finais.append({
+                        "linha": (linhas_por_id or {}).get(item["id"]),
+                        "bo_id": item["id"],
+                        "motivo": f"{item['id']} já está no grafo com outro conteúdo",
+                    })
 
-        ids_validos = [r["id"] for r in validos]
+        trabalho = fila.criar_na_transacao(tx, ids_validos) if ids_validos else None
+        trabalho_id = trabalho["id"] if trabalho is not None else None
+
         criado = tx.run(
             "CREATE (e:Envio {id: $id, criado_em: $criado_em, enviado_por: $enviado_por, "
             "nome_arquivo: $nome_arquivo, formato: $formato, hash_conteudo: $hash_conteudo, "
             "mapa: $mapa, total: $total, aceitos: $aceitos, recusados: $recusados, "
-            "bos: $bos, erros: $erros, bruto: $bruto, trabalho_id: null}) "
+            "bos: $bos, erros: $erros, bruto: $bruto, trabalho_id: $trabalho_id}) "
             + _RETORNO_ENVIO,
             id=envio_id,
             criado_em=agora,
@@ -714,37 +714,23 @@ def gravar_envio(
             bos=ids_validos,
             erros=json.dumps(erros_finais, ensure_ascii=False),
             bruto=entrada.bruto,
+            trabalho_id=trabalho_id,
         ).single()
 
-        if validos:
+        if ids_validos:
             tx.run(
                 "MATCH (e:Envio {id: $envio_id}) "
-                "UNWIND $bos AS b "
-                "MERGE (n:BO {id: b.id}) "
-                "SET n.delegacia = coalesce(n.delegacia, b.delegacia), "
-                "n.registrado_em = coalesce(n.registrado_em, b.registrado_em), "
-                "n.texto = coalesce(n.texto, b.texto), "
-                "n.anexos_tipos = coalesce(n.anexos_tipos, b.anexos_tipos), "
-                "n.anexos_textos = coalesce(n.anexos_textos, b.anexos_textos), "
-                "n.origem = coalesce(n.origem, $origem) "
+                "UNWIND $ids AS bo_id "
+                "MATCH (n:BO {id: bo_id}) "
                 "MERGE (n)-[:VEIO_DE]->(e)",
                 envio_id=envio_id,
-                bos=validos,
-                origem=origem,
+                ids=ids_validos,
             )
 
-        return _serializar_envio(dict(criado)), [bo_por_id[i] for i in ids_validos]
+        return _serializar_envio(dict(criado)), trabalho
 
     with driver.session() as sessao:
         return sessao.execute_write(_executar)
-
-
-def vincular_trabalho(driver: Driver, envio_id: str, trabalho_id: str) -> None:
-    driver.execute_query(
-        "MATCH (e:Envio {id: $envio_id}) SET e.trabalho_id = $trabalho_id",
-        envio_id=envio_id,
-        trabalho_id=trabalho_id,
-    )
 
 
 def listar_envios(driver: Driver, limite: int = 50) -> list[dict]:
