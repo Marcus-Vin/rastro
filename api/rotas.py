@@ -11,10 +11,10 @@ from __future__ import annotations
 import json
 import re
 
-from fastapi import APIRouter, HTTPException, Query, Request, status
+from fastapi import APIRouter, File, Form, HTTPException, Query, Request, Response, UploadFile, status
 from pydantic import BaseModel, Field, field_validator
 
-from api import carga, fila
+from api import carga, entrada, fila
 from rastro.comum import normalizar
 from rastro.comum.modelos import BO
 from rastro.policia import consultas
@@ -248,3 +248,112 @@ def abrir_trabalho(request: Request, trabalho_id: str) -> dict:
     if trabalho is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "trabalho não encontrado")
     return trabalho
+
+
+# ---------------- envios (entrada em formato genérico) ----------------
+
+def _ler_mapa(mapa: str | None) -> dict[str, str | None] | None:
+    if mapa is None or not mapa.strip():
+        return None
+    try:
+        dados = json.loads(mapa)
+    except json.JSONDecodeError as erro:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, f"mapa JSON inválido: {erro.msg}") from erro
+    if not isinstance(dados, dict):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "mapa precisa ser um objeto JSON")
+    for k, v in dados.items():
+        if not isinstance(k, str) or (v is not None and not isinstance(v, str)):
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, "mapa deve mapear campo (texto) para coluna (texto ou null)")
+    return dados
+
+
+async def _conteudo_envio(arquivo: UploadFile | None, texto: str | None) -> tuple[bytes, str | None]:
+    if arquivo is not None:
+        conteudo = await arquivo.read(entrada.MAX_BYTES + 1)
+        return conteudo, arquivo.filename
+    if texto is not None:
+        return texto.encode("utf-8"), None
+    raise HTTPException(status.HTTP_400_BAD_REQUEST, "envie um arquivo ou texto")
+
+
+@rotas.post("/envios/analisar")
+async def analisar_envio(
+    arquivo: UploadFile | None = File(default=None),
+    texto: str | None = Form(default=None),
+    formato: str | None = Form(default=None),
+    mapa: str | None = Form(default=None),
+    delegacia: str | None = Form(default=None),
+    registrado_em: str | None = Form(default=None),
+) -> dict:
+    """Detecta o formato, sugere o mapa de colunas para BO e devolve prévia da validação."""
+    conteudo, nome_arquivo = await _conteudo_envio(arquivo, texto)
+    mapa_usuario = _ler_mapa(mapa)
+    try:
+        return entrada.analisar(
+            conteudo,
+            nome_arquivo=nome_arquivo,
+            formato=formato,
+            mapa_usuario=mapa_usuario,
+            delegacia_padrao=delegacia,
+            registrado_em_padrao=registrado_em,
+        )
+    except ValueError as erro:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
+
+
+@rotas.post("/envios", status_code=status.HTTP_202_ACCEPTED)
+async def criar_envio(
+    request: Request,
+    response: Response,
+    arquivo: UploadFile | None = File(default=None),
+    texto: str | None = Form(default=None),
+    formato: str | None = Form(default=None),
+    mapa: str | None = Form(default=None),
+    delegacia: str | None = Form(default=None),
+    registrado_em: str | None = Form(default=None),
+    enviado_por: str = Form(default="api"),
+) -> dict:
+    """Valida a entrada, grava (:Envio) + (:BO)-[:VEIO_DE]->(:Envio) e enfileira os BOs aceitos."""
+    conteudo, nome_arquivo = await _conteudo_envio(arquivo, texto)
+    mapa_usuario = _ler_mapa(mapa)
+    try:
+        lida = entrada.ler_entrada(conteudo, nome_arquivo=nome_arquivo, formato=formato)
+        mapa_final, _ = entrada.resolver_mapa(lida.colunas, mapa_usuario)
+    except ValueError as erro:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
+
+    aceitos, recusados, linhas_por_id = entrada.validar_registros(
+        lida, mapa_final, delegacia_padrao=delegacia, registrado_em_padrao=registrado_em
+    )
+    driver = _driver(request)
+    envio, gravados = entrada.gravar_envio(
+        driver,
+        lida,
+        mapa_final,
+        aceitos,
+        recusados,
+        linhas_por_id=linhas_por_id,
+        enviado_por=enviado_por,
+    )
+    trabalho = None
+    if gravados:
+        trabalho = fila.criar(driver, [bo.id for bo in gravados])
+        entrada.vincular_trabalho(driver, envio["id"], trabalho["id"])
+        envio["trabalho_id"] = trabalho["id"]
+        request.app.state.avisar_fila()
+    else:
+        response.status_code = status.HTTP_200_OK
+    return {"envio": envio, "trabalho": trabalho}
+
+
+@rotas.get("/envios")
+def listar_envios(request: Request, limite: int = Query(50, ge=1, le=200)) -> list[dict]:
+    return entrada.listar_envios(_driver(request), limite)
+
+
+@rotas.get("/envios/{envio_id}")
+def abrir_envio(request: Request, envio_id: str) -> dict:
+    envio = entrada.ler_envio(_driver(request), envio_id)
+    if envio is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "envio não encontrado")
+    return envio

@@ -39,6 +39,9 @@ Rotas da API (só dados da polícia: nada `:Sigiloso` nem do RIF):
 | `GET /redes`, `GET /redes/{id}` | as redes; a rede com BOs, identificadores, ligações e travas |
 | `GET /busca?q=...` | por BO, chave Pix, CPF (6 dígitos do meio ou inteiro), conta, telefone ou E2E |
 | `POST /lotes` | `{"bos": [...]}` no formato de `modelos.BO`: grava e põe a leitura na fila (202) |
+| `POST /envios/analisar` | detecta formato (CSV, JSON, JSONL, XLSX ou texto), sugere mapa de colunas e devolve prévia |
+| `POST /envios` | valida com o mapa, grava `(:Envio)` e `(:BO)-[:VEIO_DE]->(:Envio)` e enfileira os aceitos (202) |
+| `GET /envios`, `GET /envios/{id}` | lista ou detalha envios (aceitos, recusados, erros por linha e `trabalho_id`) |
 | `GET /trabalhos`, `GET /trabalhos/{id}` | o andamento do lote (`feitos`/`total`, `falhas`, `redes`) |
 
 A fila é uma thread da própria API. Se a API cair no meio de um lote, ele continua de onde parou quando ela voltar.
