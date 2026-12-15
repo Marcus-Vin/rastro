@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from rastro.coaf import pedir_rif, receber_comunicacao, simulado
-from rastro.coaf import log
+from rastro.hub import log
 
 EXEMPLO = Path(__file__).resolve().parents[1] / "dados" / "exemplo" / "coaf_comunicacoes.jsonl"
 CONTA_A = "AUR-0001-0045123-9"

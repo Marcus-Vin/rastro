@@ -5,13 +5,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from rastro.comum import normalizar
-
-try:
-    from rastro.hub.log import registrar
-except ModuleNotFoundError as erro:
-    if erro.name != "rastro.hub.log":
-        raise
-    from .log import registrar
+from rastro.hub.log import registrar
 
 
 RAIZ = Path(__file__).resolve().parents[2]
