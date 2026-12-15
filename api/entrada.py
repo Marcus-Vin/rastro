@@ -14,6 +14,7 @@ import json
 import re
 import unicodedata
 import uuid
+import zipfile
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -33,9 +34,10 @@ CAMPOS_BO = ("id", "delegacia", "registrado_em", "texto", "anexos")
 OBRIGATORIOS = ("id", "delegacia", "registrado_em", "texto")
 
 MAX_BYTES = 10 * 1024 * 1024
+MAX_XLSX_DESCOMPRIMIDO = 50 * 1024 * 1024
+MAX_XLSX_ENTRADAS = 200
 MAX_REGISTROS = 1000
 MAX_AMOSTRA = 5
-MAX_BRUTO = 500_000
 
 _EXTENSOES = {
     ".csv": "csv",
@@ -279,7 +281,21 @@ def _valor_celula(valor) -> str:
     return str(valor).strip()
 
 
+def _validar_zip_xlsx(conteudo: bytes) -> None:
+    try:
+        with zipfile.ZipFile(io.BytesIO(conteudo)) as zf:
+            entradas = zf.infolist()
+            if len(entradas) > MAX_XLSX_ENTRADAS:
+                raise ValueError("planilha XLSX excede o limite de entradas internas")
+            total = sum(info.file_size for info in entradas)
+            if total > MAX_XLSX_DESCOMPRIMIDO:
+                raise ValueError("planilha XLSX excede o limite de tamanho descomprimido")
+    except zipfile.BadZipFile as erro:
+        raise ValueError("planilha XLSX inválida (BadZipFile)") from erro
+
+
 def _ler_xlsx(conteudo: bytes) -> tuple[list[str], list[LinhaBruta], str]:
+    _validar_zip_xlsx(conteudo)
     try:
         wb = openpyxl.load_workbook(io.BytesIO(conteudo), read_only=True, data_only=True)
     except Exception as erro:
@@ -305,6 +321,8 @@ def _ler_xlsx(conteudo: bytes) -> tuple[list[str], list[LinhaBruta], str]:
             celulas = [_valor_celula(v) for v in linha]
             if not any(celulas):
                 continue
+            if len(linhas) >= MAX_REGISTROS:
+                raise ValueError(f"máximo de {MAX_REGISTROS} registros por envio")
             registro = {col: (celulas[i] if i < len(celulas) else "") for i, col in enumerate(colunas) if col}
             dicts.append(registro)
             linhas.append(LinhaBruta(linha=numero, registro=registro))
@@ -352,7 +370,7 @@ def ler_entrada(conteudo: bytes, nome_arquivo: str | None = None, formato: str |
         hash_conteudo=hash_conteudo,
         colunas=colunas,
         linhas=linhas,
-        bruto=bruto[:MAX_BRUTO],
+        bruto=bruto,
     )
 
 
