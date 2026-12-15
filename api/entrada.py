@@ -311,8 +311,8 @@ def _validar_zip_xlsx(conteudo: bytes) -> None:
             total = sum(info.file_size for info in entradas)
             if total > MAX_XLSX_DESCOMPRIMIDO:
                 raise ValueError("planilha XLSX excede o limite de tamanho descomprimido")
-    except zipfile.BadZipFile as erro:
-        raise ValueError("planilha XLSX inválida (BadZipFile)") from erro
+    except (zipfile.BadZipFile, NotImplementedError) as erro:
+        raise ValueError(f"planilha XLSX inválida ({type(erro).__name__})") from erro
 
 
 def _ler_xlsx(conteudo: bytes) -> tuple[list[str], list[LinhaBruta], str]:
@@ -349,6 +349,8 @@ def _ler_xlsx(conteudo: bytes) -> tuple[list[str], list[LinhaBruta], str]:
             dicts.append(registro)
             linhas.append(LinhaBruta(linha=numero, registro=registro))
         bruto = json.dumps(dicts, ensure_ascii=False)
+        if len(bruto.encode("utf-8")) > MAX_BYTES:
+            raise ValueError(f"dados da planilha excedem o limite de {MAX_BYTES // (1024 * 1024)} MB")
         return [c for c in colunas if c], linhas, bruto
     finally:
         wb.close()
