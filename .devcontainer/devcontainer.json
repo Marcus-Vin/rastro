@@ -24,7 +24,7 @@
   "portsAttributes": {
     "8000": {
       "label": "API",
-      "onAutoForward": "openPreview"
+      "onAutoForward": "notify"
     }
   },
   "forwardPorts": [
