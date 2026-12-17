@@ -14,7 +14,7 @@ import re
 from fastapi import APIRouter, File, Form, HTTPException, Query, Request, Response, UploadFile, status
 from pydantic import BaseModel, Field, field_validator
 
-from api import carga, entrada, fila
+from api import carga, casos, entrada, fila
 from rastro.comum import normalizar
 from rastro.comum.modelos import BO
 from rastro.policia import consultas
@@ -353,3 +353,118 @@ def abrir_envio(request: Request, envio_id: str) -> dict:
     if envio is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "envio não encontrado")
     return envio
+
+
+# ---------------- triagem e casos (etapa 6) ----------------
+
+class NovoCaso(BaseModel):
+    rede_id: str | None = None
+    bo_id: str | None = None
+    chave_pix: str | None = None
+    titulo: str | None = Field(default=None, max_length=200)
+    responsavel: str | None = Field(default=None, max_length=120)
+    autor: str = Field(default="investigador", min_length=1, max_length=120)
+
+
+class AtualizarCaso(BaseModel):
+    titulo: str | None = Field(default=None, max_length=200)
+    responsavel: str | None = Field(default=None, max_length=120)
+    autor: str = Field(default="investigador", min_length=1, max_length=120)
+
+
+class MudancaEstado(BaseModel):
+    estado: str = Field(min_length=1, max_length=40)
+    motivo: str = Field(default="", max_length=500)
+    autor: str = Field(default="investigador", min_length=1, max_length=120)
+
+
+class NovaNota(BaseModel):
+    texto: str = Field(min_length=1, max_length=4000)
+    autor: str = Field(default="investigador", min_length=1, max_length=120)
+
+
+@rotas.get("/triagem")
+def listar_triagem(request: Request) -> list[dict]:
+    """Redes sem caso aberto, ordenadas por nº de vítimas (BOs), valor citado e data do último BO."""
+    return casos.listar_triagem(_driver(request))
+
+
+@rotas.post("/casos", status_code=status.HTTP_201_CREATED)
+def criar_caso(request: Request, corpo: NovoCaso) -> dict:
+    """Abre um caso a partir de uma rede, um BO ou uma chave Pix."""
+    driver = _driver(request)
+    try:
+        return casos.criar_caso(
+            driver,
+            rede_id=corpo.rede_id,
+            bo_id=corpo.bo_id,
+            chave_pix=corpo.chave_pix,
+            titulo=corpo.titulo,
+            responsavel=corpo.responsavel,
+            autor=corpo.autor,
+        )
+    except ValueError as erro:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
+    except LookupError as erro:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(erro)) from erro
+    except FileExistsError as erro:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(erro)) from erro
+
+
+@rotas.get("/casos")
+def listar_casos(
+    request: Request,
+    estado: str | None = None,
+    responsavel: str | None = None,
+    limite: int = Query(50, ge=1, le=200),
+) -> list[dict]:
+    driver = _driver(request)
+    try:
+        return casos.listar_casos(driver, estado=estado, responsavel=responsavel, limite=limite)
+    except ValueError as erro:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
+
+
+@rotas.get("/casos/{caso_id}")
+def abrir_caso(request: Request, caso_id: str) -> dict:
+    caso = casos.abrir_caso(_driver(request), caso_id)
+    if caso is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"caso '{caso_id}' não encontrado")
+    return caso
+
+
+@rotas.patch("/casos/{caso_id}")
+def atualizar_caso(request: Request, caso_id: str, corpo: AtualizarCaso) -> dict:
+    driver = _driver(request)
+    try:
+        return casos.atualizar_caso(
+            driver, caso_id, titulo=corpo.titulo, responsavel=corpo.responsavel, autor=corpo.autor
+        )
+    except ValueError as erro:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
+    except LookupError as erro:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(erro)) from erro
+
+
+@rotas.post("/casos/{caso_id}/estado")
+def mudar_estado_caso(request: Request, caso_id: str, corpo: MudancaEstado) -> dict:
+    driver = _driver(request)
+    try:
+        return casos.mudar_estado(
+            driver, caso_id, novo_estado=corpo.estado, motivo=corpo.motivo, autor=corpo.autor
+        )
+    except ValueError as erro:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
+    except LookupError as erro:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(erro)) from erro
+
+
+@rotas.post("/casos/{caso_id}/notas", status_code=status.HTTP_201_CREATED)
+def adicionar_nota_caso(request: Request, caso_id: str, corpo: NovaNota) -> dict:
+    driver = _driver(request)
+    try:
+        return casos.adicionar_nota(driver, caso_id, texto=corpo.texto, autor=corpo.autor)
+    except ValueError as erro:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
+    except LookupError as erro:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(erro)) from erro
