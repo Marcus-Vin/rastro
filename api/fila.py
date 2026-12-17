@@ -138,6 +138,9 @@ def processar(driver: Driver, trabalho: dict, bloco: int = esteira.MAX_WORKERS,
         _terminar(driver, trabalho["id"], ERRO, motivo="nenhum BO do grafo tem leitura", redes=0)
         return
     montagem = esteira._funcao("montar_redes", "redes.py")(leituras, driver=driver)
+    from api import casos
+
+    casos.avisar_bos_novos(driver)
     _terminar(driver, trabalho["id"], CONCLUIDO, redes=len(montagem["grupos"]["grupos"]))
 
 
