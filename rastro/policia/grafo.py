@@ -60,11 +60,13 @@ def conectar() -> Driver:
 def _ingerir(tx, bos: list[str], citacoes: list[dict], ligacoes: list[dict], travas: list[dict],
              redes: dict[str, list[str]], versao: int) -> None:
     rede_de = [{"bo": bo, "rede": rede} for rede, itens in redes.items() for bo in itens]
+    # trava os nós :Rede antes do snapshot para não perder casos criados concorrentemente
+    tx.run("MATCH (r:Rede) REMOVE r._trava")
     vinculos_casos = [
         dict(r) for r in tx.run(
             "MATCH (c:Caso)-[:INVESTIGA]->(r:Rede) "
             "OPTIONAL MATCH (b:BO)-[:EM]->(r) "
-            "RETURN c.id AS caso, r.id AS rede_anterior, collect(b.id) AS bos"
+            "RETURN c.id AS caso, collect(b.id) AS bos"
         )
     ]
     tx.run("UNWIND $bos AS id MERGE (:BO {id: id})", bos=bos)
@@ -89,12 +91,9 @@ def _ingerir(tx, bos: list[str], citacoes: list[dict], ligacoes: list[dict], tra
         religar = []
         for item in vinculos_casos:
             contagem = Counter(rede_por_bo[bo] for bo in item["bos"] if bo in rede_por_bo)
-            if contagem:
-                destino = sorted(contagem.items(), key=lambda par: (-par[1], par[0]))[0][0]
-            elif item["rede_anterior"] in redes:
-                destino = item["rede_anterior"]
-            else:
+            if not contagem:
                 continue
+            destino = sorted(contagem.items(), key=lambda par: (-par[1], par[0]))[0][0]
             religar.append({"caso": item["caso"], "rede": destino})
         if religar:
             tx.run(
