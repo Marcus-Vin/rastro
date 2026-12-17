@@ -71,6 +71,16 @@ def test_parse_valor_aceita_formatos_br_e_us():
     assert casos._parse_valor("300,00") == 300.0
     assert casos._parse_valor("invalido") == 0.0
 
+    import json
+    leitura_vitima = json.dumps({
+        "dados": [
+            {"campo": "valor", "valor_original": "R$ 800,00", "papel": "vitima", "padronizado": "800.00", "aceito": False},
+            {"campo": "valor", "valor_original": "R$ 200,00", "papel": "golpista", "padronizado": "200.00", "aceito": True},
+            {"campo": "valor", "valor_original": "R$ 999,00", "papel": "golpista", "padronizado": None, "aceito": False},
+        ]
+    })
+    assert casos._valor_da_leitura(leitura_vitima) == 1000.0
+
 
 def test_rotas_de_casos_e_triagem_sem_neo4j_respondem_503(monkeypatch):
     monkeypatch.delenv("NEO4J_URI", raising=False)

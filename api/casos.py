@@ -102,9 +102,8 @@ def _valor_da_leitura(leitura_json: str | None) -> float:
         return 0.0
     total = 0.0
     for dado in leitura.get("dados", []):
-        if dado.get("campo") == "valor" and dado.get("aceito"):
-            bruto = dado.get("padronizado") if dado.get("padronizado") is not None else dado.get("valor_original")
-            total += _parse_valor(bruto)
+        if dado.get("campo") == "valor" and dado.get("padronizado") is not None:
+            total += _parse_valor(dado["padronizado"])
     return total
 
 
@@ -403,7 +402,10 @@ def atualizar_caso(
     agora = _agora()
 
     def _executar(tx) -> None:
-        reg = tx.run("MATCH (c:Caso {id: $id}) RETURN c.titulo AS titulo, c.responsavel AS responsavel", id=caso_id).single()
+        reg = tx.run(
+            "MATCH (c:Caso {id: $id}) REMOVE c._trava RETURN c.titulo AS titulo, c.responsavel AS responsavel",
+            id=caso_id,
+        ).single()
         if reg is None:
             raise LookupError(f"caso '{caso_id}' não encontrado")
         mudancas = {}
