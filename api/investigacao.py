@@ -48,6 +48,7 @@ def _carregar_contexto_caso(tx, caso_id: str) -> dict:
     caso = tx.run(
         "MATCH (c:Caso {id: $id}) "
         "SET c._trava = coalesce(c._trava, 0) + 1 "
+        "WITH c "
         "OPTIONAL MATCH (c)-[:INVESTIGA]->(r:Rede) "
         "RETURN c.id AS id, c.estado AS estado, c.titulo AS titulo, r.id AS rede_id",
         id=caso_id,
