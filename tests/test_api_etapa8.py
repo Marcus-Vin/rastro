@@ -165,7 +165,7 @@ def _criar_rede_e_caso(driver, rede_id: str, bo1: str, bo2: str, conta_rede: str
             tr2=f"conta {conta_rede}",
             motivo=f"mesma conta {conta_rede}",
         )
-    return casos.abrir_caso(driver, rede_id=rede_id, titulo=f"Caso {rede_id}", responsavel="del.ana")["id"]
+    return casos.criar_caso(driver, rede_id=rede_id, titulo=f"Caso {rede_id}", responsavel="del.ana")["id"]
 
 
 def test_agente_no_caso_isolamento_sigiloso_rascunhos_e_proximo_passo(driver_neo4j, tmp_path):
@@ -274,7 +274,7 @@ def test_agente_no_caso_isolamento_sigiloso_rascunhos_e_proximo_passo(driver_neo
     assert len(resp_ext["descartadas"]) == 2
 
     # 5. Estado do Caso A nunca foi alterado pelo agente (nem pela injeção no BO-A2).
-    assert casos.abrir_caso_por_id(driver_neo4j, caso_a)["estado"] == "extrato_recebido"
+    assert casos.abrir_caso(driver_neo4j, caso_a)["estado"] == "extrato_recebido"
 
     # 6. Próximo passo sugere relatório final sem mudar o estado.
     passo = agente_caso.sugerir_proximo_passo(driver_neo4j, caso_a)
