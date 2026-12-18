@@ -805,8 +805,10 @@ def ingerir_extrato(
                 "ON CREATE SET d:Sigiloso, d.campo = 'conta', d.valor = pg.destino, d.fonte = 'extrato' "
                 "SET d:Conta, d.banco = pg.banco_destino "
                 "MERGE (o)-[r:PAGOU {caso_id: $caso_id, em: pg.em, valor: pg.valor, e2e: pg.e2e}]->(d) "
-                "ON CREATE SET r.origem = $pid "
-                "SET r.sigiloso = true",
+                "ON CREATE SET r.origem = $pid, r.origens = [$pid] "
+                "SET r.sigiloso = true "
+                "FOREACH (_ IN CASE WHEN NOT $pid IN coalesce(r.origens, []) THEN [1] ELSE [] END | "
+                "SET r.origens = coalesce(r.origens, []) + $pid)",
                 pagamentos=pagamentos,
                 pid=pedido_id,
                 caso_id=caso_id,

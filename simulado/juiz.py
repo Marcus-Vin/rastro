@@ -142,14 +142,14 @@ def chave_publica(caminho_chave: Path | None = None) -> Ed25519PublicKey | None:
         pub_env = os.environ.get("RASTRO_JUIZ_CHAVE_PUBLICA", "").strip()
         if pub_env:
             return Ed25519PublicKey.from_public_bytes(bytes.fromhex(pub_env))
+        if os.environ.get("RASTRO_JUIZ_CHAVE_PRIVADA", "").strip():
+            return _chave_privada().public_key()
 
     destino = caminho_chave or CHAVE_JUIZ
     pub_path = _caminho_publica(destino)
     if pub_path.exists():
         pub_hex = pub_path.read_text(encoding="utf-8").strip()
         return Ed25519PublicKey.from_public_bytes(bytes.fromhex(pub_hex))
-    if caminho_chave is None and os.environ.get("RASTRO_JUIZ_CHAVE_PRIVADA", "").strip():
-        return _chave_privada().public_key()
     return _chave_privada(destino).public_key() if destino.exists() else None
 
 
