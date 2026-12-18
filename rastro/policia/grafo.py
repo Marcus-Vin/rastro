@@ -27,6 +27,7 @@ O RIF só é gravado com RASTRO_NEO4J_RIF=1 na instalação da polícia.
 
 from __future__ import annotations
 
+from collections import Counter
 import json
 import os
 import re
@@ -59,6 +60,15 @@ def conectar() -> Driver:
 def _ingerir(tx, bos: list[str], citacoes: list[dict], ligacoes: list[dict], travas: list[dict],
              redes: dict[str, list[str]], versao: int) -> None:
     rede_de = [{"bo": bo, "rede": rede} for rede, itens in redes.items() for bo in itens]
+    # trava os nós :Rede antes do snapshot para não perder casos criados concorrentemente
+    tx.run("MATCH (r:Rede) REMOVE r._trava")
+    vinculos_casos = [
+        dict(r) for r in tx.run(
+            "MATCH (c:Caso)-[:INVESTIGA]->(r:Rede) "
+            "OPTIONAL MATCH (b:BO)-[:EM]->(r) "
+            "RETURN c.id AS caso, collect(b.id) AS bos"
+        )
+    ]
     tx.run("UNWIND $bos AS id MERGE (:BO {id: id})", bos=bos)
     # os ids G-n são da chamada: rede de BO que não veio nela poderia repetir um nome
     tx.run("MATCH (b:BO) WHERE b.rede IS NOT NULL REMOVE b.rede")
@@ -76,6 +86,22 @@ def _ingerir(tx, bos: list[str], citacoes: list[dict], ligacoes: list[dict], tra
         "UNWIND $pares AS p MATCH (b:BO {id: p.bo}), (r:Rede {id: p.rede}) SET b.rede = p.rede MERGE (b)-[:EM]->(r)",
         pares=rede_de,
     )
+    if vinculos_casos:
+        rede_por_bo = {bo: rede for rede, itens in redes.items() for bo in itens}
+        religar = []
+        for item in vinculos_casos:
+            contagem = Counter(rede_por_bo[bo] for bo in item["bos"] if bo in rede_por_bo)
+            if not contagem:
+                continue
+            destino = sorted(contagem.items(), key=lambda par: (-par[1], par[0]))[0][0]
+            religar.append({"caso": item["caso"], "rede": destino})
+        if religar:
+            tx.run(
+                "UNWIND $religar AS item "
+                "MATCH (c:Caso {id: item.caso}), (r:Rede {id: item.rede}) "
+                "MERGE (c)-[:INVESTIGA]->(r)",
+                religar=religar,
+            )
     tx.run(
         "UNWIND $citacoes AS c "
         "MATCH (b:BO {id: c.bo}) "

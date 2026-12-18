@@ -42,6 +42,9 @@ Rotas da API (só dados da polícia: nada `:Sigiloso` nem do RIF):
 | `POST /envios/analisar` | detecta formato (CSV, JSON, JSONL, XLSX ou texto), sugere mapa de colunas e devolve prévia |
 | `POST /envios` | valida com o mapa, grava `(:Envio)` e `(:BO)-[:VEIO_DE]->(:Envio)` e enfileira os aceitos (202) |
 | `GET /envios`, `GET /envios/{id}` | lista ou detalha envios (aceitos, recusados, erros por linha e `trabalho_id`) |
+| `GET /triagem` | redes sem caso aberto, ordenadas por nº de BOs, valor citado e data do último BO |
+| `POST /casos`, `GET /casos`, `GET /casos/{id}` | abre caso (por rede, BO ou chave Pix), lista e detalha com linha do tempo e avisos |
+| `PATCH /casos/{id}`, `POST /casos/{id}/estado`, `POST /casos/{id}/notas` | atualiza título/responsável, avança ou arquiva o estado e registra notas |
 | `GET /trabalhos`, `GET /trabalhos/{id}` | o andamento do lote (`feitos`/`total`, `falhas`, `redes`) |
 
 A fila é uma thread da própria API. Se a API cair no meio de um lote, ele continua de onde parou quando ela voltar.
