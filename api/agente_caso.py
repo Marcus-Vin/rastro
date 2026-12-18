@@ -43,7 +43,7 @@ _UUID_REF = re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a
 _CONTA_REF = re.compile(r"\b[A-Z]{3}-\d{4}-\d{7}-\d\b", re.IGNORECASE)
 _EMAIL_REF = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
 _CPF_CNPJ_REF = re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b|\b\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}\b")
-_TELEFONE_REF = re.compile(r"(?:\+?55\s*)?(?:\(?\d{2}\)?\s*)?9?\d{4}[-\s]?\d{4}")
+_TELEFONE_REF = re.compile(r"(?<![A-Za-z0-9])(?:\+?55\s*)?(?:\(?\d{2}\)?\s*)?9?\d{4}[-\s]?\d{4}(?![A-Za-z0-9])")
 
 TIPOS_RASCUNHO = ("rif", "juiz", "relatorio_final")
 
@@ -574,15 +574,18 @@ def _propor_resposta_deterministica(driver: Driver, dossie: dict, pergunta: str)
 
     # 3. Quem mais usou essa chave/conta/telefone?
     if any(k in p_low for k in ("quem", "usou", "chave", "conta", "telefone", "aparece", "mais")):
-        spans_usados: list[tuple[int, int]] = []
+        texto_restante = pergunta
         termos: list[str] = []
         for regex in (_UUID_REF, _CONTA_REF, _EMAIL_REF, _CPF_CNPJ_REF, _TELEFONE_REF):
-            for m in regex.finditer(pergunta):
-                ini, fim = m.span()
-                if any(not (fim <= a or ini >= b) for a, b in spans_usados):
-                    continue
-                spans_usados.append((ini, fim))
+            achados = list(regex.finditer(texto_restante))
+            if not achados:
+                continue
+            buf = list(texto_restante)
+            for m in achados:
                 termos.append(m.group(0))
+                for idx in range(m.start(), m.end()):
+                    buf[idx] = " "
+            texto_restante = "".join(buf)
         if termos:
             for termo in dict.fromkeys(termos):
                 props, extras = _consultar_identificador_publico_e_caso(driver, dossie, termo)

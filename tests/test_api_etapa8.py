@@ -139,6 +139,14 @@ def test_chave_aleatoria_e_chave_pix_no_rif(monkeypatch):
     assert any(uuid_pix in p["texto"] and "RIF-001" in p["fontes"] for p in propostas)
     assert any("AUR-0001-0001111-1" in p["texto"] and "RIF-001" in p["fontes"] for p in propostas)
 
+    # E2E não deve virar telefone fantasma; CPF seguido de telefone deve achar ambos.
+    propostas_e2e, _ = agente_caso._propor_resposta_deterministica(
+        _DriverFalso(), dossie, "Quem usou a chave 123.456.789-01 83991234567 no Pix E12345678202603011200ABC12345678?"
+    )
+    textos_e2e = " ".join(p["texto"] for p in propostas_e2e)
+    assert "83991234567" in textos_e2e
+    assert "12345678202" not in textos_e2e
+
 
 def test_proximo_passo_reflete_coaf_vazio_e_indeferimento(monkeypatch):
     dossie_coaf = _dossie_minimo()
