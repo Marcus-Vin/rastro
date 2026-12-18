@@ -270,7 +270,8 @@ def test_fluxo_completo_login_cadastro_conta_mestre_e_bloqueio_por_caso(driver_n
             "autor": "forjado",
         })
         assert r_perg.status_code == 201
-        assert r_perg.json()["autor"] == "bruno@policia.gov.br"
+        convs = cliente.get(f"/casos/{caso_id}/agente/conversas", headers=_headers(tok_bruno)).json()
+        assert convs[0]["autor"] == "bruno@policia.gov.br"
         # Membro não pode conceder nem revogar acessos (só responsável ou admin)
         assert cliente.post(
             f"/casos/{caso_id}/acessos", headers=_headers(tok_bruno), json={"email": "carla@policia.gov.br"}
