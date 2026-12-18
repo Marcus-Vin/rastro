@@ -5,15 +5,13 @@ o mesmo algoritmo de encadeamento SHA-256 de `rastro/hub/log.py`.
 """
 
 import uuid
-from datetime import datetime, timezone
 
 from neo4j import Driver
 
+from api import comum
 from rastro.hub.log import INICIO, hash_evento, verificar_eventos
 
-
-def _agora() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+_agora = comum.agora_iso
 
 
 def registrar_na_transacao(tx, ator: str, acao: str, detalhe: str) -> dict:

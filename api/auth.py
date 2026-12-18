@@ -21,11 +21,12 @@ import os
 import secrets
 import time
 import uuid
-from datetime import datetime, timezone
 from pathlib import Path
 
 from fastapi import HTTPException, Request, status
 from neo4j import Driver
+
+from api import comum
 
 RAIZ = Path(__file__).resolve().parents[1]
 CAMINHO_CONFIG_PADRAO = RAIZ / "config" / "auth.json"
@@ -38,8 +39,7 @@ ID_CONTA_MESTRE = "USR-MESTRE"
 _SEGREDO_PROCESSO = secrets.token_bytes(32)
 
 
-def _agora() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+_agora = comum.agora_iso
 
 
 def _parse_bool(valor: str | None) -> bool | None:

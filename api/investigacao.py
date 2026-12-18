@@ -10,11 +10,10 @@ Regras de isolamento (docs/ARQUITETURA.md):
 import json
 import uuid
 from collections.abc import Callable
-from datetime import datetime, timezone
 
 from neo4j import Driver
 
-from api import auditoria, casos
+from api import auditoria, casos, comum
 from rastro.comum import normalizar
 from rastro.policia.grafo import _ingerir_rif
 from rastro.policia.rif import LIMITE_ALVOS, ligar_rif, montar_pedido
@@ -23,12 +22,7 @@ from simulado import coaf as coaf_simulado
 from simulado import juiz as juiz_simulado
 
 
-def _agora() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
-
-
-def _dentro_do_periodo(em: str | None, inicio: str | None, fim: str | None) -> bool:
-    return juiz_simulado.dentro_do_periodo(em, inicio, fim)
+_agora = comum.agora_iso
 
 
 def _carregar_contexto_caso(tx, caso_id: str) -> dict:
@@ -46,15 +40,8 @@ def _carregar_contexto_caso(tx, caso_id: str) -> dict:
     if caso["estado"] == casos.ARQUIVADO:
         raise ValueError("caso arquivado não aceita novas diligências")
 
-    bos_ids = _bos_do_caso(tx, caso_id, caso["rede_id"])
-    bos_registrados = [
-        dict(r) for r in tx.run(
-            "MATCH (b:BO) WHERE b.id IN $bos AND NOT b:Sigiloso "
-            "RETURN b.id AS id, b.delegacia AS delegacia, b.registrado_em AS registrado_em "
-            "ORDER BY b.id",
-            bos=bos_ids,
-        )
-    ]
+    bos_registrados = comum.bos_do_caso(tx, caso_id, rede_id=caso["rede_id"])
+    bos_ids = [b["id"] for b in bos_registrados]
 
     # Identificadores (conta e chave_pix) citados pelos BOs do caso.
     identificadores = [
@@ -91,29 +78,6 @@ def _carregar_contexto_caso(tx, caso_id: str) -> dict:
         "identificadores": identificadores,
         "contas_permitidas": contas_permitidas,
     }
-
-
-def _bos_do_caso(tx, caso_id: str, rede_id: str | None) -> list[str]:
-    if rede_id:
-        reg = tx.run(
-            "MATCH (b:BO)-[:EM]->(r:Rede {id: $rede}) WHERE NOT b:Sigiloso "
-            "RETURN collect(b.id) AS bos",
-            rede=rede_id,
-        ).single()
-        return sorted(reg["bos"]) if reg else []
-    reg = tx.run(
-        "MATCH (c:Caso {id: $id})-[:INVESTIGA]->(b:BO) WHERE NOT b:Sigiloso "
-        "RETURN collect(b.id) AS bos",
-        id=caso_id,
-    ).single()
-    if reg and reg["bos"]:
-        return sorted(reg["bos"])
-    reg = tx.run(
-        "MATCH (c:Caso {id: $id})-[:INVESTIGA]->(i:Identificador)<-[:CITA]-(b:BO) "
-        "WHERE NOT b:Sigiloso RETURN collect(DISTINCT b.id) AS bos",
-        id=caso_id,
-    ).single()
-    return sorted(reg["bos"]) if reg else []
 
 
 def _todas_leituras(tx) -> list[dict]:
@@ -719,7 +683,7 @@ def ingerir_extrato(
                 continue
 
             em = lanc.get("em")
-            if not _dentro_do_periodo(em, inicio, fim):
+            if not juiz_simulado.dentro_do_periodo(em, inicio, fim):
                 fora_do_escopo.append({
                     "tipo": "lancamento_fora_do_periodo",
                     "conta_id": conta_norm,
