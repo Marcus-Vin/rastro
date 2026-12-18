@@ -161,6 +161,16 @@ def test_exception_handlers_mapeiam_erros_de_dominio(monkeypatch):
             assert resp.status_code == esperado
             assert resp.json()["detail"] == str(erro)
 
+        # Erros de filesystem (OSError com errno) não devem vazar caminhos internos
+        monkeypatch.setattr(
+            casos,
+            "listar_triagem",
+            lambda _d: (_ for _ in ()).throw(PermissionError(13, "Permission denied", "/segredo/auth.json")),
+        )
+        resp_fs = cliente.get("/triagem")
+        assert resp_fs.status_code == 500
+        assert "/segredo/auth.json" not in resp_fs.text
+
 
 def test_rota_auth_config_e_503_sem_neo4j(monkeypatch):
     monkeypatch.delenv("NEO4J_URI", raising=False)

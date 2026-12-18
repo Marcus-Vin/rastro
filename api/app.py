@@ -102,11 +102,15 @@ def _erro_nao_encontrado(_request: Request, erro: LookupError):
 
 @app.exception_handler(FileExistsError)
 def _erro_conflito(_request: Request, erro: FileExistsError):
+    if erro.errno is not None:
+        return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"detail": "erro interno"})
     return JSONResponse(status_code=status.HTTP_409_CONFLICT, content={"detail": str(erro)})
 
 
 @app.exception_handler(PermissionError)
 def _erro_permissao(_request: Request, erro: PermissionError):
+    if erro.errno is not None:
+        return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"detail": "erro interno"})
     return JSONResponse(status_code=status.HTTP_403_FORBIDDEN, content={"detail": str(erro)})
 
 
