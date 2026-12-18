@@ -172,6 +172,7 @@ def criar_caso(
     titulo: str | None = None,
     responsavel: str | None = None,
     autor: str = "investigador",
+    criador_usuario_id: str | None = None,
 ) -> dict:
     origens = [x for x in (rede_id, bo_id, chave_pix) if x and x.strip()]
     if len(origens) != 1:
@@ -291,6 +292,17 @@ def criar_caso(
                 caso_id=caso_id, ident_id=origem_id,
             )
 
+        if criador_usuario_id is not None:
+            reg_u = tx.run(
+                "MATCH (u:Usuario {id: $uid}), (c:Caso {id: $cid}) "
+                "MERGE (u)-[a:ACESSA]->(c) "
+                "SET a.papel = 'responsavel', a.concedido_por = $autor, a.em = $agora "
+                "RETURN u.id AS id",
+                uid=criador_usuario_id, cid=caso_id, autor=autor, agora=agora,
+            ).single()
+            if reg_u is None:
+                raise LookupError(f"usuário '{criador_usuario_id}' não encontrado para vincular ao caso")
+
         _criar_evento(
             tx,
             caso_id=caso_id,
@@ -312,22 +324,29 @@ def listar_casos(
     estado: str | None = None,
     responsavel: str | None = None,
     limite: int = 50,
+    usuario_id: str | None = None,
 ) -> list[dict]:
     if estado is not None and estado not in ESTADOS:
         raise ValueError(f"estado inválido: {estado} (use {', '.join(ESTADOS)})")
+    match_inicial = (
+        "MATCH (u:Usuario {id: $usuario_id})-[:ACESSA]->(c:Caso) "
+        if usuario_id is not None
+        else "MATCH (c:Caso) "
+    )
     linhas = driver.execute_query(
-        "MATCH (c:Caso) "
-        "WHERE ($estado IS NULL OR c.estado = $estado) "
+        match_inicial
+        + "WHERE ($estado IS NULL OR c.estado = $estado) "
         "AND ($responsavel IS NULL OR c.responsavel = $responsavel) "
         "OPTIONAL MATCH (c)-[:INVESTIGA]->(r:Rede) "
         "OPTIONAL MATCH (c)-[:TEM]->(av:Evento {tipo: 'aviso_bo_novo'}) "
         "WITH c, r, count(DISTINCT av) AS avisos "
         "RETURN " + _RETORNO_CASO + ", r.id AS rede_id, coalesce(r.bos, size(coalesce(c.bos_conhecidos, []))) AS bos, "
         "avisos "
-        "ORDER BY c.atualizado_em DESC LIMIT $limite",
+        "ORDER BY c.atualizado_em DESC, c.id DESC LIMIT $limite",
         estado=estado,
         responsavel=responsavel,
         limite=limite,
+        usuario_id=usuario_id,
     ).records
     return [dict(linha) for linha in linhas]
 

@@ -100,6 +100,7 @@ def test_rotas_de_casos_e_triagem_sem_neo4j_respondem_503(monkeypatch):
 def driver(monkeypatch):
     monkeypatch.setattr(rastro.policia, "ler_bo", _ler_bo_falso, raising=False)
     monkeypatch.setenv("RASTRO_MODO", "replay")
+    monkeypatch.setenv("RASTRO_AUTH_ATIVA", "false")
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     with grafo.conectar() as d:
         for rotulo in (*grafo.ROTULOS_DO_P2, "Rede", "Trabalho", "Envio", "Caso", "Evento"):
