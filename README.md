@@ -49,6 +49,8 @@ Rotas da API (só dados da polícia: nada `:Sigiloso` nem do RIF):
 | `POST /casos/{id}/pedidos-judiciais`, `GET /casos/{id}/pedidos-judiciais` | envia pedido ao juiz simulado (`simulado/juiz.py`) e grava decisão assinada (Ed25519) |
 | `POST /casos/{id}/pedidos-judiciais/{pid}/extrato`, `GET /casos/{id}/fluxo` | confere assinatura/escopo, grava `[:PAGOU {sigiloso: true}]` e consulta caminho do dinheiro |
 | `GET /auditoria`, `GET /auditoria/verificar` | lista nós `:Registro` no Neo4j e verifica a cadeia de hashes SHA-256 |
+| `POST /casos/{id}/agente/perguntar`, `GET /casos/{id}/agente/conversas` | perguntas dentro do caso com fontes verificadas e isolamento sigiloso |
+| `GET /casos/{id}/agente/proximo-passo`, `POST /casos/{id}/agente/rascunhos`, `GET /agente/triagem` | sugere próximo passo, gera rascunhos verificados (`rif`/`juiz`/`relatorio_final`) e explica a triagem |
 | `GET /trabalhos`, `GET /trabalhos/{id}` | o andamento do lote (`feitos`/`total`, `falhas`, `redes`) |
 
 A fila é uma thread da própria API. Se a API cair no meio de um lote, ele continua de onde parou quando ela voltar.
