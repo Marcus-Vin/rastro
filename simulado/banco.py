@@ -21,19 +21,7 @@ class ExtratoRecusado(juiz.DecisaoRecusada):
 
 
 def _dentro_do_periodo(em: str | None, inicio: str | None, fim: str | None) -> bool:
-    if not inicio and not fim:
-        return True
-    if not isinstance(em, str) or len(em) < 10:
-        return False
-    if inicio:
-        alvo = em[:len(inicio)] if len(inicio) > 10 else em[:10]
-        if alvo < inicio:
-            return False
-    if fim:
-        alvo = em[:len(fim)] if len(fim) > 10 else em[:10]
-        if alvo > fim:
-            return False
-    return True
+    return juiz.dentro_do_periodo(em, inicio, fim)
 
 
 def _recusar(pedido, motivo: str, *, registrar_log: bool = True):

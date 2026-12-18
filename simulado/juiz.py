@@ -31,13 +31,44 @@ def _texto(valor) -> bool:
     return isinstance(valor, str) and bool(valor.strip())
 
 
+def _inicio_iso(valor: str) -> str:
+    if len(valor) == 10:
+        return f"{valor}T00:00:00"
+    if len(valor) == 16:
+        return f"{valor}:00"
+    return valor
+
+
+def _fim_iso(valor: str) -> str:
+    if len(valor) == 10:
+        return f"{valor}T23:59:59"
+    if len(valor) == 16:
+        return f"{valor}:59"
+    return valor
+
+
+def dentro_do_periodo(em: str | None, inicio: str | None, fim: str | None) -> bool:
+    """Confere se `em` (YYYY-MM-DD[THH:MM[:SS]]) está dentro de `[inicio, fim]`."""
+    if not inicio and not fim:
+        return True
+    if not isinstance(em, str) or not _ISO_DATA.fullmatch(em.strip()):
+        return False
+    em_limpo = em.strip()
+    em_norm = _inicio_iso(em_limpo)
+    if inicio and em_norm < _inicio_iso(inicio):
+        return False
+    if fim and em_norm > _fim_iso(fim):
+        return False
+    return True
+
+
 def validar_periodo(inicio: str | None, fim: str | None) -> tuple[str | None, str | None]:
     inicio_limpo = inicio.strip() if isinstance(inicio, str) and inicio.strip() else None
     fim_limpo = fim.strip() if isinstance(fim, str) and fim.strip() else None
     for nome, valor in (("periodo_inicio", inicio_limpo), ("periodo_fim", fim_limpo)):
         if valor is not None and not _ISO_DATA.fullmatch(valor):
             raise DecisaoRecusada(f"{nome} inválido: use YYYY-MM-DD ou YYYY-MM-DDTHH:MM")
-    if inicio_limpo and fim_limpo and inicio_limpo[:10] > fim_limpo[:10]:
+    if inicio_limpo and fim_limpo and _inicio_iso(inicio_limpo) > _fim_iso(fim_limpo):
         raise DecisaoRecusada("periodo_inicio não pode ser posterior a periodo_fim")
     return inicio_limpo, fim_limpo
 
@@ -60,11 +91,34 @@ def bytes_do_pedido(pedido: dict) -> bytes:
     return json.dumps(limpo, sort_keys=True, ensure_ascii=False).encode("utf-8")
 
 
+def _caminho_publica(caminho_chave: Path) -> Path:
+    return caminho_chave.with_suffix(".pub")
+
+
+def _gravar_publica(caminho_chave: Path, chave: Ed25519PrivateKey) -> None:
+    pub_path = _caminho_publica(caminho_chave)
+    pub_hex = chave.public_key().public_bytes(
+        serialization.Encoding.Raw, serialization.PublicFormat.Raw
+    ).hex()
+    pub_path.write_text(pub_hex + "\n", encoding="utf-8")
+
+
 def _chave_privada(caminho_chave: Path | None = None) -> Ed25519PrivateKey:
+    if caminho_chave is None:
+        pem_env = os.environ.get("RASTRO_JUIZ_CHAVE_PRIVADA", "").strip()
+        if pem_env:
+            chave = serialization.load_pem_private_key(
+                pem_env.replace("\\n", "\n").encode("utf-8"), password=None
+            )
+            if not isinstance(chave, Ed25519PrivateKey):
+                raise ValueError("RASTRO_JUIZ_CHAVE_PRIVADA não é uma chave Ed25519")
+            return chave
+
     destino = caminho_chave or CHAVE_JUIZ
     if not destino.exists():
         destino.parent.mkdir(parents=True, exist_ok=True)
-        pem = Ed25519PrivateKey.generate().private_bytes(
+        nova = Ed25519PrivateKey.generate()
+        pem = nova.private_bytes(
             serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
         try:
             descritor = os.open(destino, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
@@ -73,15 +127,29 @@ def _chave_privada(caminho_chave: Path | None = None) -> Ed25519PrivateKey:
         else:
             with os.fdopen(descritor, "wb") as arquivo:
                 arquivo.write(pem)
+            _gravar_publica(destino, nova)
     chave = serialization.load_pem_private_key(destino.read_bytes(), password=None)
     if not isinstance(chave, Ed25519PrivateKey):
         raise ValueError(f"{destino.name} não é uma chave Ed25519")
+    if not _caminho_publica(destino).exists():
+        _gravar_publica(destino, chave)
     return chave
 
 
 def chave_publica(caminho_chave: Path | None = None) -> Ed25519PublicKey | None:
-    """Retorna a chave pública existente sem criar chave nova."""
+    """Retorna a chave pública confiável sem carregar a chave privada quando `.pub` ou env existir."""
+    if caminho_chave is None:
+        pub_env = os.environ.get("RASTRO_JUIZ_CHAVE_PUBLICA", "").strip()
+        if pub_env:
+            return Ed25519PublicKey.from_public_bytes(bytes.fromhex(pub_env))
+
     destino = caminho_chave or CHAVE_JUIZ
+    pub_path = _caminho_publica(destino)
+    if pub_path.exists():
+        pub_hex = pub_path.read_text(encoding="utf-8").strip()
+        return Ed25519PublicKey.from_public_bytes(bytes.fromhex(pub_hex))
+    if caminho_chave is None and os.environ.get("RASTRO_JUIZ_CHAVE_PRIVADA", "").strip():
+        return _chave_privada().public_key()
     return _chave_privada(destino).public_key() if destino.exists() else None
 
 
@@ -178,13 +246,18 @@ def decidir(
         contas_finais = pedidas
 
     inicio_ped, fim_ped = validar_periodo(pedido.get("periodo_inicio"), pedido.get("periodo_fim"))
+    if periodo_inicio is not None and not (isinstance(periodo_inicio, str) and periodo_inicio.strip()):
+        raise DecisaoRecusada("periodo_inicio não pode ser removido ou vazio")
+    if periodo_fim is not None and not (isinstance(periodo_fim, str) and periodo_fim.strip()):
+        raise DecisaoRecusada("periodo_fim não pode ser removido ou vazio")
+
     inicio_dec, fim_dec = validar_periodo(
         periodo_inicio if periodo_inicio is not None else inicio_ped,
         periodo_fim if periodo_fim is not None else fim_ped,
     )
-    if inicio_ped and inicio_dec and inicio_dec[:10] < inicio_ped[:10]:
+    if inicio_ped and inicio_dec and _inicio_iso(inicio_dec) < _inicio_iso(inicio_ped):
         raise DecisaoRecusada("decisão não pode ampliar periodo_inicio além do pedido")
-    if fim_ped and fim_dec and fim_dec[:10] > fim_ped[:10]:
+    if fim_ped and fim_dec and _fim_iso(fim_dec) > _fim_iso(fim_ped):
         raise DecisaoRecusada("decisão não pode ampliar periodo_fim além do pedido")
 
     decisao = {
