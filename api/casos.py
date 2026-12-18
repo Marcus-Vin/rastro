@@ -342,7 +342,7 @@ def listar_casos(
         "WITH c, r, count(DISTINCT av) AS avisos "
         "RETURN " + _RETORNO_CASO + ", r.id AS rede_id, coalesce(r.bos, size(coalesce(c.bos_conhecidos, []))) AS bos, "
         "avisos "
-        "ORDER BY c.atualizado_em DESC LIMIT $limite",
+        "ORDER BY c.atualizado_em DESC, c.id DESC LIMIT $limite",
         estado=estado,
         responsavel=responsavel,
         limite=limite,
