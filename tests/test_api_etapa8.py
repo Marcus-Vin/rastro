@@ -170,7 +170,6 @@ def _criar_rede_e_caso(driver, rede_id: str, bo1: str, bo2: str, conta_rede: str
 
 def test_agente_no_caso_isolamento_sigiloso_rascunhos_e_proximo_passo(driver_neo4j, tmp_path):
     chave_priv = tmp_path / "juiz.key"
-    pub_hex = juiz.chave_publica_hex(chave_priv)
 
     # Caso A (com tentativa de injeção no BO-A2) e Caso B (sigiloso separado) + Rede G-3 na triagem.
     caso_a = _criar_rede_e_caso(
@@ -232,7 +231,7 @@ def test_agente_no_caso_isolamento_sigiloso_rascunhos_e_proximo_passo(driver_neo
             driver_neo4j,
             caso_id,
             pj["id"],
-            chave_publica_juiz=pub_hex,
+            chave_publica_juiz=juiz.chave_publica_hex(chave_priv),
             extratos=[{
                 "conta_id": conta_rede,
                 "lancamentos": [{
