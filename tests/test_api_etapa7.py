@@ -169,6 +169,7 @@ def ambiente_neo4j(tmp_path, monkeypatch):
     if not os.environ.get("NEO4J_URI"):
         pytest.skip("NEO4J_URI não configurado")
 
+    monkeypatch.setenv("RASTRO_AUTH_ATIVA", "false")
     monkeypatch.setattr(coaf, "HISTORICO", RAIZ / "dados" / "exemplo" / "coaf_comunicacoes.jsonl")
     monkeypatch.setattr(coaf, "RIFS_PRONTOS", tmp_path / "rifs.jsonl")
     monkeypatch.setattr(coaf, "RECEBIDAS", tmp_path / "recebidas.jsonl")
