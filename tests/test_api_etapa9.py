@@ -87,24 +87,29 @@ def test_config_padrao_e_overrides_de_arquivo_e_ambiente(tmp_path: Path, monkeyp
     assert pub["conta_mestre_ativa"] is True
     assert "super-secreta-local" not in json.dumps(pub)
 
+    # Caminho explícito inexistente falha fechado (não reabre cadastro silenciosamente)
+    monkeypatch.setenv("RASTRO_AUTH_CONFIG", str(tmp_path / "nao_existe.json"))
+    with pytest.raises(FileNotFoundError):
+        auth.carregar_config()
+
 
 def test_login_conta_mestre_sem_precisar_de_neo4j(monkeypatch):
     monkeypatch.setenv("RASTRO_AUTH_SEGREDO", "segredo-mestre")
-    monkeypatch.setenv("RASTRO_MESTRE_SENHA", "mestre-local-123")
+    monkeypatch.setenv("RASTRO_MESTRE_SENHA", "mestre-çãó-123")
 
-    res = auth.autenticar(None, email="admin@rastro.local", senha="mestre-local-123")
+    res = auth.autenticar(None, email="admin@rastro.local", senha="mestre-çãó-123")
     assert res["token_type"] == "bearer"
     assert res["usuario"]["id"] == auth.ID_CONTA_MESTRE
     assert res["usuario"]["papel"] == "admin"
     assert auth.decodificar_token(res["access_token"])["sub"] == auth.ID_CONTA_MESTRE
 
     with pytest.raises(PermissionError):
-        auth.autenticar(None, email="admin@rastro.local", senha="senha-errada")
+        auth.autenticar(None, email="admin@rastro.local", senha="senha-errada-é")
 
     # Sem senha configurada, recusa login da conta mestre
     monkeypatch.delenv("RASTRO_MESTRE_SENHA", raising=False)
     with pytest.raises(PermissionError):
-        auth.autenticar(None, email="admin@rastro.local", senha="mestre-local-123")
+        auth.autenticar(None, email="admin@rastro.local", senha="mestre-çãó-123")
 
 
 def test_rota_auth_config_e_503_sem_neo4j(monkeypatch):
@@ -235,13 +240,20 @@ def test_fluxo_completo_login_cadastro_conta_mestre_e_bloqueio_por_caso(driver_n
         assert r_caso.status_code == 201
         caso_id = r_caso.json()["id"]
 
-        # Ana vê o caso e tem acesso automático
-        assert [c["id"] for c in cliente.get("/casos", headers=_headers(tok_ana)).json()] == [caso_id]
+        # Ana vê o caso (com os mesmos campos que admin) e tem acesso automático
+        lista_ana = cliente.get("/casos", headers=_headers(tok_ana)).json()
+        assert [c["id"] for c in lista_ana] == [caso_id]
+        assert {"origem_tipo", "origem_id", "bos", "avisos", "rede_id"}.issubset(lista_ana[0].keys())
         detalhe_ana = cliente.get(f"/casos/{caso_id}", headers=_headers(tok_ana)).json()
         assert detalhe_ana["eventos"][0]["autor"] == "ana@policia.gov.br"
 
-        # 6. Bruno NÃO tem acesso ao caso → lista vazia e 403 em TODAS as rotas do caso
+        # 6. Bruno NÃO tem acesso ao caso → lista vazia, 403 em TODAS as rotas do caso e na auditoria global,
+        # e tentativa de duplicar caso na rede não vaza o caso_id de Ana
         assert cliente.get("/casos", headers=_headers(tok_bruno)).json() == []
+        assert cliente.get("/auditoria", headers=_headers(tok_bruno)).status_code == 403
+        r_dup = cliente.post("/casos", headers=_headers(tok_bruno), json={"rede_id": "G-1"})
+        assert r_dup.status_code == 409
+        assert caso_id not in r_dup.json()["detail"]
         assert cliente.get(f"/casos/{caso_id}", headers=_headers(tok_bruno)).status_code == 403
         assert cliente.patch(f"/casos/{caso_id}", headers=_headers(tok_bruno), json={"titulo": "X"}).status_code == 403
         assert cliente.post(f"/casos/{caso_id}/estado", headers=_headers(tok_bruno), json={"estado": "rede_confirmada"}).status_code == 403
@@ -304,3 +316,7 @@ def test_fluxo_completo_login_cadastro_conta_mestre_e_bloqueio_por_caso(driver_n
         assert aud["integridade"]["ok"] is True
         acoes = {r["acao"] for r in aud["registros"]}
         assert {"usuario_criado", "acesso_caso_concedido", "acesso_caso_revogado"}.issubset(acoes)
+
+        # 10. Com auth desativada, token retido de usuário sem vínculo não bloqueia o caso
+        monkeypatch.setenv("RASTRO_AUTH_ATIVA", "false")
+        assert cliente.get(f"/casos/{caso_id}", headers=_headers(tok_bruno)).status_code == 200

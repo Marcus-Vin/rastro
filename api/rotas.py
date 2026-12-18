@@ -407,8 +407,9 @@ def criar_caso(request: Request, corpo: NovoCaso) -> dict:
     usuario = auth.exigir_usuario(request, driver)
     autor_real = _autor(usuario, corpo.autor)
     responsavel_real = corpo.responsavel or (usuario["email"] if usuario is not None else None)
+    criador_uid = usuario["id"] if (usuario is not None and usuario["id"] != auth.ID_CONTA_MESTRE) else None
     try:
-        caso = casos.criar_caso(
+        return casos.criar_caso(
             driver,
             rede_id=corpo.rede_id,
             bo_id=corpo.bo_id,
@@ -416,19 +417,16 @@ def criar_caso(request: Request, corpo: NovoCaso) -> dict:
             titulo=corpo.titulo,
             responsavel=responsavel_real,
             autor=autor_real,
+            criador_usuario_id=criador_uid,
         )
     except ValueError as erro:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
     except LookupError as erro:
         raise HTTPException(status.HTTP_404_NOT_FOUND, str(erro)) from erro
     except FileExistsError as erro:
+        if usuario is not None and usuario.get("papel") != "admin":
+            raise HTTPException(status.HTTP_409_CONFLICT, "já existe caso aberto para esta rede") from erro
         raise HTTPException(status.HTTP_409_CONFLICT, str(erro)) from erro
-
-    if usuario is not None and usuario["id"] != auth.ID_CONTA_MESTRE:
-        auth.vincular_acesso_caso(
-            driver, caso["id"], usuario["email"], papel="responsavel", concedido_por=usuario["email"]
-        )
-    return caso
 
 
 @rotas.get("/casos")
@@ -442,7 +440,9 @@ def listar_casos(
     usuario = auth.exigir_usuario(request, driver)
     try:
         if usuario is not None and usuario.get("papel") != "admin":
-            return auth.listar_casos_do_usuario(driver, usuario, estado=estado, responsavel=responsavel)[:limite]
+            return auth.listar_casos_do_usuario(
+                driver, usuario, estado=estado, responsavel=responsavel, limite=limite
+            )
         return casos.listar_casos(driver, estado=estado, responsavel=responsavel, limite=limite)
     except ValueError as erro:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
@@ -625,9 +625,11 @@ def consultar_fluxo_caso(request: Request, caso_id: str) -> dict:
 
 @rotas.get("/auditoria")
 def listar_auditoria(request: Request, limite: int = Query(100, ge=1, le=500)) -> dict:
-    """Lista os nós `:Registro` mais recentes e o resultado da verificação da cadeia de hashes."""
+    """Lista os nós `:Registro` mais recentes e o resultado da verificação da cadeia de hashes (apenas admin)."""
     driver = _driver(request)
-    auth.exigir_usuario(request, driver)
+    usuario = auth.exigir_usuario(request, driver)
+    if usuario is not None and usuario.get("papel") != "admin":
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "apenas administradores podem consultar a auditoria global")
     return {
         "registros": auditoria.listar(driver, limite=limite),
         "integridade": auditoria.verificar(driver),
@@ -636,9 +638,11 @@ def listar_auditoria(request: Request, limite: int = Query(100, ge=1, le=500)) -
 
 @rotas.get("/auditoria/verificar")
 def verificar_auditoria(request: Request) -> dict:
-    """Recalcula a cadeia inteira de hashes dos nós `:Registro` no Neo4j."""
+    """Recalcula a cadeia inteira de hashes dos nós `:Registro` no Neo4j (apenas admin)."""
     driver = _driver(request)
-    auth.exigir_usuario(request, driver)
+    usuario = auth.exigir_usuario(request, driver)
+    if usuario is not None and usuario.get("papel") != "admin":
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "apenas administradores podem verificar a auditoria global")
     return auditoria.verificar(driver)
 
 

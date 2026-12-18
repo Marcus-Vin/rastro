@@ -32,7 +32,7 @@ CAMINHO_CONFIG_PADRAO = RAIZ / "config" / "auth.json"
 CAMINHO_CONFIG_LOCAL = RAIZ / "config" / "auth.local.json"
 
 PAPEIS_USUARIO = ("investigador", "admin")
-PAPEIS_CASO = ("responsavel", "membro")
+PAPEIS_CASO = ("responsavel", "membro", "leitor")
 ID_CONTA_MESTRE = "USR-MESTRE"
 
 _SEGREDO_PROCESSO = secrets.token_bytes(32)
@@ -53,8 +53,10 @@ def _parse_bool(valor: str | None) -> bool | None:
     return None
 
 
-def _ler_json(caminho: Path) -> dict:
+def _ler_json(caminho: Path, *, obrigatorio: bool = False) -> dict:
     if not caminho.exists():
+        if obrigatorio:
+            raise FileNotFoundError(f"arquivo de configuração de auth não encontrado: {caminho}")
         return {}
     dados = json.loads(caminho.read_text(encoding="utf-8"))
     return dados if isinstance(dados, dict) else {}
@@ -64,10 +66,10 @@ def carregar_config(caminho: Path | None = None) -> dict:
     """Lê `config/auth.json`, aplica `config/auth.local.json` (se existir) e variáveis de ambiente."""
     env_cfg = os.environ.get("RASTRO_AUTH_CONFIG", "").strip()
     if caminho is not None:
-        base = _ler_json(caminho)
+        base = _ler_json(caminho, obrigatorio=True)
         local: dict = {}
     elif env_cfg:
-        base = _ler_json(Path(env_cfg))
+        base = _ler_json(Path(env_cfg), obrigatorio=True)
         local = {}
     else:
         base = _ler_json(CAMINHO_CONFIG_PADRAO)
@@ -276,7 +278,7 @@ def autenticar(driver: Driver, *, email: str, senha: str, config: dict | None = 
     mestre = cfg.get("conta_mestre") or {}
     senha_mestre = _senha_conta_mestre(cfg)
     if mestre.get("ativa") and email_norm == mestre.get("email"):
-        if not senha_mestre or not hmac.compare_digest(senha or "", senha_mestre):
+        if not senha_mestre or not hmac.compare_digest((senha or "").encode("utf-8"), senha_mestre.encode("utf-8")):
             raise PermissionError("credenciais inválidas")
         usuario = {
             "id": ID_CONTA_MESTRE,
@@ -357,7 +359,7 @@ def exigir_usuario(request: Request, driver: Driver | None = None) -> dict | Non
     """Se `auth_ativa=true`, exige token Bearer válido (401); se `auth_ativa=false`, devolve None."""
     cfg = carregar_config()
     if not cfg.get("auth_ativa", True):
-        return resolver_usuario_opcional(request, driver, cfg)
+        return None
 
     token = _extrair_bearer(request)
     if not token:
@@ -488,24 +490,10 @@ def listar_casos_do_usuario(
     *,
     estado: str | None = None,
     responsavel: str | None = None,
+    limite: int = 50,
 ) -> list[dict]:
-    """Lista apenas os casos aos quais o usuário tem vínculo `[:ACESSA]`."""
+    """Lista apenas os casos aos quais o usuário tem vínculo `[:ACESSA]`, com os mesmos campos de `casos.listar_casos`."""
     from api import casos as _casos
-    if estado is not None and estado not in _casos.ESTADOS:
-        raise ValueError(f"estado inválido '{estado}'")
-    with driver.session() as sessao:
-        return [
-            dict(r) for r in sessao.run(
-                "MATCH (u:Usuario {id: $uid})-[:ACESSA]->(c:Caso) "
-                "WHERE ($estado IS NULL OR c.estado = $estado) "
-                "  AND ($responsavel IS NULL OR c.responsavel = $responsavel) "
-                "OPTIONAL MATCH (c)-[:INVESTIGA]->(r:Rede) "
-                "RETURN c.id AS id, c.titulo AS titulo, c.estado AS estado, "
-                "c.responsavel AS responsavel, c.criado_em AS criado_em, "
-                "c.atualizado_em AS atualizado_em, r.id AS rede_id "
-                "ORDER BY c.atualizado_em DESC, c.id DESC",
-                uid=usuario["id"],
-                estado=estado,
-                responsavel=responsavel,
-            )
-        ]
+    return _casos.listar_casos(
+        driver, estado=estado, responsavel=responsavel, limite=limite, usuario_id=usuario["id"]
+    )
