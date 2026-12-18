@@ -9,7 +9,8 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Response, status
+from fastapi import FastAPI, HTTPException, Request, Response, status
+from fastapi.responses import JSONResponse
 
 from api import esquema, fila
 from api.rotas import rotas
@@ -87,6 +88,26 @@ async def _ciclo(app: FastAPI):
 
 app = FastAPI(title="Rastro", lifespan=_ciclo)
 app.include_router(rotas)
+
+
+@app.exception_handler(ValueError)
+def _erro_valor(_request: Request, erro: ValueError):
+    return JSONResponse(status_code=status.HTTP_400_BAD_REQUEST, content={"detail": str(erro)})
+
+
+@app.exception_handler(LookupError)
+def _erro_nao_encontrado(_request: Request, erro: LookupError):
+    return JSONResponse(status_code=status.HTTP_404_NOT_FOUND, content={"detail": str(erro)})
+
+
+@app.exception_handler(FileExistsError)
+def _erro_conflito(_request: Request, erro: FileExistsError):
+    return JSONResponse(status_code=status.HTTP_409_CONFLICT, content={"detail": str(erro)})
+
+
+@app.exception_handler(PermissionError)
+def _erro_permissao(_request: Request, erro: PermissionError):
+    return JSONResponse(status_code=status.HTTP_403_FORBIDDEN, content={"detail": str(erro)})
 
 
 @app.get("/saude")
