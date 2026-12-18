@@ -198,16 +198,20 @@ def test_agente_no_caso_isolamento_sigiloso_rascunhos_e_proximo_passo(driver_neo
             delegacia="1ª DP",
             procedimento_tipo="IP",
             procedimento_numero=inq,
-            consultar=lambda _ped, rid=rif_id, ct=conta_rede, cc=conta_central, p=pessoa: {
-                "rif_id": rid,
-                "pedido_id": _ped["pedido_id"],
-                "produzido_em": "2026-03-12",
-                "aviso": "Relatório de inteligência financeira, não é prova.",
-                "narrativa": f"Análise {rid}.",
-                "comunicacoes": [{"id": f"COM-{rid}", "banco": "SER", "data": "2026-03-10", "valor_total": valor_tx}],
-                "pessoas": [{"nome": p, "papel": "titular", "conta": ct}],
-                "contas": [{"conta": ct, "papel": "titular"}, {"conta": cc, "papel": "contraparte"}],
-                "contrapartes": [{"conta": cc, "papel": "destino"}],
+            consultar=lambda _ped, rid=rif_id, ct=conta_rede, cc=conta_central, p=pessoa, v=valor_tx: {
+                "status": "rif",
+                "rif": {
+                    "id": rid,
+                    "pedido_id": _ped["id"],
+                    "produzido_em": "2026-03-12",
+                    "aviso": "Relatório de inteligência financeira, não é prova.",
+                    "narrativa": f"Análise {rid}.",
+                    "comunicacoes": [f"COM-{rid}"],
+                    "pessoas": [{"nome": p, "cpf": "111.222.333-44", "papel": "titular", "contas": [ct]}],
+                    "contas": [ct],
+                    "contrapartes": [cc],
+                    "movimentacao": {"periodo": ["2026-03-01", "2026-03-10"], "creditos": v, "debitos": v, "pagadores_distintos": 2},
+                },
             },
         )
         pj = investigacao.pedir_quebra_sigilo(
@@ -226,12 +230,12 @@ def test_agente_no_caso_isolamento_sigiloso_rascunhos_e_proximo_passo(driver_neo
             pj["id"],
             chave_publica_juiz=pub_hex,
             extratos=[{
-                "conta": conta_rede,
+                "conta_id": conta_rede,
                 "lancamentos": [{
-                    "conta_origem": conta_rede,
-                    "conta_destino": conta_central,
-                    "valor": valor_tx,
                     "em": "2026-03-06T14:00:00",
+                    "tipo": "saida",
+                    "valor": valor_tx,
+                    "contraparte": conta_central,
                     "e2e": f"E2E-{inq}",
                 }],
             }],
