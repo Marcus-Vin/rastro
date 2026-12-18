@@ -45,6 +45,10 @@ Rotas da API (só dados da polícia: nada `:Sigiloso` nem do RIF):
 | `GET /triagem` | redes sem caso aberto, ordenadas por nº de BOs, valor citado e data do último BO |
 | `POST /casos`, `GET /casos`, `GET /casos/{id}` | abre caso (por rede, BO ou chave Pix), lista e detalha com linha do tempo e avisos |
 | `PATCH /casos/{id}`, `POST /casos/{id}/estado`, `POST /casos/{id}/notas` | atualiza título/responsável, avança ou arquiva o estado e registra notas |
+| `POST /casos/{id}/rif`, `GET /casos/{id}/rifs` | pede RIF ao COAF simulado (`simulado/coaf.py`) e grava `:RIF:Sigiloso` no caso |
+| `POST /casos/{id}/pedidos-judiciais`, `GET /casos/{id}/pedidos-judiciais` | envia pedido ao juiz simulado (`simulado/juiz.py`) e grava decisão assinada (Ed25519) |
+| `POST /casos/{id}/pedidos-judiciais/{pid}/extrato`, `GET /casos/{id}/fluxo` | confere assinatura/escopo, grava `[:PAGOU {sigiloso: true}]` e consulta caminho do dinheiro |
+| `GET /auditoria`, `GET /auditoria/verificar` | lista nós `:Registro` no Neo4j e verifica a cadeia de hashes SHA-256 |
 | `GET /trabalhos`, `GET /trabalhos/{id}` | o andamento do lote (`feitos`/`total`, `falhas`, `redes`) |
 
 A fila é uma thread da própria API. Se a API cair no meio de um lote, ele continua de onde parou quando ela voltar.
