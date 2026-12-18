@@ -51,13 +51,30 @@ def test_juiz_pode_reduzir_contas_e_periodo_mas_nunca_ampliar(tmp_path):
     adulterada = {**decisao, "contas": [CONTA_A, ALHEIA]}
     assert juiz.verificar_assinatura(adulterada, caminho_chave=chave) is False
 
-    # Não pode deferir conta não pedida nem ampliar período.
+    # Não pode deferir conta não pedida nem ampliar período (inclusive no mesmo dia ou com espaço).
     with pytest.raises(juiz.DecisaoRecusada, match="não pedida"):
         juiz.decidir(pedido, contas_deferidas=[CONTA_A, ALHEIA], caminho_chave=chave, registrar_log=False)
     with pytest.raises(juiz.DecisaoRecusada, match="ampliar"):
         juiz.decidir(pedido, periodo_inicio="2026-10-01", caminho_chave=chave, registrar_log=False)
     with pytest.raises(juiz.DecisaoRecusada, match="ampliar"):
         juiz.decidir(pedido, periodo_fim="2026-12-10", caminho_chave=chave, registrar_log=False)
+    with pytest.raises(juiz.DecisaoRecusada, match="removido|vazio"):
+        juiz.decidir(pedido, periodo_inicio="   ", caminho_chave=chave, registrar_log=False)
+
+    pedido_hora = juiz.criar_pedido(
+        "IP 10/2026", [CONTA_A], "rede G-1",
+        periodo_inicio="2026-11-05T14:00", periodo_fim="2026-11-05T18:00",
+    )
+    with pytest.raises(juiz.DecisaoRecusada, match="ampliar"):
+        juiz.decidir(pedido_hora, periodo_inicio="2026-11-05T08:00", caminho_chave=chave, registrar_log=False)
+    assert juiz.dentro_do_periodo("2026-11-07T19:31", "2026-11-07T19:31:00", "2026-11-07T19:31:59") is True
+
+    # Verifica usando apenas chave pública (.pub ou env), sem carregar a chave privada.
+    assert chave.with_suffix(".pub").exists()
+    pub_hex = chave.with_suffix(".pub").read_text(encoding="utf-8").strip()
+    chave.unlink()
+    assert juiz.verificar_assinatura(decisao, caminho_chave=chave) is True
+    assert juiz.verificar_assinatura(decisao, chave_publica_esperada=pub_hex) is True
 
 
 def test_banco_simulado_filtra_contas_e_periodo_e_barra_indeferido(tmp_path):
@@ -221,7 +238,17 @@ def test_jornada_completa_etapa7_rif_juiz_extrato_e_auditoria(ambiente_neo4j):
         assert r_caso.status_code == 201
         caso_id = r_caso.json()["id"]
 
-        # 2. Pede RIF ao COAF simulado.
+        # 2. Alvo fora do caso é recusado no pedido de RIF (400).
+        r_rif_invalido = cliente.post(f"/casos/{caso_id}/rif", json={
+            "delegacia": "DP Mangabeira",
+            "procedimento_tipo": "IP",
+            "procedimento_numero": "IP 42/2026",
+            "alvos": [f"conta:{ALHEIA}"],
+            "autor": "del. ana",
+        })
+        assert r_rif_invalido.status_code == 400
+
+        # Pede RIF ao COAF simulado com os alvos da rede.
         r_rif = cliente.post(f"/casos/{caso_id}/rif", json={
             "delegacia": "DP Mangabeira",
             "procedimento_tipo": "IP",
@@ -235,11 +262,14 @@ def test_jornada_completa_etapa7_rif_juiz_extrato_e_auditoria(ambiente_neo4j):
         assert dados_rif["rif"]["rif_id"].startswith("RIF-")
         assert "COM-AUR-0001" in dados_rif["rif"]["comunicacoes"]
 
-        # Lista RIFs do caso.
+        # Lista RIFs do caso (com movimentacao preservada) e linha do tempo com texto preenchido.
         r_lista_rifs = cliente.get(f"/casos/{caso_id}/rifs")
         assert r_lista_rifs.status_code == 200
         assert len(r_lista_rifs.json()["rifs"]) == 1
         assert CENTRAL in r_lista_rifs.json()["rifs"][0]["contas"]
+        assert r_lista_rifs.json()["rifs"][0]["movimentacao"]["creditos"] > 0
+        eventos_caso = cliente.get(f"/casos/{caso_id}").json()["eventos"]
+        assert all(ev["texto"] for ev in eventos_caso)
 
         # Conta fora da rede e do RIF é barrada no pedido judicial (400).
         r_generico = cliente.post(f"/casos/{caso_id}/pedidos-judiciais", json={
@@ -269,21 +299,7 @@ def test_jornada_completa_etapa7_rif_juiz_extrato_e_auditoria(ambiente_neo4j):
         assert pj["periodo_fim"] == "2026-11-20"
         pedido_id = pj["id"]
 
-        # 4. Ingestão de extrato do banco simulado (deve ignorar o lançamento de 2026-11-29).
-        r_ext = cliente.post(
-            f"/casos/{caso_id}/pedidos-judiciais/{pedido_id}/extrato",
-            json={"solicitar_banco_simulado": True, "autor": "del. ana"},
-        )
-        assert r_ext.status_code == 201
-        ext = r_ext.json()
-        assert ext["estado_caso"] == "extrato_recebido"
-        assert ext["aceitos"] == 1
-        assert ext["ignorados_pagador"] == 1
-        assert ext["fora_do_escopo"] == []
-        assert ext["fluxo"]["destinos_principais"][0]["conta"] == CENTRAL
-        assert ext["fluxo"]["destinos_principais"][0]["total_recebido"] == 1450.0
-
-        # 5. Envio manual com conta não deferida e data fora do período: barrados e mostrados!
+        # 4. Primeiro envio manual 100% fora do escopo NÃO avança o caso para extrato_recebido.
         r_ext_extra = cliente.post(
             f"/casos/{caso_id}/pedidos-judiciais/{pedido_id}/extrato",
             json={
@@ -301,14 +317,43 @@ def test_jornada_completa_etapa7_rif_juiz_extrato_e_auditoria(ambiente_neo4j):
         assert r_ext_extra.status_code == 201
         extra = r_ext_extra.json()
         assert extra["aceitos"] == 0
+        assert extra["estado_caso"] == "ordem_deferida"
         assert len(extra["fora_do_escopo"]) == 2
         tipos_fora = {item["tipo"] for item in extra["fora_do_escopo"]}
         assert tipos_fora == {"conta_fora_da_decisao", "lancamento_fora_do_periodo"}
 
-        # Fluxo permanece intacto (só os R$ 1.450,00 deferidos).
+        # 5. Ingestão de extrato do banco simulado (deve ignorar o lançamento de 2026-11-29).
+        r_ext = cliente.post(
+            f"/casos/{caso_id}/pedidos-judiciais/{pedido_id}/extrato",
+            json={"solicitar_banco_simulado": True, "autor": "del. ana"},
+        )
+        assert r_ext.status_code == 201
+        ext = r_ext.json()
+        assert ext["estado_caso"] == "extrato_recebido"
+        assert ext["aceitos"] == 1
+        assert ext["ignorados_pagador"] == 1
+        assert ext["fora_do_escopo"] == []
+        assert ext["fluxo"]["destinos_principais"][0]["conta"] == CENTRAL
+        assert ext["fluxo"]["destinos_principais"][0]["total_recebido"] == 1450.0
+
+        # Segunda ordem sobreposta no mesmo caso não duplica a transferência no fluxo.
+        r_jud2 = cliente.post(f"/casos/{caso_id}/pedidos-judiciais", json={
+            "inquerito": "IP 42/2026",
+            "contas": [CONTA_A],
+            "motivo": "complementação",
+            "periodo_inicio": "2026-11-05",
+            "periodo_fim": "2026-11-20",
+        })
+        assert r_jud2.status_code == 201
+        r_ext2 = cliente.post(
+            f"/casos/{caso_id}/pedidos-judiciais/{r_jud2.json()['id']}/extrato",
+            json={"solicitar_banco_simulado": True},
+        )
+        assert r_ext2.status_code == 201
         r_fluxo = cliente.get(f"/casos/{caso_id}/fluxo")
         assert r_fluxo.status_code == 200
         assert len(r_fluxo.json()["transferencias"]) == 1
+        assert r_fluxo.json()["destinos_principais"][0]["total_recebido"] == 1450.0
 
         # 6. Auditoria :Registro no Neo4j está íntegra.
         r_aud = cliente.get("/auditoria")

@@ -126,17 +126,17 @@ def _todas_leituras(tx) -> list[dict]:
     ]
 
 
-def _registrar_evento_caso(tx, caso_id: str, tipo: str, autor: str, descricao: str, agora: str) -> None:
+def _registrar_evento_caso(tx, caso_id: str, tipo: str, autor: str, texto: str, agora: str) -> None:
     tx.run(
         "MATCH (c:Caso {id: $caso_id}) "
-        "CREATE (e:Evento {id: $eid, tipo: $tipo, autor: $autor, descricao: $desc, em: $agora}) "
+        "CREATE (e:Evento {id: $eid, tipo: $tipo, autor: $autor, texto: $texto, em: $agora}) "
         "CREATE (c)-[:TEM]->(e) "
         "SET c.atualizado_em = $agora",
         caso_id=caso_id,
         eid=f"EVT-{uuid.uuid4().hex[:12]}",
         tipo=tipo,
         autor=autor,
-        desc=descricao,
+        texto=texto,
         agora=agora,
     )
 
@@ -192,7 +192,24 @@ def pedir_rif_do_caso(
     if not bos:
         raise ValueError("o caso não possui BOs para fundamentar o pedido de RIF")
 
-    alvos_finais = sorted(set(alvos)) if alvos is not None else ctx["identificadores"]
+    if alvos is not None:
+        permitidos = set(ctx["identificadores"])
+        alvos_norm = []
+        for alvo in alvos:
+            tipo_a, _, valor_a = alvo.partition(":")
+            if tipo_a == "conta":
+                norm = normalizar.identificador("conta", normalizar.conta(valor_a))
+            elif tipo_a == "chave":
+                norm = normalizar.identificador("chave_pix", normalizar.chave_pix(valor_a))
+            else:
+                norm = None
+            if not norm or norm not in permitidos:
+                raise ValueError(f"alvo fora dos identificadores do caso: '{alvo}'")
+            if norm not in alvos_norm:
+                alvos_norm.append(norm)
+        alvos_finais = sorted(alvos_norm)
+    else:
+        alvos_finais = ctx["identificadores"]
     if not alvos_finais:
         raise ValueError("nenhum identificador (conta ou chave Pix) disponível para o pedido de RIF")
     if len(alvos_finais) > LIMITE_ALVOS:
@@ -269,16 +286,23 @@ def pedir_rif_do_caso(
 
         if resumo is not None and bruto is not None:
             _ingerir_rif(tx, resumo)
+            mov = bruto.get("movimentacao") or {}
             tx.run(
                 "MATCH (c:Caso {id: $caso_id}), (p:PedidoRIF {id: $pid}), (r:RIF {id: $rid}) "
                 "MERGE (p)-[:GEROU]->(r) "
                 "MERGE (c)-[:TEM]->(r) "
-                "SET r.produzido_em = $prod, r.narrativa = $narr",
+                "SET r.produzido_em = $prod, r.narrativa = $narr, "
+                "r.movimentacao_periodo = $mov_periodo, r.movimentacao_creditos = $mov_creditos, "
+                "r.movimentacao_debitos = $mov_debitos, r.movimentacao_pagadores = $mov_pagadores",
                 caso_id=caso_id,
                 pid=pedido["id"],
                 rid=resumo["rif_id"],
                 prod=bruto.get("produzido_em"),
                 narr=bruto.get("narrativa"),
+                mov_periodo=mov.get("periodo") or [],
+                mov_creditos=mov.get("creditos"),
+                mov_debitos=mov.get("debitos"),
+                mov_pagadores=mov.get("pagadores_distintos"),
             )
             comunicacoes = bruto.get("comunicacoes") or []
             if comunicacoes:
@@ -342,6 +366,7 @@ def pedir_rif_do_caso(
             **resumo,
             "comunicacoes": bruto.get("comunicacoes") or [],
             "narrativa": bruto.get("narrativa"),
+            "movimentacao": bruto.get("movimentacao") or {},
         } if resumo and bruto else None,
     }
 
@@ -365,13 +390,31 @@ def listar_rifs_do_caso(driver: Driver, caso_id: str) -> dict | None:
             )
         ]
         rifs = [
-            dict(r) for r in sessao.run(
+            {
+                "id": r["id"],
+                "pedido_id": r["pedido_id"],
+                "aviso": r["aviso"],
+                "produzido_em": r["produzido_em"],
+                "narrativa": r["narrativa"],
+                "movimentacao": {
+                    "periodo": r["mov_periodo"] or [],
+                    "creditos": r["mov_creditos"],
+                    "debitos": r["mov_debitos"],
+                    "pagadores_distintos": r["mov_pagadores"],
+                },
+                "comunicacoes": r["comunicacoes"],
+                "pessoas": r["pessoas"],
+                "contas": r["contas"],
+            }
+            for r in sessao.run(
                 "MATCH (c:Caso {id: $id})-[:TEM]->(r:RIF) "
                 "OPTIONAL MATCH (r)-[:CONSOLIDA]->(com:ComunicacaoCOAF) "
                 "OPTIONAL MATCH (r)-[:ENVOLVE]->(p:Pessoa) "
                 "OPTIONAL MATCH (r)-[:CONTA_DO_RIF|CONTRAPARTE]->(ct:Conta) "
                 "RETURN r.id AS id, r.pedido_id AS pedido_id, r.aviso AS aviso, "
                 "r.produzido_em AS produzido_em, r.narrativa AS narrativa, "
+                "r.movimentacao_periodo AS mov_periodo, r.movimentacao_creditos AS mov_creditos, "
+                "r.movimentacao_debitos AS mov_debitos, r.movimentacao_pagadores AS mov_pagadores, "
                 "collect(DISTINCT com.id) AS comunicacoes, "
                 "collect(DISTINCT p.nome) AS pessoas, "
                 "collect(DISTINCT ct.valor) AS contas "
@@ -761,25 +804,28 @@ def ingerir_extrato(
                 "MERGE (d:Identificador {id: 'conta:' + pg.destino}) "
                 "ON CREATE SET d:Sigiloso, d.campo = 'conta', d.valor = pg.destino, d.fonte = 'extrato' "
                 "SET d:Conta, d.banco = pg.banco_destino "
-                "MERGE (o)-[r:PAGOU {origem: $pid, em: pg.em, valor: pg.valor, e2e: pg.e2e}]->(d) "
-                "SET r.sigiloso = true, r.caso_id = $caso_id",
+                "MERGE (o)-[r:PAGOU {caso_id: $caso_id, em: pg.em, valor: pg.valor, e2e: pg.e2e}]->(d) "
+                "ON CREATE SET r.origem = $pid "
+                "SET r.sigiloso = true",
                 pagamentos=pagamentos,
                 pid=pedido_id,
                 caso_id=caso_id,
             )
 
+        houve_valido = bool(pagamentos) or ignorados_pagador > 0
         _registrar_evento_caso(
             tx,
             caso_id,
-            "extrato_recebido",
+            "extrato_recebido" if houve_valido else "extrato_recusado",
             autor.strip(),
             f"Extrato recebido para {pedido_id}: {len(pagamentos)} transferências entre contas "
             f"({len(fora_do_escopo)} fora do escopo descartados).",
             agora,
         )
-        estado_atual = _avancar_estado_se_antes(
-            tx, caso_id, estado_atual, "extrato_recebido", autor.strip(), agora
-        )
+        if houve_valido:
+            estado_atual = _avancar_estado_se_antes(
+                tx, caso_id, estado_atual, "extrato_recebido", autor.strip(), agora
+            )
         auditoria.registrar_na_transacao(
             tx,
             autor.strip(),
