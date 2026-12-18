@@ -573,13 +573,22 @@ def _propor_resposta_deterministica(driver: Driver, dossie: dict, pergunta: str)
         return propostas, fontes_extras
 
     # 3. Quem mais usou essa chave/conta/telefone?
-    termo = None
-    for regex in (_UUID_REF, _CONTA_REF, _EMAIL_REF, _CPF_CNPJ_REF, _TELEFONE_REF):
-        if m := regex.search(pergunta):
-            termo = m.group(0)
-            break
-    if termo and any(k in p_low for k in ("quem", "usou", "chave", "conta", "telefone", "aparece", "mais")):
-        return _consultar_identificador_publico_e_caso(driver, dossie, termo)
+    if any(k in p_low for k in ("quem", "usou", "chave", "conta", "telefone", "aparece", "mais")):
+        spans_usados: list[tuple[int, int]] = []
+        termos: list[str] = []
+        for regex in (_UUID_REF, _CONTA_REF, _EMAIL_REF, _CPF_CNPJ_REF, _TELEFONE_REF):
+            for m in regex.finditer(pergunta):
+                ini, fim = m.span()
+                if any(not (fim <= a or ini >= b) for a, b in spans_usados):
+                    continue
+                spans_usados.append((ini, fim))
+                termos.append(m.group(0))
+        if termos:
+            for termo in dict.fromkeys(termos):
+                props, extras = _consultar_identificador_publico_e_caso(driver, dossie, termo)
+                propostas.extend(props)
+                fontes_extras |= extras
+            return propostas, fontes_extras
 
     # 4. Pergunta sobre RIF / COAF / pessoas
     if any(k in p_low for k in ("rif", "coaf", "pessoa", "titular", "comunica")):

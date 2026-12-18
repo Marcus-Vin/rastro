@@ -134,9 +134,10 @@ def test_chave_aleatoria_e_chave_pix_no_rif(monkeypatch):
             return _SessaoVazia()
 
     propostas, _ = agente_caso._propor_resposta_deterministica(
-        _DriverFalso(), dossie, f"Quem mais usou a chave {uuid_pix}?"
+        _DriverFalso(), dossie, f"Quem mais usou a chave {uuid_pix} e a conta AUR-0001-0001111-1?"
     )
     assert any(uuid_pix in p["texto"] and "RIF-001" in p["fontes"] for p in propostas)
+    assert any("AUR-0001-0001111-1" in p["texto"] and "RIF-001" in p["fontes"] for p in propostas)
 
 
 def test_proximo_passo_reflete_coaf_vazio_e_indeferimento(monkeypatch):
