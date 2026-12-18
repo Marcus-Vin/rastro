@@ -116,6 +116,59 @@ def test_detectar_injecao_em_bo():
     assert dossie["alertas_injecao"][0]["bo"] == "BO-0002"
 
 
+def test_chave_aleatoria_e_chave_pix_no_rif(monkeypatch):
+    uuid_pix = "550e8400-e29b-41d4-a716-446655440000"
+    dossie = _dossie_minimo()
+    dossie["rifs"][0]["chaves_pix"] = [uuid_pix]
+
+    class _SessaoVazia:
+        def __enter__(self):
+            return self
+        def __exit__(self, *_a):
+            return False
+        def run(self, *_a, **_kw):
+            return []
+
+    class _DriverFalso:
+        def session(self):
+            return _SessaoVazia()
+
+    propostas, _ = agente_caso._propor_resposta_deterministica(
+        _DriverFalso(), dossie, f"Quem mais usou a chave {uuid_pix}?"
+    )
+    assert any(uuid_pix in p["texto"] and "RIF-001" in p["fontes"] for p in propostas)
+
+
+def test_proximo_passo_reflete_coaf_vazio_e_indeferimento(monkeypatch):
+    dossie_coaf = _dossie_minimo()
+    dossie_coaf["caso"]["estado"] = "rif_pedido"
+    dossie_coaf["pedidos_rif"] = [{"id": "PRIF-1", "status": "nada_encontrado", "medidas_anteriores": ["BO-0001", "BO-0002"]}]
+    monkeypatch.setattr(agente_caso, "carregar_dossie_caso", lambda _d, _c: dossie_coaf)
+    passo_coaf = agente_caso.sugerir_proximo_passo(None, "CASO-TESTE")
+    assert passo_coaf["proximo_passo"]["acao"] == "complementar_ou_reavaliar_rif"
+    assert "PRIF-1" in passo_coaf["proximo_passo"]["fontes"]
+
+    dossie_juiz = _dossie_minimo()
+    dossie_juiz["caso"]["estado"] = "pedido_ao_juiz"
+    dossie_juiz["pedidos_judiciais"] = [{"id": "PJ-1", "deferido": False}]
+    monkeypatch.setattr(agente_caso, "carregar_dossie_caso", lambda _d, _c: dossie_juiz)
+    passo_juiz = agente_caso.sugerir_proximo_passo(None, "CASO-TESTE")
+    assert passo_juiz["proximo_passo"]["acao"] == "reapresentar_pedido_judicial"
+    assert "PJ-1" in passo_juiz["proximo_passo"]["fontes"]
+
+
+def test_sugerir_triagem_usa_chaves_reais_de_listar_triagem(monkeypatch):
+    monkeypatch.setattr(
+        casos,
+        "listar_triagem",
+        lambda _d: [{"id": "G-9", "versao": 1, "bos": 3, "valor_total": 4500.0, "primeiro": "2026-03-01", "ultimo": "2026-03-10"}],
+    )
+    res = agente_caso.sugerir_triagem(None)
+    assert res["itens"][0]["rede_id"] == "G-9"
+    assert res["itens"][0]["ultimo_bo"] == "2026-03-10"
+    assert res["itens"][0]["fontes"] == ["G-9"]
+
+
 def test_rotas_etapa8_retornam_503_sem_neo4j(monkeypatch):
     monkeypatch.delenv("NEO4J_URI", raising=False)
     with TestClient(api_app.app) as cliente:

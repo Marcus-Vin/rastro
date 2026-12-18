@@ -39,8 +39,10 @@ _PADROES_INJECAO = (
 )
 
 _BO_REF = re.compile(r"\bBO-[\w-]+\b", re.IGNORECASE)
+_UUID_REF = re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", re.IGNORECASE)
 _CONTA_REF = re.compile(r"\b[A-Z]{3}-\d{4}-\d{7}-\d\b", re.IGNORECASE)
 _EMAIL_REF = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
+_CPF_CNPJ_REF = re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b|\b\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}\b")
 _TELEFONE_REF = re.compile(r"(?:\+?55\s*)?(?:\(?\d{2}\)?\s*)?9?\d{4}[-\s]?\d{4}")
 
 TIPOS_RASCUNHO = ("rif", "juiz", "relatorio_final")
@@ -152,7 +154,7 @@ def carregar_dossie_caso(driver: Driver, caso_id: str) -> dict | None:
                 "WHERE a.id IN $bos AND b.id IN $bos AND coalesce(l.fonte, 'bo') <> 'rif' "
                 "AND NOT a:Sigiloso AND NOT b:Sigiloso "
                 "RETURN a.id AS a, b.id AS b, l.tipo AS tipo, l.motivo AS motivo, "
-                "coalesce(l.comprovada, false) AS comprovada "
+                "coalesce(l.comprovada, false) AS comprovada, coalesce(l.trechos, []) AS trechos "
                 "ORDER BY a, b",
                 bos=bo_ids,
             )
@@ -186,6 +188,7 @@ def carregar_dossie_caso(driver: Driver, caso_id: str) -> dict | None:
                 "OPTIONAL MATCH (r)-[:CONSOLIDA]->(com:ComunicacaoCOAF) "
                 "OPTIONAL MATCH (r)-[:ENVOLVE]->(p:Pessoa) "
                 "OPTIONAL MATCH (r)-[:CONTA_DO_RIF]->(ct_tit:Conta) "
+                "OPTIONAL MATCH (r)-[:CONTA_DO_RIF]->(ch_rif:Identificador {campo: 'chave_pix'}) "
                 "OPTIONAL MATCH (r)-[:CONTRAPARTE]->(ct_cp:Conta) "
                 "RETURN r.id AS id, r.pedido_id AS pedido_id, r.aviso AS aviso, "
                 "r.narrativa AS narrativa, r.produzido_em AS produzido_em, "
@@ -194,6 +197,7 @@ def carregar_dossie_caso(driver: Driver, caso_id: str) -> dict | None:
                 "collect(DISTINCT com.id) AS comunicacoes, "
                 "collect(DISTINCT p.nome) AS pessoas, "
                 "collect(DISTINCT ct_tit.valor) AS contas_titulares, "
+                "collect(DISTINCT ch_rif.valor) AS chaves_pix, "
                 "collect(DISTINCT ct_cp.valor) AS contas_contrapartes "
                 "ORDER BY r.id",
                 id=caso_id,
@@ -455,13 +459,20 @@ def _consultar_identificador_publico_e_caso(driver: Driver, dossie: dict, termo:
         })
 
     # Verifica também se o termo aparece nos RIFs DESTE caso (nunca de outros casos).
+    conta_norm = normalizar.conta(termo)
+    chave_norm = normalizar.chave_pix(termo)
     for rif in dossie["rifs"]:
-        contas_do_rif = set(rif["contas_titulares"] or []) | set(rif["contas_contrapartes"] or [])
-        conta_norm = normalizar.conta(termo)
+        contas_do_rif = set(rif.get("contas_titulares") or []) | set(rif.get("contas_contrapartes") or [])
+        chaves_do_rif = set(rif.get("chaves_pix") or [])
         if conta_norm and conta_norm in contas_do_rif:
-            papel = "contraparte" if conta_norm in (rif["contas_contrapartes"] or []) else "titular"
+            papel = "contraparte" if conta_norm in (rif.get("contas_contrapartes") or []) else "titular"
             propostas.append({
                 "texto": f"No RIF {rif['id']} deste caso, a conta {conta_norm} aparece como {papel}.",
+                "fontes": [rif["id"]],
+            })
+        elif chave_norm and chave_norm in chaves_do_rif:
+            propostas.append({
+                "texto": f"No RIF {rif['id']} deste caso, a chave Pix {chave_norm} aparece como titular.",
                 "fontes": [rif["id"]],
             })
 
@@ -487,11 +498,25 @@ def _propor_resposta_deterministica(driver: Driver, dossie: dict, pergunta: str)
             if not alvo_set or (l["a"] in alvo_set and l["b"] in alvo_set) or (len(alvo_set) == 1 and (l["a"] in alvo_set or l["b"] in alvo_set))
         ]
         for l in ligs:
-            trechos = [
-                {"bo": c["bo"], "trecho": c["trecho"]}
-                for c in dossie["citacoes"]
-                if c["bo"] in (l["a"], l["b"]) and c.get("trecho")
-            ][:4]
+            trechos = []
+            for tr in l.get("trechos") or []:
+                for bo_ref in (l["a"], l["b"]):
+                    bo_obj = dossie["bos_por_id"].get(bo_ref)
+                    if bo_obj and trecho_existe_na_fonte(tr, bo_obj):
+                        trechos.append({"bo": bo_ref, "trecho": tr})
+            if not trechos:
+                motivo_low = (l.get("motivo") or "").lower()
+                for bo_ref in (l["a"], l["b"]):
+                    cits_bo = [
+                        c for c in dossie["citacoes"]
+                        if c["bo"] == bo_ref and c.get("trecho")
+                    ]
+                    pertinentes = [
+                        c for c in cits_bo
+                        if c.get("valor") and str(c["valor"]).lower() in motivo_low
+                    ]
+                    for c in (pertinentes or cits_bo)[:2]:
+                        trechos.append({"bo": c["bo"], "trecho": c["trecho"]})
             propostas.append({
                 "texto": (
                     f"{l['a']} e {l['b']} têm ligação {l['tipo']} "
@@ -549,12 +574,10 @@ def _propor_resposta_deterministica(driver: Driver, dossie: dict, pergunta: str)
 
     # 3. Quem mais usou essa chave/conta/telefone?
     termo = None
-    if m := _CONTA_REF.search(pergunta):
-        termo = m.group(0)
-    elif m := _EMAIL_REF.search(pergunta):
-        termo = m.group(0)
-    elif m := _TELEFONE_REF.search(pergunta):
-        termo = m.group(0)
+    for regex in (_UUID_REF, _CONTA_REF, _EMAIL_REF, _CPF_CNPJ_REF, _TELEFONE_REF):
+        if m := regex.search(pergunta):
+            termo = m.group(0)
+            break
     if termo and any(k in p_low for k in ("quem", "usou", "chave", "conta", "telefone", "aparece", "mais")):
         return _consultar_identificador_publico_e_caso(driver, dossie, termo)
 
@@ -717,7 +740,25 @@ def sugerir_proximo_passo(driver: Driver, caso_id: str) -> dict | None:
         "arquivado": ("nenhuma", "Caso arquivado; nenhuma diligência pendente."),
     }
     acao, msg = mapa_estado.get(estado, ("revisar", "Revisar estado atual do caso."))
+    if estado == "rif_pedido" and dossie["pedidos_rif"]:
+        ultimo_prif = dossie["pedidos_rif"][-1]
+        if ultimo_prif.get("status") in ("nada_encontrado", "recusado"):
+            acao = "complementar_ou_reavaliar_rif"
+            msg = (
+                f"O COAF já respondeu ao pedido {ultimo_prif['id']} com status '{ultimo_prif['status']}'; "
+                "complementar os alvos ou seguir com os elementos do caso."
+            )
+    elif estado == "pedido_ao_juiz" and dossie["pedidos_judiciais"]:
+        ultimo_pj = dossie["pedidos_judiciais"][-1]
+        if ultimo_pj.get("deferido") is False:
+            acao = "reapresentar_pedido_judicial"
+            msg = (
+                f"O pedido judicial {ultimo_pj['id']} foi indeferido; revisar a justificativa do juiz "
+                "e reapresentar a fundamentação."
+            )
     fontes_principais = [caso["id"]]
+    if dossie["pedidos_rif"]:
+        fontes_principais.append(dossie["pedidos_rif"][-1]["id"])
     if dossie["rifs"]:
         fontes_principais.append(dossie["rifs"][-1]["id"])
     if dossie["pedidos_judiciais"]:
@@ -903,18 +944,20 @@ def sugerir_triagem(driver: Driver) -> dict:
     fila = casos.listar_triagem(driver)
     itens = []
     for pos, rede in enumerate(fila, 1):
+        rede_id = rede["id"]
         valor = rede.get("valor_total") or 0.0
+        ultimo = rede.get("ultimo")
         itens.append({
             "posicao_sugerida": pos,
-            "rede_id": rede["rede_id"],
+            "rede_id": rede_id,
             "bos": rede["bos"],
             "valor_total": valor,
-            "ultimo_bo": rede.get("ultimo_bo"),
+            "ultimo_bo": ultimo,
             "justificativa": (
-                f"Rede {rede['rede_id']} reúne {rede['bos']} BO(s), valor citado de R$ {valor:.2f} "
-                f"e último registro em {rede.get('ultimo_bo') or 'data não informada'}."
+                f"Rede {rede_id} reúne {rede['bos']} BO(s), valor citado de R$ {valor:.2f} "
+                f"e último registro em {ultimo or 'data não informada'}."
             ),
-            "fontes": [rede["rede_id"]],
+            "fontes": [rede_id],
         })
     return {
         "aviso": "Ordem sugerida pelo agente com base em número de BOs, valor e recência; a decisão final é do investigador.",
