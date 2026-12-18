@@ -14,7 +14,7 @@ import re
 from fastapi import APIRouter, File, Form, HTTPException, Query, Request, Response, UploadFile, status
 from pydantic import BaseModel, Field, field_validator
 
-from api import auditoria, carga, casos, entrada, fila, investigacao
+from api import agente_caso, auditoria, carga, casos, entrada, fila, investigacao
 from rastro.comum import normalizar
 from rastro.comum.modelos import BO
 from rastro.policia import consultas
@@ -610,3 +610,65 @@ def listar_auditoria(request: Request, limite: int = Query(100, ge=1, le=500)) -
 def verificar_auditoria(request: Request) -> dict:
     """Recalcula a cadeia inteira de hashes dos nós `:Registro` no Neo4j."""
     return auditoria.verificar(_driver(request))
+
+
+# ---------------- agente dentro do caso (etapa 8) ----------------
+
+class PerguntaAgente(BaseModel):
+    pergunta: str = Field(min_length=1, max_length=2000)
+    autor: str = Field(default="investigador", min_length=1, max_length=120)
+
+
+class RascunhoEntrada(BaseModel):
+    tipo: str = Field(min_length=1, max_length=40)
+
+
+@rotas.post("/casos/{caso_id}/agente/perguntar", status_code=status.HTTP_201_CREATED)
+def perguntar_agente_caso(request: Request, caso_id: str, corpo: PerguntaAgente) -> dict:
+    """Responde perguntas dentro do caso com conferência obrigatória de fontes e isolamento sigiloso."""
+    driver = _driver(request)
+    try:
+        return agente_caso.perguntar_no_caso(driver, caso_id, corpo.pergunta, autor=corpo.autor)
+    except ValueError as erro:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
+    except LookupError as erro:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(erro)) from erro
+
+
+@rotas.get("/casos/{caso_id}/agente/conversas")
+def listar_conversas_agente(
+    request: Request,
+    caso_id: str,
+    limite: int = Query(50, ge=1, le=200),
+) -> list[dict]:
+    conversas = agente_caso.listar_conversas_caso(_driver(request), caso_id, limite=limite)
+    if conversas is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"caso '{caso_id}' não encontrado")
+    return conversas
+
+
+@rotas.get("/casos/{caso_id}/agente/proximo-passo")
+def proximo_passo_agente(request: Request, caso_id: str) -> dict:
+    """Lê o estado e os registros do caso para sugerir o próximo passo sem alterar o caso."""
+    sugestao = agente_caso.sugerir_proximo_passo(_driver(request), caso_id)
+    if sugestao is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"caso '{caso_id}' não encontrado")
+    return sugestao
+
+
+@rotas.post("/casos/{caso_id}/agente/rascunhos")
+def gerar_rascunho_agente(request: Request, caso_id: str, corpo: RascunhoEntrada) -> dict:
+    """Gera rascunho verificado (`rif`, `juiz` ou `relatorio_final`) só com contas e trechos do caso."""
+    driver = _driver(request)
+    try:
+        return agente_caso.gerar_rascunho(driver, caso_id, corpo.tipo)
+    except ValueError as erro:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
+    except LookupError as erro:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(erro)) from erro
+
+
+@rotas.get("/agente/triagem")
+def sugerir_triagem_agente(request: Request) -> dict:
+    """Sugere a ordem da fila de triagem com explicação e fontes (a decisão final é do investigador)."""
+    return agente_caso.sugerir_triagem(_driver(request))
