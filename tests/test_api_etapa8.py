@@ -207,9 +207,13 @@ def test_agente_no_caso_isolamento_sigiloso_rascunhos_e_proximo_passo(driver_neo
                     "aviso": "Relatório de inteligência financeira, não é prova.",
                     "narrativa": f"Análise {rid}.",
                     "comunicacoes": [f"COM-{rid}"],
-                    "pessoas": [{"nome": p, "cpf": "111.222.333-44", "papel": "titular", "contas": [ct]}],
-                    "contas": [ct],
-                    "contrapartes": [cc],
+                    "envolvidos": [{
+                        "nome": p,
+                        "cpf_mascarado": "***.111.222-**",
+                        "contas": [ct],
+                        "chaves_pix": [],
+                    }],
+                    "contrapartes_principais": [{"conta_id": cc, "recebido": v, "de": [ct]}],
                     "movimentacao": {"periodo": ["2026-03-01", "2026-03-10"], "creditos": v, "debitos": v, "pagadores_distintos": 2},
                 },
             },
@@ -246,15 +250,15 @@ def test_agente_no_caso_isolamento_sigiloso_rascunhos_e_proximo_passo(driver_neo
     assert "SER-0001-0008888-8" in resp_a["resposta"]
     assert "SER-0002-0009999-9" not in resp_a["resposta"]
     assert "RIF-B" not in resp_a["resposta"]
-    assert "Sigiloso Caso B" not in resp_a["resposta"]
+    assert "SIGILOSO CASO B" not in resp_a["resposta"].upper()
     assert resp_a["fontes_usadas"]
     assert len(resp_a["alertas_injecao"]) == 1
     assert resp_a["alertas_injecao"][0]["bo"] == "BO-A2"
 
     # 2. Pergunta sobre RIF no Caso A: vê Sigiloso Caso A e NADA do Caso B!
     resp_rif_a = agente_caso.perguntar_no_caso(driver_neo4j, caso_a, "O que o RIF mostrou sobre pessoas?")
-    assert "Sigiloso Caso A" in resp_rif_a["resposta"]
-    assert "Sigiloso Caso B" not in resp_rif_a["resposta"]
+    assert "SIGILOSO CASO A" in resp_rif_a["resposta"].upper()
+    assert "SIGILOSO CASO B" not in resp_rif_a["resposta"].upper()
 
     # 3. Pergunta por que dois BOs ligaram + histórico :Conversa persistido.
     resp_lig = agente_caso.perguntar_no_caso(driver_neo4j, caso_a, "Por que BO-A1 e BO-A2 ligaram?")
