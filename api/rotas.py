@@ -14,7 +14,7 @@ import re
 from fastapi import APIRouter, File, Form, HTTPException, Query, Request, Response, UploadFile, status
 from pydantic import BaseModel, Field, field_validator
 
-from api import agente_caso, auditoria, carga, casos, entrada, fila, investigacao
+from api import agente_caso, auditoria, auth, carga, casos, entrada, fila, investigacao
 from rastro.comum import normalizar
 from rastro.comum.modelos import BO
 from rastro.policia import consultas
@@ -28,6 +28,17 @@ MAX_POR_LOTE = 1000
 
 def _driver(request: Request):
     return request.app.state.driver()
+
+
+def _autor(usuario: dict | None, fallback: str) -> str:
+    return usuario["email"] if usuario is not None else fallback
+
+
+def _exigir_caso(request: Request, caso_id: str, *, escrita: bool = False, gestao: bool = False):
+    driver = _driver(request)
+    usuario = auth.exigir_usuario(request, driver)
+    auth.exigir_acesso_caso(driver, caso_id, usuario, escrita=escrita, gestao=gestao)
+    return driver, usuario
 
 
 def _rodar(request: Request, consulta: str, **parametros) -> list[dict]:
@@ -393,15 +404,18 @@ def listar_triagem(request: Request) -> list[dict]:
 def criar_caso(request: Request, corpo: NovoCaso) -> dict:
     """Abre um caso a partir de uma rede, um BO ou uma chave Pix."""
     driver = _driver(request)
+    usuario = auth.exigir_usuario(request, driver)
+    autor_real = _autor(usuario, corpo.autor)
+    responsavel_real = corpo.responsavel or (usuario["email"] if usuario is not None else None)
     try:
-        return casos.criar_caso(
+        caso = casos.criar_caso(
             driver,
             rede_id=corpo.rede_id,
             bo_id=corpo.bo_id,
             chave_pix=corpo.chave_pix,
             titulo=corpo.titulo,
-            responsavel=corpo.responsavel,
-            autor=corpo.autor,
+            responsavel=responsavel_real,
+            autor=autor_real,
         )
     except ValueError as erro:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
@@ -409,6 +423,12 @@ def criar_caso(request: Request, corpo: NovoCaso) -> dict:
         raise HTTPException(status.HTTP_404_NOT_FOUND, str(erro)) from erro
     except FileExistsError as erro:
         raise HTTPException(status.HTTP_409_CONFLICT, str(erro)) from erro
+
+    if usuario is not None and usuario["id"] != auth.ID_CONTA_MESTRE:
+        auth.vincular_acesso_caso(
+            driver, caso["id"], usuario["email"], papel="responsavel", concedido_por=usuario["email"]
+        )
+    return caso
 
 
 @rotas.get("/casos")
@@ -419,7 +439,10 @@ def listar_casos(
     limite: int = Query(50, ge=1, le=200),
 ) -> list[dict]:
     driver = _driver(request)
+    usuario = auth.exigir_usuario(request, driver)
     try:
+        if usuario is not None and usuario.get("papel") != "admin":
+            return auth.listar_casos_do_usuario(driver, usuario, estado=estado, responsavel=responsavel)[:limite]
         return casos.listar_casos(driver, estado=estado, responsavel=responsavel, limite=limite)
     except ValueError as erro:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
@@ -427,7 +450,8 @@ def listar_casos(
 
 @rotas.get("/casos/{caso_id}")
 def abrir_caso(request: Request, caso_id: str) -> dict:
-    caso = casos.abrir_caso(_driver(request), caso_id)
+    driver, _ = _exigir_caso(request, caso_id)
+    caso = casos.abrir_caso(driver, caso_id)
     if caso is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, f"caso '{caso_id}' não encontrado")
     return caso
@@ -435,10 +459,10 @@ def abrir_caso(request: Request, caso_id: str) -> dict:
 
 @rotas.patch("/casos/{caso_id}")
 def atualizar_caso(request: Request, caso_id: str, corpo: AtualizarCaso) -> dict:
-    driver = _driver(request)
+    driver, usuario = _exigir_caso(request, caso_id, escrita=True)
     try:
         return casos.atualizar_caso(
-            driver, caso_id, titulo=corpo.titulo, responsavel=corpo.responsavel, autor=corpo.autor
+            driver, caso_id, titulo=corpo.titulo, responsavel=corpo.responsavel, autor=_autor(usuario, corpo.autor)
         )
     except ValueError as erro:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
@@ -448,10 +472,10 @@ def atualizar_caso(request: Request, caso_id: str, corpo: AtualizarCaso) -> dict
 
 @rotas.post("/casos/{caso_id}/estado")
 def mudar_estado_caso(request: Request, caso_id: str, corpo: MudancaEstado) -> dict:
-    driver = _driver(request)
+    driver, usuario = _exigir_caso(request, caso_id, escrita=True)
     try:
         return casos.mudar_estado(
-            driver, caso_id, novo_estado=corpo.estado, motivo=corpo.motivo, autor=corpo.autor
+            driver, caso_id, novo_estado=corpo.estado, motivo=corpo.motivo, autor=_autor(usuario, corpo.autor)
         )
     except ValueError as erro:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
@@ -461,9 +485,9 @@ def mudar_estado_caso(request: Request, caso_id: str, corpo: MudancaEstado) -> d
 
 @rotas.post("/casos/{caso_id}/notas", status_code=status.HTTP_201_CREATED)
 def adicionar_nota_caso(request: Request, caso_id: str, corpo: NovaNota) -> dict:
-    driver = _driver(request)
+    driver, usuario = _exigir_caso(request, caso_id, escrita=True)
     try:
-        return casos.adicionar_nota(driver, caso_id, texto=corpo.texto, autor=corpo.autor)
+        return casos.adicionar_nota(driver, caso_id, texto=corpo.texto, autor=_autor(usuario, corpo.autor))
     except ValueError as erro:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
     except LookupError as erro:
@@ -505,7 +529,7 @@ class ExtratoEntrada(BaseModel):
 @rotas.post("/casos/{caso_id}/rif", status_code=status.HTTP_201_CREATED)
 def pedir_rif_caso(request: Request, caso_id: str, corpo: PedidoRIFEntrada) -> dict:
     """Envia pedido de RIF ao COAF simulado e grava o retorno sigiloso no caso."""
-    driver = _driver(request)
+    driver, usuario = _exigir_caso(request, caso_id, escrita=True)
     try:
         return investigacao.pedir_rif_do_caso(
             driver,
@@ -515,7 +539,7 @@ def pedir_rif_caso(request: Request, caso_id: str, corpo: PedidoRIFEntrada) -> d
             procedimento_numero=corpo.procedimento_numero,
             motivo=corpo.motivo,
             alvos=corpo.alvos,
-            autor=corpo.autor,
+            autor=_autor(usuario, corpo.autor),
         )
     except ValueError as erro:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
@@ -525,7 +549,8 @@ def pedir_rif_caso(request: Request, caso_id: str, corpo: PedidoRIFEntrada) -> d
 
 @rotas.get("/casos/{caso_id}/rifs")
 def listar_rifs_caso(request: Request, caso_id: str) -> dict:
-    dados = investigacao.listar_rifs_do_caso(_driver(request), caso_id)
+    driver, _ = _exigir_caso(request, caso_id)
+    dados = investigacao.listar_rifs_do_caso(driver, caso_id)
     if dados is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, f"caso '{caso_id}' não encontrado")
     return dados
@@ -534,7 +559,7 @@ def listar_rifs_caso(request: Request, caso_id: str) -> dict:
 @rotas.post("/casos/{caso_id}/pedidos-judiciais", status_code=status.HTTP_201_CREATED)
 def criar_pedido_judicial_caso(request: Request, caso_id: str, corpo: PedidoJudicialEntrada) -> dict:
     """Envia pedido de quebra de sigilo ao juiz simulado e grava a decisão assinada."""
-    driver = _driver(request)
+    driver, usuario = _exigir_caso(request, caso_id, escrita=True)
     try:
         return investigacao.pedir_quebra_sigilo(
             driver,
@@ -544,7 +569,7 @@ def criar_pedido_judicial_caso(request: Request, caso_id: str, corpo: PedidoJudi
             motivo=corpo.motivo,
             periodo_inicio=corpo.periodo_inicio,
             periodo_fim=corpo.periodo_fim,
-            autor=corpo.autor,
+            autor=_autor(usuario, corpo.autor),
             contas_deferidas=corpo.contas_deferidas,
             periodo_deferido_inicio=corpo.periodo_deferido_inicio,
             periodo_deferido_fim=corpo.periodo_deferido_fim,
@@ -559,7 +584,8 @@ def criar_pedido_judicial_caso(request: Request, caso_id: str, corpo: PedidoJudi
 
 @rotas.get("/casos/{caso_id}/pedidos-judiciais")
 def listar_pedidos_judiciais_caso(request: Request, caso_id: str) -> list[dict]:
-    dados = investigacao.listar_pedidos_judiciais(_driver(request), caso_id)
+    driver, _ = _exigir_caso(request, caso_id)
+    dados = investigacao.listar_pedidos_judiciais(driver, caso_id)
     if dados is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, f"caso '{caso_id}' não encontrado")
     return dados
@@ -568,7 +594,7 @@ def listar_pedidos_judiciais_caso(request: Request, caso_id: str) -> list[dict]:
 @rotas.post("/casos/{caso_id}/pedidos-judiciais/{pedido_id}/extrato", status_code=status.HTTP_201_CREATED)
 def ingerir_extrato_caso(request: Request, caso_id: str, pedido_id: str, corpo: ExtratoEntrada) -> dict:
     """Confere a decisão judicial assinada e grava lançamentos autorizados como `[:PAGOU]`."""
-    driver = _driver(request)
+    driver, usuario = _exigir_caso(request, caso_id, escrita=True)
     try:
         return investigacao.ingerir_extrato(
             driver,
@@ -577,7 +603,7 @@ def ingerir_extrato_caso(request: Request, caso_id: str, pedido_id: str, corpo: 
             extratos=corpo.extratos,
             solicitar_banco_simulado=corpo.solicitar_banco_simulado,
             nome_arquivo=corpo.nome_arquivo,
-            autor=corpo.autor,
+            autor=_autor(usuario, corpo.autor),
         )
     except ValueError as erro:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
@@ -590,7 +616,8 @@ def ingerir_extrato_caso(request: Request, caso_id: str, pedido_id: str, corpo: 
 @rotas.get("/casos/{caso_id}/fluxo")
 def consultar_fluxo_caso(request: Request, caso_id: str) -> dict:
     """Consulta o caminho do dinheiro (`[:PAGOU {sigiloso: true}]`) do caso."""
-    fluxo = investigacao.consultar_fluxo(_driver(request), caso_id)
+    driver, _ = _exigir_caso(request, caso_id)
+    fluxo = investigacao.consultar_fluxo(driver, caso_id)
     if fluxo is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, f"caso '{caso_id}' não encontrado")
     return fluxo
@@ -600,6 +627,7 @@ def consultar_fluxo_caso(request: Request, caso_id: str) -> dict:
 def listar_auditoria(request: Request, limite: int = Query(100, ge=1, le=500)) -> dict:
     """Lista os nós `:Registro` mais recentes e o resultado da verificação da cadeia de hashes."""
     driver = _driver(request)
+    auth.exigir_usuario(request, driver)
     return {
         "registros": auditoria.listar(driver, limite=limite),
         "integridade": auditoria.verificar(driver),
@@ -609,7 +637,9 @@ def listar_auditoria(request: Request, limite: int = Query(100, ge=1, le=500)) -
 @rotas.get("/auditoria/verificar")
 def verificar_auditoria(request: Request) -> dict:
     """Recalcula a cadeia inteira de hashes dos nós `:Registro` no Neo4j."""
-    return auditoria.verificar(_driver(request))
+    driver = _driver(request)
+    auth.exigir_usuario(request, driver)
+    return auditoria.verificar(driver)
 
 
 # ---------------- agente dentro do caso (etapa 8) ----------------
@@ -626,9 +656,9 @@ class RascunhoEntrada(BaseModel):
 @rotas.post("/casos/{caso_id}/agente/perguntar", status_code=status.HTTP_201_CREATED)
 def perguntar_agente_caso(request: Request, caso_id: str, corpo: PerguntaAgente) -> dict:
     """Responde perguntas dentro do caso com conferência obrigatória de fontes e isolamento sigiloso."""
-    driver = _driver(request)
+    driver, usuario = _exigir_caso(request, caso_id)
     try:
-        return agente_caso.perguntar_no_caso(driver, caso_id, corpo.pergunta, autor=corpo.autor)
+        return agente_caso.perguntar_no_caso(driver, caso_id, corpo.pergunta, autor=_autor(usuario, corpo.autor))
     except ValueError as erro:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
     except LookupError as erro:
@@ -641,7 +671,8 @@ def listar_conversas_agente(
     caso_id: str,
     limite: int = Query(50, ge=1, le=200),
 ) -> list[dict]:
-    conversas = agente_caso.listar_conversas_caso(_driver(request), caso_id, limite=limite)
+    driver, _ = _exigir_caso(request, caso_id)
+    conversas = agente_caso.listar_conversas_caso(driver, caso_id, limite=limite)
     if conversas is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, f"caso '{caso_id}' não encontrado")
     return conversas
@@ -650,7 +681,8 @@ def listar_conversas_agente(
 @rotas.get("/casos/{caso_id}/agente/proximo-passo")
 def proximo_passo_agente(request: Request, caso_id: str) -> dict:
     """Lê o estado e os registros do caso para sugerir o próximo passo sem alterar o caso."""
-    sugestao = agente_caso.sugerir_proximo_passo(_driver(request), caso_id)
+    driver, _ = _exigir_caso(request, caso_id)
+    sugestao = agente_caso.sugerir_proximo_passo(driver, caso_id)
     if sugestao is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, f"caso '{caso_id}' não encontrado")
     return sugestao
@@ -659,7 +691,7 @@ def proximo_passo_agente(request: Request, caso_id: str) -> dict:
 @rotas.post("/casos/{caso_id}/agente/rascunhos")
 def gerar_rascunho_agente(request: Request, caso_id: str, corpo: RascunhoEntrada) -> dict:
     """Gera rascunho verificado (`rif`, `juiz` ou `relatorio_final`) só com contas e trechos do caso."""
-    driver = _driver(request)
+    driver, _ = _exigir_caso(request, caso_id)
     try:
         return agente_caso.gerar_rascunho(driver, caso_id, corpo.tipo)
     except ValueError as erro:
@@ -671,4 +703,117 @@ def gerar_rascunho_agente(request: Request, caso_id: str, corpo: RascunhoEntrada
 @rotas.get("/agente/triagem")
 def sugerir_triagem_agente(request: Request) -> dict:
     """Sugere a ordem da fila de triagem com explicação e fontes (a decisão final é do investigador)."""
-    return agente_caso.sugerir_triagem(_driver(request))
+    driver = _driver(request)
+    auth.exigir_usuario(request, driver)
+    return agente_caso.sugerir_triagem(driver)
+
+
+# ---------------- login e acesso por caso (etapa 9) ----------------
+
+class NovoUsuario(BaseModel):
+    email: str = Field(min_length=5, max_length=160)
+    nome: str = Field(min_length=1, max_length=160)
+    senha: str = Field(min_length=8, max_length=200)
+    papel: str = Field(default="investigador", min_length=1, max_length=30)
+
+
+class LoginEntrada(BaseModel):
+    email: str = Field(min_length=5, max_length=160)
+    senha: str = Field(min_length=1, max_length=200)
+
+
+class ConcederAcessoEntrada(BaseModel):
+    email: str = Field(min_length=5, max_length=160)
+    papel: str = Field(default="membro", min_length=1, max_length=30)
+
+
+@rotas.get("/auth/config")
+def ver_config_auth() -> dict:
+    """Mostra o estado não sensível da configuração de autenticação (`config/auth.json`)."""
+    return auth.config_publica()
+
+
+@rotas.post("/auth/usuarios", status_code=status.HTTP_201_CREATED)
+def cadastrar_usuario(request: Request, corpo: NovoUsuario) -> dict:
+    driver = _driver(request)
+    solicitante = auth.resolver_usuario_opcional(request, driver)
+    ator_admin = bool(solicitante and solicitante.get("papel") == "admin")
+    try:
+        criado = auth.criar_usuario(
+            driver,
+            email=corpo.email,
+            nome=corpo.nome,
+            senha=corpo.senha,
+            papel=corpo.papel,
+            ator_admin=ator_admin,
+        )
+    except PermissionError as erro:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, str(erro)) from erro
+    except FileExistsError as erro:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(erro)) from erro
+    except ValueError as erro:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
+    auditoria.registrar(
+        driver,
+        solicitante["email"] if solicitante else criado["email"],
+        "usuario_criado",
+        f"{criado['email']} ({criado['papel']})",
+    )
+    return criado
+
+
+@rotas.post("/auth/login")
+def fazer_login(request: Request, corpo: LoginEntrada) -> dict:
+    driver = _driver(request)
+    try:
+        return auth.autenticar(driver, email=corpo.email, senha=corpo.senha)
+    except ValueError as erro:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
+    except PermissionError as erro:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, str(erro)) from erro
+
+
+@rotas.get("/auth/eu")
+def ver_usuario_autenticado(request: Request) -> dict:
+    driver = _driver(request)
+    usuario = auth.exigir_usuario(request, driver)
+    if usuario is None:
+        return {"autenticado": False, "auth_ativa": False}
+    return {"autenticado": True, "auth_ativa": True, "usuario": usuario}
+
+
+@rotas.get("/casos/{caso_id}/acessos")
+def listar_acessos_caso(request: Request, caso_id: str) -> list[dict]:
+    driver, _ = _exigir_caso(request, caso_id)
+    acessos = auth.listar_acessos_caso(driver, caso_id)
+    if acessos is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"caso '{caso_id}' não encontrado")
+    return acessos
+
+
+@rotas.post("/casos/{caso_id}/acessos", status_code=status.HTTP_201_CREATED)
+def conceder_acesso_caso(request: Request, caso_id: str, corpo: ConcederAcessoEntrada) -> dict:
+    driver, usuario = _exigir_caso(request, caso_id, gestao=True)
+    ator = _autor(usuario, "sistema")
+    try:
+        res = auth.vincular_acesso_caso(driver, caso_id, corpo.email, papel=corpo.papel, concedido_por=ator)
+    except ValueError as erro:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
+    except LookupError as erro:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(erro)) from erro
+    auditoria.registrar(driver, ator, "acesso_caso_concedido", f"{caso_id}: {res['email']} ({res['papel']})")
+    return res
+
+
+@rotas.delete("/casos/{caso_id}/acessos/{email}")
+def revogar_acesso_caso(request: Request, caso_id: str, email: str) -> dict:
+    driver, usuario = _exigir_caso(request, caso_id, gestao=True)
+    try:
+        removido = auth.revogar_acesso_caso(driver, caso_id, email)
+    except ValueError as erro:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(erro)) from erro
+    if not removido:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"acesso de '{email}' ao caso '{caso_id}' não encontrado")
+    ator = _autor(usuario, "sistema")
+    auditoria.registrar(driver, ator, "acesso_caso_revogado", f"{caso_id}: {email.strip().lower()}")
+    return {"caso_id": caso_id, "email": email.strip().lower(), "removido": True}
