@@ -16,6 +16,8 @@ CREATE CONSTRAINT rastro_evento_id IF NOT EXISTS FOR (n:Evento) REQUIRE n.id IS 
 CREATE CONSTRAINT rastro_pedido_rif_id IF NOT EXISTS FOR (n:PedidoRIF) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT rastro_pedido_judicial_id IF NOT EXISTS FOR (n:PedidoJudicial) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT rastro_registro_id IF NOT EXISTS FOR (n:Registro) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT rastro_registro_seq IF NOT EXISTS FOR (n:Registro) REQUIRE n.seq IS UNIQUE;
+CREATE CONSTRAINT rastro_auditoria_id IF NOT EXISTS FOR (n:Auditoria) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT rastro_trabalho_id IF NOT EXISTS FOR (n:Trabalho) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT rastro_conversa_id IF NOT EXISTS FOR (n:Conversa) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT rastro_usuario_id IF NOT EXISTS FOR (n:Usuario) REQUIRE n.id IS UNIQUE;

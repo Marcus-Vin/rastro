@@ -1,14 +1,18 @@
+"""COAF / SEI-C simulado como serviço externo à plataforma da polícia."""
+
 import json
 import re
 from datetime import date
 from pathlib import Path
 from uuid import uuid4
 
+from fastapi import FastAPI, HTTPException, status
+
 from rastro.comum import normalizar
 from rastro.hub.log import registrar
 
 
-RAIZ = Path(__file__).resolve().parents[2]
+RAIZ = Path(__file__).resolve().parents[1]
 HISTORICO = RAIZ / "dados" / "coaf_comunicacoes.jsonl"
 RIFS_PRONTOS = RAIZ / "dados" / "rifs.jsonl"
 RECEBIDAS = RAIZ / "segredos" / "coaf_comunicacoes_recebidas.jsonl"
@@ -69,7 +73,6 @@ def _chave(valor: str) -> str | None:
     padronizada = normalizar.chave_pix(valor)
     if padronizada:
         return padronizada
-    # Um CPF armazenado pelo banco pode ter só os dígitos, sem a marca de CPF.
     valor = valor.strip()
     return valor if re.fullmatch(r"\d{11}", valor) else None
 
@@ -249,3 +252,19 @@ def pedir_rif(pedido: dict) -> dict:
         return {"status": "nada_encontrado", "rif": None, "motivo": "Nenhuma comunicação encontrada para os alvos."}
     registrar("COAF simulado", "rif_entregue", "")
     return {"status": "rif", "rif": rif, "motivo": ""}
+
+
+app = FastAPI(title="COAF / SEI-C Simulado")
+
+
+@app.post("/seic/pedidos")
+def api_pedir_rif(pedido: dict) -> dict:
+    return pedir_rif(pedido)
+
+
+@app.post("/seic/comunicacoes")
+def api_receber_comunicacao(comunicacao: dict) -> dict:
+    retorno = receber_comunicacao(comunicacao)
+    if retorno["status"] == "recusado":
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, retorno["motivo"])
+    return retorno
