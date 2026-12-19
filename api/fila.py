@@ -15,9 +15,9 @@ from __future__ import annotations
 import logging
 import threading
 import uuid
-from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Callable
 
+from api import comum
 from rastro.policia import __main__ as esteira
 from rastro.policia import grafo
 
@@ -33,7 +33,7 @@ _RETORNO = "RETURN " + ", ".join(f"t.{campo} AS {campo}" for campo in _CAMPOS)
 
 
 def _agora() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+    return comum.agora_iso(milissegundos=True)
 
 
 def criar_na_transacao(tx, bos: list[str]) -> dict:

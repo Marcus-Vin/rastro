@@ -361,3 +361,43 @@ def test_agente_no_caso_isolamento_sigiloso_rascunhos_e_proximo_passo(driver_neo
     # 8. Triagem sugere apenas G-3 (única rede sem caso aberto).
     triagem = agente_caso.sugerir_triagem(driver_neo4j)
     assert [item["rede_id"] for item in triagem["itens"]] == ["G-3"]
+
+
+def test_rotas_http_agente_com_neo4j_e_erros(driver_neo4j, monkeypatch):
+    monkeypatch.setenv("RASTRO_AUTH_ATIVA", "false")
+    caso_id = _criar_rede_e_caso(driver_neo4j, "G-1", "BO-H1", "BO-H2", "AUR-0001-0001111-1")
+    with driver_neo4j.session() as s:
+        s.run(
+            "CREATE (r:Rede {id: 'G-9', versao: 1}) "
+            "CREATE (b:BO {id: 'BO-T1', delegacia: '9ª DP', registrado_em: '2026-03-10', rede: 'G-9', "
+            "  texto: 'BO sem caso aberto', anexos_tipos: [], anexos_textos: []}) "
+            "CREATE (b)-[:EM]->(r)"
+        )
+
+    with TestClient(api_app.app) as cliente:
+        r_perg = cliente.post(f"/casos/{caso_id}/agente/perguntar", json={"pergunta": "Por que BO-H1 e BO-H2 ligaram?"})
+        assert r_perg.status_code == 201
+        assert "BO-H1" in r_perg.json()["fontes_usadas"]
+
+        r_conv = cliente.get(f"/casos/{caso_id}/agente/conversas")
+        assert r_conv.status_code == 200
+        assert len(r_conv.json()) == 1
+
+        r_passo = cliente.get(f"/casos/{caso_id}/agente/proximo-passo")
+        assert r_passo.status_code == 200
+        assert r_passo.json()["estado_atual"] == "triagem"
+
+        r_rasc = cliente.post(f"/casos/{caso_id}/agente/rascunhos", json={"tipo": "rif"})
+        assert r_rasc.status_code == 200
+        assert r_rasc.json()["fontes"]
+
+        r_tri = cliente.get("/agente/triagem")
+        assert r_tri.status_code == 200
+        assert [item["rede_id"] for item in r_tri.json()["itens"]] == ["G-9"]
+
+        # Erros HTTP (400 tipo inválido, 404 caso ausente)
+        assert cliente.post(f"/casos/{caso_id}/agente/rascunhos", json={"tipo": "invalido"}).status_code == 400
+        assert cliente.post("/casos/CASO-NAO-EXISTE/agente/perguntar", json={"pergunta": "oi"}).status_code == 404
+        assert cliente.get("/casos/CASO-NAO-EXISTE/agente/conversas").status_code == 404
+        assert cliente.get("/casos/CASO-NAO-EXISTE/agente/proximo-passo").status_code == 404
+        assert cliente.post("/casos/CASO-NAO-EXISTE/agente/rascunhos", json={"tipo": "rif"}).status_code == 404

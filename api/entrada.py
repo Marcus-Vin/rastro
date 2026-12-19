@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING
 import openpyxl
 from pydantic import ValidationError
 
-from api import esquema, fila
+from api import comum, esquema, fila
 from rastro.comum.modelos import BO
 
 if TYPE_CHECKING:
@@ -96,7 +96,7 @@ class EntradaLida:
 
 
 def _agora() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+    return comum.agora_iso(milissegundos=True)
 
 
 def _hoje() -> str:

@@ -20,10 +20,6 @@ class ExtratoRecusado(juiz.DecisaoRecusada):
     """O banco simulado recusou liberar o extrato."""
 
 
-def _dentro_do_periodo(em: str | None, inicio: str | None, fim: str | None) -> bool:
-    return juiz.dentro_do_periodo(em, inicio, fim)
-
-
 def _recusar(pedido, motivo: str, *, registrar_log: bool = True):
     inquerito = pedido.get("inquerito") if isinstance(pedido, dict) else None
     ident = inquerito if isinstance(inquerito, str) and inquerito.strip() else "pedido sem inquérito"
@@ -86,7 +82,7 @@ def gerar_extrato(
             if conta_id in contas:
                 lancamentos = [
                     l for l in extrato.get("lancamentos", [])
-                    if _dentro_do_periodo(l.get("em"), inicio, fim)
+                    if juiz.dentro_do_periodo(l.get("em"), inicio, fim)
                 ]
                 por_conta[conta_id] = {"conta_id": conta_id, "lancamentos": lancamentos}
 

@@ -16,12 +16,12 @@ import json
 import re
 import uuid
 from collections.abc import Callable
-from datetime import datetime, timezone
 
 from neo4j import Driver
 
-from api import casos
+from api import casos, comum
 from rastro.comum import normalizar
+from rastro.policia import consultas
 from rastro.policia.agente import fonte as envolver_fonte
 
 _VOCABULARIO_PROIBIDO = re.compile(
@@ -48,8 +48,7 @@ _TELEFONE_REF = re.compile(r"(?<![A-Za-z0-9])(?:\+?55\s*)?(?:\(?\d{2}\)?\s*)?9?\
 TIPOS_RASCUNHO = ("rif", "juiz", "relatorio_final")
 
 
-def _agora() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+_agora = comum.agora_iso
 
 
 def _normalizar_espacos(texto: str) -> str:
@@ -102,51 +101,10 @@ def carregar_dossie_caso(driver: Driver, caso_id: str) -> dict | None:
         caso = dict(reg)
         rede_id = caso["rede_id"]
 
-        if rede_id:
-            bos = [
-                dict(r) for r in sessao.run(
-                    "MATCH (b:BO)-[:EM]->(r:Rede {id: $rede}) WHERE NOT b:Sigiloso "
-                    "RETURN b.id AS id, b.delegacia AS delegacia, b.registrado_em AS registrado_em, "
-                    "b.texto AS texto, coalesce(b.anexos_textos, []) AS anexos_textos, b.leitura AS leitura "
-                    "ORDER BY b.id",
-                    rede=rede_id,
-                )
-            ]
-        else:
-            bos = [
-                dict(r) for r in sessao.run(
-                    "MATCH (c:Caso {id: $id})-[:INVESTIGA]->(b:BO) WHERE NOT b:Sigiloso "
-                    "RETURN b.id AS id, b.delegacia AS delegacia, b.registrado_em AS registrado_em, "
-                    "b.texto AS texto, coalesce(b.anexos_textos, []) AS anexos_textos, b.leitura AS leitura "
-                    "ORDER BY b.id",
-                    id=caso_id,
-                )
-            ]
-            if not bos:
-                bos = [
-                    dict(r) for r in sessao.run(
-                        "MATCH (c:Caso {id: $id})-[:INVESTIGA]->(i:Identificador)<-[:CITA]-(b:BO) "
-                        "WHERE NOT b:Sigiloso "
-                        "RETURN DISTINCT b.id AS id, b.delegacia AS delegacia, b.registrado_em AS registrado_em, "
-                        "b.texto AS texto, coalesce(b.anexos_textos, []) AS anexos_textos, b.leitura AS leitura "
-                        "ORDER BY b.id",
-                        id=caso_id,
-                    )
-                ]
-
+        bos = comum.bos_do_caso(sessao, caso_id, rede_id=rede_id, incluir_texto=True)
         bo_ids = [b["id"] for b in bos]
 
-        citacoes = [
-            dict(r) for r in sessao.run(
-                "MATCH (b:BO)-[c:CITA]->(i:Identificador) "
-                "WHERE b.id IN $bos AND NOT b:Sigiloso AND coalesce(c.fonte, 'bo') <> 'rif' "
-                "RETURN b.id AS bo, i.id AS id, i.campo AS campo, i.valor AS valor, "
-                "coalesce(i.generico, false) AS generico, c.trecho AS trecho, "
-                "coalesce(c.comprovado, false) AS comprovado "
-                "ORDER BY bo, id",
-                bos=bo_ids,
-            )
-        ] if bo_ids else []
+        citacoes = [dict(r) for r in sessao.run(consultas.CITACOES_POR_BO, bos=bo_ids)] if bo_ids else []
 
         ligacoes = [
             dict(r) for r in sessao.run(
@@ -160,16 +118,7 @@ def carregar_dossie_caso(driver: Driver, caso_id: str) -> dict | None:
             )
         ] if bo_ids else []
 
-        travas = [
-            dict(r) for r in sessao.run(
-                "MATCH (a:BO)-[t:TRAVA]->(b:BO) "
-                "WHERE (a.id IN $bos OR b.id IN $bos) AND coalesce(t.fonte, 'bo') <> 'rif' "
-                "AND NOT a:Sigiloso AND NOT b:Sigiloso "
-                "RETURN a.id AS a, b.id AS b, t.tipo AS tipo, t.motivo AS motivo "
-                "ORDER BY a, b, tipo",
-                bos=bo_ids,
-            )
-        ] if bo_ids else []
+        travas = [dict(r) for r in sessao.run(consultas.TRAVAS, bos=bo_ids)] if bo_ids else []
 
         # Sigiloso ESTRITAMENTE vinculado a este caso_id.
         pedidos_rif = [

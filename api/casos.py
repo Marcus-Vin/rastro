@@ -14,10 +14,9 @@ from __future__ import annotations
 import json
 import re
 import uuid
-from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 
-from api import esquema
+from api import comum, esquema
 from rastro.comum import normalizar
 
 if TYPE_CHECKING:
@@ -44,7 +43,7 @@ _RETORNO_CASO = ", ".join(f"c.{campo} AS {campo}" for campo in _CAMPOS_CASO)
 
 
 def _agora() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+    return comum.agora_iso(milissegundos=True)
 
 
 def proximos_estados(atual: str) -> tuple[str, ...]:
@@ -164,6 +163,58 @@ def listar_triagem(driver: Driver) -> list[dict]:
     return redes
 
 
+def _travar_rede_sem_caso_aberto(tx, rede_id: str, contexto: str = "") -> list[str]:
+    reg = tx.run(
+        "MATCH (r:Rede {id: $id}) "
+        "REMOVE r._trava "
+        "WITH r "
+        "OPTIONAL MATCH (b:BO)-[:EM]->(r) WHERE NOT b:Sigiloso "
+        "RETURN r.id AS id, collect(b.id) AS bos",
+        id=rede_id,
+    ).single()
+    if reg is None:
+        raise LookupError(f"rede '{rede_id}' não encontrada")
+    aberto = tx.run(
+        "MATCH (c:Caso)-[:INVESTIGA]->(r:Rede {id: $id}) WHERE c.estado <> $arquivado "
+        "RETURN c.id AS id LIMIT 1",
+        id=rede_id, arquivado=ARQUIVADO,
+    ).single()
+    if aberto is not None:
+        raise FileExistsError(f"a rede '{rede_id}'{contexto} já tem o caso aberto {aberto['id']}")
+    return sorted(b for b in reg["bos"] if b is not None)
+
+
+def _executar_origem_caso(tx, rede_id: str | None, bo_id: str | None, chave_pix: str | None, chave_ident: str | None):
+    if rede_id and rede_id.strip():
+        alvo_rede = rede_id.strip()
+        return alvo_rede, "rede", alvo_rede, _travar_rede_sem_caso_aberto(tx, alvo_rede)
+
+    if bo_id and bo_id.strip():
+        alvo_bo = bo_id.strip()
+        reg = tx.run(
+            "MATCH (b:BO {id: $id}) WHERE b.texto IS NOT NULL AND NOT b:Sigiloso "
+            "OPTIONAL MATCH (b)-[:EM]->(r:Rede) "
+            "RETURN b.id AS id, r.id AS rede",
+            id=alvo_bo,
+        ).single()
+        if reg is None:
+            raise LookupError(f"BO '{alvo_bo}' não encontrado")
+        if reg["rede"] is not None:
+            bos = _travar_rede_sem_caso_aberto(tx, reg["rede"], f" (do {alvo_bo})")
+            return reg["rede"], "bo", alvo_bo, bos
+        return None, "bo", alvo_bo, [alvo_bo]
+
+    reg = tx.run(
+        "MATCH (i:Identificador {id: $id}) WHERE NOT i:Sigiloso "
+        "OPTIONAL MATCH (b:BO)-[:CITA]->(i) WHERE NOT b:Sigiloso "
+        "RETURN i.id AS id, collect(DISTINCT b.id) AS bos",
+        id=chave_ident,
+    ).single()
+    if reg is None:
+        raise LookupError(f"chave Pix '{chave_pix}' não encontrada no grafo")
+    return None, "chave_pix", chave_ident, sorted(b for b in reg["bos"] if b is not None)
+
+
 def criar_caso(
     driver: Driver,
     rede_id: str | None = None,
@@ -190,74 +241,9 @@ def criar_caso(
         chave_ident = normalizar.identificador("chave_pix", norm)
 
     def _executar(tx) -> str:
-        alvo_rede: str | None = None
-        origem_tipo: str
-        origem_id: str
-        bos_iniciais: list[str]
-
-        if rede_id and rede_id.strip():
-            alvo_rede = rede_id.strip()
-            reg = tx.run(
-                "MATCH (r:Rede {id: $id}) "
-                "REMOVE r._trava "
-                "WITH r "
-                "OPTIONAL MATCH (b:BO)-[:EM]->(r) WHERE NOT b:Sigiloso "
-                "RETURN r.id AS id, collect(b.id) AS bos",
-                id=alvo_rede,
-            ).single()
-            if reg is None:
-                raise LookupError(f"rede '{alvo_rede}' não encontrada")
-            aberto = tx.run(
-                "MATCH (c:Caso)-[:INVESTIGA]->(r:Rede {id: $id}) WHERE c.estado <> $arquivado "
-                "RETURN c.id AS id LIMIT 1",
-                id=alvo_rede, arquivado=ARQUIVADO,
-            ).single()
-            if aberto is not None:
-                raise FileExistsError(f"a rede '{alvo_rede}' já tem o caso aberto {aberto['id']}")
-            origem_tipo, origem_id = "rede", alvo_rede
-            bos_iniciais = sorted(b for b in reg["bos"] if b is not None)
-
-        elif bo_id and bo_id.strip():
-            alvo_bo = bo_id.strip()
-            reg = tx.run(
-                "MATCH (b:BO {id: $id}) WHERE b.texto IS NOT NULL AND NOT b:Sigiloso "
-                "OPTIONAL MATCH (b)-[:EM]->(r:Rede) "
-                "RETURN b.id AS id, r.id AS rede",
-                id=alvo_bo,
-            ).single()
-            if reg is None:
-                raise LookupError(f"BO '{alvo_bo}' não encontrado")
-            origem_tipo, origem_id = "bo", alvo_bo
-            if reg["rede"] is not None:
-                alvo_rede = reg["rede"]
-                aberto = tx.run(
-                    "MATCH (r:Rede {id: $id}) REMOVE r._trava "
-                    "WITH r "
-                    "OPTIONAL MATCH (c:Caso)-[:INVESTIGA]->(r) WHERE c.estado <> $arquivado "
-                    "RETURN c.id AS id LIMIT 1",
-                    id=alvo_rede, arquivado=ARQUIVADO,
-                ).single()
-                if aberto is not None and aberto["id"] is not None:
-                    raise FileExistsError(f"a rede '{alvo_rede}' (do {alvo_bo}) já tem o caso aberto {aberto['id']}")
-                bos_reg = tx.run(
-                    "MATCH (b:BO)-[:EM]->(r:Rede {id: $id}) WHERE NOT b:Sigiloso RETURN collect(b.id) AS bos",
-                    id=alvo_rede,
-                ).single()
-                bos_iniciais = sorted(b for b in bos_reg["bos"] if b is not None)
-            else:
-                bos_iniciais = [alvo_bo]
-
-        else:
-            reg = tx.run(
-                "MATCH (i:Identificador {id: $id}) WHERE NOT i:Sigiloso "
-                "OPTIONAL MATCH (b:BO)-[:CITA]->(i) WHERE NOT b:Sigiloso "
-                "RETURN i.id AS id, collect(DISTINCT b.id) AS bos",
-                id=chave_ident,
-            ).single()
-            if reg is None:
-                raise LookupError(f"chave Pix '{chave_pix}' não encontrada no grafo")
-            origem_tipo, origem_id = "chave_pix", chave_ident
-            bos_iniciais = sorted(b for b in reg["bos"] if b is not None)
+        alvo_rede, origem_tipo, origem_id, bos_iniciais = _executar_origem_caso(
+            tx, rede_id, bo_id, chave_pix, chave_ident
+        )
 
         titulo_final = (titulo or "").strip() or f"Investigação {origem_id}"
         resp_final = (responsavel or "").strip() or None
@@ -362,33 +348,10 @@ def abrir_caso(driver: Driver, caso_id: str) -> dict | None:
         return None
     caso = dict(linhas[0])
 
-    if caso["rede_id"] is not None:
-        bos = [
-            dict(b) for b in driver.execute_query(
-                "MATCH (b:BO)-[:EM]->(r:Rede {id: $rede_id}) WHERE NOT b:Sigiloso "
-                "RETURN b.id AS id, b.delegacia AS delegacia, b.registrado_em AS registrado_em "
-                "ORDER BY b.id",
-                rede_id=caso["rede_id"],
-            ).records
-        ]
-    elif caso["origem_tipo"] == "bo":
-        bos = [
-            dict(b) for b in driver.execute_query(
-                "MATCH (c:Caso {id: $id})-[:INVESTIGA]->(b:BO) WHERE NOT b:Sigiloso "
-                "RETURN b.id AS id, b.delegacia AS delegacia, b.registrado_em AS registrado_em "
-                "ORDER BY b.id",
-                id=caso_id,
-            ).records
-        ]
-    else:
-        bos = [
-            dict(b) for b in driver.execute_query(
-                "MATCH (c:Caso {id: $id})-[:INVESTIGA]->(i:Identificador)<-[:CITA]-(b:BO) WHERE NOT b:Sigiloso "
-                "RETURN DISTINCT b.id AS id, b.delegacia AS delegacia, b.registrado_em AS registrado_em "
-                "ORDER BY b.id",
-                id=caso_id,
-            ).records
-        ]
+    with driver.session() as sessao:
+        bos = comum.bos_do_caso(
+            sessao, caso_id, rede_id=caso["rede_id"], origem_tipo=caso["origem_tipo"]
+        )
 
     eventos = [
         _serializar_evento(dict(ev)) for ev in driver.execute_query(

@@ -112,6 +112,66 @@ def test_login_conta_mestre_sem_precisar_de_neo4j(monkeypatch):
         auth.autenticar(None, email="admin@rastro.local", senha="mestre-çãó-123")
 
 
+def test_config_local_sobrescreve_padrao(tmp_path, monkeypatch):
+    base = tmp_path / "auth.json"
+    local = tmp_path / "auth.local.json"
+    base.write_text(json.dumps({
+        "auth_ativa": True,
+        "permitir_cadastro": True,
+        "conta_mestre": {"ativa": False, "email": "admin@rastro.local", "nome": "Mestre"},
+    }), encoding="utf-8")
+    local.write_text(json.dumps({
+        "permitir_cadastro": False,
+        "conta_mestre": {"ativa": True, "senha": "senha-do-arquivo-local"},
+    }), encoding="utf-8")
+    monkeypatch.setattr(auth, "CAMINHO_CONFIG_PADRAO", base)
+    monkeypatch.setattr(auth, "CAMINHO_CONFIG_LOCAL", local)
+    for var in ("RASTRO_AUTH_CONFIG", "RASTRO_AUTH_ATIVA", "RASTRO_PERMITIR_CADASTRO", "RASTRO_MESTRE_ATIVA", "RASTRO_MESTRE_SENHA"):
+        monkeypatch.delenv(var, raising=False)
+
+    cfg = auth.carregar_config()
+    assert cfg["auth_ativa"] is True
+    assert cfg["permitir_cadastro"] is False
+    assert cfg["conta_mestre"]["ativa"] is True
+    assert cfg["conta_mestre"]["email"] == "admin@rastro.local"
+    assert cfg["conta_mestre"]["senha"] == "senha-do-arquivo-local"
+
+
+def test_config_explicita_ausente_falha_fechado(tmp_path, monkeypatch):
+    monkeypatch.setenv("RASTRO_AUTH_CONFIG", str(tmp_path / "nao_existe.json"))
+    with pytest.raises(FileNotFoundError):
+        auth.carregar_config()
+
+
+def test_exception_handlers_mapeiam_erros_de_dominio(monkeypatch):
+    from api import casos
+
+    monkeypatch.setenv("RASTRO_AUTH_ATIVA", "false")
+    with TestClient(app) as cliente:
+        app.state.driver = lambda: object()
+
+        for erro, esperado in (
+            (ValueError("entrada inválida"), 400),
+            (LookupError("caso ausente"), 404),
+            (FileExistsError("caso duplicado"), 409),
+            (PermissionError("sem permissão"), 403),
+        ):
+            monkeypatch.setattr(casos, "listar_triagem", lambda _d, e=erro: (_ for _ in ()).throw(e))
+            resp = cliente.get("/triagem")
+            assert resp.status_code == esperado
+            assert resp.json()["detail"] == str(erro)
+
+        # Erros de filesystem (OSError com errno) não devem vazar caminhos internos
+        monkeypatch.setattr(
+            casos,
+            "listar_triagem",
+            lambda _d: (_ for _ in ()).throw(PermissionError(13, "Permission denied", "/segredo/auth.json")),
+        )
+        resp_fs = cliente.get("/triagem")
+        assert resp_fs.status_code == 500
+        assert "/segredo/auth.json" not in resp_fs.text
+
+
 def test_rota_auth_config_e_503_sem_neo4j(monkeypatch):
     monkeypatch.delenv("NEO4J_URI", raising=False)
     with TestClient(app) as cliente:
@@ -164,152 +224,168 @@ def _headers(token: str) -> dict[str, str]:
     return {"Authorization": f"Bearer {token}"}
 
 
-def test_fluxo_completo_login_cadastro_conta_mestre_e_bloqueio_por_caso(driver_neo4j, monkeypatch):
-    _criar_rede_para_caso(driver_neo4j)
+def _cadastrar_e_logar(cliente: TestClient, email: str, nome: str, senha: str) -> str:
+    r = cliente.post("/auth/usuarios", json={"email": email, "nome": nome, "senha": senha})
+    assert r.status_code == 201
+    assert "senha_hash" not in r.json()
+    return cliente.post("/auth/login", json={"email": email, "senha": senha}).json()["access_token"]
 
+
+def test_cadastro_login_erros_inativo_e_conta_mestre(driver_neo4j, monkeypatch):
     with TestClient(app) as cliente:
-        # 1. Sem token → 401 em rotas protegidas
-        assert cliente.get("/auth/eu").status_code == 401
-        assert cliente.get("/casos").status_code == 401
-        assert cliente.get("/auditoria").status_code == 401
-        assert cliente.get("/agente/triagem").status_code == 401
+        # Sem token ou token inválido → 401
+        for rota in ("/auth/eu", "/casos", "/auditoria", "/agente/triagem"):
+            assert cliente.get(rota).status_code == 401
         assert cliente.get("/auth/eu", headers=_headers("token.invalido")).status_code == 401
 
-        # 2. Cadastro de dois investigadores; tentativa de auto-cadastro como admin falha (403)
-        r_admin_negado = cliente.post("/auth/usuarios", json={
-            "email": "esperto@policia.gov.br",
-            "nome": "Esperto",
-            "senha": "senha-forte-123",
-            "papel": "admin",
-        })
-        assert r_admin_negado.status_code == 403
+        # Auto-cadastro como admin falha (403)
+        assert cliente.post("/auth/usuarios", json={
+            "email": "esperto@policia.gov.br", "nome": "Esperto", "senha": "senha-forte-123", "papel": "admin",
+        }).status_code == 403
 
-        r_ana = cliente.post("/auth/usuarios", json={
-            "email": "ana@policia.gov.br",
-            "nome": "Ana",
-            "senha": "senha-ana-123",
-        })
-        assert r_ana.status_code == 201
-        assert "senha_hash" not in r_ana.json()
+        tok_ana = _cadastrar_e_logar(cliente, "ana@policia.gov.br", "Ana", "senha-ana-123")
+        assert cliente.get("/auth/eu", headers=_headers(tok_ana)).json()["usuario"]["email"] == "ana@policia.gov.br"
 
-        r_bruno = cliente.post("/auth/usuarios", json={
-            "email": "bruno@policia.gov.br",
-            "nome": "Bruno",
-            "senha": "senha-bruno-123",
-        })
-        assert r_bruno.status_code == 201
+        # E-mail duplicado → 409; senha errada → 401
+        assert cliente.post("/auth/usuarios", json={
+            "email": "ANA@policia.gov.br", "nome": "Ana 2", "senha": "outra-senha-123",
+        }).status_code == 409
+        assert cliente.post("/auth/login", json={
+            "email": "ana@policia.gov.br", "senha": "senha-errada",
+        }).status_code == 401
 
-        # 3. Desativar cadastro público: anônimo leva 403, conta mestre (admin) ainda consegue criar
+        # Usuário inativo → 401 no login e 401 usando token anterior
+        with driver_neo4j.session() as s:
+            s.run("MATCH (u:Usuario {email: 'ana@policia.gov.br'}) SET u.ativo = false")
+        assert cliente.post("/auth/login", json={
+            "email": "ana@policia.gov.br", "senha": "senha-ana-123",
+        }).status_code == 401
+        assert cliente.get("/auth/eu", headers=_headers(tok_ana)).status_code == 401
+
+        # Cadastro público desligado: anônimo leva 403, conta mestre (admin) ainda cria
         monkeypatch.setenv("RASTRO_PERMITIR_CADASTRO", "false")
         assert cliente.get("/auth/config").json()["permitir_cadastro"] is False
         assert cliente.post("/auth/usuarios", json={
-            "email": "carla@policia.gov.br",
-            "nome": "Carla",
-            "senha": "senha-carla-123",
+            "email": "carla@policia.gov.br", "nome": "Carla", "senha": "senha-carla-123",
         }).status_code == 403
 
         tok_mestre = cliente.post("/auth/login", json={
-            "email": "admin@rastro.local",
-            "senha": "mestre-teste-2026",
+            "email": "admin@rastro.local", "senha": "mestre-teste-2026",
         }).json()["access_token"]
-        r_carla = cliente.post("/auth/usuarios", headers=_headers(tok_mestre), json={
-            "email": "carla@policia.gov.br",
-            "nome": "Carla",
-            "senha": "senha-carla-123",
-        })
-        assert r_carla.status_code == 201
+        assert cliente.post("/auth/usuarios", headers=_headers(tok_mestre), json={
+            "email": "carla@policia.gov.br", "nome": "Carla", "senha": "senha-carla-123",
+        }).status_code == 201
 
-        # 4. Login de Ana e Bruno
-        tok_ana = cliente.post("/auth/login", json={
-            "email": "ana@policia.gov.br",
-            "senha": "senha-ana-123",
-        }).json()["access_token"]
-        tok_bruno = cliente.post("/auth/login", json={
-            "email": "bruno@policia.gov.br",
-            "senha": "senha-bruno-123",
-        }).json()["access_token"]
 
-        assert cliente.get("/auth/eu", headers=_headers(tok_ana)).json()["usuario"]["email"] == "ana@policia.gov.br"
+def test_isolamento_de_caso_403_e_duplicidade_sem_vazamento(driver_neo4j):
+    _criar_rede_para_caso(driver_neo4j)
+    with TestClient(app) as cliente:
+        tok_ana = _cadastrar_e_logar(cliente, "ana@policia.gov.br", "Ana", "senha-ana-123")
+        tok_bruno = _cadastrar_e_logar(cliente, "bruno@policia.gov.br", "Bruno", "senha-bruno-123")
 
-        # 5. Ana cria caso (tenta forjar `autor`, mas a API deve gravar `ana@policia.gov.br`)
         r_caso = cliente.post("/casos", headers=_headers(tok_ana), json={
-            "rede_id": "G-1",
-            "titulo": "Caso da Rede G-1",
-            "autor": "usuario_forjado",
+            "rede_id": "G-1", "titulo": "Caso da Rede G-1", "autor": "usuario_forjado",
         })
         assert r_caso.status_code == 201
         caso_id = r_caso.json()["id"]
 
-        # Ana vê o caso (com os mesmos campos que admin) e tem acesso automático
         lista_ana = cliente.get("/casos", headers=_headers(tok_ana)).json()
         assert [c["id"] for c in lista_ana] == [caso_id]
         assert {"origem_tipo", "origem_id", "bos", "avisos", "rede_id"}.issubset(lista_ana[0].keys())
-        detalhe_ana = cliente.get(f"/casos/{caso_id}", headers=_headers(tok_ana)).json()
-        assert detalhe_ana["eventos"][0]["autor"] == "ana@policia.gov.br"
+        assert cliente.get(f"/casos/{caso_id}", headers=_headers(tok_ana)).json()["eventos"][0]["autor"] == "ana@policia.gov.br"
 
-        # 6. Bruno NÃO tem acesso ao caso → lista vazia, 403 em TODAS as rotas do caso e na auditoria global,
-        # e tentativa de duplicar caso na rede não vaza o caso_id de Ana
+        # Bruno sem vínculo: lista vazia, 403 em todas as rotas do caso e auditoria, 409 sem vazar caso_id
         assert cliente.get("/casos", headers=_headers(tok_bruno)).json() == []
         assert cliente.get("/auditoria", headers=_headers(tok_bruno)).status_code == 403
         r_dup = cliente.post("/casos", headers=_headers(tok_bruno), json={"rede_id": "G-1"})
         assert r_dup.status_code == 409
         assert caso_id not in r_dup.json()["detail"]
-        assert cliente.get(f"/casos/{caso_id}", headers=_headers(tok_bruno)).status_code == 403
-        assert cliente.patch(f"/casos/{caso_id}", headers=_headers(tok_bruno), json={"titulo": "X"}).status_code == 403
-        assert cliente.post(f"/casos/{caso_id}/estado", headers=_headers(tok_bruno), json={"estado": "rede_confirmada"}).status_code == 403
-        assert cliente.post(f"/casos/{caso_id}/notas", headers=_headers(tok_bruno), json={"texto": "Oi"}).status_code == 403
-        assert cliente.get(f"/casos/{caso_id}/rifs", headers=_headers(tok_bruno)).status_code == 403
-        assert cliente.get(f"/casos/{caso_id}/pedidos-judiciais", headers=_headers(tok_bruno)).status_code == 403
-        assert cliente.get(f"/casos/{caso_id}/fluxo", headers=_headers(tok_bruno)).status_code == 403
-        assert cliente.post(f"/casos/{caso_id}/agente/perguntar", headers=_headers(tok_bruno), json={"pergunta": "resumo"}).status_code == 403
-        assert cliente.get(f"/casos/{caso_id}/agente/conversas", headers=_headers(tok_bruno)).status_code == 403
-        assert cliente.get(f"/casos/{caso_id}/agente/proximo-passo", headers=_headers(tok_bruno)).status_code == 403
-        assert cliente.post(f"/casos/{caso_id}/agente/rascunhos", headers=_headers(tok_bruno), json={"tipo": "rif"}).status_code == 403
-        assert cliente.get(f"/casos/{caso_id}/acessos", headers=_headers(tok_bruno)).status_code == 403
-        assert cliente.post(f"/casos/{caso_id}/acessos", headers=_headers(tok_bruno), json={"email": "carla@policia.gov.br"}).status_code == 403
 
-        # 7. Ana concede acesso a Bruno → Bruno consegue abrir, consultar RIFs e perguntar ao agente
-        r_grant = cliente.post(f"/casos/{caso_id}/acessos", headers=_headers(tok_ana), json={
-            "email": "bruno@policia.gov.br",
-            "papel": "membro",
-        })
-        assert r_grant.status_code == 201
+        for metodo, rota, corpo in (
+            ("get", f"/casos/{caso_id}", None),
+            ("patch", f"/casos/{caso_id}", {"titulo": "X"}),
+            ("post", f"/casos/{caso_id}/estado", {"estado": "rede_confirmada"}),
+            ("post", f"/casos/{caso_id}/notas", {"texto": "Oi"}),
+            ("get", f"/casos/{caso_id}/rifs", None),
+            ("get", f"/casos/{caso_id}/pedidos-judiciais", None),
+            ("get", f"/casos/{caso_id}/fluxo", None),
+            ("post", f"/casos/{caso_id}/agente/perguntar", {"pergunta": "resumo"}),
+            ("get", f"/casos/{caso_id}/agente/conversas", None),
+            ("get", f"/casos/{caso_id}/agente/proximo-passo", None),
+            ("post", f"/casos/{caso_id}/agente/rascunhos", {"tipo": "rif"}),
+            ("get", f"/casos/{caso_id}/acessos", None),
+            ("post", f"/casos/{caso_id}/acessos", {"email": "bruno@policia.gov.br"}),
+        ):
+            fn = getattr(cliente, metodo)
+            resp = fn(rota, headers=_headers(tok_bruno), json=corpo) if corpo else fn(rota, headers=_headers(tok_bruno))
+            assert resp.status_code == 403, f"esperava 403 em {metodo.upper()} {rota}"
+
+
+def test_papeis_membro_leitor_e_revogacao(driver_neo4j):
+    _criar_rede_para_caso(driver_neo4j)
+    with TestClient(app) as cliente:
+        tok_ana = _cadastrar_e_logar(cliente, "ana@policia.gov.br", "Ana", "senha-ana-123")
+        tok_bruno = _cadastrar_e_logar(cliente, "bruno@policia.gov.br", "Bruno", "senha-bruno-123")
+        tok_carla = _cadastrar_e_logar(cliente, "carla@policia.gov.br", "Carla", "senha-carla-123")
+        caso_id = cliente.post("/casos", headers=_headers(tok_ana), json={"rede_id": "G-1"}).json()["id"]
+
+        # Membro acessa, pergunta ao agente (autor vem do token), mas não gerencia acessos
+        assert cliente.post(
+            f"/casos/{caso_id}/acessos", headers=_headers(tok_ana),
+            json={"email": "bruno@policia.gov.br", "papel": "membro"},
+        ).status_code == 201
         assert [c["id"] for c in cliente.get("/casos", headers=_headers(tok_bruno)).json()] == [caso_id]
-        assert cliente.get(f"/casos/{caso_id}", headers=_headers(tok_bruno)).status_code == 200
         assert cliente.get(f"/casos/{caso_id}/rifs", headers=_headers(tok_bruno)).status_code == 200
-        r_perg = cliente.post(f"/casos/{caso_id}/agente/perguntar", headers=_headers(tok_bruno), json={
-            "pergunta": "resumo do caso",
-            "autor": "forjado",
-        })
-        assert r_perg.status_code == 201
+        assert cliente.post(
+            f"/casos/{caso_id}/agente/perguntar", headers=_headers(tok_bruno),
+            json={"pergunta": "resumo do caso", "autor": "forjado"},
+        ).status_code == 201
         convs = cliente.get(f"/casos/{caso_id}/agente/conversas", headers=_headers(tok_bruno)).json()
         assert convs[0]["autor"] == "bruno@policia.gov.br"
-        # Membro não pode conceder nem revogar acessos (só responsável ou admin)
         assert cliente.post(
-            f"/casos/{caso_id}/acessos", headers=_headers(tok_bruno), json={"email": "carla@policia.gov.br"}
+            f"/casos/{caso_id}/acessos", headers=_headers(tok_bruno), json={"email": "carla@policia.gov.br"},
         ).status_code == 403
 
-        # Leitor pode abrir, mas não pode alterar o caso
-        tok_carla = cliente.post("/auth/login", json={
-            "email": "carla@policia.gov.br",
-            "senha": "senha-carla-123",
-        }).json()["access_token"]
+        # Leitor lê, mas recebe 403 ao tentar escrever
         assert cliente.post(
             f"/casos/{caso_id}/acessos", headers=_headers(tok_ana),
             json={"email": "carla@policia.gov.br", "papel": "leitor"},
         ).status_code == 201
         assert cliente.get(f"/casos/{caso_id}", headers=_headers(tok_carla)).status_code == 200
         assert cliente.post(
-            f"/casos/{caso_id}/notas", headers=_headers(tok_carla), json={"texto": "tentativa"}
+            f"/casos/{caso_id}/notas", headers=_headers(tok_carla), json={"texto": "tentativa"},
         ).status_code == 403
 
-        # 8. Ana revoga acesso de Bruno → volta a levar 403 imediatamente
-        r_rev = cliente.delete(f"/casos/{caso_id}/acessos/bruno@policia.gov.br", headers=_headers(tok_ana))
-        assert r_rev.status_code == 200
+        # Revogar acesso inexistente → 404; revogar acesso de Bruno → 200 e bloqueio imediato
+        assert cliente.delete(
+            f"/casos/{caso_id}/acessos/ninguem@policia.gov.br", headers=_headers(tok_ana),
+        ).status_code == 404
+        assert cliente.delete(
+            f"/casos/{caso_id}/acessos/bruno@policia.gov.br", headers=_headers(tok_ana),
+        ).status_code == 200
         assert cliente.get(f"/casos/{caso_id}", headers=_headers(tok_bruno)).status_code == 403
         assert cliente.get(f"/casos/{caso_id}/agente/conversas", headers=_headers(tok_bruno)).status_code == 403
 
-        # 9. Conta mestre (admin) vê e acessa o caso e a cadeia de auditoria está íntegra
+
+def test_conta_mestre_auditoria_e_auth_desativada(driver_neo4j, monkeypatch):
+    _criar_rede_para_caso(driver_neo4j)
+    with TestClient(app) as cliente:
+        tok_ana = _cadastrar_e_logar(cliente, "ana@policia.gov.br", "Ana", "senha-ana-123")
+        tok_bruno = _cadastrar_e_logar(cliente, "bruno@policia.gov.br", "Bruno", "senha-bruno-123")
+        tok_mestre = cliente.post("/auth/login", json={
+            "email": "admin@rastro.local", "senha": "mestre-teste-2026",
+        }).json()["access_token"]
+        caso_id = cliente.post("/casos", headers=_headers(tok_ana), json={"rede_id": "G-1"}).json()["id"]
+
+        assert cliente.post(
+            f"/casos/{caso_id}/acessos", headers=_headers(tok_ana),
+            json={"email": "bruno@policia.gov.br", "papel": "membro"},
+        ).status_code == 201
+        assert cliente.delete(
+            f"/casos/{caso_id}/acessos/bruno@policia.gov.br", headers=_headers(tok_ana),
+        ).status_code == 200
+
+        # Admin vê o caso e a cadeia de auditoria está íntegra
         assert [c["id"] for c in cliente.get("/casos", headers=_headers(tok_mestre)).json()] == [caso_id]
         assert cliente.get(f"/casos/{caso_id}", headers=_headers(tok_mestre)).status_code == 200
         aud = cliente.get("/auditoria", headers=_headers(tok_mestre)).json()
@@ -317,6 +393,6 @@ def test_fluxo_completo_login_cadastro_conta_mestre_e_bloqueio_por_caso(driver_n
         acoes = {r["acao"] for r in aud["registros"]}
         assert {"usuario_criado", "acesso_caso_concedido", "acesso_caso_revogado"}.issubset(acoes)
 
-        # 10. Com auth desativada, token retido de usuário sem vínculo não bloqueia o caso
+        # Com auth desativada, token retido de usuário sem vínculo não bloqueia o caso
         monkeypatch.setenv("RASTRO_AUTH_ATIVA", "false")
         assert cliente.get(f"/casos/{caso_id}", headers=_headers(tok_bruno)).status_code == 200
