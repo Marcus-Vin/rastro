@@ -374,7 +374,7 @@ def test_rotas_http_agente_com_neo4j_e_erros(driver_neo4j, monkeypatch):
             "CREATE (b)-[:EM]->(r)"
         )
 
-    with TestClient(app) as cliente:
+    with TestClient(api_app.app) as cliente:
         r_perg = cliente.post(f"/casos/{caso_id}/agente/perguntar", json={"pergunta": "Por que BO-H1 e BO-H2 ligaram?"})
         assert r_perg.status_code == 201
         assert "BO-H1" in r_perg.json()["fontes_usadas"]
